@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Daily Review — Sunday, November 29, 2026</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f3efe4; color:#111; font-family: Georgia, 'Times New Roman', Times, serif; font-size:17px; line-height:1.5; }
+  .paper { max-width:1380px; margin:0 auto; background:#fffdf5; padding:28px 38px 40px; box-shadow:0 0 0 1px #d8d2c0, 0 4px 24px rgba(0,0,0,.08); }
+  /* Masthead */
+  .masthead { text-align:center; padding:10px 0 0; }
+  .masthead .kicker { font-family: Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:#444; margin:0 0 8px; }
+  .nameplate { font-size:64px; line-height:1.02; font-weight:700; letter-spacing:.01em; margin:0; font-family: Georgia, 'Times New Roman', serif; }
+  .mast-meta { display:flex; justify-content:space-between; gap:16px; border-top:1px solid #111; border-bottom:4px double #111; padding:7px 2px 8px; margin-top:14px; font-family: Arial, Helvetica, sans-serif; font-size:12.5px; color:#222; }
+  .dateline { font-size:16px; color:#333; text-align:center; margin:16px auto 0; max-width:980px; }
+  .doors { text-align:center; font-family: Arial, Helvetica, sans-serif; font-size:13px; letter-spacing:.06em; margin:10px 0 0; color:#444; }
+  .doors a { color:#111; text-decoration:none; font-weight:700; }
+  .doors a:hover { text-decoration:underline; }
+  .doors .sep { margin:0 10px; color:#999; }
+  .story-listen { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; margin-left: 10px; }
+  /* Sections */
+  section { margin-top:26px; }
+  .section-head { border-top:3px solid #111; border-bottom:1px solid #999; padding:8px 0 7px; margin-bottom:14px; display:flex; align-items:baseline; justify-content:space-between; gap:18px; }
+  h2 { font-size:30px; line-height:1.15; margin:0; font-weight:700; letter-spacing:.01em; }
+  .subnote { font-family: Arial, Helvetica, sans-serif; font-size:12.5px; color:#555; margin:0; white-space:nowrap; }
+  .subhead-wrap { border-top:1px solid #111; margin:18px 0 10px; padding-top:8px; }
+  h3.subhead { font-size:22px; margin:0 0 2px; }
+  /* Columns */
+  .cols { column-count:3; column-gap:34px; column-rule:1px solid #d9d3bf; }
+  article { break-inside:avoid; padding:0 0 14px; margin:0 0 14px; border-bottom:1px solid #cfc9b4; }
+  article h3 { font-size:21px; line-height:1.25; margin:0 0 6px; font-weight:700; }
+  article h3 a { color:#111; text-decoration:none; }
+  article h3 a:hover { text-decoration:underline; }
+  .byline { font-family: Arial, Helvetica, sans-serif; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; color:#555; margin:0 0 8px; border-bottom:1px dotted #bbb; padding-bottom:6px; }
+  article p { margin:6px 0; }
+  article ul { margin:6px 0 0 18px; padding:0; }
+  article li { margin:5px 0; }
+  .nonews { font-style:italic; color:#333; margin:4px 0 10px; break-inside:avoid; }
+  .about-head { font-size:20px; border-top:3px solid #111; padding-top:10px; margin-top:30px; }
+  .about { border:1px solid #999; background:#f7f3e6; padding:12px 16px; font-size:15.5px; line-height:1.55; }
+  @media (max-width: 1050px) { .cols { column-count:2; } .nameplate { font-size:52px; } }
+  @media (max-width: 680px) { .cols { column-count:1; } .paper { padding:20px 18px 30px; } .nameplate { font-size:40px; } .mast-meta { flex-direction:column; text-align:center; gap:2px; } .section-head { flex-direction:column; gap:2px; } .subnote { white-space:normal; } }
+  .whole-player { text-align:center; margin:14px auto 0; max-width:980px; }
+  .whole-player .wp-btn { font-family: Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; padding:9px 18px; margin:2px 5px; background:#111; color:#fffdf5; border:2px solid #111; border-radius:4px; cursor:pointer; line-height:1.4; }
+  .whole-player .wp-btn:active { background:#444; }
+  .whole-player .wp-skip { background:#fffdf5; color:#111; }
+  .whole-player .wp-skip:active { background:#e8e2cf; }
+  .whole-player #now-playing { font-weight:700; margin:8px 0 0; font-size:15.5px; }
+  .whole-player .wp-btn { width:31%; min-height:72px; margin:2px 1%; vertical-align:top; box-sizing:border-box; }
+  .whole-player .wp-btn .sym { display:block; font-size:26px; line-height:1.2; }
+  .whole-player .wp-btn .word { display:block; font-size:13px; margin-top:2px; }
+  .whole-player .wp-time { margin:2px 0 8px; font-size:14px; color:#333; font-variant-numeric:tabular-nums; }
+  .whole-player #now-playing { margin:8px 0 0; }
+  .whole-player { text-align:center; margin:14px auto 0; max-width:980px; }
+  .whole-player .wp-bar { display:flex; flex-wrap:nowrap; align-items:flex-start; background:#111; border-radius:60px; padding:12px 14px; }
+  .whole-player .wp-bar .wp-btn { flex:1 1 0; width:auto; min-width:0; min-height:0; margin:0; padding:3px 1px; background:transparent; border:none; border-radius:16px; color:#fff; cursor:pointer; font-family:Arial, Helvetica, sans-serif; line-height:1.25; }
+  .whole-player .wp-bar .wp-btn:active { background:#333; }
+  .whole-player .wp-bar .wp-btn .sym { display:block; line-height:0; }
+  .whole-player .wp-bar .wp-btn .sym svg { width:32px; height:32px; }
+  .whole-player .wp-bar .wp-btn .word { display:block; font-size:11px; font-weight:400; margin-top:3px; color:#fff; }
+  .whole-player #now-playing { font-weight:700; margin:10px 0 0; font-size:15.5px; }
+  .whole-player .wp-time { margin:2px 0 8px; font-size:14px; color:#333; font-variant-numeric:tabular-nums; }
+  .whole-player.wp-hidden { display:none; }
+  .whole-player.wp-float { position:fixed; top:10px; right:10px; left:auto; z-index:80; width:450px; max-width:calc(100vw - 20px); margin:0; background:#fffdf5; border:2px solid #111; border-radius:14px; padding:10px 10px 2px; box-shadow:0 8px 28px rgba(0,0,0,.35); }
+  .whole-player #np-title { font-weight:700; font-size:15.5px; margin:4px 0 0; }
+  .whole-player.wp-float #now-playing { margin-top:2px; }
+  .wp-storynum { font-weight:700; margin-right:6px; }
+  article.wp-playing { background:#fbeec0; box-shadow:inset 0 0 0 2px #d9b23a; border-radius:6px; }
+  .wp-sent-on { background:#ffdf6b; }
+.story-listen { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; margin-left: 10px; }
+.story-listen { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; margin-left: 10px; }
+.story-listen { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; margin-left: 10px; }
+.story-listen { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; margin-left: 10px; }
+</style></head><body>
+<div class="paper">
+  <header class="masthead">
+    <h1 class="nameplate">My Daily Review</h1>
+    <div class="mast-meta"><span>Sunday, November 29, 2026</span><span>Sunday, November 29, 2026</span></div>
+  </header>
+  <nav class="doors"><a href="https://claypnw.github.io/menu/admin-menu.html">Admin Menu</a><span class="sep">|</span><a href="https://morning-scroll-53x.pages.dev/?from=admin">Morning Scroll</a><span class="sep">|</span><a href="sources.html">Sources</a></nav>
+  <p class="dateline">Sunday, November 29, 2026 — the day's news on the subjects on Clay's list. Stories are from November 26 to November 29, 2026, from the named source list, and each story is carried once across the four days.</p>
+  <div class="listen whole-player wp-hidden">
+    <div class="wp-bar">
+    <button class="wp-btn" id="btn-begin" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="11" width="5" height="26" fill="#fff"/><polygon points="25,11 10,24 25,37" fill="#fff"/><polygon points="41,11 26,24 41,37" fill="#fff"/></svg></span><span class="word">Start of story or story before</span></button>
+    <button class="wp-btn" id="btn-back" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="23,7 9,20 23,33" fill="#fff"/><polygon points="40,7 26,20 40,33" fill="#fff"/><text x="24" y="45" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#fff">10</text></svg></span><span class="word">Back 10 seconds</span></button>
+    <button class="wp-btn" id="btn-play" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="17,10 38,24 17,38" fill="#fff"/></svg></span><span class="word">Play</span></button>
+    <button class="wp-btn" id="btn-pause" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="11" width="6.5" height="26" fill="#fff"/><rect x="26.5" y="11" width="6.5" height="26" fill="#fff"/></svg></span><span class="word">Pause</span></button>
+    <button class="wp-btn" id="btn-fwd" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="8,7 22,20 8,33" fill="#fff"/><polygon points="25,7 39,20 25,33" fill="#fff"/><text x="24" y="45" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#fff">10</text></svg></span><span class="word">Forward 10 seconds</span></button>
+    <button class="wp-btn" id="btn-next" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><polygon points="7,11 22,24 7,37" fill="#fff"/><polygon points="23,11 38,24 23,37" fill="#fff"/><rect x="39" y="11" width="5" height="26" fill="#fff"/></svg></span><span class="word">Next story</span></button>
+    <button class="wp-btn" id="btn-stop" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="12" y="12" width="24" height="24" fill="#fff"/></svg></span><span class="word">Stop</span></button>
+    </div>
+    <p id="np-title">&#x27;AI is great but it can&#x27;t deliver a lamb&#x27;, say agriculture students</p>
+    <p id="now-playing">Story 1 of 6</p>
+    <p class="wp-time" id="time-line">0:00 of 0:00</p>
+    <audio id="edition-audio" preload="metadata"></audio>
+<script>
+(function () {
+  var TRACKS = [
+  {
+    "title": "'AI is great but it can't deliver a lamb', say agriculture students",
+    "href": "story-2026-11-29-ai-is-great-but-it-can-t-deliver-a-lamb-say-agriculture-students.mp3",
+    "size_bytes": 362046,
+    "sentences": [
+      {
+        "t": "'AI is great but it can't deliver a lamb', say agriculture students",
+        "s": 0.0,
+        "e": 4.72
+      },
+      {
+        "t": "Students at Bishop Burton College in East Yorkshire and Riseholme College in Lincolnshire are learning to use AI in farming, while colleges report rising enrolment in hands-on land-based courses.",
+        "s": 4.72,
+        "e": 16.13
+      },
+      {
+        "t": "AI can supply background data for decisions, but it cannot wash, trim, handle or deliver livestock; programme leader Sharon Kirby said AI is about enhancing what farmers do and helping them work smarter.",
+        "s": 16.13,
+        "e": 29.12
+      },
+      {
+        "t": "In the college's survey, 46% of 2,000 secondary school children said AI had made them consider a more hands-on career, and 77% of 2,000 parents were concerned about AI's impact on their child's job prospects.",
+        "s": 29.12,
+        "e": 42.89
+      }
+    ]
+  },
+  {
+    "title": "Pizza history: AI agent's cardless purchase is a first for UK",
+    "href": "story-2026-11-29-pizza-history-ai-agent-s-cardless-purchase-is-a-first-for-uk.mp3",
+    "size_bytes": 355518,
+    "sentences": [
+      {
+        "t": "Pizza history: AI agent's cardless purchase is a first for UK",
+        "s": 0.0,
+        "e": 3.7
+      },
+      {
+        "t": "An order of nine mini margherita pizzas from Papa John's became the first UK purchase made by an AI agent using cardless payment technology, in the Financial Conduct Authority's regulated sandbox trials with Lloyds Bank and payments specialist TrueLayer.",
+        "s": 3.7,
+        "e": 16.83
+      },
+      {
+        "t": "The Papa John's AI agent had permission to request payment from the customer's bank account under a Lloyds mandate with maximum spend limits per transaction and per month, and no account numbers or passwords were shared.",
+        "s": 16.83,
+        "e": 28.95
+      },
+      {
+        "t": "TrueLayer said it was the first time an AI agent had paid a UK retailer for an order for a real customer; Meta's Muse, launched in the UK the same week, also shops online but pays by bank card.",
+        "s": 28.95,
+        "e": 42.07
+      }
+    ]
+  },
+  {
+    "title": "Black Friday online shopping rises to $13.1 billion in the US, Adobe Analytics data shows",
+    "href": "story-2026-11-29-black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-dat.mp3",
+    "size_bytes": 321342,
+    "sentences": [
+      {
+        "t": "Black Friday online shopping rises to $13.1 billion in the US, Adobe Analytics data shows",
+        "s": 0.0,
+        "e": 6.23
+      },
+      {
+        "t": "US shoppers spent $13.1 billion online on Black Friday, up 11.1% on last year and ahead of Adobe's forecast of about $12.9 billion, splurging on electronics and toys despite inflation and high gas prices.",
+        "s": 6.23,
+        "e": 20.35
+      },
+      {
+        "t": "This year's holiday season is expected to be marked by consumers relying on deals and using AI to carefully compare prices.",
+        "s": 20.35,
+        "e": 29.08
+      },
+      {
+        "t": "Buy-now-pay-later is expected to contribute $1.09 billion in online spending on Cyber Monday, up 5.3% from a year ago, Adobe said.",
+        "s": 29.08,
+        "e": 37.8
+      }
+    ]
+  },
+  {
+    "title": "AI data center boom strains construction labor across the U.S.",
+    "href": "story-2026-11-29-ai-data-center-boom-strains-construction-labor-across-the-u-s.mp3",
+    "size_bytes": 313278,
+    "sentences": [
+      {
+        "t": "AI data center boom strains construction labor across the U.S.",
+        "s": 0.0,
+        "e": 4.0
+      },
+      {
+        "t": "Tech companies are competing for a limited pool of electricians, plumbers and other skilled construction workers needed to build the massive facilities powering the AI boom.",
+        "s": 4.0,
+        "e": 14.4
+      },
+      {
+        "t": "The Associated Builders and Contractors estimates the construction industry needs to attract 349,000 net new workers in 2026 just to keep pace with demand.",
+        "s": 14.4,
+        "e": 23.99
+      },
+      {
+        "t": "In Abilene, Texas, homebuilders say they are losing skilled workers to data center jobs offering substantially higher pay; one master electrician said a local company lost 42 workers in a single day.",
+        "s": 23.99,
+        "e": 36.79
+      }
+    ]
+  },
+  {
+    "title": "California companies owned by Chinese firms are scooping up Nvidia's most advanced AI chips: report",
+    "href": "story-2026-11-29-california-companies-owned-by-chinese-firms-are-scooping-up-nvidia-s-most-advanc.mp3",
+    "size_bytes": 424638,
+    "sentences": [
+      {
+        "t": "California companies owned by Chinese firms are scooping up Nvidia's most advanced AI chips: report",
+        "s": 0.0,
+        "e": 6.5
+      },
+      {
+        "t": "At least two California companies controlled by Chinese-owned firms are buying Nvidia's most advanced chips through Nvidia's partner program, and some chips were later leased or sold to companies in Southeast Asia, raising questions about US export controls.",
+        "s": 6.5,
+        "e": 22.97
+      },
+      {
+        "t": "San Jose-based RiCloud AI, an Nvidia preferred partner owned by Shenzhen-headquartered, Hong Kong-listed Yuxing InfoTech, signed a $120 million deal this year to lease 300 Nvidia servers to a Taiwanese company.",
+        "s": 22.97,
+        "e": 36.41
+      },
+      {
+        "t": "Aivres, an elite partner formerly named Inspur after its Chinese parent, exported about $3 billion worth of computers containing Blackwell chips to Southeast Asia, some going to Malaysian firms serving Alibaba and ByteDance.",
+        "s": 36.41,
+        "e": 50.71
+      }
+    ]
+  },
+  {
+    "title": "Los Angeles schools block Google's AI features, consider dropping tech giant's products",
+    "href": "story-2026-11-29-los-angeles-schools-block-google-s-ai-features-consider-dropping-tech-giant-s-pr.mp3",
+    "size_bytes": 391998,
+    "sentences": [
+      {
+        "t": "Los Angeles schools block Google's AI features, consider dropping tech giant's products",
+        "s": 0.0,
+        "e": 4.48
+      },
+      {
+        "t": "Los Angeles Unified, with about half a million students, has quietly disabled AI-generated summaries in Google searches on school-issued devices, making it the largest district to sideline Google, which says it will not separate search from its AI tools for education.",
+        "s": 4.48,
+        "e": 19.77
+      },
+      {
+        "t": "The district said it temporarily suspended the AI Overview feature to ensure student experiences are age-appropriate and safe; Los Angeles and New York had already announced one-year moratoriums on student use of generative AI in September.",
+        "s": 19.77,
+        "e": 33.2
+      },
+      {
+        "t": "Districts are considering dropping Google products or switching search providers unless Google gives a permanent AI workaround; Google said it will instead turn off Gemini and search tools by default for K-12 schools in coming months.",
+        "s": 33.2,
+        "e": 46.63
+      }
+    ]
+  }
+];
+  var box = document.querySelector('.whole-player');
+  var audio = document.getElementById('edition-audio');
+  var titleEl = document.getElementById('np-title');
+  var nowEl = document.getElementById('now-playing');
+  var timeEl = document.getElementById('time-line');
+  var idx = 0, done = false, curSent = -1;
+  var articles = [], prepared = {}, sentSpans = {};
+  function fmt(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    s = Math.floor(s);
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function showBar() {
+    box.classList.remove('wp-hidden');
+    box.classList.add('wp-float');
+  }
+  function hideBar() {
+    box.classList.add('wp-hidden');
+    box.classList.remove('wp-float');
+  }
+  function showLine() {
+    if (done) {
+      titleEl.textContent = 'All ' + TRACKS.length + ' stories are done';
+      nowEl.textContent = '';
+    } else {
+      titleEl.textContent = TRACKS[idx].title;
+      nowEl.textContent = 'Story ' + (idx + 1) + ' of ' + TRACKS.length;
+    }
+    timeEl.textContent = fmt(audio.currentTime) + ' of ' + fmt(audio.duration);
+    if ('mediaSession' in navigator && !done) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: TRACKS[idx].title, artist: 'My Daily Review' });
+      } catch (e) {}
+    }
+  }
+  function clearSent() {
+    if (curSent >= 0 && sentSpans[idx] && sentSpans[idx][curSent]) {
+      sentSpans[idx][curSent].classList.remove('wp-sent-on');
+    }
+    curSent = -1;
+  }
+  function markArticle() {
+    articles.forEach(function (a, i) {
+      if (a) a.classList.toggle('wp-playing', i === idx && !done);
+    });
+  }
+  var BS = String.fromCharCode(92);
+  function escRe(s) { return s.split('').map(function (c) { return ('.*+?^${}()|[]'.indexOf(c) >= 0 || c === BS) ? BS + c : c; }).join(''); }
+  function prepare(i) {
+    if (prepared[i]) return;
+    prepared[i] = true;
+    sentSpans[i] = [];
+    var art = articles[i];
+    var sents = (TRACKS[i].sentences || []);
+    if (!art || !sents.length) return;
+    var els = [];
+    var head = art.querySelector('h3 a');
+    if (head) els.push(head);
+    art.querySelectorAll('li').forEach(function (li) { els.push(li); });
+    var nodes = [], stream = '';
+    els.forEach(function (el, ei) {
+      if (ei > 0) stream += ' ';
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = tw.nextNode())) {
+        nodes.push({ node: n, start: stream.length });
+        stream += n.nodeValue;
+      }
+    });
+    var cursor = 0;
+    sents.forEach(function (sent, si) {
+      var words = sent.t.split(new RegExp(BS + 's+')).filter(Boolean).map(escRe);
+      if (!words.length) { sentSpans[i][si] = null; return; }
+      var re = new RegExp(words.join(BS + 's+'));
+      var m = re.exec(stream.slice(cursor));
+      if (!m) { sentSpans[i][si] = null; return; }
+      var a = cursor + m.index, b = a + m[0].length;
+      cursor = b;
+      var span = null;
+      var segs = [];
+      nodes.forEach(function (nd) {
+        var ns = nd.start, ne = ns + nd.node.nodeValue.length;
+        if (ne > a && ns < b) segs.push({ nd: nd, from: Math.max(a, ns) - ns, to: Math.min(b, ne) - ns });
+      });
+      for (var k = segs.length - 1; k >= 0; k--) {
+        var sg = segs[k], node = sg.nd.node;
+        node.splitText(sg.to);
+        var mid = node.splitText(sg.from);
+        var sp = document.createElement('span');
+        sp.className = 'wp-sent';
+        mid.parentNode.replaceChild(sp, mid);
+        sp.appendChild(mid);
+        span = sp;
+      }
+      sentSpans[i][si] = span;
+    });
+  }
+  function followSent() {
+    var sents = TRACKS[idx].sentences || [];
+    if (!sents.length) return;
+    var t = audio.currentTime, k = -1;
+    for (var i = 0; i < sents.length; i++) {
+      if (t >= sents[i].s && t < sents[i].e) { k = i; break; }
+    }
+    if (k === curSent) return;
+    clearSent();
+    curSent = k;
+    if (k < 0) return;
+    prepare(idx);
+    var sp = sentSpans[idx] && sentSpans[idx][k];
+    if (!sp) return;
+    sp.classList.add('wp-sent-on');
+    if (!audio.paused) {
+      var r = sp.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 8 || r.top < 8) {
+        sp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+  function load(i, autoplay) {
+    clearSent();
+    idx = i; done = false;
+    audio.src = TRACKS[i].href;
+    audio.load();
+    markArticle();
+    showLine();
+    if (autoplay) {
+      audio.play();
+      var art = articles[i];
+      if (art) setTimeout(function () { art.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+  }
+  function goBegin() {
+    if (done) { load(0, false); return; }
+    if (audio.currentTime <= 5 && idx > 0) {
+      load(idx - 1, !audio.paused);
+    } else {
+      audio.currentTime = 0; showLine();
+    }
+  }
+  function goNext() {
+    if (done) { load(0, true); return; }
+    if (idx < TRACKS.length - 1) { load(idx + 1, true); }
+  }
+  document.getElementById('btn-play').addEventListener('click', function () {
+    showBar();
+    if (done) { load(0, true); return; }
+    markArticle();
+    audio.play();
+  });
+  document.getElementById('btn-pause').addEventListener('click', function () {
+    audio.pause();
+  });
+  document.getElementById('btn-stop').addEventListener('click', function () {
+    audio.pause(); load(0, false); clearSent(); markArticle(); hideBar();
+  });
+  document.getElementById('btn-begin').addEventListener('click', goBegin);
+  document.getElementById('btn-back').addEventListener('click', function () {
+    audio.currentTime = Math.max(0, audio.currentTime - 10); showLine();
+  });
+  document.getElementById('btn-fwd').addEventListener('click', function () {
+    var d = audio.duration;
+    if (isFinite(d) && audio.currentTime + 10 >= d) {
+      if (idx < TRACKS.length - 1) { load(idx + 1, !audio.paused); }
+      else { audio.currentTime = d; }
+    } else {
+      audio.currentTime = Math.min(d || 0, audio.currentTime + 10);
+    }
+    showLine();
+  });
+  document.getElementById('btn-next').addEventListener('click', goNext);
+  audio.addEventListener('timeupdate', function () { showLine(); followSent(); });
+  audio.addEventListener('loadedmetadata', showLine);
+  audio.addEventListener('ended', function () {
+    if (idx < TRACKS.length - 1) { load(idx + 1, true); }
+    else {
+      done = true; clearSent(); markArticle(); showLine(); hideBar();
+    }
+  });
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('nexttrack', function () { showBar(); goNext(); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { showBar(); goBegin(); });
+    } catch (e) { /* older browser: buttons still work */ }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var links = document.querySelectorAll('a.story-listen');
+    links.forEach(function (link, i) {
+      articles[i] = link.closest('article');
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        showBar();
+        load(i, true);
+      });
+    });
+    load(0, false);
+  });
+  load(0, false);
+})();</script>
+  </div>
+
+<section>
+<div class="section-head"><h2>New breakthroughs in AI and its uses</h2><p class="subnote">Up to 5 stories. 2 found today.</p></div>
+<div class="cols">
+<article><h3><span class="wp-storynum">1.</span> <a href="https://web.live.bbcx-internal.com/news/articles/cmwy9qw244r3o" target="_blank" rel="noopener">&#x27;AI is great but it can&#x27;t deliver a lamb&#x27;, say agriculture students</a> <a class="story-listen" href="story-2026-11-29-ai-is-great-but-it-can-t-deliver-a-lamb-say-agriculture-students.mp3">▶ Listen</a></h3>
+<p class="byline">BBC News — November 26, 2026</p>
+<ul><li>Students at Bishop Burton College in East Yorkshire and Riseholme College in Lincolnshire are learning to use AI in farming, while colleges report rising enrolment in hands-on land-based courses.</li><li>AI can supply background data for decisions, but it cannot wash, trim, handle or deliver livestock; programme leader Sharon Kirby said AI is about enhancing what farmers do and helping them work smarter.</li><li>In the college&#x27;s survey, 46% of 2,000 secondary school children said AI had made them consider a more hands-on career, and 77% of 2,000 parents were concerned about AI&#x27;s impact on their child&#x27;s job prospects.</li></ul></article>
+<article><h3><span class="wp-storynum">2.</span> <a href="http://www.execreview.com/2026/11/pizza-history-ai-agents-cardless-purchase-is-a-first-for-uk/" target="_blank" rel="noopener">Pizza history: AI agent&#x27;s cardless purchase is a first for UK</a> <a class="story-listen" href="story-2026-11-29-pizza-history-ai-agent-s-cardless-purchase-is-a-first-for-uk.mp3">▶ Listen</a></h3>
+<p class="byline">The Guardian — November 27, 2026</p>
+<ul><li>An order of nine mini margherita pizzas from Papa John&#x27;s became the first UK purchase made by an AI agent using cardless payment technology, in the Financial Conduct Authority&#x27;s regulated sandbox trials with Lloyds Bank and payments specialist TrueLayer.</li><li>The Papa John&#x27;s AI agent had permission to request payment from the customer&#x27;s bank account under a Lloyds mandate with maximum spend limits per transaction and per month, and no account numbers or passwords were shared.</li><li>TrueLayer said it was the first time an AI agent had paid a UK retailer for an order for a real customer; Meta&#x27;s Muse, launched in the UK the same week, also shops online but pays by bank card.</li></ul></article>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>What impact AI is having on the economy</h2><p class="subnote">Up to 5 stories. 2 found today.</p></div>
+<div class="cols">
+<article><h3><span class="wp-storynum">3.</span> <a href="https://www.reuters.com/business/retail-consumer/black-friday-online-shopping-rises-131-billion-us-adobe-analytics-data-shows-2026-11-28/" target="_blank" rel="noopener">Black Friday online shopping rises to $13.1 billion in the US, Adobe Analytics data shows</a> <a class="story-listen" href="story-2026-11-29-black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-dat.mp3">▶ Listen</a></h3>
+<p class="byline">Reuters — November 28, 2026</p>
+<ul><li>US shoppers spent $13.1 billion online on Black Friday, up 11.1% on last year and ahead of Adobe&#x27;s forecast of about $12.9 billion, splurging on electronics and toys despite inflation and high gas prices.</li><li>This year&#x27;s holiday season is expected to be marked by consumers relying on deals and using AI to carefully compare prices.</li><li>Buy-now-pay-later is expected to contribute $1.09 billion in online spending on Cyber Monday, up 5.3% from a year ago, Adobe said.</li></ul></article>
+<article><h3><span class="wp-storynum">4.</span> <a href="https://www.europesays.com/unitedstates/160494/" target="_blank" rel="noopener">AI data center boom strains construction labor across the U.S.</a> <a class="story-listen" href="story-2026-11-29-ai-data-center-boom-strains-construction-labor-across-the-u-s.mp3">▶ Listen</a></h3>
+<p class="byline">CNBC — November 28, 2026</p>
+<ul><li>Tech companies are competing for a limited pool of electricians, plumbers and other skilled construction workers needed to build the massive facilities powering the AI boom.</li><li>The Associated Builders and Contractors estimates the construction industry needs to attract 349,000 net new workers in 2026 just to keep pace with demand.</li><li>In Abilene, Texas, homebuilders say they are losing skilled workers to data center jobs offering substantially higher pay; one master electrician said a local company lost 42 workers in a single day.</li></ul></article>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>What impact AI is having on states (AZ, NV, CA, OR, WA)</h2><p class="subnote">Up to 5 stories. 2 found today.</p></div>
+<div class="cols">
+<article><h3><span class="wp-storynum">5.</span> <a href="https://nypost.com/2026/11/26/us-news/chinese-owned-california-companies-buying-up-advanced-nvidia-ai-chips-report/" target="_blank" rel="noopener">California companies owned by Chinese firms are scooping up Nvidia&#x27;s most advanced AI chips: report</a> <a class="story-listen" href="story-2026-11-29-california-companies-owned-by-chinese-firms-are-scooping-up-nvidia-s-most-advanc.mp3">▶ Listen</a></h3>
+<p class="byline">New York Post — November 26, 2026</p>
+<ul><li>At least two California companies controlled by Chinese-owned firms are buying Nvidia&#x27;s most advanced chips through Nvidia&#x27;s partner program, and some chips were later leased or sold to companies in Southeast Asia, raising questions about US export controls.</li><li>San Jose-based RiCloud AI, an Nvidia preferred partner owned by Shenzhen-headquartered, Hong Kong-listed Yuxing InfoTech, signed a $120 million deal this year to lease 300 Nvidia servers to a Taiwanese company.</li><li>Aivres, an elite partner formerly named Inspur after its Chinese parent, exported about $3 billion worth of computers containing Blackwell chips to Southeast Asia, some going to Malaysian firms serving Alibaba and ByteDance.</li></ul></article>
+<article><h3><span class="wp-storynum">6.</span> <a href="https://www.barchart.com/story/news/9026850/los-angeles-schools-block-google-s-ai-features-consider-dropping-tech-giant-s-products" target="_blank" rel="noopener">Los Angeles schools block Google&#x27;s AI features, consider dropping tech giant&#x27;s products</a> <a class="story-listen" href="story-2026-11-29-los-angeles-schools-block-google-s-ai-features-consider-dropping-tech-giant-s-pr.mp3">▶ Listen</a></h3>
+<p class="byline">Associated Press — November 27, 2026</p>
+<ul><li>Los Angeles Unified, with about half a million students, has quietly disabled AI-generated summaries in Google searches on school-issued devices, making it the largest district to sideline Google, which says it will not separate search from its AI tools for education.</li><li>The district said it temporarily suspended the AI Overview feature to ensure student experiences are age-appropriate and safe; Los Angeles and New York had already announced one-year moratoriums on student use of generative AI in September.</li><li>Districts are considering dropping Google products or switching search providers unless Google gives a permanent AI workaround; Google said it will instead turn off Gemini and search tools by default for K-12 schools in coming months.</li></ul></article>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>Carnivore</h2><p class="subnote">Up to 5 stories.</p></div>
+<div class="cols">
+<p class="nonews">No real news found for this subject in the named sources for November 26–29, 2026.</p>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>Keto</h2><p class="subnote">Up to 5 stories.</p></div>
+<div class="cols">
+<p class="nonews">No real news found for this subject in the named sources for November 26–29, 2026.</p>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>Payson, AZ</h2><p class="subnote">Up to 5 stories.</p></div>
+<div class="cols">
+<p class="nonews">No real news found for this subject in the named sources for November 26–29, 2026.</p>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>Solar</h2><p class="subnote">Up to 5 stories, with subsections Panels and Battery.</p></div>
+<div class="subhead-wrap"><h3 class="subhead">Panels</h3></div>
+<div class="cols">
+<p class="subnote">Up to 5 stories.</p>
+<p class="nonews">No real news found for this subsection in the named sources for November 26–29, 2026.</p>
+</div>
+<div class="subhead-wrap"><h3 class="subhead">Battery</h3></div>
+<div class="cols">
+<p class="subnote">Up to 5 stories.</p>
+<p class="nonews">No real news found for this subsection in the named sources for November 26–29, 2026.</p>
+</div>
+</section>
+  <h2 class="about-head">About this page</h2>
+  <div class="about">My Daily Review is built from Clay's subjects list. Each subject carries a number — the most stories for that subject that day; a new subject starts at 5. Fewer are shown when fewer real stories are found, and a subject with no real news that day says so. Stories come from the named source list Clay picked on October 23, 2026 — 44 sources; each story was opened and checked before use, and each story names its source and its date, with the headline linking to the full story. No one source carries more than a quarter of the day's stories. This page was built on Sunday, November 29, 2026, for the four days November 26–29, 2026, with each story carried once across those days.</div>
+</div>
+</body></html>

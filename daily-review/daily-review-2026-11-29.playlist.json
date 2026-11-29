@@ -1,0 +1,164 @@
+[
+  {
+    "title": "'AI is great but it can't deliver a lamb', say agriculture students",
+    "href": "story-2026-11-29-ai-is-great-but-it-can-t-deliver-a-lamb-say-agriculture-students.mp3",
+    "size_bytes": 362046,
+    "sentences": [
+      {
+        "t": "'AI is great but it can't deliver a lamb', say agriculture students",
+        "s": 0.0,
+        "e": 4.72
+      },
+      {
+        "t": "Students at Bishop Burton College in East Yorkshire and Riseholme College in Lincolnshire are learning to use AI in farming, while colleges report rising enrolment in hands-on land-based courses.",
+        "s": 4.72,
+        "e": 16.13
+      },
+      {
+        "t": "AI can supply background data for decisions, but it cannot wash, trim, handle or deliver livestock; programme leader Sharon Kirby said AI is about enhancing what farmers do and helping them work smarter.",
+        "s": 16.13,
+        "e": 29.12
+      },
+      {
+        "t": "In the college's survey, 46% of 2,000 secondary school children said AI had made them consider a more hands-on career, and 77% of 2,000 parents were concerned about AI's impact on their child's job prospects.",
+        "s": 29.12,
+        "e": 42.89
+      }
+    ]
+  },
+  {
+    "title": "Pizza history: AI agent's cardless purchase is a first for UK",
+    "href": "story-2026-11-29-pizza-history-ai-agent-s-cardless-purchase-is-a-first-for-uk.mp3",
+    "size_bytes": 355518,
+    "sentences": [
+      {
+        "t": "Pizza history: AI agent's cardless purchase is a first for UK",
+        "s": 0.0,
+        "e": 3.7
+      },
+      {
+        "t": "An order of nine mini margherita pizzas from Papa John's became the first UK purchase made by an AI agent using cardless payment technology, in the Financial Conduct Authority's regulated sandbox trials with Lloyds Bank and payments specialist TrueLayer.",
+        "s": 3.7,
+        "e": 16.83
+      },
+      {
+        "t": "The Papa John's AI agent had permission to request payment from the customer's bank account under a Lloyds mandate with maximum spend limits per transaction and per month, and no account numbers or passwords were shared.",
+        "s": 16.83,
+        "e": 28.95
+      },
+      {
+        "t": "TrueLayer said it was the first time an AI agent had paid a UK retailer for an order for a real customer; Meta's Muse, launched in the UK the same week, also shops online but pays by bank card.",
+        "s": 28.95,
+        "e": 42.07
+      }
+    ]
+  },
+  {
+    "title": "Black Friday online shopping rises to $13.1 billion in the US, Adobe Analytics data shows",
+    "href": "story-2026-11-29-black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-dat.mp3",
+    "size_bytes": 321342,
+    "sentences": [
+      {
+        "t": "Black Friday online shopping rises to $13.1 billion in the US, Adobe Analytics data shows",
+        "s": 0.0,
+        "e": 6.23
+      },
+      {
+        "t": "US shoppers spent $13.1 billion online on Black Friday, up 11.1% on last year and ahead of Adobe's forecast of about $12.9 billion, splurging on electronics and toys despite inflation and high gas prices.",
+        "s": 6.23,
+        "e": 20.35
+      },
+      {
+        "t": "This year's holiday season is expected to be marked by consumers relying on deals and using AI to carefully compare prices.",
+        "s": 20.35,
+        "e": 29.08
+      },
+      {
+        "t": "Buy-now-pay-later is expected to contribute $1.09 billion in online spending on Cyber Monday, up 5.3% from a year ago, Adobe said.",
+        "s": 29.08,
+        "e": 37.8
+      }
+    ]
+  },
+  {
+    "title": "AI data center boom strains construction labor across the U.S.",
+    "href": "story-2026-11-29-ai-data-center-boom-strains-construction-labor-across-the-u-s.mp3",
+    "size_bytes": 313278,
+    "sentences": [
+      {
+        "t": "AI data center boom strains construction labor across the U.S.",
+        "s": 0.0,
+        "e": 4.0
+      },
+      {
+        "t": "Tech companies are competing for a limited pool of electricians, plumbers and other skilled construction workers needed to build the massive facilities powering the AI boom.",
+        "s": 4.0,
+        "e": 14.4
+      },
+      {
+        "t": "The Associated Builders and Contractors estimates the construction industry needs to attract 349,000 net new workers in 2026 just to keep pace with demand.",
+        "s": 14.4,
+        "e": 23.99
+      },
+      {
+        "t": "In Abilene, Texas, homebuilders say they are losing skilled workers to data center jobs offering substantially higher pay; one master electrician said a local company lost 42 workers in a single day.",
+        "s": 23.99,
+        "e": 36.79
+      }
+    ]
+  },
+  {
+    "title": "California companies owned by Chinese firms are scooping up Nvidia's most advanced AI chips: report",
+    "href": "story-2026-11-29-california-companies-owned-by-chinese-firms-are-scooping-up-nvidia-s-most-advanc.mp3",
+    "size_bytes": 424638,
+    "sentences": [
+      {
+        "t": "California companies owned by Chinese firms are scooping up Nvidia's most advanced AI chips: report",
+        "s": 0.0,
+        "e": 6.5
+      },
+      {
+        "t": "At least two California companies controlled by Chinese-owned firms are buying Nvidia's most advanced chips through Nvidia's partner program, and some chips were later leased or sold to companies in Southeast Asia, raising questions about US export controls.",
+        "s": 6.5,
+        "e": 22.97
+      },
+      {
+        "t": "San Jose-based RiCloud AI, an Nvidia preferred partner owned by Shenzhen-headquartered, Hong Kong-listed Yuxing InfoTech, signed a $120 million deal this year to lease 300 Nvidia servers to a Taiwanese company.",
+        "s": 22.97,
+        "e": 36.41
+      },
+      {
+        "t": "Aivres, an elite partner formerly named Inspur after its Chinese parent, exported about $3 billion worth of computers containing Blackwell chips to Southeast Asia, some going to Malaysian firms serving Alibaba and ByteDance.",
+        "s": 36.41,
+        "e": 50.71
+      }
+    ]
+  },
+  {
+    "title": "Los Angeles schools block Google's AI features, consider dropping tech giant's products",
+    "href": "story-2026-11-29-los-angeles-schools-block-google-s-ai-features-consider-dropping-tech-giant-s-pr.mp3",
+    "size_bytes": 391998,
+    "sentences": [
+      {
+        "t": "Los Angeles schools block Google's AI features, consider dropping tech giant's products",
+        "s": 0.0,
+        "e": 4.48
+      },
+      {
+        "t": "Los Angeles Unified, with about half a million students, has quietly disabled AI-generated summaries in Google searches on school-issued devices, making it the largest district to sideline Google, which says it will not separate search from its AI tools for education.",
+        "s": 4.48,
+        "e": 19.77
+      },
+      {
+        "t": "The district said it temporarily suspended the AI Overview feature to ensure student experiences are age-appropriate and safe; Los Angeles and New York had already announced one-year moratoriums on student use of generative AI in September.",
+        "s": 19.77,
+        "e": 33.2
+      },
+      {
+        "t": "Districts are considering dropping Google products or switching search providers unless Google gives a permanent AI workaround; Google said it will instead turn off Gemini and search tools by default for K-12 schools in coming months.",
+        "s": 33.2,
+        "e": 46.63
+      }
+    ]
+  }
+]
