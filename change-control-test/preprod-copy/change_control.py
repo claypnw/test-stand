@@ -594,18 +594,17 @@ def run_preproduction_check(m, build):
     against the 23 Hearth ITIL procedures, before the copy-in. The
     checker writes the check record the marker names on a pass.
     Returns (ok, missing): ok True only on the checker's PASS;
-    missing names each item that failed, in plain words. When the
-    checker program itself does not stand beside this program, the
-    road falls back to the standing rule it replaces: the check
-    record named in the marker must already stand."""
+    missing names each item that failed, in plain words. The gate
+    fails closed: when the checker program itself does not stand
+    beside this program, the promotion is refused — a check record
+    standing on its own never passes a piece."""
     checker = HERE / "preproduction_check.py"
     if not checker.is_file():
-        if Path(m["check_record"]).expanduser().is_file():
-            return True, []
-        return False, [f"the check record {m['check_record']} named "
-                       f"in the marker is not there, and the "
-                       f"pre-production check program does not stand "
-                       f"beside this program"]
+        return False, ["the pre-production check program "
+                       "(preproduction_check.py) does not stand "
+                       "beside the change-control program — the "
+                       "promotion is refused and nothing is copied "
+                       "in"]
     cmd = [sys.executable, str(checker), "--build-dir", str(build),
            "--piece", m["piece"], "--check-record", m["check_record"]]
     proc = subprocess.run(cmd, capture_output=True, text=True)
