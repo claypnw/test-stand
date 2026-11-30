@@ -5,10 +5,16 @@ change-control program's promote step, as the step before the copy-in,
 and scores the exact build folder a promotion marker names against the
 23 Hearth ITIL procedures the November 30 program audit scored by.
 
-The scoring code is the audit checker's own
-(~/workspace/program-audit-2026-11-30/checker.py), loaded from that
-file at run time, so the gate and the audit can never become two
-different lists. Three lines are settled by the gate itself, by design:
+The scoring code is the audit checker's own, loaded at run time
+from the vendored copy standing beside this program in
+preproduction-scoring/ — a byte copy of the November 30 audit
+checker (~/workspace/program-audit-2026-11-30/checker.py) and its
+two data files, placed and escrowed with this gate, so the gate
+and the audit can never become two different lists and the gate
+does not depend on the one-time audit folder standing. If the
+vendored folder does not stand, this check fails closed: it
+refuses, in plain words, and no promotion passes. Three lines
+are settled by the gate itself, by design:
 
   2.5  the critical review stays a reader's work. This program cannot
        be the reviewer; it requires the review record to stand —
@@ -50,10 +56,11 @@ from zoneinfo import ZoneInfo
 
 AZ = ZoneInfo("America/Phoenix")
 WS = Path.home() / "workspace"
-AUDIT_CHECKER = WS / "program-audit-2026-11-30" / "checker.py"
+SCORING_DIR = Path(__file__).resolve().parent / "preproduction-scoring"
+AUDIT_CHECKER = SCORING_DIR / "checker.py"
 REVIEWS_DIR = WS / "reviews"
 CC_RESULTS = WS / "change-control" / "results.jsonl"
-FAIL_RANK = {"STANDS": 0, "n/a": 0, "PART": 1, "MISSING": 2}
+FAIL_RANK = {"n/a": 0, "STANDS": 1, "PART": 2, "MISSING": 3}
 
 
 def now_line():
@@ -62,8 +69,17 @@ def now_line():
 
 def load_scoring():
     """Load the audit checker's scoring functions and its procedure
-    list from the audit file itself — one list, two callers."""
+    list from the vendored copy standing beside this program — one
+    list, two callers. The vendored copy's data folder line is
+    pointed at the vendored folder, which holds the audit's two
+    data files. A missing or altered vendored copy fails closed."""
     source = AUDIT_CHECKER.read_text(encoding="utf-8")
+    aud_line = "AUD = os.path.join(WS, 'program-audit-2026-11-30')"
+    if aud_line not in source:
+        raise RuntimeError("the vendored scoring copy does not "
+                           "stand in its expected shape")
+    source = source.replace(
+        aud_line, f"AUD = {str(SCORING_DIR)!r}", 1)
     head = source.split("# ---------- assemble ----------")[0]
     ns = {"__name__": "audit_checker_scoring", "__file__": str(AUDIT_CHECKER)}
     exec(compile(head, str(AUDIT_CHECKER), "exec"), ns)
@@ -121,8 +137,11 @@ def served_file_check(path):
 
 
 def review_texts():
-    """Every text a critical-review record may stand in: the reviews
-    folder and the change-control results record."""
+    """Every record a critical review may stand in, one entry per
+    record: each file in the reviews folder is one record, and each
+    line of the change-control results record is one record. The
+    gate binds its 2.5 match to a single record — terms scattered
+    across a large document do not count."""
     texts = []
     if REVIEWS_DIR.is_dir():
         for path in sorted(REVIEWS_DIR.rglob("*")):
@@ -133,29 +152,37 @@ def review_texts():
                 except OSError:
                     pass
     if CC_RESULTS.is_file():
-        texts.append((str(CC_RESULTS), CC_RESULTS.read_text(
-            encoding="utf-8", errors="replace")))
+        for i, line in enumerate(CC_RESULTS.read_text(
+                encoding="utf-8", errors="replace").splitlines()):
+            if line.strip():
+                texts.append((f"{CC_RESULTS} line {i + 1}", line))
     return texts
 
 
 def check_review(name, digest, texts):
-    """2.5, the gate's strict form: a record stands naming this file,
-    the exact version checked (its sha256), a reviewer, and PASS."""
+    """2.5, the gate's strict form: ONE record stands naming this
+    file, the exact version checked (its sha256), a named reviewer,
+    and a "Verdict: PASS" line. A record carrying "Verdict:
+    SEND BACK" never counts, however often the word PASS stands
+    elsewhere in it."""
     for where, text in texts:
         if name not in text or digest not in text:
             continue
-        if "PASS" not in text:
+        if "Verdict: SEND BACK" in text:
             continue
-        if "Reviewer:" in text or "Reviewed by" in text or \
-                "reviewer" in text.lower():
-            return ("STANDS", f"a review record stands at {where}: it "
-                              f"names this file, its sha256, a "
-                              f"reviewer, and PASS")
-    return ("MISSING", "no review record stands naming this file, its "
-                       "sha256, a reviewer, and PASS — the critical "
-                       "review (2.5) must be done by a reader who did "
-                       "not build the piece, and its record must stand "
-                       "before the gate can pass the piece")
+        if "Verdict: PASS" not in text:
+            continue
+        if "Reviewer:" in text or "Reviewed by" in text:
+            return ("STANDS", f"a review record stands at {where}: "
+                              f"one record naming this file, its "
+                              f"sha256, a named reviewer, and "
+                              f"Verdict: PASS")
+    return ("MISSING", "no single review record stands naming this "
+                       "file, its sha256, a named reviewer, and "
+                       "Verdict: PASS — the critical review (2.5) "
+                       "must be done by a reader who did not build "
+                       "the piece, and its record must stand before "
+                       "the gate can pass the piece")
 
 
 def score_code_file(ns, path, rel, texts):
@@ -310,6 +337,24 @@ def run(build_dir, piece, check_record):
                          "build folder to score"]}))
         print("VERDICT: FAIL")
         return 1
+    if unscored:
+        # The promote step places EVERY file in the build folder.
+        # A file this check cannot score — a text, data, page, or
+        # compiled file — could carry a key (6.6) or an oversize
+        # file (3.9) into production unchecked, so the gate refuses
+        # the folder whole rather than pass what it cannot check.
+        items = [f"the build folder holds a file this check cannot "
+                 f"score: {rel} — the promote step would place it "
+                 f"unchecked, so the folder is refused whole"
+                 for rel in unscored]
+        print(f"{now_line()} pre-production check FAILED for "
+              f"{piece}: {len(items)} unscored file(s) in the "
+              f"build folder:")
+        for item in items:
+            print(f"    REFUSED: {item}")
+        print("GATE-JSON: " + json.dumps({"missing": items}))
+        print("VERDICT: FAIL")
+        return 1
     proc_name = dict(procs)
     combined, missing = {}, []
     for pid, _name in procs:
@@ -325,7 +370,8 @@ def run(build_dir, piece, check_record):
                 verdict, signal = per_file[rel][pid]
                 if verdict in ("MISSING", "PART"):
                     missing.append(
-                        f"{proc_name[pid]} ({pid}) — {rel}: {signal}")
+                        f"{verdict}: {proc_name[pid]} ({pid}) — "
+                        f"{rel}: {signal}")
     header = [
         f"# Pre-production check record — {piece}",
         "",
@@ -359,7 +405,7 @@ def run(build_dir, piece, check_record):
               f"{piece}: {len(missing)} item(s) missing or standing "
               f"in part:")
         for item in missing:
-            print(f"    MISSING: {item}")
+            print(f"    {item}")
         print("GATE-JSON: " + json.dumps({"missing": missing}))
         print("VERDICT: FAIL")
         return 1
