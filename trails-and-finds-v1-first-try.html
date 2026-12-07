@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trails and Finds in the Holds — Version 1.11</title>
+<title>Trails and Finds in the Holds — Version 1.12</title>
 <style>
 body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:20px}
 h1{color:#e8b34b} h2{color:#e8b34b;border-bottom:1px solid #6b5320;padding-bottom:4px}
@@ -26,10 +26,11 @@ textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5
 </style></head><body>
 <p><a href="guest-menu.html">&larr; Back to the Guest Menu</a></p>
 <h1>Trails and Finds in the Holds</h1>
-<p><strong>Version 1.11 — a build toward Version 2, for Clay's eyes only. Not the live guest page.</strong></p>
+<p><strong>Version 1.12 — a build toward Version 2, for Clay's eyes only. Not the live guest page.</strong></p>
 <p>Traveler, the Holds' country lies open before you — 27 roads and wonders, each with its ride from the Hearth's own door, told true where it is measured, and long journeys beyond them waiting to be written.</p>
 <h2>Choose Your Path</h2>
 <div id="finder"></div>
+<p class="ownword">Or write your own word: <input id="ownword" type="text" placeholder="your word"> <button id="addword" type="button">Add it</button></p>
 <h2>How Far Will You Journey?</h2>
 <div id="journey"></div>
 <p id="count"></p>
@@ -499,21 +500,24 @@ textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5
 const words=[...new Set([])];
 </script>
 <script>
-// finder built from the cards' own tags — each word button is split by a diagonal:
+// finder: Clay's fixed word list (December 7) — each word button is split by a diagonal:
 // upper-left half = include (turns soft green), lower-right half = exclude (turns soft red)
-const tagset=new Set(); document.querySelectorAll('.card[data-tags]').forEach(c=>c.dataset.tags.split(' ').forEach(t=>{if(t)tagset.add(t)}));
-const finder=document.getElementById('finder'); const inc=new Set(), exc=new Set();
-[...tagset].sort().forEach(t=>{const chip=document.createElement('span');chip.className='chip';
+const WORDS=['antiques','art','biking','bird','books','canyon','cave','crater','creek','dogs','easy','event','falls','festival','fishing','forest','hiking','horses','jewelry','lake','lookout','meadow','mountains','murals','off-road','overlook','park','petroglyphs','photography','picnic','playground','rim','river','ruins','shopping','strenuous','sunset','thrifting','tours','trail','views','walking','water','wildlife'];
+const finder=document.getElementById('finder'); const inc=new Set(), exc=new Set(), own=new Set();
+function makeChip(t,ownWord){const chip=document.createElement('span');chip.className='chip';
 const up=document.createElement('button');up.type='button';up.className='half up';up.title='Include '+t;
 const dn=document.createElement('button');dn.type='button';dn.className='half dn';dn.title='Exclude '+t;
 const lab=document.createElement('span');lab.className='chiplab';lab.textContent=t;
 up.onclick=()=>{if(inc.has(t)){inc.delete(t);up.classList.remove('inc');}else{inc.add(t);exc.delete(t);dn.classList.remove('exc');up.classList.add('inc');}apply();};
 dn.onclick=()=>{if(exc.has(t)){exc.delete(t);dn.classList.remove('exc');}else{exc.add(t);inc.delete(t);up.classList.remove('inc');dn.classList.add('exc');}apply();};
-chip.appendChild(up);chip.appendChild(dn);chip.appendChild(lab);finder.appendChild(chip);});
+chip.appendChild(up);chip.appendChild(dn);chip.appendChild(lab);finder.appendChild(chip);
+if(ownWord){own.add(t);inc.add(t);up.classList.add('inc');}}
+WORDS.forEach(t=>makeChip(t,false));
+document.getElementById('addword').onclick=()=>{const v=document.getElementById('ownword').value.trim().toLowerCase();if(!v)return;if(![...finder.querySelectorAll('.chiplab')].some(l=>l.textContent===v))makeChip(v,true);document.getElementById('ownword').value='';apply();};
 const journey=document.getElementById('journey'); const ranges=[[0,5,'within 5 miles'],[5,10,'5 to 10 miles'],[10,20,'10 to 20 miles'],[20,40,'20 to 40 miles'],[40,60,'40 to 60 miles'],[60,80,'60 to 80 miles'],[80,100,'80 to 100 miles'],[100,Infinity,'over 100 miles']]; const sel=new Set();
 ranges.forEach(([a,b,label],i)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{if(sel.has(i)){sel.delete(i);btn.classList.remove('on');}else{sel.add(i);btn.classList.add('on');}apply();};journey.appendChild(btn);});
 const clr=document.createElement('button');clr.textContent='Clear all journey picks';clr.onclick=()=>{sel.clear();journey.querySelectorAll('button').forEach(x=>x.classList.remove('on'));apply();};journey.appendChild(clr);
-function apply(){let n=0;const total=document.querySelectorAll('.card[data-tags]').length;document.querySelectorAll('.card[data-tags]').forEach(c=>{const tags=c.dataset.tags.split(' ');const okT=[...inc].every(t=>tags.includes(t))&&[...exc].every(t=>!tags.includes(t));const mi=parseFloat(c.dataset.mi);const okM=sel.size===0||[...sel].some(i=>mi>ranges[i][0]&&mi<=ranges[i][1]);c.style.display=(okT&&okM)?'':'none';if(okT&&okM)n++;});document.querySelectorAll('section').forEach(sec=>{const cards=sec.querySelectorAll('.card');if(cards.length)sec.style.display=[...cards].some(c=>c.style.display!=='none')?'':'none';});document.getElementById('count').textContent='Showing '+n+' of '+total+' entries';}
+function apply(){let n=0;const total=document.querySelectorAll('.card[data-tags]').length;document.querySelectorAll('.card[data-tags]').forEach(c=>{const tags=c.dataset.tags.split(' ');const has=t=>tags.includes(t)||(t==='off-road'&&tags.includes('ohv'))||(own.has(t)&&c.textContent.toLowerCase().includes(t));const okT=[...inc].every(has)&&[...exc].every(t=>!has(t));const mi=parseFloat(c.dataset.mi);const okM=sel.size===0||[...sel].some(i=>mi>ranges[i][0]&&mi<=ranges[i][1]);c.style.display=(okT&&okM)?'':'none';if(okT&&okM)n++;});document.querySelectorAll('section').forEach(sec=>{const cards=sec.querySelectorAll('.card');if(cards.length)sec.style.display=[...cards].some(c=>c.style.display!=='none')?'':'none';});document.getElementById('count').textContent='Showing '+n+' of '+total+' entries';}
 apply();
 document.getElementById('sugbtn').onclick=()=>{const q=document.getElementById('sug').value.trim();if(!q)return;window.open('https://www.google.com/search?q='+encodeURIComponent(q+' trail OR overlook near Payson Arizona'),'_blank');};
 const dlg=document.getElementById('talebox');
