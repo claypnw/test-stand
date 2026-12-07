@@ -13,6 +13,7 @@ a{color:#e8b34b} button{background:#6b5320;color:#fff;border:0;border-radius:6px
 .bandsub,.empty{color:#c9a86a} .draft{opacity:.75}
 #finder button{margin:3px;background:#33240d;border:1px solid #6b5320}
 #journey button{margin:3px;background:#33240d;border:1px solid #6b5320}
+button.on{background:#e8b34b !important;color:#171008 !important;font-weight:bold;border:3px solid #fff2cf !important}
 dialog{background:#241809;color:#efe3c2;border:2px solid #6b5320;border-radius:10px;max-width:520px;width:92%}
 textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;padding:8px}
 </style></head><body>
@@ -359,9 +360,9 @@ const words=[...new Set([])];
 // finder built from the cards' own tags
 const tagset=new Set(); document.querySelectorAll('.card[data-tags]').forEach(c=>c.dataset.tags.split(' ').forEach(t=>tagset.add(t)));
 const finder=document.getElementById('finder'); const picked=new Set();
-[...tagset].sort().forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{picked.has(t)?picked.delete(t):picked.add(t);b.style.background=picked.has(t)?'#6b5320':'#33240d';apply();};finder.appendChild(b);});
+[...tagset].sort().forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{picked.has(t)?picked.delete(t):picked.add(t);b.classList.toggle('on',picked.has(t));apply();};finder.appendChild(b);});
 const journey=document.getElementById('journey'); let lo=null, hi=null;
-[[0,5,'within 5 miles'],[0,10,'within 10 miles'],[0,20,'within 20 miles'],[0,40,'within 40 miles'],[0,60,'within 60 miles'],[0,80,'within 80 miles'],[0,100,'within 100 miles'],[100,Infinity,'over 100 miles']].forEach(([a,b,label])=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{if(lo===a&&hi===b){lo=null;hi=null;}else{lo=a;hi=b;}apply();};journey.appendChild(btn);});
+[[0,5,'within 5 miles'],[0,10,'within 10 miles'],[0,20,'within 20 miles'],[0,40,'within 40 miles'],[0,60,'within 60 miles'],[0,80,'within 80 miles'],[0,100,'within 100 miles'],[100,Infinity,'over 100 miles']].forEach(([a,b,label])=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{if(lo===a&&hi===b){lo=null;hi=null;}else{lo=a;hi=b;}journey.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(lo!==null)btn.classList.add('on');apply();};journey.appendChild(btn);});
 function apply(){let n=0,hidden=0;document.querySelectorAll('.card[data-tags]').forEach(c=>{const tags=c.dataset.tags.split(' ');const okT=[...picked].every(t=>tags.includes(t));const mi=parseFloat(c.dataset.mi);const okM=lo===null||(!isNaN(mi)&&mi>lo&&mi<=hi);if(lo!==null&&okT&&isNaN(mi))hidden++;c.style.display=(okT&&okM)?'':'none';if(okT&&okM)n++;});document.getElementById('count').textContent='Showing '+n+' of '+document.querySelectorAll('.card[data-tags]').length+' entries'+(hidden?' — '+hidden+' more have no measured ride yet, so a journey pick hides them':'');}
 apply();
 const dlg=document.getElementById('talebox');
