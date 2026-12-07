@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trails and Finds in the Holds — Version 2.0</title>
+<title>Trails and Finds in the Holds — Version 2.1</title>
 <style>
 body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:20px}
 h1{color:#e8b34b} h2{color:#e8b34b;border-bottom:1px solid #6b5320;padding-bottom:4px}
@@ -26,11 +26,11 @@ textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5
 </style></head><body>
 <p><a href="guest-menu.html">&larr; Back to the Guest Menu</a></p>
 <h1>Trails and Finds in the Holds</h1>
-<p><strong>Version 2.0</strong></p><p style="border:1px solid #6b5320;border-radius:8px;padding:10px 14px">Traveler, this page is new — the first of its kind made for the Hearth, and its maker is new to the making of trail pages. Some things here can surely be made better. If you see a thing that could be better, tell the Hearth and name the place, or give the short code that stands in the lower left corner of its card — like C31. Every card on this page carries its own code. The Suggest a Trail or an Outlook box below is one road for word to reach us.</p>
+<p><strong>Version 2.1</strong></p><p style="border:1px solid #6b5320;border-radius:8px;padding:10px 14px">Traveler, this page is new — the first of its kind made for the Hearth, and its maker is new to the making of trail pages. Some things here can surely be made better. If you see a thing that could be better, tell the Hearth and name the place, or give the short code that stands in the lower left corner of its card — like C31. Every card on this page carries its own code. The Suggest a Trail or an Outlook box below is one road for word to reach us.</p>
 <p>Traveler, the Holds' country lies open before you — 155 roads and wonders, each with its ride from the Hearth's own door, told true where it is measured.</p>
 <h2>Choose Your Path</h2>
 <div id="finder"></div>
-<p class="ownword">Or write your own word: <input id="ownword" type="text" placeholder="your word"> <button id="addword" type="button">Add it</button></p>
+<p class="ownword">Or write your own word — for this visit only; your word is not saved to the page: <input id="ownword" type="text" placeholder="your word"> <button id="addword" type="button">Add it</button> <span id="ownchips"></span></p>
 <h2>How Far Will You Journey?</h2>
 <div id="journey"></div>
 <p id="count"></p>
@@ -510,10 +510,10 @@ const dn=document.createElement('button');dn.type='button';dn.className='half dn
 const lab=document.createElement('span');lab.className='chiplab';lab.textContent=t;
 up.onclick=()=>{if(inc.has(t)){inc.delete(t);up.classList.remove('inc');}else{inc.add(t);exc.delete(t);dn.classList.remove('exc');up.classList.add('inc');}apply();};
 dn.onclick=()=>{if(exc.has(t)){exc.delete(t);dn.classList.remove('exc');}else{exc.add(t);inc.delete(t);up.classList.remove('inc');dn.classList.add('exc');}apply();};
-chip.appendChild(up);chip.appendChild(dn);chip.appendChild(lab);finder.appendChild(chip);
-if(ownWord){own.add(t);inc.add(t);up.classList.add('inc');}}
+chip.appendChild(up);chip.appendChild(dn);chip.appendChild(lab);
+if(ownWord){own.add(t);inc.add(t);up.classList.add('inc');}else{finder.appendChild(chip);}return chip;}
 WORDS.forEach(t=>makeChip(t,false));
-document.getElementById('addword').onclick=()=>{const v=document.getElementById('ownword').value.trim().toLowerCase();if(!v)return;if(![...finder.querySelectorAll('.chiplab')].some(l=>l.textContent===v))makeChip(v,true);document.getElementById('ownword').value='';apply();};
+document.getElementById('addword').onclick=()=>{const v=document.getElementById('ownword').value.trim().toLowerCase();if(!v)return;if(![...document.querySelectorAll('.chiplab')].some(l=>l.textContent===v)){const c=makeChip(v,true);document.getElementById('ownchips').appendChild(c);}document.getElementById('ownword').value='';apply();};
 const journey=document.getElementById('journey'); const ranges=[[0,5,'within 5 miles'],[5,10,'5 to 10 miles'],[10,20,'10 to 20 miles'],[20,40,'20 to 40 miles'],[40,60,'40 to 60 miles'],[60,80,'60 to 80 miles'],[80,100,'80 to 100 miles'],[100,Infinity,'over 100 miles']]; const sel=new Set();
 ranges.forEach(([a,b,label],i)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{if(sel.has(i)){sel.delete(i);btn.classList.remove('on');}else{sel.add(i);btn.classList.add('on');}apply();};journey.appendChild(btn);});
 const clr=document.createElement('button');clr.textContent='Clear all journey picks';clr.onclick=()=>{sel.clear();journey.querySelectorAll('button').forEach(x=>x.classList.remove('on'));apply();};journey.appendChild(clr);
