@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trails and Finds in the Holds — Version 2.3</title>
+<title>Trails and Finds in the Holds — Version 2.2</title>
 <style>
-body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:20px;position:relative} .menu-back{position:absolute;top:12px;left:12px;z-index:50;display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none} .menu-back-foot{display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none}
+body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:20px}
 h1{color:#e8b34b} h2{color:#e8b34b;border-bottom:1px solid #6b5320;padding-bottom:4px}
 .card{background:#241809;border:2px solid #6b5320;border-radius:10px;overflow:hidden;margin:0 0 18px}
 .picwrap{position:relative} .picwrap img{width:100%;height:230px;object-fit:cover;object-position:center;display:block} .card>img{width:100%;height:230px;object-fit:cover;object-position:center;display:block}
@@ -23,10 +23,10 @@ a{color:#e8b34b} button{background:#6b5320;color:#fff;border:0;border-radius:6px
 button.on{background:#e8b34b !important;color:#171008 !important;font-weight:bold;border:3px solid #fff2cf !important}
 dialog{background:#241809;color:#efe3c2;border:2px solid #6b5320;border-radius:10px;max-width:520px;width:92%}
 textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;padding:8px}
-</style></head><body>
-<p><a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Menu</a></p>
+.menu-back{position:absolute;top:12px;left:12px;z-index:50;display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none}</style></head><body>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">← Menu</a>
 <h1>Trails and Finds in the Holds</h1>
-<p><strong>Version 2.3</strong></p><p style="border:1px solid #6b5320;border-radius:8px;padding:10px 14px">Traveler, this page is new — the first of its kind made for the Hearth, and its maker is new to the making of trail pages. Some things here can surely be made better. If you see a thing that could be better, tell the Hearth and name the place, or give the short code that stands in the lower left corner of its card — like C31. Every card on this page carries its own code. The Suggest a Trail or an Outlook box below is one road for word to reach us.</p>
+<p><strong>Version 2.2</strong></p><p style="border:1px solid #6b5320;border-radius:8px;padding:10px 14px">Traveler, this page is new — the first of its kind made for the Hearth, and its maker is new to the making of trail pages. Some things here can surely be made better. If you see a thing that could be better, tell the Hearth and name the place, or give the short code that stands in the lower left corner of its card — like C31. Every card on this page carries its own code. The Suggest a Trail or an Outlook box below is one road for word to reach us.</p>
 <p>Traveler, the Holds' country lies open before you — 155 roads and wonders, each with its ride from the Hearth's own door, told true where it is measured.</p>
 <h2>Choose Your Path</h2>
 <div id="finder"></div>
@@ -527,4 +527,4 @@ let mr=null,chunks=[];const rb=document.getElementById('recbtn');
 rb.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();rb.textContent='Record your voice';return;}
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{const a=document.getElementById('recplay');a.src=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));a.style.display='block';};mr.start();rb.textContent='Stop recording';}catch(err){document.getElementById('talenote').textContent='This browser would not open the microphone for this try.';}};
 </script>
-<p style="text-align:center;margin-top:24px"><a class="menu-back-foot" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Menu</a></p></body></html>
+</body></html>
