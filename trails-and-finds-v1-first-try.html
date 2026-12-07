@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trails and Finds in the Holds — Version 1.5</title>
+<title>Trails and Finds in the Holds — Version 1.6</title>
 <style>
 body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:20px}
 h1{color:#e8b34b} h2{color:#e8b34b;border-bottom:1px solid #6b5320;padding-bottom:4px}
@@ -11,7 +11,14 @@ h1{color:#e8b34b} h2{color:#e8b34b;border-bottom:1px solid #6b5320;padding-botto
 .cardbody{padding:12px 16px} .dist{color:#c9a86a;font-style:italic}
 a{color:#e8b34b} button{background:#6b5320;color:#fff;border:0;border-radius:6px;padding:9px 14px;font-size:1rem}
 .bandsub,.empty{color:#c9a86a} .draft{opacity:.75}
-#finder button{margin:3px;background:#33240d;border:1px solid #6b5320}
+.chip{position:relative;display:inline-block;margin:3px;background:#33240d;border:1px solid #6b5320;border-radius:6px;overflow:hidden;vertical-align:middle}
+.chip .half{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;padding:0}
+.chip .up{clip-path:polygon(0 0,100% 0,0 100%)}
+.chip .dn{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.chip .up.inc{background:rgba(90,200,110,.55)}
+.chip .dn.exc{background:rgba(230,80,70,.55)}
+.chip .chiplab{position:relative;display:block;padding:7px 14px;pointer-events:none;color:#f3e2b3}
+.chip::after{content:'';position:absolute;left:0;bottom:0;width:141%;height:1px;background:#c9a86a;transform:rotate(-24deg);transform-origin:0 100%;pointer-events:none}
 #journey button{margin:3px;background:#33240d;border:1px solid #6b5320}
 button.on{background:#e8b34b !important;color:#171008 !important;font-weight:bold;border:3px solid #fff2cf !important}
 dialog{background:#241809;color:#efe3c2;border:2px solid #6b5320;border-radius:10px;max-width:520px;width:92%}
@@ -19,11 +26,10 @@ textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5
 </style></head><body>
 <p><a href="guest-menu.html">&larr; Back to the Guest Menu</a></p>
 <h1>Trails and Finds in the Holds</h1>
-<p><strong>Version 1.5 — a build toward Version 2, for Clay's eyes only. Not the live guest page.</strong></p>
+<p><strong>Version 1.6 — a build toward Version 2, for Clay's eyes only. Not the live guest page.</strong></p>
 <p>Traveler, the Holds' country lies open before you — 27 roads and wonders, each with its ride from the Hearth's own door, told true where it is measured, and long journeys beyond them waiting to be written.</p>
 <h2>Choose Your Path</h2>
 <div id="finder"></div>
-<p class="modebar"><span>With the words you pick:</span> <button id="modeIn" class="on" type="button">Include</button> <button id="modeOut" type="button">Exclude</button></p>
 <h2>How Far Will You Journey?</h2>
 <div id="journey"></div>
 <p id="count"></p>
@@ -376,18 +382,21 @@ textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5
 const words=[...new Set([])];
 </script>
 <script>
-// finder built from the cards' own tags
-const tagset=new Set(); document.querySelectorAll('.card[data-tags]').forEach(c=>c.dataset.tags.split(' ').forEach(t=>tagset.add(t)));
-const finder=document.getElementById('finder'); const picked=new Set();
-[...tagset].sort().forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{picked.has(t)?picked.delete(t):picked.add(t);b.classList.toggle('on',picked.has(t));apply();};finder.appendChild(b);});
+// finder built from the cards' own tags — each word button is split by a diagonal:
+// upper-left half = include (turns soft green), lower-right half = exclude (turns soft red)
+const tagset=new Set(); document.querySelectorAll('.card[data-tags]').forEach(c=>c.dataset.tags.split(' ').forEach(t=>{if(t)tagset.add(t)}));
+const finder=document.getElementById('finder'); const inc=new Set(), exc=new Set();
+[...tagset].sort().forEach(t=>{const chip=document.createElement('span');chip.className='chip';
+const up=document.createElement('button');up.type='button';up.className='half up';up.title='Include '+t;
+const dn=document.createElement('button');dn.type='button';dn.className='half dn';dn.title='Exclude '+t;
+const lab=document.createElement('span');lab.className='chiplab';lab.textContent=t;
+up.onclick=()=>{if(inc.has(t)){inc.delete(t);up.classList.remove('inc');}else{inc.add(t);exc.delete(t);dn.classList.remove('exc');up.classList.add('inc');}apply();};
+dn.onclick=()=>{if(exc.has(t)){exc.delete(t);dn.classList.remove('exc');}else{exc.add(t);inc.delete(t);up.classList.remove('inc');dn.classList.add('exc');}apply();};
+chip.appendChild(up);chip.appendChild(dn);chip.appendChild(lab);finder.appendChild(chip);});
 const journey=document.getElementById('journey'); const ranges=[[0,5,'within 5 miles'],[5,10,'5 to 10 miles'],[10,20,'10 to 20 miles'],[20,40,'20 to 40 miles'],[40,60,'40 to 60 miles'],[60,80,'60 to 80 miles'],[80,100,'80 to 100 miles'],[100,Infinity,'over 100 miles']]; const sel=new Set();
 ranges.forEach(([a,b,label],i)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{if(sel.has(i)){sel.delete(i);btn.classList.remove('on');}else{sel.add(i);btn.classList.add('on');}apply();};journey.appendChild(btn);});
 const clr=document.createElement('button');clr.textContent='Clear all journey picks';clr.onclick=()=>{sel.clear();journey.querySelectorAll('button').forEach(x=>x.classList.remove('on'));apply();};journey.appendChild(clr);
-let mode='in';const mIn=document.getElementById('modeIn'),mOut=document.getElementById('modeOut');mIn.onclick=()=>{mode='in';mIn.classList.add('on');mOut.classList.remove('on');apply();};mOut.onclick=()=>{mode='out';mOut.classList.add('on');mIn.classList.remove('on');apply();};
-function apply(){let n=0;const total=document.querySelectorAll('.card[data-tags]').length;document.querySelectorAll('.card[data-tags]').forEach(c=>{const tags=c.dataset.tags.split(' ');const okT=mode==='in'?[...picked].every(t=>tags.includes(t)):[...picked].every(t=>!tags.includes(t));const mi=parseFloat(c.dataset.mi);const okM=sel.size===0||[...sel].some(i=>mi>ranges[i][0]&&mi<=ranges[i][1]);c.style.display=(okT&&okM)?'':'none';if(okT&&okM)n++;});document.querySelectorAll('section').forEach(sec=>{const cards=sec.querySelectorAll('.card');if(cards.length)sec.style.display=[...cards].some(c=>c.style.display!=='none')?'':'none';});document.getElementById('count').textContent='Showing '+n+' of '+total+' entries';}
-apply();};journey.appendChild(btn);});
-let mode='in';const mIn=document.getElementById('modeIn'),mOut=document.getElementById('modeOut');mIn.onclick=()=>{mode='in';mIn.classList.add('on');mOut.classList.remove('on');apply();};mOut.onclick=()=>{mode='out';mOut.classList.add('on');mIn.classList.remove('on');apply();};
-function apply(){let n=0,hidden=0;document.querySelectorAll('.card[data-tags]').forEach(c=>{const tags=c.dataset.tags.split(' ');const okT=mode==='in'?[...picked].every(t=>tags.includes(t)):[...picked].every(t=>!tags.includes(t));const mi=parseFloat(c.dataset.mi);const okM=lo===null||(!isNaN(mi)&&mi>lo&&mi<=hi);if(lo!==null&&okT&&isNaN(mi))hidden++;c.style.display=(okT&&okM)?'':'none';if(okT&&okM)n++;});document.getElementById('count').textContent='Showing '+n+' of '+document.querySelectorAll('.card[data-tags]').length+' entries'+(hidden?' — '+hidden+' more have no measured ride yet, so a journey pick hides them':'');}
+function apply(){let n=0;const total=document.querySelectorAll('.card[data-tags]').length;document.querySelectorAll('.card[data-tags]').forEach(c=>{const tags=c.dataset.tags.split(' ');const okT=[...inc].every(t=>tags.includes(t))&&[...exc].every(t=>!tags.includes(t));const mi=parseFloat(c.dataset.mi);const okM=sel.size===0||[...sel].some(i=>mi>ranges[i][0]&&mi<=ranges[i][1]);c.style.display=(okT&&okM)?'':'none';if(okT&&okM)n++;});document.querySelectorAll('section').forEach(sec=>{const cards=sec.querySelectorAll('.card');if(cards.length)sec.style.display=[...cards].some(c=>c.style.display!=='none')?'':'none';});document.getElementById('count').textContent='Showing '+n+' of '+total+' entries';}
 apply();
 const dlg=document.getElementById('talebox');
 document.querySelectorAll('.talebtn').forEach(b=>b.onclick=()=>dlg.showModal());
