@@ -43,6 +43,7 @@
   nav { margin-top: clamp(1rem, 3.5vw, 1.75rem); }
   a.door {
     display: block;
+    position: relative;
     text-decoration: none;
     background: #4a2c14 linear-gradient(180deg, #5d3a1c 0%, #432a12 100%);
     border: 0.2rem solid #c9973f;
@@ -67,26 +68,33 @@
     line-height: 1.4;
     color: #efdcbc;
   }
-  section {
+  .door-pop {
+    display: block;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0.75rem;
+    right: 0.75rem;
+    z-index: 10;
     background: #f6ead2 linear-gradient(180deg, #fbf3df 0%, #f3e5c8 100%);
     border: 0.2rem solid #7a4d1f;
     border-radius: 1rem;
-    padding: clamp(1rem, 4vw, 1.75rem);
-    margin-top: clamp(1rem, 3.5vw, 1.6rem);
-  }
-  section h2 {
-    margin: 0 0 0.6rem 0;
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    font-size: clamp(1.45rem, 5vw, 2.1rem);
-    line-height: 1.2;
-    color: #3a1f08;
-  }
-  section p {
-    margin: 0 0 0.7rem 0;
+    padding: clamp(0.9rem, 3.5vw, 1.4rem) clamp(1rem, 4vw, 1.6rem);
+    box-shadow: 0 0.6rem 1.6rem rgba(0,0,0,0.55);
+    color: #2a1a08;
     font-size: clamp(1.05rem, 3.8vw, 1.3rem);
     line-height: 1.5;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease-in-out;
   }
-  section p:last-child { margin-bottom: 0; }
+  .door-pop p { margin: 0 0 0.7rem 0; }
+  .door-pop p:last-child { margin-bottom: 0; }
+  a.door:hover .door-pop,
+  a.door:focus .door-pop {
+    visibility: visible;
+    opacity: 1;
+  }
   footer {
     text-align: center;
     color: #efdcbc;
@@ -108,42 +116,35 @@
     <a class="door" href="https://claypnw.github.io/morning-scroll/">
       <span class="door-name">The Morning Scroll</span>
       <span class="door-line">The daily paper of the Hearth &mdash; today&rsquo;s news, weather, and tales of the Holds.</span>
+      <span class="door-pop">The daily paper of the Hearth &mdash; today&rsquo;s news, weather, and tales of the Holds.</span>
     </a>
 
-    <a class="door" href="trails-and-finds.html">
+    <a class="door" id="trails" href="trails-and-finds.html">
       <span class="door-name">Trails and Finds</span>
       <span class="door-line">Trails to walk, murals and painted elk to find, and things to do around Payson.</span>
+      <span class="door-pop">The trails stand on their own page: Trails and Finds in the Holds &mdash; the trails in and around Payson, the murals, the painted elk, and the things to do here.</span>
     </a>
 
-    <a class="door" href="#visit-book">
+    <a class="door" id="visit-book" href="#visit-book">
       <span class="door-name">Mogollon&rsquo;s Hearth Guest Book</span>
       <span class="door-line">Take pictures of your visit, and tell each one in your own words.</span>
+      <span class="door-pop">
+        <p>Mogollon&rsquo;s Hearth Guest Book is an app on this tablet. It stands on the tablet&rsquo;s home screen.</p>
+        <p>In it, you take a picture as you wander, and then you tell that picture &mdash; in your own voice, or in your own written words. Each picture and its tale are kept together in the app.</p>
+        <p>The pictures and tales you approve are sent to your host, and the printed book of your visit is made from them. There is no button in this app to send them anywhere else.</p>
+      </span>
     </a>
 
-    <a class="door" href="#story">
+    <a class="door" id="story" href="#story">
       <span class="door-name">The Hearth&rsquo;s Story</span>
       <span class="door-line">What this hall is, and how it came to stand here.</span>
+      <span class="door-pop">
+        <p>Mogollon&rsquo;s Hearth is a guest house in Payson, Arizona. Its host built it as a real-life hearth hall in the Skyrim way &mdash; full size, raised by hand, not a model.</p>
+        <p>Guests rest here by the fire, walk the trails, and ride out to see the holds of the country round about.</p>
+        <p>Welcome to the Hearth. The fire is lit.</p>
+      </span>
     </a>
   </nav>
-
-  <section id="trails">
-    <h2>Trails and Finds</h2>
-    <p>The trails stand on their own page: <a href="trails-and-finds.html">Trails and Finds in the Holds</a> &mdash; the trails in and around Payson, the murals, the painted elk, and the things to do here. Tap the Trails and Finds door above, or this link, to open it.</p>
-  </section>
-
-  <section id="visit-book">
-    <h2>Mogollon&rsquo;s Hearth Guest Book</h2>
-    <p>Mogollon&rsquo;s Hearth Guest Book is an app on this tablet. It stands on the tablet&rsquo;s home screen.</p>
-    <p>In it, you take a picture as you wander, and then you tell that picture &mdash; in your own voice, or in your own written words. Each picture and its tale are kept together in the app.</p>
-    <p>The pictures and tales you approve are sent to your host, and the printed book of your visit is made from them. There is no button in this app to send them anywhere else.</p>
-  </section>
-
-  <section id="story">
-    <h2>The Hearth&rsquo;s Story</h2>
-    <p>Mogollon&rsquo;s Hearth is a guest house in Payson, Arizona. Its host built it as a real-life hearth hall in the Skyrim way &mdash; full size, raised by hand, not a model.</p>
-    <p>Guests rest here by the fire, walk the trails, and ride out to see the holds of the country round about.</p>
-    <p>Welcome to the Hearth. The fire is lit.</p>
-  </section>
 
   <footer>Ask your host if anything here does not open.</footer>
 
