@@ -527,4 +527,26 @@ let mr=null,chunks=[];const rb=document.getElementById('recbtn');
 rb.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();rb.textContent='Record your voice';return;}
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{const a=document.getElementById('recplay');a.src=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));a.style.display='block';};mr.start();rb.textContent='Stop recording';}catch(err){document.getElementById('talenote').textContent='This browser would not open the microphone for this try.';}};
 </script>
-<p style="text-align:center;margin-top:24px"><a class="menu-back-foot" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Menu</a></p></body></html>
+<p style="text-align:center;margin-top:24px"><a class="menu-back-foot" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Menu</a></p>
+<script>
+// Return road (Clay, 2026-12-08): the Menu buttons take the visitor back to
+// the menu they came from. The menu that opened this page named itself in
+// the address (?from=...). No name, or a name not in the table: the buttons
+// keep the Hearth (guest) menu address printed in this page, so a guest can
+// never be sent to the Admin menu from this page.
+(function(){
+  var MENUS={
+    "admin":"https://claypnw.github.io/menu/admin-menu.html",
+    "locals":"https://claypnw.github.io/menu/locals-menu.html",
+    "locals-admin":"https://claypnw.github.io/menu/locals-menu.html?from=admin",
+    "hearth":"https://claypnw.github.io/menu/hearth-menu.html",
+    "hearth-admin":"https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+    "front":"https://claypnw.github.io/menu/"
+  };
+  var from=new URLSearchParams(window.location.search).get("from");
+  if(!from||!MENUS[from])return;
+  var back=document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for(var i=0;i<back.length;i++)back[i].href=MENUS[from];
+})();
+</script>
+</body></html>
