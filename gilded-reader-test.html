@@ -700,9 +700,6 @@
 .reader-bar{max-width:1200px;margin:18px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .reader-count{font-weight:700}
 #gp-search{flex:1 1 280px;padding:10px 12px;font-size:16px;border:1px solid #b08d3f;border-radius:8px;background:#fffdf6}
-.show-more-wrap{max-width:1200px;margin:10px auto 40px;padding:0 16px;text-align:center}
-#show-more{padding:12px 26px;font-size:17px;font-weight:700;cursor:pointer;border-radius:9px}
-#show-more[hidden]{display:none}
 .reader-note{max-width:1200px;margin:0 auto;padding:0 16px 30px}
 </style>
 </head>
@@ -716,18 +713,16 @@
   <p class="reader-count" id="reader-count" aria-live="polite">Loading the entries…</p>
 </div>
 <main id="reader-main"></main>
-<div id="scroll-sentinel" aria-hidden="true"></div>
-<div class="show-more-wrap"><button type="button" id="show-more" hidden>Show more</button></div>
 <p class="reader-note">Test only — this page stands on the test stand and changes nothing on the live book.</p>
 <script>
 var PAGE_SIZE = 50;
 var allItems = [];
 var view = [];
 var shown = 0;
+var chain = 0;
 var currentList = null;
 var main = document.getElementById('reader-main');
 var countEl = document.getElementById('reader-count');
-var moreBtn = document.getElementById('show-more');
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -755,7 +750,7 @@ function openSection(it) {
   currentList = sec.querySelector('.vendor-list');
 }
 
-function renderMore() {
+function renderMore(myChain) {
   var stop = Math.min(shown + PAGE_SIZE, view.length);
   while (shown < stop) {
     var it = view[shown];
@@ -767,15 +762,16 @@ function renderMore() {
     shown++;
   }
   countEl.textContent = 'Showing ' + shown + ' of ' + view.length + (view.length === allItems.length ? ' entries' : ' found entries (of ' + allItems.length + ' in all)');
-  moreBtn.hidden = shown >= view.length;
+  if (shown < view.length && myChain === chain) { window.setTimeout(function () { renderMore(myChain); }, 50); }
 }
 
 function resetView(list) {
   view = list;
   shown = 0;
+  chain++;
   currentList = null;
   main.innerHTML = '';
-  renderMore();
+  renderMore(chain);
 }
 
 document.getElementById('gp-search').addEventListener('input', function (e) {
@@ -787,18 +783,10 @@ document.getElementById('gp-search').addEventListener('input', function (e) {
   }));
 });
 
-moreBtn.addEventListener('click', renderMore);
-if ('IntersectionObserver' in window) {
-  var io = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting && shown < view.length) renderMore();
-  }, { rootMargin: '600px' });
-  io.observe(document.getElementById('scroll-sentinel'));
-}
 
 function showReadError() {
   main.innerHTML = '<p class="reader-note">The ledger can’t be reached just now — a flash flood blocks the road ahead. Try again in a little while.</p>';
   countEl.textContent = '';
-  moreBtn.hidden = true;
 }
 fetch('gilded-data.json').then(function (r) { if (!r.ok) throw new Error('read failed'); return r.json(); }).then(function (data) {
   allItems = data.entries;

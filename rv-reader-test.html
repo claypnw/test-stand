@@ -100,9 +100,6 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
 .reader-bar{max-width:1120px;margin:18px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .reader-count{font-weight:700;color:#4a3319}
 #rv-search{flex:1 1 260px;padding:10px 12px;border:1px solid #c9a86a;border-radius:8px;background:#fffdf6;font-size:16px}
-.show-more-wrap{max-width:1120px;margin:10px auto 34px;padding:0 16px;text-align:center}
-#show-more{padding:12px 26px;font-size:17px;font-weight:700;color:#fff8ea;background:#7a5a26;border:1px solid #4a3319;border-radius:9px;cursor:pointer}
-#show-more[hidden]{display:none}
 .reader-note{max-width:1120px;margin:0 auto;padding:0 16px;color:#4a3319}
 .listing-btn{display:inline-block;margin-top:10px;padding:9px 14px;background:#efe3c2;border:1px solid #b08d3f;border-radius:8px;color:#4a3319;font-weight:700;text-decoration:none}
 </style>
@@ -118,18 +115,16 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
   <p class="reader-count" id="reader-count" aria-live="polite">Loading the listings…</p>
 </div>
 <main id="reader-main"></main>
-<div id="scroll-sentinel" aria-hidden="true"></div>
-<div class="show-more-wrap"><button type="button" id="show-more" hidden>Show more</button></div>
 <p class="reader-note">Test only — Clay's saved choices are not on this test page.</p>
 <script>
 var PAGE_SIZE = 50;
 var allItems = [];
 var view = [];
 var shown = 0;
+var chain = 0;
 var currentSection = null;
 var main = document.getElementById('reader-main');
 var countEl = document.getElementById('reader-count');
-var moreBtn = document.getElementById('show-more');
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -169,7 +164,7 @@ function openSection(it) {
   currentSection = sec.querySelector('.grid');
 }
 
-function renderMore() {
+function renderMore(myChain) {
   var stop = Math.min(shown + PAGE_SIZE, view.length);
   var frag = '';
   var lastSection = null;
@@ -184,15 +179,16 @@ function renderMore() {
     shown++;
   }
   countEl.textContent = 'Showing ' + shown + ' of ' + view.length + (view.length === allItems.length ? ' listings' : ' found listings (of ' + allItems.length + ' in all)');
-  moreBtn.hidden = shown >= view.length;
+  if (shown < view.length && myChain === chain) { window.setTimeout(function () { renderMore(myChain); }, 50); }
 }
 
 function resetView(list) {
   view = list;
   shown = 0;
+  chain++;
   currentSection = null;
   main.innerHTML = '';
-  renderMore();
+  renderMore(chain);
 }
 
 document.getElementById('rv-search').addEventListener('input', function (e) {
@@ -204,18 +200,10 @@ document.getElementById('rv-search').addEventListener('input', function (e) {
   }));
 });
 
-moreBtn.addEventListener('click', renderMore);
-if ('IntersectionObserver' in window) {
-  var io = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting && shown < view.length) renderMore();
-  }, { rootMargin: '600px' });
-  io.observe(document.getElementById('scroll-sentinel'));
-}
 
 function showReadError() {
   main.innerHTML = '<p class="reader-note">The ledger can’t be reached just now — a flash flood blocks the road ahead. Try again in a little while.</p>';
   countEl.textContent = '';
-  moreBtn.hidden = true;
 }
 fetch('rv-data.json').then(function (r) { if (!r.ok) throw new Error('read failed'); return r.json(); }).then(function (data) {
   allItems = data.listings;
