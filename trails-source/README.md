@@ -2,7 +2,7 @@
 
 This folder holds the production source for the Trails and Finds page
 (`trails-and-finds.html` at the root of this repository, live at
-https://test-stand-6ku.pages.dev/trails-and-finds.html).
+https://claypnw.github.io/test-stand/trails-and-finds.html).
 
 ## What stands here
 
