@@ -212,12 +212,15 @@ if ('IntersectionObserver' in window) {
   io.observe(document.getElementById('scroll-sentinel'));
 }
 
-fetch('rv-data.json').then(function (r) { return r.json(); }).then(function (data) {
+function showReadError() {
+  main.innerHTML = '<p class="reader-note">The ledger can’t be reached just now — the road is blocked. Try again in a little while.</p>';
+  countEl.textContent = '';
+  moreBtn.hidden = true;
+}
+fetch('rv-data.json').then(function (r) { if (!r.ok) throw new Error('read failed'); return r.json(); }).then(function (data) {
   allItems = data.listings;
   resetView(allItems);
-}).catch(function () {
-  countEl.textContent = 'The listings file could not be read.';
-});
+}).catch(showReadError);
 </script>
 </body>
 </html>
