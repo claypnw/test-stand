@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Portrait Dressing — a test for Mogollon's Journal</title>
+<style>
+  html,body{margin:0;padding:0;background:#171008;}
+  body{font-family:Georgia,'Times New Roman',serif;color:#f0e2c4;
+       max-width:720px;margin:0 auto;padding:18px 14px 40px;}
+  h1{color:#e8b34b;font-size:27px;line-height:1.25;margin:6px 0 8px;text-align:center;}
+  p.intro{font-size:17px;line-height:1.45;margin:6px 0 14px;}
+  .stage{background:#241a12;border:2px solid #6b5320;border-radius:12px;padding:10px;}
+  canvas{display:block;width:100%;height:auto;background:#241a12;border-radius:4px;}
+  button{display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:18px 14px;
+         font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.2;
+         color:#f0e2c4;background:#2e2010;border:2px solid #6b5320;border-radius:10px;
+         cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  button:active{background:#3d2b12;}
+  button.on{background:#6b5320;border-color:#e8b34b;color:#fff2cf;}
+  button[disabled]{opacity:.45;cursor:default;}
+  .grid{display:flex;flex-wrap:wrap;gap:0 12px;}
+  .grid button{flex:1 1 44%;}
+  .note{font-size:15px;line-height:1.4;color:#d8c491;margin:8px 2px 0;}
+  #status{font-size:16px;color:#e8b34b;min-height:20px;margin:12px 2px 0;}
+  .foot{font-size:14px;color:#a68d55;margin-top:22px;text-align:center;}
+</style>
+</head>
+<body>
+<h1>The Portrait Dressing</h1>
+<p class="intro">This page is a test of the portrait dressing for Mogollon&rsquo;s Journal.
+Take a photo of yourself, tap the pieces you want standing in the picture, give it the
+Skyrim look if you like, and save it. Everything happens on this page, in the page&rsquo;s
+own code &mdash; nothing is sent anywhere, and no one else is in the run.</p>
+
+<div class="stage"><canvas id="cv" width="960" height="1200"></canvas></div>
+
+<button id="photoBtn" type="button">&#128247; Take or pick a photo</button>
+<input type="file" id="file" accept="image/*" style="display:none">
+
+<div class="grid">
+  <button id="btn-dragon"  type="button" disabled>Dragon</button>
+  <button id="btn-castle"  type="button" disabled>Castle</button>
+  <button id="btn-elk"     type="button" disabled>Elk</button>
+  <button id="btn-monster" type="button" disabled>The Mogollon Monster</button>
+</div>
+<p class="note">Tap a piece to set it in the picture. Tap it again to take it out.</p>
+
+<button id="lookBtn" type="button" disabled>Skyrim look</button>
+<p class="note">The Skyrim look lays the game&rsquo;s own cast over the photo: cold blue-grey
+shadows, muted earth, stronger shade, a soft glow on the bright parts, fine grain, and
+darkened edges &mdash; as if you stood in the game. Tap again to take it off.</p>
+
+<button id="saveBtn" type="button" disabled>Save the finished picture</button>
+<p id="status"></p>
+<p class="foot">A dummy test page &mdash; Mogollon&rsquo;s Journal portrait dressing.</p>
+
+<script>
+var W = 960, H = 1200, RING = 40;
+var IX = RING, IY = RING, IW = W - 2 * RING, IH = H - 2 * RING;
+var canvas = document.getElementById('cv');
+var ctx = canvas.getContext('2d');
+var photoPlain = null, photoTreated = null, grainC = null;
+var look = false;
+var pieces = { dragon: false, castle: false, elk: false, monster: false };
+
+function setStatus(t) { document.getElementById('status').textContent = t; }
+
+function coverDraw(src, c2) {
+  var s = Math.max(IW / src.width, IH / src.height);
+  var w = src.width * s, h = src.height * s;
+  c2.drawImage(src, (IW - w) / 2, (IH - h) / 2, w, h);
+}
+
+/* ---- the Skyrim treatment: grade, contrast, glow (baked into a copy) ---- */
+function gradeAndGlow(c) {
+  var g = c.getContext('2d');
+  var id = g.getImageData(0, 0, IW, IH), d = id.data, i, r, b, lum, s, v;
+  for (i = 0; i < d.length; i += 4) {
+    r = d[i] / 255; var gg = d[i + 1] / 255; b = d[i + 2] / 255;
+    /* stronger contrast, deepened shadows */
+    r  = Math.pow(Math.min(1, Math.max(0, (r  - 0.5) * 1.22 + 0.5)), 1.12);
+    gg = Math.pow(Math.min(1, Math.max(0, (gg - 0.5) * 1.22 + 0.5)), 1.12);
+    b  = Math.pow(Math.min(1, Math.max(0, (b  - 0.5) * 1.22 + 0.5)), 1.12);
+    /* muted earth: draw every color a step toward its own light */
+    lum = 0.299 * r + 0.587 * gg + 0.114 * b;
+    r  = r  + (lum - r)  * 0.30;
+    gg = gg + (lum - gg) * 0.30;
+    b  = b  + (lum - b)  * 0.30;
+    /* greens pulled down toward the earth */
+    if (gg > r && gg > b) { gg = gg * 0.82 + lum * 0.10; }
+    /* cold blue-grey shadows, and a cool cast over all */
+    lum = 0.299 * r + 0.587 * gg + 0.114 * b;
+    s = Math.min(1, Math.max(0, 1 - lum * 2.2));
+    r  = r  - 0.045 * s - 0.006;
+    gg = gg + 0.010 * s;
+    b  = b  + 0.070 * s + 0.012;
+    d[i]     = Math.min(255, Math.max(0, Math.round(r * 255)));
+    d[i + 1] = Math.min(255, Math.max(0, Math.round(gg * 255)));
+    d[i + 2] = Math.min(255, Math.max(0, Math.round(b * 255)));
+  }
+  g.putImageData(id, 0, 0);
+  /* soft glow: a small, blurred, lightened copy screened over the brights */
+  var small = document.createElement('canvas');
+  small.width = Math.max(2, Math.round(IW / 6)); small.height = Math.max(2, Math.round(IH / 6));
+  var sg = small.getContext('2d');
+  sg.drawImage(c, 0, 0, small.width, small.height);
+  var glow = document.createElement('canvas');
+  glow.width = IW; glow.height = IH;
+  var gg2 = glow.getContext('2d');
+  gg2.imageSmoothingEnabled = true;
+  gg2.drawImage(small, 0, 0, IW, IH);
+  gg2.globalCompositeOperation = 'source-atop';
+  gg2.fillStyle = 'rgba(255,244,214,0.25)';
+  gg2.fillRect(0, 0, IW, IH);
+  g.save();
+  g.globalCompositeOperation = 'screen';
+  g.globalAlpha = 0.38;
+  g.drawImage(glow, 0, 0);
+  g.restore();
+}
+
+/* ---- grain (fixed seed, so the dressing is the same every time) ---- */
+function makeGrain() {
+  var c = document.createElement('canvas');
+  c.width = IW; c.height = IH;
+  var g = c.getContext('2d');
+  var id = g.createImageData(IW, IH), d = id.data, i;
+  var seed = 1234567;
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  for (i = 0; i < d.length; i += 4) {
+    var v = 105 + Math.floor(rnd() * 100);
+    d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+  }
+  g.putImageData(id, 0, 0);
+  return c;
+}
+
+/* ---- the set-in drawings: fixed silhouettes, drawn once in code ---- */
+function drawDragon() {
+  ctx.beginPath();
+  /* wing */
+  ctx.moveTo(150, 95);
+  ctx.bezierCurveTo(170, 40, 210, 15, 255, 10);
+  ctx.bezierCurveTo(240, 35, 238, 55, 245, 75);
+  ctx.bezierCurveTo(225, 60, 205, 60, 195, 75);
+  ctx.bezierCurveTo(205, 90, 205, 105, 198, 118);
+  ctx.bezierCurveTo(180, 100, 162, 95, 150, 95);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  /* body, neck, head, tail */
+  ctx.moveTo(18, 168);
+  ctx.bezierCurveTo(50, 150, 70, 128, 105, 118);
+  ctx.bezierCurveTo(130, 111, 150, 112, 168, 120);
+  ctx.lineTo(196, 84);
+  ctx.bezierCurveTo(202, 74, 214, 68, 226, 70);
+  ctx.lineTo(218, 84);
+  ctx.bezierCurveTo(232, 86, 242, 94, 246, 104);
+  ctx.bezierCurveTo(232, 106, 224, 110, 218, 118);
+  ctx.lineTo(206, 140);
+  ctx.bezierCurveTo(214, 152, 230, 158, 244, 158);
+  ctx.bezierCurveTo(230, 168, 210, 170, 196, 162);
+  ctx.lineTo(168, 146);
+  ctx.bezierCurveTo(130, 160, 80, 176, 40, 180);
+  ctx.bezierCurveTo(30, 181, 22, 176, 18, 168);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+}
+
+function drawCastle() {
+  ctx.beginPath();
+  /* left tower with battlements */
+  ctx.moveTo(20, 150); ctx.lineTo(20, 34);
+  ctx.lineTo(34, 34); ctx.lineTo(34, 20); ctx.lineTo(48, 20); ctx.lineTo(48, 34);
+  ctx.lineTo(62, 34); ctx.lineTo(62, 20); ctx.lineTo(76, 20); ctx.lineTo(76, 34);
+  ctx.lineTo(90, 34); ctx.lineTo(90, 150);
+  /* wall to middle tower */
+  ctx.lineTo(245, 150); ctx.lineTo(245, 48);
+  ctx.lineTo(257, 48); ctx.lineTo(257, 34); ctx.lineTo(269, 34); ctx.lineTo(269, 48);
+  ctx.lineTo(291, 48); ctx.lineTo(291, 34); ctx.lineTo(303, 34); ctx.lineTo(303, 48);
+  ctx.lineTo(315, 48); ctx.lineTo(315, 150);
+  /* wall to right tower */
+  ctx.lineTo(470, 150); ctx.lineTo(470, 34);
+  ctx.lineTo(484, 34); ctx.lineTo(484, 20); ctx.lineTo(498, 20); ctx.lineTo(498, 34);
+  ctx.lineTo(512, 34); ctx.lineTo(512, 20); ctx.lineTo(526, 20); ctx.lineTo(526, 34);
+  ctx.lineTo(540, 34); ctx.lineTo(540, 150);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  /* the gate */
+  ctx.beginPath();
+  ctx.moveTo(258, 150);
+  ctx.lineTo(258, 112);
+  ctx.bezierCurveTo(258, 92, 302, 92, 302, 112);
+  ctx.lineTo(302, 150);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(10,7,4,0.55)';
+  ctx.fill();
+}
+
+function drawElk() {
+  ctx.beginPath();
+  /* body, neck, head, legs in one silhouette */
+  ctx.moveTo(40, 112);
+  ctx.bezierCurveTo(40, 88, 70, 74, 105, 74);
+  ctx.lineTo(150, 74);
+  ctx.bezierCurveTo(168, 74, 178, 84, 182, 98);
+  ctx.lineTo(196, 58);
+  ctx.bezierCurveTo(199, 48, 208, 42, 216, 44);
+  ctx.lineTo(214, 56);
+  ctx.bezierCurveTo(226, 58, 232, 66, 231, 76);
+  ctx.lineTo(214, 84);
+  ctx.lineTo(200, 120);
+  ctx.bezierCurveTo(198, 136, 190, 146, 176, 149);
+  ctx.lineTo(172, 198); ctx.lineTo(159, 198); ctx.lineTo(155, 152);
+  ctx.lineTo(86, 152);
+  ctx.lineTo(82, 198); ctx.lineTo(69, 198); ctx.lineTo(65, 148);
+  ctx.bezierCurveTo(50, 142, 40, 128, 40, 112);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  /* antlers */
+  ctx.beginPath();
+  ctx.moveTo(214, 48);
+  ctx.bezierCurveTo(206, 28, 196, 14, 182, 6);
+  ctx.moveTo(204, 30); ctx.lineTo(192, 12);
+  ctx.moveTo(196, 20); ctx.lineTo(180, 8);
+  ctx.moveTo(220, 46);
+  ctx.bezierCurveTo(216, 24, 210, 10, 200, 0);
+  ctx.moveTo(214, 26); ctx.lineTo(206, 8);
+  ctx.stroke();
+}
+
+function drawMonster() {
+  ctx.beginPath();
+  /* head and shaggy body, long arms hanging */
+  ctx.moveTo(100, 16);
+  ctx.bezierCurveTo(123, 16, 135, 33, 134, 54);
+  ctx.bezierCurveTo(134, 67, 129, 77, 121, 83);
+  ctx.bezierCurveTo(147, 93, 163, 118, 167, 152);
+  ctx.lineTo(173, 240); ctx.lineTo(158, 240); ctx.lineTo(149, 182);
+  ctx.bezierCurveTo(147, 200, 143, 240, 141, 254);
+  ctx.lineTo(126, 254); ctx.lineTo(118, 198);
+  ctx.lineTo(110, 254); ctx.lineTo(95, 254); ctx.lineTo(88, 200);
+  ctx.bezierCurveTo(85, 238, 83, 242, 79, 254);
+  ctx.lineTo(64, 252); ctx.lineTo(66, 178);
+  ctx.bezierCurveTo(68, 130, 79, 100, 93, 85);
+  ctx.bezierCurveTo(84, 77, 80, 66, 81, 52);
+  ctx.bezierCurveTo(82, 31, 91, 16, 100, 16);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+}
+
+function drawPieces() {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(IX, IY, IW, IH); ctx.clip();
+  var fill = look ? 'rgba(40,44,48,0.90)' : 'rgba(26,18,10,0.92)';
+  var edge = look ? 'rgba(154,127,63,0.80)' : 'rgba(232,179,75,0.85)';
+  ctx.fillStyle = fill; ctx.strokeStyle = edge; ctx.lineWidth = 3;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (pieces.dragon) {
+    ctx.save(); ctx.translate(IX + IW - 320, IY + 14); ctx.scale(1.05, 1.05);
+    drawDragon(); ctx.restore();
+  }
+  if (pieces.castle) {
+    ctx.save(); ctx.translate(IX + (IW - 560) / 2, IY + IH - 158);
+    drawCastle(); ctx.restore();
+  }
+  if (pieces.elk) {
+    ctx.save(); ctx.translate(IX + 12, IY + IH - 252);
+    drawElk(); ctx.restore();
+  }
+  if (pieces.monster) {
+    ctx.save();
+    ctx.fillStyle = look ? 'rgba(56,51,44,0.94)' : 'rgba(74,52,32,0.95)';
+    ctx.translate(IX + IW - 92, IY + IH - 300); ctx.scale(1.1, 1.1);
+    drawMonster(); ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawFrame() {
+  /* wood ring */
+  ctx.fillStyle = '#241a12';
+  ctx.fillRect(0, 0, W, RING); ctx.fillRect(0, H - RING, W, RING);
+  ctx.fillRect(0, 0, RING, H); ctx.fillRect(W - RING, 0, RING, H);
+  /* wood streaks */
+  ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 2;
+  var i;
+  for (i = 0; i < 5; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 8 + i * 7); ctx.bezierCurveTo(W * 0.3, 5 + i * 8, W * 0.7, 11 + i * 7, W, 7 + i * 7);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, H - 8 - i * 7); ctx.bezierCurveTo(W * 0.3, H - 5 - i * 8, W * 0.7, H - 11 - i * 7, W, H - 7 - i * 7);
+    ctx.stroke();
+  }
+  /* outer edge and the gold lines */
+  ctx.strokeStyle = '#0d0906'; ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, W - 6, H - 6);
+  ctx.strokeStyle = 'rgba(232,179,75,0.55)'; ctx.lineWidth = 2;
+  ctx.strokeRect(9, 9, W - 18, H - 18);
+  ctx.strokeStyle = '#e8b34b'; ctx.lineWidth = 4;
+  ctx.strokeRect(IX - 7, IY - 7, IW + 14, IH + 14);
+  /* gold corner diamonds */
+  ctx.fillStyle = '#e8b34b';
+  var cs = [[IX - 7, IY - 7], [IX + IW + 7, IY - 7], [IX - 7, IY + IH + 7], [IX + IW + 7, IY + IH + 7]];
+  for (i = 0; i < 4; i++) {
+    ctx.save(); ctx.translate(cs[i][0], cs[i][1]); ctx.rotate(Math.PI / 4);
+    ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+  }
+}
+
+function render() {
+  ctx.fillStyle = '#241a12';
+  ctx.fillRect(0, 0, W, H);
+  if (photoPlain) {
+    ctx.drawImage(look ? photoTreated : photoPlain, IX, IY);
+  } else {
+    ctx.fillStyle = '#3a2c1a';
+    ctx.fillRect(IX, IY, IW, IH);
+    ctx.fillStyle = '#f0e2c4';
+    ctx.textAlign = 'center';
+    ctx.font = '34px Georgia, serif';
+    ctx.fillText('Thy portrait shall stand here.', W / 2, H / 2 - 14);
+    ctx.font = '22px Georgia, serif';
+    ctx.fillStyle = '#d8c491';
+    ctx.fillText('Tap "Take or pick a photo" to begin.', W / 2, H / 2 + 26);
+  }
+  drawPieces();
+  if (look && photoPlain) {
+    /* the same grain and darkened edges fall over photo and pieces alike,
+       so the pieces sit in the picture, not on it */
+    ctx.save();
+    ctx.beginPath(); ctx.rect(IX, IY, IW, IH); ctx.clip();
+    if (!grainC) { grainC = makeGrain(); }
+    try {
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.globalAlpha = 0.10;
+      ctx.drawImage(grainC, IX, IY);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    } catch (e) {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 0.05;
+      ctx.drawImage(grainC, IX, IY);
+      ctx.globalAlpha = 1;
+    }
+    var cx = IX + IW / 2, cy = IY + IH / 2;
+    var vg = ctx.createRadialGradient(cx, cy, IH * 0.30, cx, cy, IH * 0.72);
+    vg.addColorStop(0, 'rgba(6,8,12,0)');
+    vg.addColorStop(0.7, 'rgba(6,8,12,0.18)');
+    vg.addColorStop(1, 'rgba(6,8,12,0.62)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(IX, IY, IW, IH);
+    ctx.restore();
+  }
+  drawFrame();
+}
+
+function setControls(on) {
+  var ids = ['btn-dragon', 'btn-castle', 'btn-elk', 'btn-monster', 'lookBtn', 'saveBtn'];
+  for (var i = 0; i < ids.length; i++) { document.getElementById(ids[i]).disabled = !on; }
+}
+
+function buildFromImage(img) {
+  photoPlain = document.createElement('canvas');
+  photoPlain.width = IW; photoPlain.height = IH;
+  coverDraw(img, photoPlain.getContext('2d'));
+  photoTreated = document.createElement('canvas');
+  photoTreated.width = IW; photoTreated.height = IH;
+  photoTreated.getContext('2d').drawImage(photoPlain, 0, 0);
+  gradeAndGlow(photoTreated);
+  setControls(true);
+  setStatus('Thy photo stands ready. Tap the pieces you want, then save.');
+  render();
+}
+
+function handleFile(file) {
+  if (!file) { return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var img = new Image();
+    img.onload = function () { buildFromImage(img); };
+    img.onerror = function () { setStatus('That picture would not open. Try another.'); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.getElementById('photoBtn').addEventListener('click', function () {
+  document.getElementById('file').click();
+});
+document.getElementById('file').addEventListener('change', function (ev) {
+  handleFile(ev.target.files && ev.target.files[0]);
+});
+
+function wireToggle(id, key) {
+  var b = document.getElementById(id);
+  b.addEventListener('click', function () {
+    pieces[key] = !pieces[key];
+    b.className = pieces[key] ? 'on' : '';
+    b.setAttribute('aria-pressed', pieces[key] ? 'true' : 'false');
+    render();
+  });
+}
+wireToggle('btn-dragon', 'dragon');
+wireToggle('btn-castle', 'castle');
+wireToggle('btn-elk', 'elk');
+wireToggle('btn-monster', 'monster');
+
+document.getElementById('lookBtn').addEventListener('click', function () {
+  look = !look;
+  this.className = look ? 'on' : '';
+  this.setAttribute('aria-pressed', look ? 'true' : 'false');
+  render();
+});
+
+document.getElementById('saveBtn').addEventListener('click', function () {
+  function send(href) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = 'hearth-portrait.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setStatus('Thy finished picture is saved.');
+  }
+  if (canvas.toBlob) {
+    canvas.toBlob(function (blob) {
+      if (blob) { send(URL.createObjectURL(blob)); }
+    }, 'image/png');
+  } else {
+    send(canvas.toDataURL('image/png'));
+  }
+});
+
+render();
+</script>
+</body>
+</html>
