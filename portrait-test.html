@@ -79,9 +79,9 @@ function gradeAndGlow(c) {
   for (i = 0; i < d.length; i += 4) {
     r = d[i] / 255; var gg = d[i + 1] / 255; b = d[i + 2] / 255;
     /* stronger contrast, deepened shadows */
-    r  = Math.pow(Math.min(1, Math.max(0, (r  - 0.5) * 1.22 + 0.5)), 1.12);
-    gg = Math.pow(Math.min(1, Math.max(0, (gg - 0.5) * 1.22 + 0.5)), 1.12);
-    b  = Math.pow(Math.min(1, Math.max(0, (b  - 0.5) * 1.22 + 0.5)), 1.12);
+    r  = Math.pow(Math.min(1, Math.max(0, (r  - 0.5) * 1.38 + 0.5)), 1.18);
+    gg = Math.pow(Math.min(1, Math.max(0, (gg - 0.5) * 1.38 + 0.5)), 1.18);
+    b  = Math.pow(Math.min(1, Math.max(0, (b  - 0.5) * 1.38 + 0.5)), 1.18);
     /* muted earth: draw every color a step toward its own light */
     lum = 0.299 * r + 0.587 * gg + 0.114 * b;
     r  = r  + (lum - r)  * 0.30;
@@ -115,7 +115,7 @@ function gradeAndGlow(c) {
   gg2.fillRect(0, 0, IW, IH);
   g.save();
   g.globalCompositeOperation = 'screen';
-  g.globalAlpha = 0.38;
+  g.globalAlpha = 0.30;
   g.drawImage(glow, 0, 0);
   g.restore();
 }
