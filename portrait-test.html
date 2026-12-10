@@ -5,33 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Portrait Dressing — a test for Mogollon's Journal</title>
 <style>
-  html,body{margin:0;padding:0;background:#171008;}
+  html,body{margin:0;padding:0;background:#171008;height:100%;}
   body{font-family:Georgia,'Times New Roman',serif;color:#f0e2c4;
-       max-width:720px;margin:0 auto;padding:18px 14px 40px;}
-  h1{color:#e8b34b;font-size:27px;line-height:1.25;margin:6px 0 8px;text-align:center;}
-  p.intro{font-size:17px;line-height:1.45;margin:6px 0 14px;}
-  .stage{background:#241a12;border:2px solid #6b5320;border-radius:12px;padding:10px;}
-  canvas{display:block;width:100%;height:auto;background:#241a12;border-radius:4px;}
-  button{display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:18px 14px;
-         font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.2;
+       max-width:720px;margin:0 auto;padding:10px 12px;box-sizing:border-box;
+       display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
+  h1{color:#e8b34b;font-size:22px;line-height:1.2;margin:2px 0 4px;text-align:center;}
+  p.intro{font-size:15px;line-height:1.35;margin:2px 0 6px;text-align:center;}
+  .stage{background:#241a12;border:2px solid #6b5320;border-radius:12px;padding:8px;
+         flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;}
+  canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
+         background:#241a12;border-radius:4px;}
+  button{display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:11px 12px;
+         font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.2;
          color:#f0e2c4;background:#2e2010;border:2px solid #6b5320;border-radius:10px;
-         cursor:pointer;-webkit-tap-highlight-color:transparent;}
+         cursor:pointer;-webkit-tap-highlight-color:transparent;flex:0 0 auto;}
   button:active{background:#3d2b12;}
   button.on{background:#6b5320;border-color:#e8b34b;color:#fff2cf;}
   button[disabled]{opacity:.45;cursor:default;}
-  .grid{display:flex;flex-wrap:wrap;gap:0 12px;}
-  .grid button{flex:1 1 44%;}
-  .note{font-size:15px;line-height:1.4;color:#d8c491;margin:8px 2px 0;}
-  #status{font-size:16px;color:#e8b34b;min-height:20px;margin:12px 2px 0;}
-  .foot{font-size:14px;color:#a68d55;margin-top:22px;text-align:center;}
+  .grid{display:flex;flex-wrap:wrap;gap:0 12px;flex:0 0 auto;}
+  .grid button{flex:1 1 44%;padding:10px 12px;font-size:18px;}
+  .note{font-size:14px;line-height:1.35;color:#d8c491;margin:6px 2px 0;flex:0 0 auto;}
+  #status{font-size:14px;color:#e8b34b;min-height:18px;margin:8px 2px 0;flex:0 0 auto;}
+  .foot{font-size:13px;color:#a68d55;margin:10px 0 0;text-align:center;flex:0 0 auto;}
 </style>
 </head>
 <body>
 <h1>The Portrait Dressing</h1>
-<p class="intro">This page is a test of the portrait dressing for Mogollon&rsquo;s Journal.
-Take a photo of yourself, tap the pieces you want standing in the picture, give it the
-Skyrim look if you like, and save it. Everything happens on this page, in the page&rsquo;s
-own code &mdash; nothing is sent anywhere, and no one else is in the run.</p>
+<p class="intro">Take a photo of yourself, tap the pieces you want standing in it,
+give it the Skyrim look if you like, and save it.</p>
 
 <button id="photoBtn" type="button">&#128247; Take or pick a photo</button>
 <input type="file" id="file" accept="image/*" style="display:none">
@@ -47,9 +48,8 @@ own code &mdash; nothing is sent anywhere, and no one else is in the run.</p>
 <p class="note">Tap a piece to set it in the picture. Tap it again to take it out.</p>
 
 <button id="lookBtn" type="button" disabled>Skyrim look</button>
-<p class="note">The Skyrim look lays the game&rsquo;s own cast over the photo: cold blue-grey
-shadows, muted earth, stronger shade, a soft glow on the bright parts, fine grain, and
-darkened edges &mdash; as if you stood in the game. Tap again to take it off.</p>
+<p class="note">The game&rsquo;s own cast over the photo &mdash; cold shadows, muted earth,
+a soft glow, fine grain, darkened edges. Tap again to take it off.</p>
 
 <button id="saveBtn" type="button" disabled>Save the finished picture</button>
 <p id="status"></p>
