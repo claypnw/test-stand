@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Paint Test — a test for Mogollon's Journal</title>
+<style>
+  html,body{margin:0;padding:0;background:#171008;height:100%;}
+  body{font-family:Georgia,'Times New Roman',serif;color:#f0e2c4;
+       max-width:720px;margin:0 auto;padding:10px 12px;box-sizing:border-box;
+       display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
+  h1{color:#e8b34b;font-size:22px;line-height:1.2;margin:2px 0 4px;text-align:center;}
+  p.intro{font-size:15px;line-height:1.35;margin:2px 0 6px;text-align:center;}
+  .stage{background:#241a12;border:2px solid #6b5320;border-radius:12px;padding:8px;
+         flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;}
+  canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
+         background:#241a12;border-radius:4px;}
+  button{display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:11px 12px;
+         font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.2;
+         color:#f0e2c4;background:#2e2010;border:2px solid #6b5320;border-radius:10px;
+         cursor:pointer;-webkit-tap-highlight-color:transparent;flex:0 0 auto;}
+  button:active{background:#3d2b12;}
+  button.on{background:#6b5320;border-color:#e8b34b;color:#fff2cf;}
+  button[disabled]{opacity:.45;cursor:default;}
+  .note{font-size:14px;line-height:1.35;color:#d8c491;margin:6px 2px 0;flex:0 0 auto;}
+  #status{font-size:14px;color:#e8b34b;min-height:18px;margin:8px 2px 0;flex:0 0 auto;}
+  .foot{font-size:13px;color:#a68d55;margin:10px 0 0;text-align:center;flex:0 0 auto;}
+</style>
+</head>
+<body>
+<h1>The Paint Test</h1>
+<p class="intro">Take a photo of a place, tap <b>Paint it</b>, and the page repaints it
+as a game painting &mdash; brush strokes over the whole scene, the place still standing known.
+Everything happens on this page, in the page&rsquo;s own code &mdash; nothing is sent anywhere.</p>
+
+<button id="photoBtn" type="button">&#128247; Take or pick a photo</button>
+<input type="file" id="file" accept="image/*" style="display:none">
+
+<div class="stage"><canvas id="cv" width="960" height="1200"></canvas></div>
+
+<button id="paintBtn" type="button" disabled>Paint it</button>
+<p class="note">The painting takes a few seconds. Tap Paint it again to see the plain photo once more.</p>
+
+<button id="saveBtn" type="button" disabled>Save the finished picture</button>
+<p id="status"></p>
+<p class="foot">A dummy test page &mdash; Mogollon&rsquo;s Journal paint test.</p>
+
+<script>
+var W = 960, H = 1200, RING = 40;
+var IX = RING, IY = RING, IW = W - 2 * RING, IH = H - 2 * RING;
+/* the painting is worked on a smaller copy, then laid back into the frame:
+   the strokes read the same, and the work stays quick on a slow tablet */
+var PS = 0.6;
+var PW = Math.round(IW * PS), PH = Math.round(IH * PS);
+var canvas = document.getElementById('cv');
+var ctx = canvas.getContext('2d');
+var photoPlain = null, photoPainted = null, grainC = null;
+var painted = false;
+
+function setStatus(t) { document.getElementById('status').textContent = t; }
+
+function coverDraw(src, c2, tw, th) {
+  var s = Math.max(tw / src.width, th / src.height);
+  var w = src.width * s, h = src.height * s;
+  c2.drawImage(src, (tw - w) / 2, (th - h) / 2, w, h);
+}
+
+/* ================= the paint path: fixed code, nothing outside the page =====
+   1. Kuwahara brush-stroke smoothing, twice (wide strokes, then finer ones).
+      Each pixel takes the mean of the calmest of four overlapping squares —
+      flat fields of color with their edges kept, the way a brush lays paint.
+      Summed-area tables make each square's mean and spread a few lookups.
+   2. A soft settling of the colors into flat bands.
+   3. The game's own grade over the painted copy.
+   4. Edge darkening, so shapes stand outlined the way the card art does.   */
+
+function buildSAT(d, w, h) {
+  var sw = w + 1, n = sw * (h + 1);
+  var sR = new Float64Array(n), sG = new Float64Array(n),
+      sB = new Float64Array(n), sQ = new Float64Array(n);
+  var x, y, i, j, r, g, b;
+  for (y = 0; y < h; y++) {
+    var runR = 0, runG = 0, runB = 0, runQ = 0;
+    var row = y * sw, up = (y + 1) * sw, src = y * w;
+    for (x = 0; x < w; x++) {
+      i = (src + x) * 4; j = up + x + 1;
+      r = d[i]; g = d[i + 1]; b = d[i + 2];
+      runR += r; runG += g; runB += b; runQ += r * r + g * g + b * b;
+      sR[j] = sR[row + x + 1] + runR;
+      sG[j] = sG[row + x + 1] + runG;
+      sB[j] = sB[row + x + 1] + runB;
+      sQ[j] = sQ[row + x + 1] + runQ;
+    }
+  }
+  return { sR: sR, sG: sG, sB: sB, sQ: sQ, sw: sw };
+}
+function rectSum(S, sw, x0, y0, x1, y1) {
+  return S[y1 * sw + x1] - S[y0 * sw + x1] - S[y1 * sw + x0] + S[y0 * sw + x0];
+}
+
+function kuwahara(d, w, h, rad) {
+  var T = buildSAT(d, w, h), sw = T.sw;
+  var out = new Uint8ClampedArray(d.length);
+  var x, y, k, x0, y0, x1, y1, n, mR, mG, mB, vr, best, bR, bG, bB;
+  var qs = [[0, 0], [1, 0], [0, 1], [1, 1]];
+  for (y = 0; y < h; y++) {
+    for (x = 0; x < w; x++) {
+      best = Infinity; bR = 0; bG = 0; bB = 0;
+      for (k = 0; k < 4; k++) {
+        if (qs[k][0] === 0) { x0 = Math.max(0, x - rad); x1 = x + 1; }
+        else { x0 = x; x1 = Math.min(w, x + rad + 1); }
+        if (qs[k][1] === 0) { y0 = Math.max(0, y - rad); y1 = y + 1; }
+        else { y0 = y; y1 = Math.min(h, y + rad + 1); }
+        n = (x1 - x0) * (y1 - y0);
+        mR = rectSum(T.sR, sw, x0, y0, x1, y1) / n;
+        mG = rectSum(T.sG, sw, x0, y0, x1, y1) / n;
+        mB = rectSum(T.sB, sw, x0, y0, x1, y1) / n;
+        vr = rectSum(T.sQ, sw, x0, y0, x1, y1) / n - (mR * mR + mG * mG + mB * mB);
+        if (vr < best) { best = vr; bR = mR; bG = mG; bB = mB; }
+      }
+      var o = (y * w + x) * 4;
+      out[o] = bR; out[o + 1] = bG; out[o + 2] = bB; out[o + 3] = 255;
+    }
+  }
+  return out;
+}
+
+function settleBands(d) {
+  var levels = 26, step = 255 / (levels - 1), i, v, q;
+  for (i = 0; i < d.length; i += 4) {
+    for (var c = 0; c < 3; c++) {
+      v = d[i + c];
+      q = Math.round(v / step) * step;
+      d[i + c] = v + (q - v) * 0.72;
+    }
+  }
+}
+
+/* the game's grade, the same cast the portrait dressing lays on — here it
+   seasons a painting already made, it does not stand in for one */
+function gradeCanvas(c) {
+  var w = c.width, h = c.height;
+  var g = c.getContext('2d');
+  var id = g.getImageData(0, 0, w, h), d = id.data, i, r, b, lum, s;
+  for (i = 0; i < d.length; i += 4) {
+    r = d[i] / 255; var gg = d[i + 1] / 255; b = d[i + 2] / 255;
+    r  = Math.pow(Math.min(1, Math.max(0, (r  - 0.5) * 1.30 + 0.5)), 1.14);
+    gg = Math.pow(Math.min(1, Math.max(0, (gg - 0.5) * 1.30 + 0.5)), 1.14);
+    b  = Math.pow(Math.min(1, Math.max(0, (b  - 0.5) * 1.30 + 0.5)), 1.14);
+    lum = 0.299 * r + 0.587 * gg + 0.114 * b;
+    r  = r  + (lum - r)  * 0.16;
+    gg = gg + (lum - gg) * 0.16;
+    b  = b  + (lum - b)  * 0.16;
+    if (gg > r && gg > b) { gg = gg * 0.85 + lum * 0.09; }
+    lum = 0.299 * r + 0.587 * gg + 0.114 * b;
+    s = Math.min(1, Math.max(0, 1 - lum * 2.2));
+    r  = r  - 0.040 * s - 0.005;
+    gg = gg + 0.009 * s;
+    b  = b  + 0.062 * s + 0.010;
+    /* the card art runs rich — push the colors out from their own light a step */
+    lum = 0.299 * r + 0.587 * gg + 0.114 * b;
+    r  = lum + (r  - lum) * 1.20;
+    gg = lum + (gg - lum) * 1.20;
+    b  = lum + (b  - lum) * 1.20;
+    d[i]     = Math.min(255, Math.max(0, Math.round(r * 255)));
+    d[i + 1] = Math.min(255, Math.max(0, Math.round(gg * 255)));
+    d[i + 2] = Math.min(255, Math.max(0, Math.round(b * 255)));
+  }
+  g.putImageData(id, 0, 0);
+  var small = document.createElement('canvas');
+  small.width = Math.max(2, Math.round(w / 6)); small.height = Math.max(2, Math.round(h / 6));
+  small.getContext('2d').drawImage(c, 0, 0, small.width, small.height);
+  var glow = document.createElement('canvas');
+  glow.width = w; glow.height = h;
+  var g2 = glow.getContext('2d');
+  g2.imageSmoothingEnabled = true;
+  g2.drawImage(small, 0, 0, w, h);
+  g2.globalCompositeOperation = 'source-atop';
+  g2.fillStyle = 'rgba(255,244,214,0.25)';
+  g2.fillRect(0, 0, w, h);
+  g.save();
+  g.globalCompositeOperation = 'screen';
+  g.globalAlpha = 0.28;
+  g.drawImage(glow, 0, 0);
+  g.restore();
+}
+
+function darkenEdges(d, w, h) {
+  var lum = new Float32Array(w * h), i, x, y;
+  for (i = 0; i < w * h; i++) {
+    lum[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  }
+  for (y = 1; y < h - 1; y++) {
+    for (x = 1; x < w - 1; x++) {
+      var p = y * w + x;
+      var gx = -lum[p - w - 1] - 2 * lum[p - 1] - lum[p + w - 1]
+               + lum[p - w + 1] + 2 * lum[p + 1] + lum[p + w + 1];
+      var gy = -lum[p - w - 1] - 2 * lum[p - w] - lum[p - w + 1]
+               + lum[p + w - 1] + 2 * lum[p + w] + lum[p + w + 1];
+      var mag = Math.sqrt(gx * gx + gy * gy);
+      var f = 1 - 0.38 * Math.min(1, mag / 130);
+      if (f < 1) {
+        d[p * 4] *= f; d[p * 4 + 1] *= f; d[p * 4 + 2] *= f;
+      }
+    }
+  }
+}
+
+/* paint the photo standing in photoPlain; returns the seconds the work took */
+function doPaint() {
+  var t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  var work = document.createElement('canvas');
+  work.width = PW; work.height = PH;
+  var wg = work.getContext('2d');
+  wg.drawImage(photoPlain, 0, 0, PW, PH);
+  var id = wg.getImageData(0, 0, PW, PH);
+  var orig = new Uint8ClampedArray(id.data);
+  var d = kuwahara(id.data, PW, PH, 4);
+  d = kuwahara(d, PW, PH, 2);
+  settleBands(d);
+  id.data.set(d);
+  wg.putImageData(id, 0, 0);
+  gradeCanvas(work);
+  var id2 = wg.getImageData(0, 0, PW, PH);
+  darkenEdges(id2.data, PW, PH);
+  /* a whisper of the true photo back in, so fine faces of things keep their grain */
+  var dd = id2.data, i;
+  for (i = 0; i < dd.length; i += 4) {
+    dd[i]     = dd[i]     * 0.9 + orig[i]     * 0.1;
+    dd[i + 1] = dd[i + 1] * 0.9 + orig[i + 1] * 0.1;
+    dd[i + 2] = dd[i + 2] * 0.9 + orig[i + 2] * 0.1;
+  }
+  wg.putImageData(id2, 0, 0);
+  photoPainted = document.createElement('canvas');
+  photoPainted.width = IW; photoPainted.height = IH;
+  var pg = photoPainted.getContext('2d');
+  pg.imageSmoothingEnabled = true;
+  pg.drawImage(work, 0, 0, IW, IH);
+  var t1 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  return (t1 - t0) / 1000;
+}
+
+/* ---- grain, laid over the painting at render so strokes and grain sit together ---- */
+function makeGrain() {
+  var c = document.createElement('canvas');
+  c.width = IW; c.height = IH;
+  var g = c.getContext('2d');
+  var id = g.createImageData(IW, IH), d = id.data, i;
+  var seed = 1234567;
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  for (i = 0; i < d.length; i += 4) {
+    var v = 105 + Math.floor(rnd() * 100);
+    d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+  }
+  g.putImageData(id, 0, 0);
+  return c;
+}
+
+function drawFrame() {
+  ctx.fillStyle = '#241a12';
+  ctx.fillRect(0, 0, W, RING); ctx.fillRect(0, H - RING, W, RING);
+  ctx.fillRect(0, 0, RING, H); ctx.fillRect(W - RING, 0, RING, H);
+  ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 2;
+  var i;
+  for (i = 0; i < 5; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 8 + i * 7); ctx.bezierCurveTo(W * 0.3, 5 + i * 8, W * 0.7, 11 + i * 7, W, 7 + i * 7);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, H - 8 - i * 7); ctx.bezierCurveTo(W * 0.3, H - 5 - i * 8, W * 0.7, H - 11 - i * 7, W, H - 7 - i * 7);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#0d0906'; ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, W - 6, H - 6);
+  ctx.strokeStyle = 'rgba(232,179,75,0.55)'; ctx.lineWidth = 2;
+  ctx.strokeRect(9, 9, W - 18, H - 18);
+  ctx.strokeStyle = '#e8b34b'; ctx.lineWidth = 4;
+  ctx.strokeRect(IX - 7, IY - 7, IW + 14, IH + 14);
+  ctx.fillStyle = '#e8b34b';
+  var cs = [[IX - 7, IY - 7], [IX + IW + 7, IY - 7], [IX - 7, IY + IH + 7], [IX + IW + 7, IY + IH + 7]];
+  for (i = 0; i < 4; i++) {
+    ctx.save(); ctx.translate(cs[i][0], cs[i][1]); ctx.rotate(Math.PI / 4);
+    ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+  }
+}
+
+function render() {
+  ctx.fillStyle = '#241a12';
+  ctx.fillRect(0, 0, W, H);
+  if (photoPlain) {
+    ctx.drawImage(painted ? photoPainted : photoPlain, IX, IY);
+  } else {
+    ctx.fillStyle = '#3a2c1a';
+    ctx.fillRect(IX, IY, IW, IH);
+    ctx.fillStyle = '#f0e2c4';
+    ctx.textAlign = 'center';
+    ctx.font = '34px Georgia, serif';
+    ctx.fillText('Thy picture shall stand here.', W / 2, H / 2 - 14);
+    ctx.font = '22px Georgia, serif';
+    ctx.fillStyle = '#d8c491';
+    ctx.fillText('Tap "Take or pick a photo" to begin.', W / 2, H / 2 + 26);
+  }
+  if (painted && photoPlain) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(IX, IY, IW, IH); ctx.clip();
+    if (!grainC) { grainC = makeGrain(); }
+    try {
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.globalAlpha = 0.10;
+      ctx.drawImage(grainC, IX, IY);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    } catch (e) {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 0.05;
+      ctx.drawImage(grainC, IX, IY);
+      ctx.globalAlpha = 1;
+    }
+    var cx = IX + IW / 2, cy = IY + IH / 2;
+    var vg = ctx.createRadialGradient(cx, cy, IH * 0.30, cx, cy, IH * 0.72);
+    vg.addColorStop(0, 'rgba(6,8,12,0)');
+    vg.addColorStop(0.7, 'rgba(6,8,12,0.18)');
+    vg.addColorStop(1, 'rgba(6,8,12,0.55)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(IX, IY, IW, IH);
+    ctx.restore();
+  }
+  drawFrame();
+}
+
+function setControls(on) {
+  document.getElementById('paintBtn').disabled = !on;
+  document.getElementById('saveBtn').disabled = !on;
+}
+
+function buildFromImage(img) {
+  photoPlain = document.createElement('canvas');
+  photoPlain.width = IW; photoPlain.height = IH;
+  coverDraw(img, photoPlain.getContext('2d'), IW, IH);
+  photoPainted = null;
+  painted = false;
+  document.getElementById('paintBtn').className = '';
+  document.getElementById('paintBtn').setAttribute('aria-pressed', 'false');
+  setControls(true);
+  setStatus('Thy photo stands ready. Tap Paint it.');
+  render();
+}
+
+function handleFile(file) {
+  if (!file) { return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var img = new Image();
+    img.onload = function () { buildFromImage(img); };
+    img.onerror = function () { setStatus('That picture would not open. Try another.'); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.getElementById('photoBtn').addEventListener('click', function () {
+  document.getElementById('file').click();
+});
+document.getElementById('file').addEventListener('change', function (ev) {
+  handleFile(ev.target.files && ev.target.files[0]);
+});
+
+document.getElementById('paintBtn').addEventListener('click', function () {
+  var btn = this;
+  if (painted) {
+    painted = false;
+    btn.className = '';
+    btn.setAttribute('aria-pressed', 'false');
+    setStatus('The plain photo stands once more.');
+    render();
+    return;
+  }
+  setStatus('Painting\u2026');
+  setTimeout(function () {
+    doPaint();
+    painted = true;
+    btn.className = 'on';
+    btn.setAttribute('aria-pressed', 'true');
+    setStatus('Painted. Tap Paint it again for the plain photo.');
+    render();
+  }, 40);
+});
+
+document.getElementById('saveBtn').addEventListener('click', function () {
+  function send(href) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = 'hearth-painting.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setStatus('Thy finished picture is saved.');
+  }
+  if (canvas.toBlob) {
+    canvas.toBlob(function (blob) {
+      if (blob) { send(URL.createObjectURL(blob)); }
+    }, 'image/png');
+  } else {
+    send(canvas.toDataURL('image/png'));
+  }
+});
+
+render();
+</script>
+</body>
+</html>
