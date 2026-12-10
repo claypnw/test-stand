@@ -175,13 +175,14 @@ function drawCastle() {
   ctx.lineTo(34, 34); ctx.lineTo(34, 20); ctx.lineTo(48, 20); ctx.lineTo(48, 34);
   ctx.lineTo(62, 34); ctx.lineTo(62, 20); ctx.lineTo(76, 20); ctx.lineTo(76, 34);
   ctx.lineTo(90, 34); ctx.lineTo(90, 150);
-  /* wall to middle tower */
-  ctx.lineTo(245, 150); ctx.lineTo(245, 48);
+  /* wall to middle tower — the wall stands at its own height,
+     not along the ground, so the three towers read as one castle */
+  ctx.lineTo(90, 98); ctx.lineTo(245, 98); ctx.lineTo(245, 48);
   ctx.lineTo(257, 48); ctx.lineTo(257, 34); ctx.lineTo(269, 34); ctx.lineTo(269, 48);
   ctx.lineTo(291, 48); ctx.lineTo(291, 34); ctx.lineTo(303, 34); ctx.lineTo(303, 48);
-  ctx.lineTo(315, 48); ctx.lineTo(315, 150);
+  ctx.lineTo(315, 48); ctx.lineTo(315, 98);
   /* wall to right tower */
-  ctx.lineTo(470, 150); ctx.lineTo(470, 34);
+  ctx.lineTo(470, 98); ctx.lineTo(470, 34);
   ctx.lineTo(484, 34); ctx.lineTo(484, 20); ctx.lineTo(498, 20); ctx.lineTo(498, 34);
   ctx.lineTo(512, 34); ctx.lineTo(512, 20); ctx.lineTo(526, 20); ctx.lineTo(526, 34);
   ctx.lineTo(540, 34); ctx.lineTo(540, 150);
@@ -254,8 +255,8 @@ function drawPieces() {
   ctx.save();
   ctx.beginPath(); ctx.rect(IX, IY, IW, IH); ctx.clip();
   var fill = look ? 'rgba(40,44,48,0.90)' : 'rgba(26,18,10,0.92)';
-  var edge = look ? 'rgba(154,127,63,0.80)' : 'rgba(232,179,75,0.85)';
-  ctx.fillStyle = fill; ctx.strokeStyle = edge; ctx.lineWidth = 3;
+  var edge = look ? 'rgba(196,158,84,0.92)' : 'rgba(232,179,75,0.95)';
+  ctx.fillStyle = fill; ctx.strokeStyle = edge; ctx.lineWidth = 4.5;
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   if (pieces.dragon) {
     ctx.save(); ctx.translate(IX + IW - 320, IY + 14); ctx.scale(1.05, 1.05);
@@ -266,13 +267,18 @@ function drawPieces() {
     drawCastle(); ctx.restore();
   }
   if (pieces.elk) {
-    ctx.save(); ctx.translate(IX + 12, IY + IH - 252);
+    ctx.save(); ctx.translate(IX + 6, IY + IH - 263); ctx.scale(1.3, 1.3);
     drawElk(); ctx.restore();
   }
   if (pieces.monster) {
     ctx.save();
-    ctx.fillStyle = look ? 'rgba(56,51,44,0.94)' : 'rgba(74,52,32,0.95)';
-    ctx.translate(IX + IW - 92, IY + IH - 300); ctx.scale(1.1, 1.1);
+    ctx.fillStyle = look ? 'rgba(84,74,60,0.95)' : 'rgba(74,52,32,0.95)';
+    /* the drawing spans x 64..173, y 16..254 of its own units; anchor it by
+       those bounds so the whole figure stands inside the picture, at the
+       right side — the old anchor set it by a guessed width and left all
+       but a sliver of the figure past the picture's edge */
+    ctx.translate(IX + IW - 18 - 173 * 1.35, IY + IH - 10 - 254 * 1.35);
+    ctx.scale(1.35, 1.35);
     drawMonster(); ctx.restore();
   }
   ctx.restore();
