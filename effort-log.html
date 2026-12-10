@@ -14,7 +14,22 @@
   td.n, th.n { text-align:right; }
   .note { font-size:13.5px; color:#444; }
   .total td { font-weight:bold; border-top:2px solid #111; }
-</style></head><body><div class="page">
+</style>
+<style>
+/* The Menu button (Clay, 2026-12-08): top left, the same dress
+   as the other pages' buttons; print drops it. The body top
+   padding gives the button its room, as on the Trails page. */
+body { padding-top: 66px; }
+.menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+  display: inline-block; padding: 8px 14px; color: #e8b64c;
+  background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+  border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 11pt; text-decoration: none; }
+@media print { .menu-back { display: none; } }
+</style>
+</head><body>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<div class="page">
 <h1>Effort log</h1>
 <p>What each job costs to run, day by day: how many times it ran, how many minutes it took, and how much it read in and wrote out, in tokens. A token is a small piece of a word — the meter Muse's work is counted in.</p>
 <p>How to read the token counts: "read in" counts the standing pages a job reads again at every step, so a long job's count runs into the millions without meaning millions of new words. Some jobs run with no agent and leave no token record; those lines say so. Your plan's own meter — the weekly percent — does not split by job, so it is not on this page.</p>
@@ -1575,4 +1590,55 @@
 <li>Setup, November 10, done by hand in chat: about 15 minutes of chat work, shared with other work in the same stretch. No separate token record stands for chat work, so this line is minutes only.</li>
 <li>The nightly log job itself: 8 run(s) so far, 30.4 minutes, 9,791,078 tokens read in, 68,821 written out. Its newest run always lands in the next day's table, so this count runs one day behind.</li>
 </ul>
-</div></body></html>
+</div><script>
+/* The return road (Clay, 2026-12-08): every page remembers the
+   menu its reader came from and sends them back to that menu.
+   The menu that opened the visit named itself in the address
+   (?from=...); the page stores that name for the whole visit,
+   so the name survives pages whose links do not carry it. The
+   name is also carried onward on links to our own pages. No
+   stored name and no name in the address: the Menu button keeps
+   the Hearth (guest) address printed in the page, so a guest
+   can never be sent to the Admin menu. */
+(function () {
+  var MENUS = {
+    "admin": "https://claypnw.github.io/menu/admin-menu.html",
+    "locals": "https://claypnw.github.io/menu/locals-menu.html",
+    "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+    "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+    "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+    "front": "https://claypnw.github.io/menu/"
+  };
+  var HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
+    "gilded-pages.pages.dev",
+    "my-daily-review.pages.dev", "report-on-muse-ai-communities.pages.dev",
+    "class-c-motorhome-search.pages.dev"];
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && MENUS[from]) {
+    try { sessionStorage.setItem("menuFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("menuFrom"); } catch (e) {}
+  }
+  if (!from || !MENUS[from]) return;
+  var back = document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+  var links = document.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) {
+    var a = links[j];
+    if (a.classList && (a.classList.contains("menu-back") ||
+        a.classList.contains("menu-back-foot"))) continue;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#") continue;
+    if (/\.pdf($|\?)/i.test(h)) continue;
+    if (/[?&]from=/.test(h)) continue;
+    var host = "";
+    var m = h.match(/^https?:\/\/([^\/]+)/i);
+    if (m) host = m[1];
+    if (host && HOSTS.indexOf(host) < 0) continue;
+    if (!/(\.html|\/)([?#]|$)/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
+      "from=" + encodeURIComponent(from));
+  }
+})();
+</script>
+</body></html>
