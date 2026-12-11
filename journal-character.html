@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Character Page — Mogollon's Journal</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:20px;line-height:1.2;min-height:58px;width:100%;
+    font-family:inherit;cursor:pointer;
+  }
+  .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  .btn.quiet{font-size:17px;min-height:48px;color:#c9b18a}
+  .btn.back{font-size:18px;min-height:50px}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.4;
+  }
+  .card{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:14px;width:100%;max-width:100%;margin:0 0 12px;
+  }
+  .card:last-child{margin-bottom:0}
+  .card>*{margin:0 0 10px}
+  .card>*:last-child{margin-bottom:0}
+  .card h2{margin:0;font-size:23px;color:#e8b34b;font-weight:normal}
+  .frame{
+    border:2px solid #e8b34b;border-radius:8px;background:#171008;
+    height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .frame .none{color:#8a744e;font-style:italic;font-size:16px;padding:0 12px;text-align:center}
+  label{display:block;font-size:16px;color:#c9b18a;margin:0 0 4px}
+  input[type="text"],input[type="email"]{
+    width:100%;background:#171008;color:#f3e5c3;
+    border:2px solid #6b5320;border-radius:8px;
+    font-family:inherit;font-size:19px;padding:11px 12px;
+  }
+  .bookfields{display:none}
+  .bookfields.on{display:block}
+  .bookfields>*{margin:0 0 10px}
+  .bookfields>*:last-child{margin-bottom:0}
+  .bookline{margin:0;font-size:15px;color:#c9b18a;font-style:italic}
+  .kept{margin:0;font-size:15px;color:#8a744e}
+  .kept.yes{color:#e8b34b}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+</style>
+</head>
+<body>
+  <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
+  <h1>The Character Page</h1>
+
+  <div class="note">This page is never locked. You can change it at any time, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this tablet only.</div>
+
+  <div id="cards"></div>
+
+  <button class="btn" id="addBtn" type="button">Add Another Person</button>
+  <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script>
+(function(){
+  var KEY = "mhJournalCharacters";
+  var ORD = ["Character the First","Character the Second","Character the Third",
+             "Character the Fourth","Character the Fifth","Character the Sixth",
+             "Character the Seventh","Character the Eighth"];
+
+  function blank(){
+    return { name:"", byname:"", from:"", going:"", portrait:"",
+             book:false, govname:"", email:"" };
+  }
+  function read(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      var v = JSON.parse(raw);
+      if(!v || v.length === undefined) return null;
+      return v;
+    }catch(e){ return null; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(chars)); }catch(e){}
+  }
+
+  var chars = read();
+  if(!chars || chars.length === 0){ chars = [blank()]; save(); }
+  for(var i=0;i<chars.length;i++){
+    var c = chars[i], b = blank();
+    for(var k in b){ if(c[k] === undefined) c[k] = b[k]; }
+  }
+
+  var cardsEl = document.getElementById("cards");
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function field(labelText, value, oninput, type){
+    var wrap = document.createElement("div");
+    var lab = el("label", null, labelText);
+    var inp = document.createElement("input");
+    inp.type = type || "text";
+    inp.value = value || "";
+    inp.addEventListener("input", function(){ oninput(inp.value); });
+    wrap.appendChild(lab);
+    wrap.appendChild(inp);
+    return wrap;
+  }
+
+  function render(){
+    cardsEl.innerHTML = "";
+    for(var i=0;i<chars.length;i++){
+      cardsEl.appendChild(buildCard(i));
+    }
+  }
+
+  function buildCard(idx){
+    var c = chars[idx];
+    var card = el("div", "card");
+
+    var h = el("h2", null, ORD[idx] || ("Character " + (idx + 1)));
+    card.appendChild(h);
+
+    /* the portrait — plain, as taken or picked; the dressing is not built */
+    var frame = el("div", "frame");
+    var img = null, noneWord = null;
+    if(c.portrait){
+      img = document.createElement("img");
+      img.src = c.portrait;
+      img.alt = "The character's portrait";
+      frame.appendChild(img);
+    } else {
+      noneWord = el("span", "none", "No portrait yet.");
+      frame.appendChild(noneWord);
+    }
+    card.appendChild(frame);
+
+    var fileInp = document.createElement("input");
+    fileInp.type = "file";
+    fileInp.accept = "image/*";
+    fileInp.style.display = "none";
+    card.appendChild(fileInp);
+
+    var picBtn = el("button", "btn", c.portrait ? "Change the Portrait" : "Take or Pick a Portrait");
+    picBtn.type = "button";
+    picBtn.addEventListener("click", function(){ fileInp.click(); });
+    card.appendChild(picBtn);
+
+    fileInp.addEventListener("change", function(){
+      var f = fileInp.files && fileInp.files[0];
+      if(f) takePortrait(idx, f, function(){ render(); });
+    });
+
+    var kept = el("p", "kept", "");
+    function markKept(){
+      if(c.name && String(c.name).replace(/\s+/g,"") !== ""){
+        kept.textContent = "Kept on this tablet \u2713";
+        kept.className = "kept yes";
+      } else {
+        kept.textContent = "Not kept yet \u2014 give the character a name, and the card is kept as you write.";
+        kept.className = "kept";
+      }
+    }
+
+    card.appendChild(field("Character name", c.name, function(v){
+      c.name = v; save(); markKept();
+    }));
+    card.appendChild(field("By-name", c.byname, function(v){
+      c.byname = v; save();
+    }));
+    card.appendChild(field("Where they came from", c.from, function(v){
+      c.from = v; save();
+    }));
+    card.appendChild(field("Where they are going", c.going, function(v){
+      c.going = v; save();
+    }));
+
+    /* the book person: GOVMNT name and email stand on one card only */
+    var bookBtn = el("button", "btn" + (c.book ? " gold" : ""),
+      c.book ? "\u2611 The book is sent to this one" : "\u2610 The book is sent to this one");
+    bookBtn.type = "button";
+    card.appendChild(bookBtn);
+
+    var bookFields = el("div", "bookfields" + (c.book ? " on" : ""));
+    bookFields.appendChild(field("GOVMNT name", c.govname, function(v){
+      c.govname = v; save();
+    }));
+    bookFields.appendChild(field("Email", c.email, function(v){
+      c.email = v; save();
+    }, "email"));
+    bookFields.appendChild(el("p", "bookline", "The finished book is sent to this email."));
+    card.appendChild(bookFields);
+
+    bookBtn.addEventListener("click", function(){
+      if(c.book){ return; }
+      for(var j=0;j<chars.length;j++){
+        if(chars[j].book && j !== idx){
+          chars[j].book = false;
+          chars[j].govname = "";
+          chars[j].email = "";
+        }
+      }
+      c.book = true;
+      save();
+      render();
+    });
+
+    markKept();
+    card.appendChild(kept);
+
+    var rmBtn = el("button", "btn quiet", "Take This Person Off");
+    rmBtn.type = "button";
+    rmBtn.addEventListener("click", function(){
+      chars.splice(idx, 1);
+      if(chars.length === 0) chars.push(blank());
+      save();
+      render();
+    });
+    card.appendChild(rmBtn);
+
+    return card;
+  }
+
+  /* read the picked picture, settle it to a size this tablet can hold,
+     and keep it as the portrait */
+  function takePortrait(idx, file, done){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var dataUrl = String(reader.result || "");
+      var image = new Image();
+      image.onload = function(){
+        try{
+          var maxDim = 480;
+          var w = image.width, h = image.height;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(w * scale));
+          cv.height = Math.max(1, Math.round(h * scale));
+          var ctx = cv.getContext("2d");
+          ctx.drawImage(image, 0, 0, cv.width, cv.height);
+          chars[idx].portrait = cv.toDataURL("image/jpeg", 0.85);
+        }catch(e){
+          chars[idx].portrait = dataUrl;
+        }
+        save();
+        done();
+      };
+      image.onerror = function(){
+        chars[idx].portrait = dataUrl;
+        save();
+        done();
+      };
+      image.src = dataUrl;
+    };
+    reader.onerror = function(){ done(); };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById("addBtn").addEventListener("click", function(){
+    chars.push(blank());
+    save();
+    render();
+    var kids = cardsEl.children;
+    if(kids.length) kids[kids.length - 1].scrollIntoView();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

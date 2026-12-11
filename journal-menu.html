@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mogollon's Journal — The Menu</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:12px;min-height:100vh;min-height:100dvh;
+  }
+  .mast{text-align:center;padding:6px 0 0}
+  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:.5px}
+  .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:21px;line-height:1.2;min-height:62px;width:100%;
+    margin:0 0 10px;
+  }
+  .btn.primary{background:#4a3418;border-color:#e8b34b;color:#ffe9b0;font-size:23px;min-height:68px}
+  .btn.done{border-color:#e8b34b;box-shadow:0 0 0 1px #e8b34b inset}
+  .btn.tall{min-height:272px}
+  .state{margin:0 0 10px;text-align:center;font-size:16px;color:#c9b18a}
+  .state.done{color:#e8b34b}
+  .pickhead{
+    margin:4px 0 10px;text-align:center;font-size:22px;color:#e8b34b;font-weight:normal;
+  }
+  .rowtab{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0 0 10px}
+  .rowtab td{padding:0;vertical-align:top}
+  .rowtab td:first-child{padding-right:5px}
+  .rowtab td:last-child{padding-left:5px}
+  .rowtab .btn{margin:0;min-height:68px}
+  .foot{margin:2px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+</style>
+</head>
+<body>
+  <div class="mast">
+    <h1>Mogollon's Journal</h1>
+    <p class="sub">Thy book of the visit, kept on this tablet.</p>
+  </div>
+
+  <a class="btn primary" id="charBtn" href="journal-character.html">The Character Page</a>
+  <p class="state" id="charState">No character stands yet.</p>
+
+  <h2 class="pickhead">Pick your places</h2>
+  <table class="rowtab"><tr>
+    <td><a class="btn" href="https://gilded-pages.pages.dev/">The Gilded Pages</a></td>
+    <td><a class="btn" href="https://claypnw.github.io/test-stand/trails-and-finds.html">Trails and Finds</a></td>
+  </tr></table>
+
+  <a class="btn tall" href="journal-not-built.html#journal">The Journal</a>
+  <a class="btn tall" href="journal-not-built.html#visit">During the Visit</a>
+  <a class="btn tall" href="journal-not-built.html#ended">Our visit has ended</a>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script>
+(function(){
+  var KEY = "mhJournalCharacters";
+  function read(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return [];
+      var v = JSON.parse(raw);
+      return (v && v.length !== undefined) ? v : [];
+    }catch(e){ return []; }
+  }
+  var chars = read();
+  var named = [];
+  for(var i=0;i<chars.length;i++){
+    if(chars[i] && chars[i].name && String(chars[i].name).replace(/\s+/g,"") !== "") named.push(chars[i]);
+  }
+  var state = document.getElementById("charState");
+  var btn = document.getElementById("charBtn");
+  if(named.length > 0){
+    state.textContent = "Done \u2713 \u2014 " + (named.length === 1 ? "one character stands." : named.length + " characters stand.");
+    state.className = "state done";
+    btn.className = "btn primary done";
+  } else {
+    state.textContent = "No character stands yet.";
+  }
+})();
+</script>
+</body>
+</html>

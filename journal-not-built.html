@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mogollon's Journal</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:12px;
+    height:100vh;height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:center;
+    text-align:center;
+  }
+  h1{margin:0;font-size:32px;color:#e8b34b}
+  .big{margin:0;font-size:22px}
+  .small{margin:0;font-size:16px;color:#c9b18a;font-style:italic}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:20px;min-height:60px;width:100%;
+  }
+</style>
+</head>
+<body>
+  <h1 id="partName">Mogollon's Journal</h1>
+  <p class="big" id="partLine">This part is not built yet.</p>
+  <p class="small">It will stand here in a later stage of the building.</p>
+  <a class="btn" href="journal-menu.html">&larr; Back to the Menu</a>
+
+<script>
+(function(){
+  var names = {
+    "journal": "The Journal",
+    "visit": "During the Visit",
+    "ended": "Our visit has ended"
+  };
+  var key = String(location.hash || "").replace(/^#/, "");
+  var name = names[key];
+  if(name){
+    document.getElementById("partName").textContent = name;
+    document.getElementById("partLine").textContent = name + " is not built yet.";
+  }
+})();
+</script>
+</body>
+</html>
