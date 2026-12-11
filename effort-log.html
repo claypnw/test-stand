@@ -1,9 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<link rel="icon" type="image/png" sizes="32x32" href="hourglass-icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="hourglass-icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="hourglass-icon-512.png">
-<link rel="apple-touch-icon" href="hourglass-icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Effort log</title>
 <style>
@@ -38,6 +34,62 @@ body { padding-top: 66px; }
 <p>What each job costs to run, day by day: how many times it ran, how many minutes it took, and how much it read in and wrote out, in tokens. A token is a small piece of a word — the meter Muse's work is counted in.</p>
 <p>How to read the token counts: "read in" counts the standing pages a job reads again at every step, so a long job's count runs into the millions without meaning millions of new words. Some jobs run with no agent and leave no token record; those lines say so. Your plan's own meter — the weekly percent — does not split by job, so it is not on this page.</p>
 
+<h2>2026-12-10</h2><table><tr><th>Job</th><th class="n">Runs</th><th class="n">Minutes</th><th class="n">Tokens read in</th><th class="n">Tokens written out</th></tr>
+<tr><td>Community report idle watch <span class="note">(grouped — runs all day)</span></td><td class="n">144</td><td class="n">50.2</td><td class="n">63,305,600</td><td class="n">211,607</td></tr>
+<tr><td>Stalled run watch <span class="note">(grouped — runs all day)</span></td><td class="n">48</td><td class="n">25.2</td><td class="n">38,738,189</td><td class="n">196,366</td></tr>
+<tr><td>Community picks watch <span class="note">(grouped)</span></td><td class="n">144</td><td class="n">17.5</td><td class="n">20,080,571</td><td class="n">39,810</td></tr>
+<tr><td>Product search request watch <span class="note">(grouped)</span></td><td class="n">144</td><td class="n">17.1</td><td class="n">19,827,127</td><td class="n">34,016</td></tr>
+<tr><td>GitHub letter watch <span class="note">(grouped)</span></td><td class="n">12</td><td class="n">16.2</td><td class="n">19,252,362</td><td class="n">62,761</td></tr>
+<tr><td>Production review idle watch <span class="note">(grouped — runs all day)</span></td><td class="n">72</td><td class="n">15.1</td><td class="n">19,338,701</td><td class="n">88,664</td></tr>
+<tr><td>Change control promotion <span class="note">(grouped)</span></td><td class="n">48</td><td class="n">9.8</td><td class="n">14,618,108</td><td class="n">35,154</td></tr>
+<tr><td>Heartbeat <span class="note">(no record stands — a plain pulse with no agent work)</span></td><td class="n">48</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Feed pulses (9 small checks) <span class="note">(no token record stands — runs without an agent)</span></td><td class="n">25</td><td class="n">0.7</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Report notes nightly purge</td><td class="n">1</td><td class="n">0.4</td><td class="n">586,846</td><td class="n">1,749</td></tr>
+<tr><td>Daily community learning check</td><td class="n">2</td><td class="n">33.0</td><td class="n">8,189,959</td><td class="n">44,644</td></tr>
+<tr><td>Escrow daily update</td><td class="n">1</td><td class="n">24.2</td><td class="n">5,002,885</td><td class="n">17,639</td></tr>
+<tr><td>Scroll story writing</td><td class="n">1</td><td class="n">1.0</td><td class="n">1,185,986</td><td class="n">4,926</td></tr>
+<tr><td>X posts nightly 2</td><td class="n">1</td><td class="n">17.6</td><td class="n">664,418</td><td class="n">3,028</td></tr>
+<tr><td>Skyrim maps daily</td><td class="n">1</td><td class="n">0.6</td><td class="n">521,721</td><td class="n">1,677</td></tr>
+<tr><td>GitHub production cleanup</td><td class="n">1</td><td class="n">16.5</td><td class="n">2,729,407</td><td class="n">10,762</td></tr>
+<tr><td>AI stories podcast nightly</td><td class="n">1</td><td class="n">26.4</td><td class="n">5,471,939</td><td class="n">13,891</td></tr>
+<tr><td>Gilded Pages healthcare rollout</td><td class="n">1</td><td class="n">2.3</td><td class="n">1,680,984</td><td class="n">5,737</td></tr>
+<tr><td>Aela story lineup</td><td class="n">1</td><td class="n">0.6</td><td class="n">770,605</td><td class="n">3,777</td></tr>
+<tr><td>Nightly orphan check</td><td class="n">1</td><td class="n">1.0</td><td class="n">838,934</td><td class="n">3,678</td></tr>
+<tr><td>X posts nightly 3</td><td class="n">1</td><td class="n">16.5</td><td class="n">330,543</td><td class="n">784</td></tr>
+<tr><td>Morning agenda briefing</td><td class="n">1</td><td class="n">0.5</td><td class="n">1,822,688</td><td class="n">5,350</td></tr>
+<tr><td>Scroll chain gate104 retry 2026-12-10</td><td class="n">1</td><td class="n">0.8</td><td class="n">1,177,564</td><td class="n">3,353</td></tr>
+<tr><td>Class C motorhome search nightly</td><td class="n">1</td><td class="n">5.6</td><td class="n">4,140,885</td><td class="n">16,532</td></tr>
+<tr><td>Yard and estate sales refresh</td><td class="n">1</td><td class="n">12.1</td><td class="n">1,520,360</td><td class="n">4,811</td></tr>
+<tr><td>Maker finds watch</td><td class="n">1</td><td class="n">5.3</td><td class="n">4,627,455</td><td class="n">18,507</td></tr>
+<tr><td>GitHub billing watch</td><td class="n">1</td><td class="n">4.5</td><td class="n">3,011,957</td><td class="n">8,335</td></tr>
+<tr><td>Steward's Ledger daily</td><td class="n">1</td><td class="n">1.4</td><td class="n">3,114,623</td><td class="n">9,790</td></tr>
+<tr><td>Family photo access count</td><td class="n">1</td><td class="n">0.4</td><td class="n">697,849</td><td class="n">2,317</td></tr>
+<tr><td>Open work watch (checks every 5 minutes)</td><td class="n">4</td><td class="n">2.7</td><td class="n">5,809,483</td><td class="n">21,031</td></tr>
+<tr><td>Effort log nightly</td><td class="n">1</td><td class="n">0.8</td><td class="n">1,427,808</td><td class="n">6,817</td></tr>
+<tr><td>GitHub traffic count</td><td class="n">1</td><td class="n">1.7</td><td class="n">1,144,495</td><td class="n">5,231</td></tr>
+<tr><td>My Daily Review</td><td class="n">1</td><td class="n">8.4</td><td class="n">2,042,601</td><td class="n">14,639</td></tr>
+<tr><td>Morning security brief daily</td><td class="n">1</td><td class="n">1.4</td><td class="n">2,354,484</td><td class="n">7,886</td></tr>
+<tr><td>Connectors report</td><td class="n">1</td><td class="n">2.1</td><td class="n">1,287,789</td><td class="n">5,637</td></tr>
+<tr><td>Cloudflare build count daily</td><td class="n">1</td><td class="n">1.0</td><td class="n">1,460,130</td><td class="n">4,322</td></tr>
+<tr><td>Daily publish round</td><td class="n">1</td><td class="n">29.6</td><td class="n">6,323,776</td><td class="n">18,764</td></tr>
+<tr><td>Morning menu</td><td class="n">1</td><td class="n">3.6</td><td class="n">2,869,937</td><td class="n">10,285</td></tr>
+<tr><td>Feed switches daily sync</td><td class="n">1</td><td class="n">0.6</td><td class="n">1,167,946</td><td class="n">3,544</td></tr>
+<tr><td>Morning jobs finished check</td><td class="n">1</td><td class="n">2.4</td><td class="n">2,946,459</td><td class="n">10,980</td></tr>
+<tr><td>Hourly status update</td><td class="n">1</td><td class="n">2.1</td><td class="n">1,763,415</td><td class="n">7,485</td></tr>
+<tr><td>Aela story edition check</td><td class="n">1</td><td class="n">0.5</td><td class="n">945,615</td><td class="n">2,824</td></tr>
+<tr><td>Stale work check (morning)</td><td class="n">1</td><td class="n">0.4</td><td class="n">724,709</td><td class="n">1,751</td></tr>
+<tr><td>Failed jobs proof watch</td><td class="n">1</td><td class="n">0.2</td><td class="n">199,470</td><td class="n">992</td></tr>
+<tr><td>Yard and estate sales recheck</td><td class="n">1</td><td class="n">4.4</td><td class="n">3,259,064</td><td class="n">9,735</td></tr>
+<tr><td>Muse credit watch</td><td class="n">1</td><td class="n">0.3</td><td class="n">512,333</td><td class="n">1,923</td></tr>
+<tr><td>Hourly status update noon</td><td class="n">1</td><td class="n">2.4</td><td class="n">2,339,813</td><td class="n">8,954</td></tr>
+<tr><td>Stale work check (midday)</td><td class="n">1</td><td class="n">0.5</td><td class="n">509,412</td><td class="n">1,809</td></tr>
+<tr><td>Hearth prop inventory check-in</td><td class="n">1</td><td class="n">0.2</td><td class="n">145,860</td><td class="n">979</td></tr>
+<tr><td>Hourly status update evening</td><td class="n">1</td><td class="n">1.8</td><td class="n">2,310,938</td><td class="n">6,339</td></tr>
+<tr><td>Stale work check (evening)</td><td class="n">1</td><td class="n">0.5</td><td class="n">553,851</td><td class="n">1,457</td></tr>
+<tr><td>Evening note</td><td class="n">1</td><td class="n">1.4</td><td class="n">1,863,031</td><td class="n">6,945</td></tr>
+<tr><td>YouTube transcripts nightly consolidate</td><td class="n">1</td><td class="n">0.1</td><td class="n">258,361</td><td class="n">751</td></tr>
+<tr><td>X posts nightly</td><td class="n">1</td><td class="n">20.4</td><td class="n">856,731</td><td class="n">3,494</td></tr>
+<tr class="total"><td>Day total so far</td><td class="n">734</td><td class="n">412</td><td class="n">288,325,777</td><td class="n">1,014,239</td></tr></table>
 <h2>2026-12-09</h2><table><tr><th>Job</th><th class="n">Runs</th><th class="n">Minutes</th><th class="n">Tokens read in</th><th class="n">Tokens written out</th></tr>
 <tr><td>Community report idle watch <span class="note">(grouped — runs all day)</span></td><td class="n">144</td><td class="n">51.4</td><td class="n">57,216,012</td><td class="n">200,255</td></tr>
 <tr><td>Stalled run watch <span class="note">(grouped — runs all day)</span></td><td class="n">48</td><td class="n">30.4</td><td class="n">38,961,637</td><td class="n">228,882</td></tr>
