@@ -149,6 +149,7 @@
     <div class="wordsbox" id="apprWords" style="max-height:170px"></div>
     <p class="wholine" id="apprWho"></p>
     <p class="wholine" id="apprPlace"></p>
+    <p class="wholine" id="apprDate"></p>
     <button class="btn gold" id="saveBtn" type="button">Save It to Thy Story</button>
     <button class="btn quiet" id="rightBtn" type="button">Not Yet — Let Me Right It</button>
   </div>
@@ -196,6 +197,24 @@
       var v = JSON.parse(raw);
       return (v && v.length !== undefined) ? v : [];
     }catch(e){ return []; }
+  }
+
+  /* the day a piece is made, in the keeping's own shape (2026-12-12):
+     every kept piece carries its date, so the days never mix */
+  function todayDate(){
+    var n = new Date();
+    function p(x){ return (x < 10 ? "0" : "") + x; }
+    return n.getFullYear() + "-" + p(n.getMonth() + 1) + "-" + p(n.getDate());
+  }
+  function dateWords(ds){
+    var parts = String(ds || "").split("-");
+    if(parts.length !== 3) return "";
+    var dt = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if(isNaN(dt.getTime())) return "";
+    var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var months = ["January", "February", "March", "April", "May", "June", "July",
+                  "August", "September", "October", "November", "December"];
+    return days[dt.getDay()] + ", " + months[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear();
   }
 
   var visit = readVisit();
@@ -568,6 +587,8 @@
       ? "Whose it is: " + draft.who.join(", ") : "Whose it is: no name tapped.";
     document.getElementById("apprPlace").textContent = "The place: " + (draft ? draft.placeName : "") +
       (draft && draft.placeCode ? " (" + draft.placeCode + ")" : "");
+    if(draft){ draft.date = todayDate(); keepDraft(); }
+    document.getElementById("apprDate").textContent = "The day: " + dateWords(draft ? draft.date : "");
     show("stepApprove");
   });
   document.getElementById("whoseBackBtn").addEventListener("click", function(){
@@ -585,6 +606,7 @@
       img: draft.img || "",
       words: draft.words || "",
       who: (draft.who || []).slice(),
+      date: draft.date || todayDate(),
       when: new Date().toISOString()
     });
     draft = null;
