@@ -57,6 +57,14 @@
   .kept{margin:0;font-size:15px;color:#8a744e}
   .kept.yes{color:#e8b34b}
   .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .pickblock{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:14px;width:100%;max-width:100%;margin:0 0 12px;
+  }
+  .pickblock>*{margin:0 0 10px}
+  .pickblock>*:last-child{margin-bottom:0}
+  .pickq{margin:0;font-size:20px;color:#e8b34b}
+  .picknote{margin:0;font-size:15px;color:#c9b18a;line-height:1.4}
 </style>
 </head>
 <body>
@@ -66,6 +74,7 @@
   <div class="note">This page is never locked. You can change it at any time, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this tablet only.</div>
 
   <div id="cards"></div>
+  <div id="picks"></div>
 
   <button class="btn" id="addBtn" type="button">Add Another Person</button>
   <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
@@ -92,7 +101,30 @@
     }catch(e){ return null; }
   }
   function save(){
+    stampPicks();
     try{ localStorage.setItem(KEY, JSON.stringify(chars)); }catch(e){}
+  }
+
+  /* The party's two picks — how their stories stand, and who may see
+     the story — are one pick for the whole party, not one per person.
+     They are kept on every card in the keeping, so they stand
+     whichever card is first: the Courier reads them off the first
+     card of the bundle (storyShape, visibility). Values: storyShape
+     "together" | "each" | "single" (one person, one book — the pick
+     does not stand); visibility "guests" | "private" (private until
+     the guest says otherwise). */
+  var partyShape = "";
+  var partyVis = "";
+  function stampPicks(){
+    if(!chars) return;
+    for(var i=0;i<chars.length;i++){
+      chars[i].storyShape = partyShape;
+      chars[i].visibility = partyVis;
+    }
+  }
+  function settleShape(){
+    if(chars.length <= 1){ partyShape = "single"; }
+    else if(partyShape !== "each"){ partyShape = "together"; }
   }
 
   var chars = read();
@@ -102,7 +134,19 @@
     for(var k in b){ if(c[k] === undefined) c[k] = b[k]; }
   }
 
+  /* the party's picks, as they stand in the keeping, settled for this
+     opening: visibility is private until the guest says otherwise;
+     the story shape follows the party's size (see settleShape) */
+  for(var pi=0; pi<chars.length; pi++){
+    if(!partyShape && chars[pi].storyShape) partyShape = chars[pi].storyShape;
+    if(!partyVis && chars[pi].visibility) partyVis = chars[pi].visibility;
+  }
+  if(partyVis !== "guests") partyVis = "private";
+  settleShape();
+  save();
+
   var cardsEl = document.getElementById("cards");
+  var picksEl = document.getElementById("picks");
 
   function el(tag, cls, text){
     var e = document.createElement(tag);
@@ -124,10 +168,61 @@
   }
 
   function render(){
+    var shapeBefore = partyShape;
+    settleShape();
+    if(partyShape !== shapeBefore) save();
     cardsEl.innerHTML = "";
     for(var i=0;i<chars.length;i++){
       cardsEl.appendChild(buildCard(i));
     }
+    renderPicks();
+  }
+
+  function pickBtn(label, standing, onpick){
+    var b = el("button", "btn" + (standing ? " gold" : ""),
+      (standing ? "\u2611 " : "\u2610 ") + label);
+    b.type = "button";
+    b.addEventListener("click", onpick);
+    return b;
+  }
+
+  function renderPicks(){
+    picksEl.innerHTML = "";
+
+    /* the story shape: one pick for the whole party. It stands only
+       when two or more people stand — one person gets one book, and
+       needs no ask. */
+    if(chars.length >= 2){
+      var sb = el("div", "pickblock");
+      sb.id = "shapeBlock";
+      sb.appendChild(el("p", "pickq", "How do your stories stand?"));
+      sb.appendChild(el("p", "picknote",
+        "At the end of your visit, your stories are made into a book. " +
+        "Together, the whole party shares one story. Each their own, " +
+        "every person gets a story of their own."));
+      sb.appendChild(pickBtn("Together \u2014 one story for us all",
+        partyShape === "together",
+        function(){ partyShape = "together"; save(); renderPicks(); }));
+      sb.appendChild(pickBtn("Each our own \u2014 a story for each person",
+        partyShape === "each",
+        function(){ partyShape = "each"; save(); renderPicks(); }));
+      picksEl.appendChild(sb);
+    }
+
+    /* who may see the story: the party's pick, made here at the start */
+    var vb = el("div", "pickblock");
+    vb.id = "visBlock";
+    vb.appendChild(el("p", "pickq", "Who may see your story?"));
+    vb.appendChild(el("p", "picknote",
+      "Other guests: guests who stay at the Hearth may read your story. " +
+      "Private: no other guest sees it \u2014 the story goes only to you."));
+    vb.appendChild(pickBtn("Other guests may see it",
+      partyVis === "guests",
+      function(){ partyVis = "guests"; save(); renderPicks(); }));
+    vb.appendChild(pickBtn("Keep it private",
+      partyVis === "private",
+      function(){ partyVis = "private"; save(); renderPicks(); }));
+    picksEl.appendChild(vb);
   }
 
   function buildCard(idx){
