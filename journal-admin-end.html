@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End a Visit (Clay) — Mogollon's Journal</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:20px;line-height:1.2;min-height:58px;width:100%;
+    font-family:inherit;cursor:pointer;
+  }
+  .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.4;
+  }
+  .note>*{margin:0 0 10px}
+  .note>*:last-child{margin-bottom:0}
+  .partyline{margin:0 0 12px;text-align:center;font-size:17px;color:#c9b18a}
+  .partyline b{color:#f3e5c3;font-weight:normal}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+</style>
+</head>
+<body>
+  <h1>End This Visit</h1>
+
+  <div class="note">
+    <p>This is Clay's ending. It ends a visit the guest could not end — the guest left without ending it, or the tablet had a problem.</p>
+    <p>It writes the same visit-done record the guest's own ending writes, marked as ended by Clay. The book is made from that record, in its own process — nothing of the book is done here.</p>
+  </div>
+
+  <div id="main"></div>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script>
+(function(){
+  var CHARS_KEY = "mhJournalCharacters";
+  var DONE_KEY = "mhJournalVisitDone";
+
+  function readChars(){
+    try{
+      var raw = localStorage.getItem(CHARS_KEY);
+      if(!raw) return [];
+      var v = JSON.parse(raw);
+      return (v && v.length !== undefined) ? v : [];
+    }catch(e){ return []; }
+  }
+  function readDone(){
+    try{
+      var raw = localStorage.getItem(DONE_KEY);
+      if(!raw) return null;
+      var v = JSON.parse(raw);
+      if(!v || typeof v.endedAt !== "string" || typeof v.email !== "string") return null;
+      if(v.endedBy !== "guest" && v.endedBy !== "clay") return null;
+      if(!v.party || v.party.length === undefined) return null;
+      return v;
+    }catch(e){ return null; }
+  }
+  function named(chars){
+    var out = [];
+    for(var i=0;i<chars.length;i++){
+      var c = chars[i];
+      if(c && c.name && String(c.name).replace(/\s+/g,"") !== "") out.push(c);
+    }
+    return out;
+  }
+  function bookPerson(chars){
+    for(var i=0;i<chars.length;i++){
+      if(chars[i] && chars[i].book) return chars[i];
+    }
+    return null;
+  }
+  function whenWords(iso){
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    return d.toLocaleString();
+  }
+  function partyWords(chars){
+    var parts = [];
+    for(var i=0;i<chars.length;i++){
+      var c = chars[i];
+      parts.push(c.byname ? (c.name + " (" + c.byname + ")") : c.name);
+    }
+    return parts.join(" \u00B7 ");
+  }
+
+  var main = document.getElementById("main");
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  }
+  function noteWith(lines){
+    var n = el("div", "note");
+    for(var i=0;i<lines.length;i++) n.appendChild(el("p", null, lines[i]));
+    return n;
+  }
+
+  /* The visit already ended: say so, with the record's own facts,
+     and write nothing new. */
+  function showEnded(done, justNow){
+    main.innerHTML = "";
+    if(justNow){
+      main.appendChild(noteWith([
+        "This visit is ended \u2014 by Clay. \u2713",
+        "Ended " + whenWords(done.endedAt) + ". The story will be sent to " + done.email + "."
+      ]));
+    } else {
+      main.appendChild(noteWith([
+        "This visit has already been ended.",
+        "It was ended " + whenWords(done.endedAt) + ", by " + (done.endedBy === "clay" ? "Clay" : "the guest") + ".",
+        "The story will be sent to " + done.email + "."
+      ]));
+    }
+  }
+
+  function showNeeds(lines){
+    main.innerHTML = "";
+    main.appendChild(noteWith(lines));
+    var go = el("a", "btn", "Go to the Character Page");
+    go.href = "journal-character.html";
+    main.appendChild(go);
+  }
+
+  function render(justNow){
+    var done = readDone();
+    if(done){ showEnded(done, !!justNow); return; }
+
+    var chars = readChars();
+    var party = named(chars);
+    if(party.length === 0){
+      showNeeds([
+        "No character stands on this device yet.",
+        "The record needs the party and the book's email, and both stand in this device's keeping, from the character page. Fill in the character page, then come back here."
+      ]);
+      return;
+    }
+    var bp = bookPerson(chars);
+    var email = bp ? String(bp.email || "").replace(/\s+/g,"") : "";
+    if(!bp || email === ""){
+      showNeeds([
+        "The party stands, and the story has nowhere to go.",
+        "On the character page, mark the one the book is sent to \u2014 \u201CThe book is sent to this one\u201D \u2014 and give that person an email. Then come back here."
+      ]);
+      return;
+    }
+
+    main.innerHTML = "";
+    var pl = el("p", "partyline");
+    pl.appendChild(document.createTextNode("The party as it stands: "));
+    var b = el("b", null, partyWords(party));
+    pl.appendChild(b);
+    main.appendChild(pl);
+    main.appendChild(noteWith([
+      "The book goes to " + email + ".",
+      "Tap the button below to end this visit now, as Clay. The record will say the visit ended, when, and that you ended it."
+    ]));
+    var btn = el("button", "btn gold", "End This Visit \u2014 Clay");
+    btn.type = "button";
+    btn.addEventListener("click", function(){
+      /* One ending only: if a record has come to stand since this
+         page opened, it stands, and nothing new is written. */
+      var standing = readDone();
+      if(standing){ showEnded(standing, false); return; }
+      var rec = {
+        party: JSON.parse(JSON.stringify(readChars())),
+        email: email,
+        endedAt: new Date().toISOString(),
+        endedBy: "clay"
+      };
+      try{ localStorage.setItem(DONE_KEY, JSON.stringify(rec)); }catch(e){}
+      render(true);
+    });
+    main.appendChild(btn);
+  }
+
+  render(false);
+})();
+</script>
+</body>
+</html>
