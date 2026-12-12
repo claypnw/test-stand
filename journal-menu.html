@@ -52,7 +52,8 @@
     <td><a class="btn" href="https://claypnw.github.io/test-stand/trails-and-finds.html">Trails and Finds</a></td>
   </tr></table>
 
-  <a class="btn tall" href="journal-not-built.html#journal">The Journal</a>
+  <a class="btn tall" href="journal.html">The Journal</a>
+  <p class="state" id="pickState">No stops picked yet.</p>
   <a class="btn tall" href="journal-not-built.html#visit">During the Visit</a>
   <a class="btn tall" href="journal-not-built.html#ended">Our visit has ended</a>
 
@@ -82,6 +83,29 @@
     btn.className = "btn primary done";
   } else {
     state.textContent = "No character stands yet.";
+  }
+  /* The trip list (Stage 2): how many stops stand picked, and on which days. */
+  var ORDINALS = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth",
+    "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
+  function dayName(i){ return "Day the " + (ORDINALS[i] || (i+1)); }
+  var picks = [];
+  try{
+    var praw = localStorage.getItem("mhJournalPicks");
+    if(praw) picks = JSON.parse(praw) || [];
+  }catch(e){ picks = []; }
+  var pickState = document.getElementById("pickState");
+  if(picks.length > 0){
+    var perDay = {};
+    for(var j=0;j<picks.length;j++){ var d = picks[j].day || 0; perDay[d] = (perDay[d] || 0) + 1; }
+    var parts = [];
+    Object.keys(perDay).sort(function(a,b){ return a-b; }).forEach(function(k){
+      parts.push(dayName(parseInt(k,10)) + ": " + perDay[k]);
+    });
+    pickState.textContent = picks.length + (picks.length === 1 ? " stop stands" : " stops stand") +
+      " in thy trip list \u2014 " + parts.join(", ") + ".";
+    pickState.className = "state done";
+  } else {
+    pickState.textContent = "No stops picked yet.";
   }
 })();
 </script>

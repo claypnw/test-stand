@@ -28,6 +28,26 @@ button.clearbtn{background:#8f2f1d !important;color:#fdf3d8 !important;border:2p
 button.on{background:#e8b34b !important;color:#171008 !important;font-weight:bold;border:3px solid #fff2cf !important}
 dialog{background:#241809;color:#efe3c2;border:2px solid #6b5320;border-radius:10px;max-width:520px;width:92%}
 textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;padding:8px}
+
+/* Mogollon's Journal — the picking road (Stage 2, 2026-12-10):
+   the day line at the top of the page, the tap on each card,
+   and the trip strip along the bottom. */
+.mh-dayline{background:#2e2013;border:2px solid #6b5320;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:1rem;line-height:1.5}
+.mh-dayline-text{color:#f3e2b3}
+.mh-daytab{background:#33240d;color:#f3e2b3;border:1px solid #6b5320;border-radius:6px;padding:7px 12px;margin:3px;font-size:1rem;cursor:pointer;font-family:Georgia,serif}
+.mh-daytab.on{background:#e8b34b !important;color:#171008 !important;font-weight:bold;border:2px solid #fff2cf !important}
+.mh-strip{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#241809;border-top:2px solid #e8b34b;padding:12px 16px;font-size:1.05rem;text-align:center}
+.mh-strip-link{display:inline-block;background:#e8b34b;color:#171008 !important;font-weight:bold;border-radius:6px;padding:8px 16px;margin-left:10px;text-decoration:none}
+a.mh-addbtn{display:inline-block;background:#e8b34b;color:#171008 !important;font-weight:bold;border:2px solid #fff2cf;border-radius:6px;padding:9px 14px;margin:8px 8px 8px 0;font-size:1rem;cursor:pointer;text-decoration:none;font-family:Georgia,serif}
+a.mh-addbtn.mh-added{background:#33240d !important;color:#e8b34b !important;border-color:#6b5320 !important}
+/* The tap at the top right of the card (Clay, 2026-12-12): the place
+   name and the tap share a header row at the head of the card body. */
+.mh-cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.mh-cardhead h3{flex:1 1 auto;min-width:0;margin:4px 0 6px}
+.mh-addstack{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 1 250px}
+.mh-addstack a.mh-addbtn{margin:0;text-align:center}
+@media (max-width:560px){.mh-cardhead{flex-wrap:wrap}.mh-addstack{margin-left:auto;flex-basis:250px}}
+.mh-noroad{color:#c9a86a;font-style:italic;margin:8px 0}
 </style></head><body id="top">
 <p><a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a></p>
 <h1>Trails and Finds in the Holds</h1>
@@ -147,6 +167,7 @@ rb.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();rb.textContent='Re
 })();
 </script>
 
+<script src="journal-picks.js"></script>
 <script>
 (function () {
   var PAGE_SIZE = 50;

@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+<link rel="icon" type="image/png" sizes="32x32" href="goldbook-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="goldbook-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="goldbook-icon-512.png">
+<link rel="apple-touch-icon" href="goldbook-icon-180.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>The Gilded Pages of the Holds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f3eee3;
+        --paper-deep: #e9dfc9;
+        --paper-edge: #d9c9a8;
+        --card: #f7f1e4;
+        --card-line: #8f8068;
+        --ink: #211e19;
+        --ink-soft: #6b6257;
+        --accent: #b54f24;
+        --accent-deep: #542d1b;
+        --gold: #b54f24;
+        --quote-bg: #efe6d0;
+        --shadow: rgba(33, 30, 25, 0.25);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #151817;
+          --paper-deep: #101312;
+          --paper-edge: #080a09;
+          --card: #202321;
+          --card-line: #57503f;
+          --ink: #f2ecdf;
+          --ink-soft: #c8c0b2;
+          --accent: #db7040;
+          --accent-deep: #e8b64c;
+          --gold: #e8b64c;
+          --quote-bg: #2a241d;
+          --shadow: rgba(0, 0, 0, 0.55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Source Sans 3", "Trebuchet MS", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        background:
+          radial-gradient(ellipse 60% 40% at 12% 8%, rgba(181, 79, 36, 0.14), transparent 70%),
+          radial-gradient(ellipse 50% 35% at 88% 22%, rgba(143, 128, 104, 0.14), transparent 70%),
+          radial-gradient(ellipse 70% 50% at 50% 95%, rgba(84, 45, 27, 0.10), transparent 70%),
+          linear-gradient(160deg, var(--paper) 0%, var(--paper-deep) 55%, var(--paper) 100%);
+        background-color: var(--paper);
+        min-height: 100vh;
+      }
+      .fell { font-family: "Alegreya SC", Georgia, serif; }
+      .fell-sc { font-family: "Alegreya SC", Georgia, serif; }
+      a { color: var(--accent); }
+      a:hover { color: var(--accent-deep); }
+
+      .wrap { max-width: none; margin: 0; padding: 0 20px 56px; }
+
+      /* ---------- page header band ---------- */
+      .masthead {
+        border-bottom: 3px double var(--ink);
+        padding: 30px 0 18px;
+        margin-bottom: 8px;
+      }
+      .masthead .rule-top {
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        height: 4px;
+        margin-bottom: 20px;
+        opacity: 0.65;
+      }
+      .menu-back {
+        position: absolute; top: 12px; left: 12px; z-index: 50;
+        display: inline-block; padding: 10px 16px;
+        color: #e8b64c; background: rgba(24,15,9,.85);
+        border: 2px solid #8f8068; border-radius: 10px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 700; font-size: 1rem; text-decoration: none;
+      }
+      .dir-title {
+        font-size: clamp(34px, 6.5vw, 58px);
+        line-height: 1.05;
+        margin: 0 0 6px;
+        letter-spacing: 0.01em;
+      }
+      .dir-sub {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(17px, 2.6vw, 21px);
+        color: var(--ink-soft);
+        margin: 0 0 14px;
+        /* Full width of the main column (Clay's word, 2026-12-07): the
+           opening words span the page as the section heads do, and follow
+           the page width at smaller sizes. */
+        max-width: none;
+      }
+      .masthead-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      /* ---------- category thumb tabs ---------- */
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 6px;
+        padding: 0;
+        list-style: none;
+      }
+      .tabs a {
+        display: inline-block;
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 15px;
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        border-bottom: 3px solid var(--accent);
+        padding: 6px 12px 5px;
+      }
+      .tabs a:hover { background: var(--quote-bg); color: var(--accent-deep); }
+      /* The East Empire Trading Company of Nirn carries a long name on its tab:
+         a smaller face, scoped to that one tab, so the whole name fits its place. */
+      .tabs a.tab-long { font-size: 12.5px; padding-top: 8px; padding-bottom: 7px; }
+
+      .tabs .tab-btn {
+        display: inline-block;
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        border-bottom: 3px solid var(--accent);
+        padding: 6px 12px 5px;
+        cursor: pointer;
+      }
+      .tabs .tab-btn:hover { background: var(--quote-bg); color: var(--accent-deep); }
+
+      /* ---------- the search (added 2026-12-06, Clay's design) ---------- */
+      .gp-search-panel {
+        border: 1px solid var(--card-line);
+        background: var(--card);
+        box-shadow: 2px 3px 0 var(--shadow);
+        padding: 16px 18px 14px;
+        margin: 14px 0 6px;
+      }
+      .gp-search-panel[hidden] { display: none; }
+      .gp-search-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--card-line);
+        background: var(--paper);
+        padding: 10px 14px;
+      }
+      .gp-search-box .mag { font-size: 20px; line-height: 1; color: var(--ink-soft); }
+      .gp-search-box input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 17px;
+        outline: none;
+      }
+      .gp-search-note { margin: 8px 2px 0; font-size: 14px; color: var(--ink-soft); }
+      .gp-search-cats { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 2px; }
+      .gp-search-cats label {
+        font-size: 14.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+      }
+      /* Same long name in the search panel: smaller face, this label only. */
+      .gp-search-cats label.gp-cat-long { font-size: 12px; }
+      .gp-search-count {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 16px;
+        color: var(--accent-deep);
+        margin: 12px 0 0;
+      }
+      .gp-search-clear {
+        margin-top: 10px;
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--card-line);
+        border-bottom: 3px solid var(--accent);
+        padding: 6px 12px 5px;
+        cursor: pointer;
+      }
+      .gp-search-clear:hover { background: var(--quote-bg); color: var(--accent-deep); }
+      .gp-search-allrow { margin-top: 12px; }
+      .gp-search-all {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--card-line);
+        border-bottom: 3px solid var(--accent);
+        padding: 6px 12px 5px;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      .gp-search-all:hover { background: var(--quote-bg); color: var(--accent-deep); }
+
+      /* ---------- category sections ---------- */
+      .cat-section { margin-top: 42px; scroll-margin-top: 18px; }
+      .cat-head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 6px;
+        flex-wrap: wrap;
+      }
+      .cat-head h2 {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(24px, 4vw, 32px);
+        margin: 0;
+      }
+      .cat-gloss { font-style: italic; color: var(--ink-soft); font-size: 15.5px; }
+      .cat-intro { max-width: none; margin: 12px 0 2px; font-size: 16px; line-height: 1.55; }
+      .subcat { margin-top: 34px; scroll-margin-top: 18px; }
+      .subcat-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        border-bottom: 1px solid var(--ink-soft);
+        padding-bottom: 4px;
+        flex-wrap: wrap;
+      }
+      .subcat-head h3 {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(20px, 3.2vw, 26px);
+        margin: 0;
+      }
+
+      .vendor-list { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
+      @media (min-width: 760px) { .vendor-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1280px) { .vendor-list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1760px) { .vendor-list { grid-template-columns: repeat(4, 1fr); } }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        box-shadow: 2px 3px 0 var(--shadow);
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .card img.thumb {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        height: auto;
+        display: block;
+        border-bottom: 1px solid var(--card-line);
+        filter: sepia(0.25) saturate(0.85);
+      }
+      /* Fast-first pictures (2026-12-07): a small copy stands on the card at
+         once under a soft blur; the full engraving takes its place as it
+         loads and the picture comes clear. */
+      /* A small quiet road back up (Clay, 2026-12-07): every card carries a
+         tiny "Top" button at the very bottom, middle, that takes the reader
+         back to the top of the page. */
+      .card-top-wrap { text-align: center; margin-top: auto; padding-top: 8px; }
+      .gp-top-btn { font-family: inherit; font-size: 11px; letter-spacing: 0.08em; background: none; border: 1px solid var(--card-line); color: var(--ink-soft); border-radius: 999px; padding: 2px 12px; cursor: pointer; }
+      .gp-top-btn:hover, .gp-top-btn:focus { color: var(--ink); border-color: var(--ink); }
+      .card img.thumb.gp-img { filter: sepia(0.25) saturate(0.85) blur(6px); transition: filter 0.6s ease; }
+      .card img.thumb.gp-img.gp-done { filter: sepia(0.25) saturate(0.85); }
+      figure.engraving img.gp-img { filter: sepia(0.22) saturate(0.85) blur(6px); transition: filter 0.6s ease; }
+      figure.engraving img.gp-img.gp-done { filter: sepia(0.22) saturate(0.85); }
+      .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .card h3 {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-weight: 400;
+        font-size: 25px;
+        line-height: 1.15;
+        margin: 0;
+      }
+      .card h3 a { color: var(--ink); text-decoration: none; }
+      .card h3 a:hover { color: var(--accent-deep); text-decoration: underline; }
+      .card .meta {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 14.5px;
+        letter-spacing: 0.03em;
+        color: var(--accent-deep);
+      }
+      .card .teaser { margin: 0; font-size: 15.5px; color: var(--ink); }
+      .card .card-foot {
+        margin-top: auto;
+        padding-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+        border-top: 1px dotted var(--card-line);
+      }
+      .featured-line { font-size: 13.5px; color: var(--ink-soft); font-style: italic; }
+      .checked-line {
+        margin: 2px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+        background: var(--quote-bg);
+        border: 1px solid var(--card-line);
+        border-left: 3px solid var(--accent);
+        padding: 6px 10px;
+        flex: 0 0 auto;
+      }
+      .checked-line .cl-label {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 13.5px;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+      }
+      .open-link {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .open-link:hover { text-decoration: underline; }
+      /* The map line (Clay, 2026-12-10): every card carries its place's
+         coordinates as a tappable line that opens Google Maps at the
+         point, so a reader can see the map and decide whether to go. */
+      .card .map-line {
+        margin: 2px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+      }
+      .card .map-line a { color: var(--accent-deep); }
+      .card .map-line a:hover { text-decoration: underline; }
+      /* Mogollon's Journal — the picking road (Stage 2, 2026-12-10):
+         the day line at the top of the page, the tap on each card,
+         and the trip strip along the bottom. */
+      .mh-dayline{background:var(--card);border:2px solid var(--card-line);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:16px;line-height:1.5}
+      .mh-daytab{background:var(--quote-bg);color:var(--ink);border:1px solid var(--card-line);border-radius:6px;padding:7px 12px;margin:3px;font-size:15px;cursor:pointer;font-family:inherit}
+      .mh-daytab.on{background:var(--accent);color:#fff;font-weight:bold;border:2px solid var(--accent-deep)}
+      .mh-strip{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:2px solid var(--accent);padding:12px 16px;font-size:16px;text-align:center;box-shadow:0 -4px 18px var(--shadow)}
+      .mh-strip-link{display:inline-block;background:var(--accent);color:#fff !important;font-weight:bold;border-radius:6px;padding:8px 16px;margin-left:10px;text-decoration:none}
+      a.mh-addbtn{display:inline-block;background:var(--accent);color:#fff !important;font-weight:bold;border-radius:6px;padding:9px 14px;margin:8px 8px 8px 0;font-size:15px;cursor:pointer;text-decoration:none}
+      a.mh-addbtn.mh-added{background:var(--quote-bg) !important;color:var(--accent-deep) !important;border:2px solid var(--accent) !important}
+      /* The tap at the top right of the card (Clay, 2026-12-12): the
+         merchant name and the tap (or one tap per location, grouped)
+         share a header row at the head of the card body. */
+      .mh-cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+      .mh-cardhead-main{flex:1 1 auto;min-width:0}
+      .mh-cardhead-main .meta{margin:0 0 4px}
+      .mh-addstack{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 1 230px;text-align:right}
+      .mh-addstack a.mh-addbtn{margin:0;text-align:center}
+      @media (max-width:560px){.mh-cardhead{flex-wrap:wrap}.mh-addstack{margin-left:auto;flex-basis:230px}}
+
+      /* ---------- vendor page ---------- */
+      .crumbs {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .crumbs a { text-decoration: none; }
+      .crumbs a:hover { text-decoration: underline; }
+      .crumbs .sep { color: var(--ink-soft); }
+      .vendor-head { border-bottom: 3px double var(--ink); padding-bottom: 14px; margin-bottom: 24px; }
+      .vendor-head .dir-small {
+        font-family: "Alegreya SC", Georgia, serif;
+        letter-spacing: 0.06em;
+        font-size: 14px;
+        color: var(--ink-soft);
+        margin: 0 0 8px;
+      }
+      .vendor-head h1 {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(32px, 6vw, 50px);
+        line-height: 1.08;
+        margin: 0 0 8px;
+      }
+      .vendor-head .meta-line {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: clamp(16px, 2.6vw, 19px);
+        color: var(--accent-deep);
+        margin: 0;
+      }
+      .vendor-grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+      @media (min-width: 820px) {
+        .vendor-grid { grid-template-columns: 1.15fr 1fr; gap: 34px; align-items: start; }
+      }
+      figure.engraving { margin: 0 auto 26px; max-width: 880px; }
+      figure.engraving img {
+        width: 100%;
+        display: block;
+        border: 1px solid var(--card-line);
+        box-shadow: 3px 4px 0 var(--shadow);
+        filter: sepia(0.22) saturate(0.85);
+        background: var(--card);
+      }
+      figure.engraving figcaption {
+        font-style: italic;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        margin-top: 9px;
+        text-align: center;
+      }
+      .blurb { font-size: 17.5px; }
+      .blurb p { margin: 0 0 14px; }
+
+      /* vendor page section labels: the scroll version & the fuller tale */
+      .sec-label {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 21px;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+        margin: 0 0 3px;
+      }
+      .sec-cite {
+        font-size: 14.5px;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 14px;
+      }
+      .sec-cite a { color: var(--accent-deep); }
+      .heraldry .hb-sub {
+        display: block;
+        font-size: 14.5px;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin-bottom: 9px;
+      }
+      .blurb p:first-of-type::first-letter {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 2.6em;
+        float: left;
+        line-height: 0.85;
+        padding: 4px 8px 0 0;
+        color: var(--accent-deep);
+      }
+      blockquote.review {
+        margin: 22px 0;
+        background: var(--quote-bg);
+        border: 1px solid var(--card-line);
+        padding: 16px 20px 14px;
+        box-shadow: 2px 3px 0 var(--shadow);
+      }
+      blockquote.review .rq {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-style: italic;
+        font-size: 19px;
+        line-height: 1.45;
+        margin: 0 0 8px;
+      }
+      blockquote.review .rs { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+
+      .why-box {
+        border: 1px solid var(--card-line);
+        border-top: 3px solid var(--gold);
+        background: var(--card);
+        padding: 15px 18px 13px;
+        margin: 22px 0;
+      }
+      .why-box .wb-title {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 16px;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+        display: block;
+        margin-bottom: 5px;
+      }
+      .why-box p { margin: 0; font-size: 16.5px; }
+
+      /* from their own heraldry */
+      .heraldry {
+        border: 1px solid var(--card-line);
+        border-top: 3px solid var(--accent);
+        background: var(--card);
+        padding: 15px 18px 13px;
+        margin: 22px 0;
+      }
+      .heraldry .hb-title {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 16px;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+        display: block;
+        margin-bottom: 5px;
+      }
+      .heraldry p { margin: 0 0 10px; font-size: 16.5px; }
+      .heraldry p:last-child { margin-bottom: 0; }
+      .heraldry .if-you-go { font-style: italic; }
+      .heraldry .if-you-go .iyg-label {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-style: normal;
+        color: var(--accent-deep);
+      }
+      .heraldry .src { font-size: 13.5px; color: var(--ink-soft); font-style: italic; }
+
+      /* the scroll confesses */
+      .confession {
+        border: 1px dashed var(--card-line);
+        background: var(--quote-bg);
+        padding: 11px 16px 10px;
+        margin: 18px 0 4px;
+        font-size: 15.5px;
+        font-style: italic;
+        box-shadow: 2px 3px 0 var(--shadow);
+      }
+      .confession .cf-label {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-style: normal;
+        font-size: 14.5px;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+      }
+
+      /* ---------- mail order skyrim (pure jest) ---------- */
+      .fiction-section {
+        margin-top: 64px;
+        border-top: 3px double var(--ink);
+        padding-top: 26px;
+        scroll-margin-top: 18px;
+      }
+      .fiction-head { text-align: center; margin-bottom: 24px; }
+      .fiction-kicker {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 14px;
+        letter-spacing: 0.09em;
+        color: var(--gold);
+        display: block;
+      }
+      .fiction-head h2 {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(30px, 5.5vw, 46px);
+        margin: 4px 0 12px;
+      }
+      .jest-label {
+        display: inline-block;
+        border: 2px dashed var(--gold);
+        background: var(--quote-bg);
+        padding: 8px 18px;
+        font-style: italic;
+        font-size: 15.5px;
+        box-shadow: 2px 3px 0 var(--shadow);
+        max-width: 70ch;
+      }
+      .fiction-intro { max-width: none; margin: 14px 0 0; font-size: 16px; text-align: left; }
+      .jest-banner {
+        border: 2px dashed var(--gold);
+        background: var(--quote-bg);
+        padding: 10px 18px;
+        text-align: center;
+        font-style: italic;
+        font-size: 16px;
+        box-shadow: 2px 3px 0 var(--shadow);
+        margin-bottom: 24px;
+      }
+      .jest-banner .jb-title {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-style: normal;
+        letter-spacing: 0.06em;
+        color: var(--gold);
+        display: block;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .card.jest {
+        border: 1px dashed var(--gold);
+        background: var(--quote-bg);
+        position: relative;
+      }
+      .jest-ribbon {
+        position: absolute;
+        top: 20px;
+        right: -38px;
+        transform: rotate(38deg);
+        background: var(--card);
+        border-top: 1.5px solid var(--gold);
+        border-bottom: 1.5px solid var(--gold);
+        color: var(--gold);
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        padding: 4px 44px;
+        z-index: 2;
+        box-shadow: 0 2px 4px var(--shadow);
+      }
+      .card.jest .meta { color: var(--gold); }
+      .fiction-note {
+        margin-top: 20px;
+        font-size: 14.5px;
+        font-style: italic;
+        color: var(--ink-soft);
+        text-align: center;
+      }
+
+      /* sweetroll watch */
+      .sweetroll-watch {
+        margin: 18px 0 4px;
+        background: var(--quote-bg);
+        border: 1px solid var(--card-line);
+        border-left: 4px solid var(--gold);
+        padding: 12px 16px 11px;
+        font-size: 15.5px;
+        box-shadow: 2px 3px 0 var(--shadow);
+      }
+      .sweetroll-watch .sw-label {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 14.5px;
+        letter-spacing: 0.05em;
+        color: var(--accent-deep);
+        display: block;
+        margin-bottom: 3px;
+      }
+      .sweetroll-watch p { margin: 0; font-style: italic; }
+      .card .sw-line {
+        margin: 0;
+        font-size: 14px;
+        font-style: italic;
+        color: var(--ink-soft);
+        border-left: 3px solid var(--gold);
+        background: var(--quote-bg);
+        padding: 7px 10px;
+      }
+      .card .sw-line .sw-label {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-style: normal;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+      }
+
+      /* directory facts table */
+      .facts { margin: 6px 0 0; border-top: 1px solid var(--card-line); }
+      .facts .row {
+        display: grid;
+        grid-template-columns: 118px 1fr;
+        gap: 10px;
+        padding: 8px 2px;
+        border-bottom: 1px solid var(--card-line);
+        font-size: 15.5px;
+      }
+      .facts dt {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 14.5px;
+        letter-spacing: 0.03em;
+        color: var(--accent-deep);
+        padding-top: 1px;
+      }
+      .facts dd { margin: 0; }
+      .facts .row.wide { grid-template-columns: 198px 1fr; }
+      @media (max-width: 560px) { .facts .row.wide { grid-template-columns: 148px 1fr; } }
+
+      /* ---------- trailer / footer ---------- */
+      .trailer {
+        margin-top: 46px;
+        border-top: 3px double var(--ink);
+        padding-top: 18px;
+      }
+      .trailer .tr-title {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-size: 18px;
+        letter-spacing: 0.03em;
+        margin: 0 0 12px;
+        color: var(--accent-deep);
+      }
+      .trailer-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      @media (min-width: 760px) { .trailer-grid { grid-template-columns: repeat(3, 1fr); } }
+      .trailer h4 {
+        font-family: "Alegreya SC", Georgia, serif;
+        font-weight: 400;
+        font-size: 15px;
+        letter-spacing: 0.05em;
+        color: var(--ink-soft);
+        margin: 0 0 6px;
+        border-bottom: 1px solid var(--card-line);
+        padding-bottom: 4px;
+      }
+      .trailer ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+      .trailer li { margin: 0 0 5px; }
+      .trailer p { font-size: 15px; margin: 0 0 10px; max-width: none; }
+      .colophon {
+        margin-top: 22px;
+        text-align: center;
+        font-style: italic;
+        color: var(--ink-soft);
+        font-size: 14px;
+        border-top: 1px solid var(--card-line);
+        padding-top: 12px;
+      }
+      .back-top { display: inline-block; margin-top: 14px; font-family: "Alegreya SC", Georgia, serif; font-size: 15px; text-decoration: none; }
+      .back-top:hover { text-decoration: underline; }
+      .back-page1-wrap { text-align: center; margin: 30px 0 12px; }
+      .back-page1-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; font-family: "Alegreya SC", Georgia, serif; font-size: 19px; letter-spacing: 0.05em; color: var(--accent-deep); background:
+          radial-gradient(ellipse 70% 50% at 18% 20%, rgba(181, 79, 36, 0.10), transparent 60%),
+          radial-gradient(ellipse 60% 45% at 82% 80%, rgba(181, 79, 36, 0.10), transparent 65%),
+          linear-gradient(165deg, var(--card) 0%, var(--quote-bg) 55%, var(--card) 100%);
+        border: 2px solid var(--accent-deep); outline: 1px solid var(--card-line); outline-offset: 3px;
+        padding: 13px 34px; text-decoration: none; box-shadow: 2px 3px 0 var(--shadow), inset 0 0 0 1px rgba(181, 79, 36, 0.18); border-radius: 2px; }
+      .back-page1-btn::before, .back-page1-btn::after { content: "\2022"; position: absolute; top: 50%; transform: translateY(-52%); font-size: 13px; color: var(--gold); opacity: 0.85; }
+      .back-page1-btn::before { left: 11px; }
+      .back-page1-btn::after { right: 11px; }
+      .back-page1-btn:hover { color: var(--accent); background:
+          radial-gradient(ellipse 70% 50% at 18% 20%, rgba(181, 79, 36, 0.14), transparent 60%),
+          linear-gradient(165deg, var(--quote-bg) 0%, var(--card) 60%, var(--quote-bg) 100%); }
+      .back-page1-btn:active { transform: translateY(1px); box-shadow: 1px 2px 0 var(--shadow), inset 0 0 0 1px rgba(181, 79, 36, 0.18); }
+      [hidden] { display: none !important; }
+    
+      .lede { font-size: 1.12em; font-style: italic; margin: 0 0 18px; }
+      .no-web { font-style: italic; opacity: .9; margin: 6px 0 0; }
+      .facts.hold-facts { margin-left: 26px; }
+      .card.big h3 { font-size: 1.25em; }
+    </style>
+  </head>
+  <body>
+    <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+    <div class="wrap" id="app"></div>
+    <noscript><p style="padding:20px">The Gilded Pages needs JavaScript to open its leaves.</p></noscript>
+    <script>
+    var ARCHIVE_URL = "https://claypnw.github.io/morning-scroll/";
+    var LAST_CHECKED = "September 30, 2026";
+
+    var CATEGORIES = [];
+    var VENDORS = [];
+    var BIG_VENDORS = [];
+    var ENTRIES = [];
+    var JEST_LABEL = "";
+    var FICTION = [];
+    var RENDER_ORDER = [];
+    var HEALTHCARE_IDS = ["hospitals", "urgent", "dental", "vision", "mental", "hospice", "medical", "physical", "home", "labs", "dialysis", "equipment", "imaging", "hearing", "nursing"];
+    function isHealthcare(id) { return HEALTHCARE_IDS.indexOf(id) !== -1; }
+    function computeRenderOrder() {
+      RENDER_ORDER = CATEGORIES.filter(function (c) { return !isHealthcare(c.id); })
+        .concat(CATEGORIES.filter(function (c) { return isHealthcare(c.id); }));
+      /* The East Empire Company stands last of all (Clay's ruling, 2026-12-07):
+         the great chains are filed behind every trade and care section, so the
+         hold's own merchants always come first. */
+      RENDER_ORDER = RENDER_ORDER.filter(function (c) { return c.id !== "empire"; })
+        .concat(CATEGORIES.filter(function (c) { return c.id === "empire"; }));
+    }
+    function catName(id) {
+      for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i].name;
+      return id;
+    }
+
+        function fictionBySlug(slug) {
+      for (var i = 0; i < FICTION.length; i++) if (FICTION[i].slug === slug) return FICTION[i];
+      return null;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function webUrl(u) {
+      u = String(u == null ? "" : u);
+      return /^https?:\/\//i.test(u) ? esc(u) : "";
+    }
+    function vendorBySlug(slug) {
+      for (var i = 0; i < VENDORS.length; i++) if (VENDORS[i].slug === slug) return VENDORS[i];
+      return null;
+    }
+    function editionHash(v) { return "#edition-" + v.date; }
+    function editionURL(v) { return ARCHIVE_URL + editionHash(v); }
+    function scrollCite(v) { return "Featured in The Payson Morning Scroll \u2014 " + v.edition + " \u00B7 " + v.featured; }
+    function mapsURL(addr) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr); }
+    function addrLink(addr) { return '<a href="' + mapsURL(addr) + '" target="_blank" rel="noopener">' + esc(addr) + '</a>'; }
+
+    var app = document.getElementById("app");
+
+
+    function telLink(s) {
+      return esc(s).replace(/\(\d{3}\) \d{3}-\d{4}/g, function (m) {
+        var d = m.replace(/\D/g, "");
+        return '<a href="tel:+1' + d + '">' + m + "</a>";
+      });
+    }
+    /* ---- Fast-first pictures (Clay's way, 2026-12-07): each picture first
+       stands as its small copy, so no card is ever an empty box; the full
+       engraving loads only as the card nears the screen, then takes the
+       small copy's place and the picture comes clear. If a small copy is
+       missing, the full file stands in its place. ---- */
+    function gpSmall(img) { return String(img).replace(/\.[^.]+$/, "-small.webp"); }
+    function gpTopBtn() {
+      return '<div class="card-top-wrap"><button type="button" class="gp-top-btn" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Top</button></div>';
+    }
+    /* The map line (Clay, 2026-12-10): the coordinates stand written out
+       on the card and the whole line is the link — tap it and Google
+       Maps opens at the point. A house with no driving point carries
+       its come-to-you or call-only line instead. */
+    function gpMapLine(lat, lng, holdLabel) {
+      var q = lat + "," + lng;
+      return '<p class="map-line">' + (holdLabel ? esc(holdLabel) + " \u00B7 " : "") +
+        '<a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' +
+        q + " \u2014 see it on the map</a></p>";
+    }
+    function gpAccessLine(access) {
+      if (access === "come-to-you") return '<p class="map-line">Comes to you \u2014 there is no place to drive to.</p>';
+      if (access === "call-only") return '<p class="map-line">Call only \u2014 there is no place to drive to.</p>';
+      return "";
+    }
+    /* Mogollon's Journal — the tap on a card (Stage 2, 2026-12-10).
+       A card's stop id is its own slug with its place in the list:
+       "gilded-" + slug + "-" + location number. The tap is a link
+       first, so it still carries the pick to the trip list if the
+       picking road ever fails to load; the road itself turns the tap
+       into an add-and-stay on the page. A house with no driving point
+       carries no tap — its come-to-you or call-only line stands instead.
+       A card whose stop stands nowhere in the list of places (Sedona
+       Beer Company) gets its tap hidden by the road once the record
+       is read, the same way its map line was never drawn. */
+    function gpJournalHref(id) {
+      var enc = "";
+      try { enc = btoa(JSON.stringify([{ id: id, day: 0, ord: "?" }])).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); } catch (e) {}
+      return "https://claypnw.github.io/test-stand/journal.html?picks=" + enc;
+    }
+    function gpJournalAdd(id, label) {
+      return '<a class="mh-addbtn" data-mh-add="' + id + '" data-mh-label="' + esc(label) + '" href="' + gpJournalHref(id) + '">' + esc(label) + "</a>";
+    }
+    /* The card's header row (Clay, 2026-12-12): the trade line and the
+       merchant name stand at the left, and the Journal taps stand
+       grouped at the top right — one tap per location, each carrying
+       its town in its label where a house has more than one place. */
+    function gpJournalHead(metaHtml, titleHtml, tapsHtml) {
+      return '<div class="mh-cardhead"><div class="mh-cardhead-main">' + metaHtml + titleHtml +
+        '</div>' + (tapsHtml ? '<div class="mh-addstack">' + tapsHtml + "</div>" : "") + "</div>";
+    }
+    function gpThumb(img, alt) {
+      return '<img class="thumb gp-img" src="' + gpSmall(img) + '" data-full="' + img + '" alt="' + esc(alt) + '" loading="lazy" />';
+    }
+    function gpFull(img, alt) {
+      return '<img class="gp-img" src="' + gpSmall(img) + '" data-full="' + img + '" alt="' + esc(alt) + '" loading="lazy" />';
+    }
+    function gpSwap(el) {
+      var full = el.getAttribute("data-full");
+      if (!full) return;
+      el.removeAttribute("data-full");
+      var pre = new Image();
+      pre.onload = function () { el.src = full; el.classList.add("gp-done"); };
+      pre.onerror = function () { el.classList.add("gp-done"); };
+      pre.src = full;
+    }
+    var gpIO = null;
+    function gpWatch() {
+      var imgs = document.querySelectorAll("img.gp-img[data-full]");
+      if (!("IntersectionObserver" in window)) {
+        for (var i = 0; i < imgs.length; i++) gpSwap(imgs[i]);
+        return;
+      }
+      if (!gpIO) {
+        gpIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { gpIO.unobserve(e.target); gpSwap(e.target); }
+          });
+        }, { rootMargin: "900px 0px" });
+      }
+      for (var j = 0; j < imgs.length; j++) gpIO.observe(imgs[j]);
+    }
+    document.addEventListener("error", function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== "IMG" || !t.classList || !t.classList.contains("gp-img")) return;
+      var full = t.getAttribute("data-full");
+      if (full && t.getAttribute("src") !== full) { t.removeAttribute("data-full"); t.src = full; }
+      else t.classList.add("gp-done");
+    }, true);
+    function bigCard(v, c) {
+      var h = "";
+      h += '<article class="card big" data-cat="' + v.category + '" data-search="' + esc(bigSearchText(v, c)) + '">';
+      h += '<a href="#/big/' + v.slug + '" aria-label="Open the full listing for ' + esc(v.name) + '">' + gpThumb(v.img, v.alt) + '</a>';
+      h += '<div class="card-body">';
+      var bigTaps = "";
+      if (v.access !== "come-to-you" && v.access !== "call-only") {
+        v.locations.forEach(function (L, li) {
+          bigTaps += gpJournalAdd("gilded-" + v.slug + "-" + li, v.locations.length > 1 ? "Add to my Journal \u2014 " + L.hold : "Add to my Journal");
+        });
+      }
+      h += gpJournalHead(
+        '<p class="meta">' + esc(c.name) + " \u00B7 Directory entry \u00B7 " + v.locations.length + (v.locations.length === 1 ? " location" : " locations") + "</p>",
+        '<h3><a href="#/big/' + v.slug + '">' + esc(v.name) + "</a></h3>",
+        bigTaps);
+      h += '<p class="teaser">' + esc(v.intro) + "</p>";
+      var holdsSeen = [];
+      v.locations.forEach(function (L) { if (holdsSeen.indexOf(L.hold) === -1) holdsSeen.push(L.hold); });
+      h += '<p class="featured-line">' + holdsSeen.map(function (hd) { return esc(hd); }).join(" \u00B7 ") + "</p>";
+      v.locations.forEach(function (L, li) {
+        if (L.lat != null && L.lng != null) h += gpMapLine(L.lat, L.lng, v.locations.length > 1 ? L.hold : null);
+      });
+      h += gpAccessLine(v.access);
+      h += '<div class="card-foot"><a class="open-link" href="#/big/' + v.slug + '">Open its page \u2192</a></div>';
+      h += '<p class="checked-line"><span class="cl-label">Last Courier\u2019s Scroll on</span> ' + esc(v.lastChecked || "October 3, 2026") + '</p>';
+      h += gpTopBtn();
+      h += "</div></article>";
+      return h;
+    }
+    function bigBySlug(slug) {
+      for (var i = 0; i < BIG_VENDORS.length; i++) if (BIG_VENDORS[i].slug === slug) return BIG_VENDORS[i];
+      return null;
+    }
+    function renderBig(v) {
+      document.title = v.name + " \u2014 The Gilded Pages of the Holds";
+      var cat = catName(v.category);
+      var h = "";
+      h += '<header class="vendor-head">';
+      h += '<nav class="crumbs" aria-label="Directory path">';
+      h += '<a href="#/">The Gilded Pages</a><span class="sep">\u203A</span>';
+      h += '<a href="#cat-' + v.category + '">' + esc(cat) + '</a><span class="sep">\u203A</span>';
+      h += '<span aria-current="page">' + esc(v.name) + "</span></nav>";
+      h += '<p class="dir-small">The Gilded Pages of the Holds \u00B7 A Directory for the Guests of Mogollon\u2019s Hearth</p>';
+      if (webUrl(v.website)) h += '<h1 class="fell"><a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.name) + "</a></h1>";
+      else {
+        h += '<h1 class="fell">' + esc(v.name) + "</h1>";
+        h += '<p class="no-web">This house keeps no webpage to visit — but the directory remembers the way. <a href="#cat-' + v.category + '">\u2190 Back to the summary</a></p>';
+      }
+      h += '<p class="meta-line">' + esc(cat) + " \u00B7 Directory entry \u00B7 " + v.locations.length + (v.locations.length === 1 ? " location" : " locations") + "</p>";
+      h += "</header>";
+      h += "<main>";
+      h += '<figure class="engraving">' + gpFull(v.img, v.alt) + '</figure>';
+      h += '<p class="lede">' + esc(v.intro) + "</p>";
+      var byHold = {};
+      v.locations.forEach(function (L) {
+        (byHold[L.hold] = byHold[L.hold] || []).push(L);
+      });
+      Object.keys(byHold).forEach(function (hold) {
+        h += '<h2 class="sec-label">' + esc(hold) + "</h2>";
+        h += '<dl class="facts hold-facts">';
+        byHold[hold].forEach(function (L) {
+          h += factRow("Address", addrLink(L.address));
+          h += factRow("Phone", telLink(L.phone));
+          h += factRow("Hours", esc(L.hours));
+          if (L.note) h += factRow("Good to know", telLink(L.note));
+        });
+        h += "</dl>";
+      });
+      h += '<dl class="facts">';
+      if (webUrl(v.website)) h += factRow("Website", '<a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.website.replace(/^https?:\/\//, "").replace(/\/$/, "")) + "</a>");
+      h += factRow("Last Courier\u2019s Scroll on", esc(v.lastChecked || "October 3, 2026"), "wide");
+      h += "</dl>";
+      h += "</main>";
+      h += '<footer class="trailer">';
+      h += '<a class="back-top" href="#cat-' + v.category + '">More ' + esc(cat) + "</a>";
+      h += '<div class="back-page1-wrap"><a class="back-page1-btn" href="#/">\u21A9 Return to the First Page</a></div>';
+      h += '<p class="colophon">The Gilded Pages of the Holds \u00B7 Kept for the guests of Mogollon\u2019s Hearth</p>';
+      h += "</footer>";
+      app.innerHTML = h;
+      gpWatch();
+    }
+    /* ---- The search (Clay's design, 2026-12-06): a "Search" selection at
+       the head of the trade tabs opens a larger search box; at rest the
+       panel is hidden and the page is exactly as it always was. ---- */
+    var gpState = { open: false, q: "", off: {} };
+    function gpText(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").toLowerCase(); }
+    function vendorSearchText(v, c) {
+      var parts = [v.name, v.town, c.name, v.teaser, v.offerings, v.signature, v.address, v.why, v.goodToKnow, v.sweetroll];
+      if (v.blurb) parts = parts.concat(v.blurb);
+      if (v.heraldry) parts = parts.concat(v.heraldry);
+      if (v.review && v.review.text) parts.push(v.review.text);
+      return gpText(parts.join(" "));
+    }
+    function bigSearchText(v, c) {
+      var parts = [v.name, c.name, v.intro, v.alt];
+      (v.locations || []).forEach(function (L) { parts.push(L.hold, L.address); });
+      return gpText(parts.join(" "));
+    }
+    function gpApplySearch() {
+      var words = gpText(gpState.q).split(" ").filter(function (w) { return w.length; });
+      var anyOff = false;
+      for (var k in gpState.off) if (gpState.off[k]) anyOff = true;
+      var filtering = words.length > 0 || anyOff;
+      var queue = [];
+      for (var i = 0; i < ALL_ITEMS.length; i++) {
+        var item = ALL_ITEMS[i];
+        if (gpState.off[item.cat.id]) continue;
+        if (words.length) {
+          var text = item.v.big ? bigSearchText(item.v, item.cat) : vendorSearchText(item.v, item.cat);
+          var ok = true;
+          for (var j = 0; j < words.length; j++) {
+            if (text.indexOf(words[j]) === -1) { ok = false; break; }
+          }
+          if (!ok) continue;
+        }
+        queue.push(item);
+      }
+      var fic = document.getElementById("mail-order-skyrim");
+      if (fic) fic.style.display = filtering ? "none" : "";
+      startLanding(queue);
+      var count = document.getElementById("gp-search-count");
+      if (count) count.textContent = queue.length + (queue.length === 1 ? " shop found" : " shops found") +
+        (filtering && queue.length === 0 ? " \u2014 try other words, or check more sections." : "");
+    }
+    function gpInitSearch() {
+      var toggle = document.getElementById("gp-search-toggle");
+      var panel = document.getElementById("gp-search-panel");
+      var input = document.getElementById("gp-search-input");
+      var clear = document.getElementById("gp-search-clear");
+      var checkAll = document.getElementById("gp-check-all");
+      var clearAll = document.getElementById("gp-clear-all");
+      if (!toggle || !panel || !input || !clear || !checkAll || !clearAll) return;
+      panel.hidden = !gpState.open;
+      toggle.setAttribute("aria-expanded", gpState.open ? "true" : "false");
+      input.value = gpState.q;
+      var boxes = panel.querySelectorAll(".gp-cat-check");
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = !gpState.off[boxes[i].value];
+      toggle.addEventListener("click", function () {
+        gpState.open = !gpState.open;
+        if (!gpState.open) { gpState.q = ""; gpState.off = {}; input.value = "";
+          var bs = panel.querySelectorAll(".gp-cat-check");
+          for (var i = 0; i < bs.length; i++) bs[i].checked = true; }
+        panel.hidden = !gpState.open;
+        toggle.setAttribute("aria-expanded", gpState.open ? "true" : "false");
+        gpApplySearch();
+        if (gpState.open) input.focus();
+      });
+      input.addEventListener("input", function () { gpState.q = input.value; gpApplySearch(); });
+      for (var b = 0; b < boxes.length; b++) boxes[b].addEventListener("change", function () {
+        gpState.off[this.value] = !this.checked; gpApplySearch();
+      });
+      clear.addEventListener("click", function () {
+        gpState.q = ""; gpState.off = {}; input.value = "";
+        var bs = panel.querySelectorAll(".gp-cat-check");
+        for (var i = 0; i < bs.length; i++) bs[i].checked = true;
+        gpApplySearch(); input.focus();
+      });
+      checkAll.addEventListener("click", function () {
+        gpState.off = {};
+        var bs = panel.querySelectorAll(".gp-cat-check");
+        for (var i = 0; i < bs.length; i++) bs[i].checked = true;
+        gpApplySearch();
+      });
+      clearAll.addEventListener("click", function () {
+        var bs = panel.querySelectorAll(".gp-cat-check");
+        for (var i = 0; i < bs.length; i++) { bs[i].checked = false; gpState.off[bs[i].value] = true; }
+        gpApplySearch();
+      });
+      gpApplySearch();
+    }
+
+    function featuredCard(v, c) {
+      var h = '';
+      h += '<article class="card" data-cat="' + v.category + '" data-search="' + esc(vendorSearchText(v, c)) + '">';
+      h += '<a href="#/vendor/' + v.slug + '" aria-label="Open the full page for ' + esc(v.name) + '">' + gpThumb(v.img, v.alt) + '</a>';
+      h += '<div class="card-body">';
+      h += gpJournalHead(
+        '<p class="meta">' + esc(c.name) + ' \u00B7 ' + esc(v.town) + '</p>',
+        '<h3><a href="#/vendor/' + v.slug + '">' + esc(v.name) + '</a></h3>',
+        (v.access !== "come-to-you" && v.access !== "call-only") ? gpJournalAdd("gilded-" + v.slug + "-0", "Add to my Journal") : "");
+      h += '<p class="teaser">' + esc(v.teaser) + '</p>';
+      if (v.sweetroll) h += '<p class="sw-line"><span class="sw-label">Sweetroll Watch \u2014 </span>' + esc(v.sweetroll) + '</p>';
+      h += '<p class="featured-line"><a href="' + editionURL(v) + '">' + esc(scrollCite(v)) + '</a></p>';
+      h += '<p class="checked-line"><span class="cl-label">Last Courier\u2019s Scroll on</span> ' + esc(v.lastChecked || LAST_CHECKED) + '</p>';
+      if (v.lat != null && v.lng != null) h += gpMapLine(v.lat, v.lng, null);
+      h += gpAccessLine(v.access);
+      h += '<div class="card-foot"><span class="featured-line">' + addrLink(v.address) + ' \u00B7 ' + esc(v.phone) + '</span>';
+      h += '<a class="open-link" href="#/vendor/' + v.slug + '">Open its page \u2192</a></div>';
+      h += gpTopBtn();
+      h += '</div></article>';
+      return h;
+    }
+/* ---- The landing (the prop-page shape, Clay's order, 2026-12-09):
+       the directory's entries land 50 at a time on their own — the first
+       50 at once, then the next 50, and the next, with no button and no
+       waiting on the reader. The entries stand in the data file in the
+       order they are shown; this page never sorts them. ---- */
+    var LAND_SIZE = 50;
+    var landChain = 0;
+    var landQueue = [];
+    var landShown = 0;
+
+    function landBatch(myChain) {
+      var stop = Math.min(landShown + LAND_SIZE, landQueue.length);
+      while (landShown < stop) {
+        var item = landQueue[landShown];
+        var el = document.getElementById('list-' + item.cat.id);
+        if (el) el.insertAdjacentHTML('beforeend', item.v.big ? bigCard(item.v, item.cat) : featuredCard(item.v, item.cat));
+        landShown++;
+      }
+      gpWatch();
+      if (landShown < landQueue.length && myChain === landChain) {
+        window.setTimeout(function () { landBatch(myChain); }, 50);
+      }
+    }
+
+    function startLanding(queue) {
+      landChain++;
+      landQueue = queue;
+      landShown = 0;
+      var perCat = {};
+      for (var i = 0; i < queue.length; i++) perCat[queue[i].cat.id] = (perCat[queue[i].cat.id] || 0) + 1;
+      var anyHealth = false;
+      RENDER_ORDER.forEach(function (c) {
+        var el = document.getElementById('list-' + c.id);
+        if (el) el.innerHTML = '';
+        var sec = document.getElementById('cat-' + c.id);
+        if (sec) {
+          var has = (perCat[c.id] || 0) > 0;
+          sec.style.display = has ? '' : 'none';
+          if (isHealthcare(c.id) && has) anyHealth = true;
+        }
+      });
+      var hw = document.getElementById('cat-healthcare');
+      if (hw) hw.style.display = anyHealth ? '' : 'none';
+      landBatch(landChain);
+    }
+
+    function renderIndex() {
+      document.title = "The Gilded Pages of the Holds";
+      var h = "";
+      h += '<header class="masthead"><div class="rule-top"></div>';
+      h += '<h1 class="dir-title fell-sc">The Gilded Pages of the Holds</h1>';
+      h += '<div class="masthead-grid"><div>';
+      h += '<p class="dir-sub">A directory of the merchants featured in The Payson Morning Scroll \u2014 plus the great provisioning halls, inns, and road services of the Holds \u2014 gathered in one ledger and sorted by trade, so a guest of Mogollon\u2019s Hearth can find a feast, a forge, or a fine sweetroll without asking a single guard (because you know they\u2019re just waiting to tell you how they used to be an adventurer too, until they took an arrow to the knee!).</p>';
+      h += '<p class="featured-line">New merchants are entered in this ledger as The Payson Morning Scroll commends them, week by week. Should any word here have grown stale \u2014 a door moved, an hour changed, a price gone astray \u2014 send word to the Hearth and we shall set the record straight.</p>';
+      h += '</div>';
+      h += '</div>';
+      h += '<ul class="tabs" aria-label="Jump to a trade">';
+      h += '<li><button type="button" class="tab-btn" id="gp-search-toggle" aria-expanded="false" aria-controls="gp-search-panel">Search</button></li>';
+      CATEGORIES.forEach(function (c) {
+        if (isHealthcare(c.id)) return;
+        h += '<li><a href="#cat-' + c.id + '"' + (c.id === "empire" ? ' class="tab-long"' : '') + '>' + esc(c.name) + '</a></li>';
+      });
+      h += '<li><a href="#cat-healthcare">Healthcare</a></li>';
+      h += '</ul>';
+      h += '<div class="gp-search-panel" id="gp-search-panel" hidden>';
+      h += '<div class="gp-search-box"><span class="mag" aria-hidden="true">\u2315</span><input type="search" id="gp-search-input" placeholder="Try a shop, a town, or a thing" aria-label="Search the Gilded Pages" /></div>';
+      h += '<p class="gp-search-note">Enter one or more words to find them in the Pages. Only the checked sections are searched.</p>';
+      h += '<div class="gp-search-allrow"><button type="button" class="gp-search-all" id="gp-check-all">Check all</button><button type="button" class="gp-search-all" id="gp-clear-all">Clear all</button></div>';
+      h += '<div class="gp-search-cats" role="group" aria-label="Sections to search">';
+      CATEGORIES.forEach(function (c) {
+        h += '<label' + (c.id === "empire" ? ' class="gp-cat-long"' : '') + '><input type="checkbox" class="gp-cat-check" value="' + c.id + '" checked /> ' + esc(c.name) + '</label>';
+      });
+      h += '</div>';
+      h += '<p class="gp-search-count" id="gp-search-count" aria-live="polite"></p>';
+      h += '<button type="button" class="gp-search-clear" id="gp-search-clear">Clear the search</button>';
+      h += '</div></header>';
+
+      h += '<main>';
+      var healthcareOpen = false;
+      RENDER_ORDER.forEach(function (c) {
+        var has = false;
+        for (var i = 0; i < ALL_ITEMS.length; i++) if (ALL_ITEMS[i].cat.id === c.id) { has = true; break; }
+        if (!has) return;
+        if (!isHealthcare(c.id) && healthcareOpen) { h += '</section>'; healthcareOpen = false; }
+        if (isHealthcare(c.id) && !healthcareOpen) {
+          healthcareOpen = true;
+          h += '<section class="cat-section" id="cat-healthcare">';
+          h += '<div class="cat-head"><h2>Healthcare</h2><span class="cat-gloss">Healers of the Holds \u2014 hospitals, apothecaries &amp; every hall of mending, gathered in one place</span></div>';
+        }
+        if (isHealthcare(c.id)) {
+          h += '<div class="subcat" id="cat-' + c.id + '">';
+          h += '<div class="subcat-head"><h3>' + esc(c.name) + '</h3><span class="cat-gloss">' + esc(c.gloss) + '</span></div>';
+        } else {
+          h += '<section class="cat-section" id="cat-' + c.id + '">';
+          h += '<div class="cat-head"><h2>' + esc(c.name) + '</h2><span class="cat-gloss">' + esc(c.gloss) + '</span></div>';
+          if (c.intro) h += '<p class="cat-intro">' + esc(c.intro) + '</p>';
+        }
+        h += '<div class="vendor-list" id="list-' + c.id + '"></div><div class="back-page1-wrap"><a class="back-page1-btn" href="#/">\u21A9 Return to the First Page</a></div>';
+        h += isHealthcare(c.id) ? '</div>' : '</section>';
+      });
+      if (healthcareOpen) h += '</section>';
+      h += '</main>';
+      /* ---- Mail Order Skyrim: the afterword of pure jest, filed at the very back ---- */
+      h += '<section class="fiction-section" id="mail-order-skyrim">';
+      h += '<div class="fiction-head">';
+      h += '<span class="fiction-kicker">An afterword, tucked at the back of the ledger</span>';
+      h += '<h2>Mail Order Skyrim</h2>';
+      h += '<p class="jest-label">' + esc(JEST_LABEL) + '</p>';
+      h += '<p class="fiction-intro">Here the directory ends and the jest begins. The four worthies below are <strong>invented merchants of Tamriel</strong>, enrolled by nobody: they appear in no edition of the Scroll, hold no shop in Payson or anywhere else, and cannot be visited, telephoned, mapped, or reviewed. They keep no ledgers of address or hour \u2014 only of ravens, septims, and good intentions \u2014 and they are filed here, past every true entry, so no guest mistakes a daydream for a directory.</p>';
+      h += '</div>';
+      h += '<div class="vendor-list">';
+      FICTION.forEach(function (f) {
+        h += '<article class="card jest">';
+        h += '<span class="jest-ribbon">Pure Jest</span>';
+        h += '<a href="#/fiction/' + f.slug + '" aria-label="Open the jest page for ' + esc(f.name) + ' (pure fiction)">' + gpThumb(f.img, f.alt) + '</a>';
+        h += '<div class="card-body">';
+        h += '<p class="meta">Mail Order Skyrim \u00B7 ' + esc(f.trade) + '</p>';
+        h += '<h3><a href="#/fiction/' + f.slug + '">' + esc(f.name) + '</a></h3>';
+        h += '<p class="teaser">' + esc(f.teaser) + '</p>';
+        h += '<p class="featured-line">' + esc(JEST_LABEL) + '</p>';
+        h += '<div class="card-foot"><span class="featured-line">No door to find \u2014 by raven only</span>';
+        h += '<a class="open-link" href="#/fiction/' + f.slug + '">Read the jest \u2192</a></div>';
+        h += gpTopBtn();
+        h += '</div></article>';
+      });
+      h += '</div>';
+      h += '<p class="fiction-note">The ravens accept no complaints, the septims are imaginary, and the socks \u2014 the Scroll is told \u2014 are magnificent.</p>';
+      h += '<div class="back-page1-wrap"><a class="back-page1-btn" href="#/">↩ Return to the First Page</a></div>';
+      h += '</section>';
+
+      h += '<footer class="trailer">';
+      h += '<h3 class="tr-title">How to use these Pages</h3>';
+      h += '<div class="trailer-grid">';
+      h += '<div><h4>Finding a merchant</h4><p>Merchants are enrolled by trade, not by name — feast-halls with feast-halls, smiths with smiths. Use the trade tabs at the top of this page to jump straight to a section, then open any merchant\u2019s own page for the full entry.</p></div>';
+      h += '<div><h4>On each merchant\u2019s page</h4><p>The full write-up exactly as The Payson Morning Scroll printed it, the engraver\u2019s likeness, a traveler\u2019s review in their own words, and the practical ledger: address, phone, hours, prices, website, and one good thing to know before you set out.</p></div>';
+      h += '<div><h4>Kept current</h4><p>Each time The Payson Morning Scroll features a new merchant, that merchant is enrolled here under its trade. Hours and prices are as printed on the day featured; when in doubt, call ahead — even the finest ledger cannot chase a changed closing time.</p></div>';
+      h += '</div>';
+      h += '<p>The full editions live in <a href="' + ARCHIVE_URL + '">The Payson Morning Scroll archive</a> — every merchant\u2019s page links back to the very edition that honored them.</p>';
+      h += '<p class="colophon">The Gilded Pages of the Holds \u00B7 Kept for the guests of Mogollon\u2019s Hearth \u00B7 Cured in pine smoke and copperleaf, against moth and mildew alike</p>';
+      h += '</footer>';
+      app.innerHTML = h;
+      gpInitSearch();
+      gpWatch();
+    }
+
+    function factRow(label, valueHtml, cls) {
+      return '<div class="row' + (cls ? " " + cls : "") + '"><dt>' + esc(label) + '</dt><dd>' + valueHtml + '</dd></div>';
+    }
+
+    function renderVendor(v) {
+      document.title = v.name + " — The Gilded Pages of the Holds";
+      var cat = catName(v.category);
+      var h = "";
+
+      h += '<header class="vendor-head">';
+      h += '<nav class="crumbs" aria-label="Directory path">';
+      h += '<a href="#/">The Gilded Pages</a><span class="sep">\u203A</span>';
+      h += '<a href="#cat-' + v.category + '">' + esc(cat) + '</a><span class="sep">\u203A</span>';
+      h += '<span aria-current="page">' + esc(v.name) + '</span></nav>';
+      h += '<p class="dir-small">The Gilded Pages of the Holds \u00B7 A Merchant Directory for the Guests of Mogollon\u2019s Hearth</p>';
+      if (webUrl(v.website)) h += '<h1 class="fell"><a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.name) + '</a></h1>';
+      else {
+        h += '<h1 class="fell">' + esc(v.name) + '</h1>';
+        h += '<p class="no-web">This house keeps no webpage to visit — but the directory remembers the way. <a href="#cat-' + v.category + '">\u2190 Back to the summary</a></p>';
+      }
+      h += '<p class="meta-line">' + esc(cat) + ' \u00B7 ' + esc(v.town) + ' \u00B7 <a href="' + editionURL(v) + '">' + esc(scrollCite(v)) + '</a></p>';
+      h += '</header>';
+
+      h += '<main>';
+      h += '<figure class="engraving">' + gpFull(v.img, v.alt) + (v.caption ? '<figcaption>' + esc(v.caption) + '</figcaption>' : '') + '</figure>';
+      h += '<div class="vendor-grid">';
+      h += '<div>';
+      h += '<blockquote class="review"><p class="rq">\u201C' + esc(v.review.text) + '\u201D</p>';
+      h += '<p class="rs">— ' + esc(v.review.source);
+      if (webUrl(v.review.url)) h += ' \u00B7 <a href="' + webUrl(v.review.url) + '" target="_blank" rel="noopener">read it at the source</a>';
+      h += '</p></blockquote>';
+      h += '</div>';
+
+      h += '<div>';
+      h += '<h2 class="sec-label">As the Scroll told it</h2>';
+      h += '<p class="sec-cite">' + esc(scrollCite(v)) + ' — <a href="' + editionURL(v) + '">read that edition in the archive</a></p>';
+      h += '<div class="blurb">';
+      v.blurb.forEach(function (p) { h += '<p>' + esc(p) + '</p>'; });
+      h += '</div>';
+      h += '<div class="why-box"><span class="wb-title">Why the Hearth sends you</span><p>' + esc(v.why) + '</p></div>';
+      if (v.sweetroll) {
+        h += '<div class="sweetroll-watch"><span class="sw-label">Sweetroll Watch</span><p>' + esc(v.sweetroll) + '</p></div>';
+      }
+      if (v.heraldry) {
+        h += '<div class="heraldry"><span class="hb-title">The fuller tale</span><span class="hb-sub">More from their own heraldry — drawn from the shop\u2019s own advertising and listings, every source named below.</span>';
+        v.heraldry.forEach(function (p) { h += '<p>' + esc(p) + '</p>'; });
+        if (v.ifYouGo) h += '<p class="if-you-go"><span class="iyg-label">If you go \u2014 </span>' + esc(v.ifYouGo) + '</p>';
+        if (v.heraldrySrc && v.heraldrySrc.length) {
+          h += '<p class="src">As heralded by ' + v.heraldrySrc.map(function (s) {
+            return webUrl(s.url) ? '<a href="' + webUrl(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>' : esc(s.label);
+          }).join(' \u00B7 ') + '</p>';
+        }
+        h += '</div>';
+      }
+      if (v.confession) {
+        h += '<div class="confession"><span class="cf-label">The Scroll confesses \u2014 </span>' + esc(v.confession) + '</div>';
+      }
+      h += '<dl class="facts">';
+      h += factRow("Trade", esc(cat) + " \u2014 " + esc(v.town));
+      h += factRow("Address", addrLink(v.address));
+      h += factRow("Phone", '<a href="tel:+1' + v.phone.replace(/[^0-9]/g, "") + '">' + esc(v.phone) + '</a>');
+      h += factRow("Hours", esc(v.hours));
+      h += factRow("Prices", esc(v.price));
+      h += factRow("They offer", esc(v.offerings));
+      h += factRow("Signature", esc(v.signature));
+      h += factRow("Good to know", esc(v.goodToKnow));
+      if (webUrl(v.website)) h += factRow("Website", '<a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.website.replace(/^https?:\/\//, "").replace(/\/$/, "")) + '</a>');
+      h += factRow("Last Courier\u2019s Scroll on", esc(v.lastChecked || LAST_CHECKED), "wide");
+      h += factRow("In the Scroll", '<a href="' + editionURL(v) + '">' + esc(scrollCite(v)) + '</a>');
+      h += '</dl>';
+      h += '</div>';
+      h += '</div></main>';
+
+      h += '<footer class="trailer">';
+      h += '<h3 class="tr-title">' + esc(v.name) + ' \u2014 the short of it, for the road</h3>';
+      h += '<div class="trailer-grid">';
+      h += '<div><h4>Find them</h4><ul>';
+      h += '<li>' + esc(cat) + ' \u00B7 ' + esc(v.town) + '</li>';
+      h += '<li>' + addrLink(v.address) + '</li>';
+      h += '<li><a href="tel:+1' + v.phone.replace(/[^0-9]/g, "") + '">' + esc(v.phone) + '</a></li>';
+      h += '<li>' + esc(v.hours) + '</li>';
+      h += '<li>' + esc(v.price) + '</li>';
+      h += '</ul></div>';
+      h += '<div><h4>Word &amp; web</h4><ul>';
+      if (webUrl(v.website)) h += '<li>Website: <a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.website.replace(/^https?:\/\//, "").replace(/\/$/, "")) + '</a></li>';
+      h += '<li>Travelers\u2019 word: ' + esc(v.review.source) + (webUrl(v.review.url) ? ' \u00B7 <a href="' + webUrl(v.review.url) + '" target="_blank" rel="noopener">read the review</a>' : '') + '</li>';
+      h += '<li>Signature: ' + esc(v.signature) + '</li>';
+      h += '</ul></div>';
+      h += '<div><h4>In the Scroll</h4><ul>';
+      h += '<li><a href="' + editionURL(v) + '">' + esc(scrollCite(v)) + '</a></li>';
+      h += '<li><a href="' + ARCHIVE_URL + '">The Payson Morning Scroll archive</a></li>';
+      h += '</ul></div>';
+      h += '</div>';
+      h += '<a class="back-top" href="#cat-' + v.category + '">More ' + esc(cat) + '</a>';
+      h += '<div class="back-page1-wrap"><a class="back-page1-btn" href="#/">\u21A9 Return to the First Page</a></div>';
+      h += '<p class="colophon">The Gilded Pages of the Holds \u00B7 Kept for the guests of Mogollon\u2019s Hearth \u00B7 Hours and prices as printed in the Scroll on the day featured \u2014 call ahead if your road depends on them</p>';
+      h += '</footer>';
+
+      app.innerHTML = h;
+      gpWatch();
+    }
+
+    function renderFiction(f) {
+      document.title = f.name + " \u2014 Mail Order Skyrim (Pure Jest) \u00B7 The Gilded Pages";
+      var h = "";
+
+      h += '<header class="vendor-head">';
+      h += '<nav class="crumbs" aria-label="Directory path">';
+      h += '<a href="#/">The Gilded Pages</a><span class="sep">\u203A</span>';
+      h += '<a href="#mail-order-skyrim">Mail Order Skyrim</a><span class="sep">\u203A</span>';
+      h += '<span aria-current="page">' + esc(f.name) + '</span></nav>';
+      h += '<p class="dir-small">The Gilded Pages of the Holds \u00B7 The Afterword of Pure Jest, Filed at the Very Back</p>';
+      h += '<h1 class="fell">' + esc(f.name) + '</h1>';
+      h += '<p class="meta-line">Mail Order Skyrim \u00B7 ' + esc(f.trade) + ' \u00B7 Never featured in The Payson Morning Scroll</p>';
+      h += '</header>';
+
+      h += '<main>';
+      h += '<div class="jest-banner"><span class="jb-title">Mail Order Skyrim \u2014 Pure Jest</span>' + esc(JEST_LABEL) + '</div>';
+      h += '<figure class="engraving">' + gpFull(f.img, f.alt) + '<figcaption>' + esc(f.caption) + '</figcaption></figure>';
+      h += '<div class="vendor-grid">';
+      h += '<div>';
+      h += '<div class="why-box"><span class="wb-title">How to order</span><p>' + esc(f.order) + '</p></div>';
+      h += '<div class="why-box"><span class="wb-title">Why the Hearth wishes it were real</span><p>' + esc(f.whyWish) + '</p></div>';
+      h += '</div>';
+
+      h += '<div>';
+      h += '<div class="blurb">';
+      f.blurb.forEach(function (p) { h += '<p>' + esc(p) + '</p>'; });
+      h += '</div>';
+      h += '<div class="heraldry"><span class="hb-title">The wares on offer</span>';
+      h += '<p>' + esc(f.wares) + '</p>';
+      h += '<p class="src">House specialty: ' + esc(f.signature) + '</p></div>';
+      h += '<dl class="facts">';
+      h += factRow("Trade", esc(f.trade) + " \u2014 by mail order only");
+      h += factRow("Where to find them", esc(f.where));
+      h += factRow("Hours", esc(f.hours));
+      h += factRow("Coin accepted", esc(f.coin));
+      h += factRow("Standing in the Scroll", "Never featured in The Payson Morning Scroll \u2014 a figment filed under jest, kept far from the true ledger");
+      h += '</dl>';
+      h += '</div>';
+      h += '</div></main>';
+
+      h += '<footer class="trailer">';
+      h += '<h3 class="tr-title">' + esc(f.name) + ' \u2014 the short of it, for the road (there is no road)</h3>';
+      h += '<div class="trailer-grid">';
+      h += '<div><h4>Particulars of a figment</h4><ul>';
+      h += '<li>' + esc(f.trade) + '</li>';
+      h += '<li>' + esc(f.where) + '</li>';
+      h += '<li>' + esc(f.hours) + '</li>';
+      h += '<li>' + esc(f.coin) + '</li>';
+      h += '</ul></div>';
+      h += '<div><h4>The ordering of it</h4><ul>';
+      h += '<li>' + esc(f.order) + '</li>';
+      h += '<li>House specialty: ' + esc(f.signature) + '</li>';
+      h += '</ul></div>';
+      h += '<div><h4>In the Scroll</h4><ul>';
+      h += '<li>Never enrolled \u2014 and the Scroll has checked twice</li>';
+      h += '<li>The true Merchants of the Hold, enrolled in earnest, wait in <a href="#/">the full directory</a></li>';
+      h += '</ul></div>';
+      h += '</div>';
+      h += '<a class="back-top" href="#mail-order-skyrim">More Mail Order Skyrim \u2191</a>';
+      h += '<div class="back-page1-wrap"><a class="back-page1-btn" href="#/">\u21A9 Return to the First Page</a></div>';
+      h += '<p class="colophon">The Gilded Pages of the Holds \u00B7 The back pages of pure jest \u00B7 Filed under Mail Order Skyrim, where the moths can\u2019t read and the ravens can</p>';
+      h += '</footer>';
+
+      app.innerHTML = h;
+      gpWatch();
+    }
+
+    function route() {
+      var hash = window.location.hash || "#/";
+      var fm = hash.match(/^#\/fiction\/([a-z0-9-]+)/);
+      if (fm) {
+        var f = fictionBySlug(fm[1]);
+        if (f) { renderFiction(f); window.scrollTo(0, 0); return; }
+      }
+      if (hash === "#mail-order-skyrim") {
+        renderIndex();
+        var fel = document.getElementById("mail-order-skyrim");
+        if (fel) { fel.scrollIntoView(); return; }
+        window.scrollTo(0, 0);
+        return;
+      }
+      var bm = hash.match(/^#\/big\/([a-z0-9-]+)/);
+      if (bm) {
+        var bv = bigBySlug(bm[1]);
+        if (bv) { renderBig(bv); window.scrollTo(0, 0); return; }
+      }
+      var m = hash.match(/^#\/vendor\/([a-z0-9-]+)/);
+      if (m) {
+        var v = vendorBySlug(m[1]);
+        if (v) { renderVendor(v); window.scrollTo(0, 0); return; }
+      }
+      if (hash.indexOf("#cat-") === 0) {
+        renderIndex();
+        var el = document.getElementById(hash.slice(1));
+        if (el) { el.scrollIntoView(); return; }
+        window.scrollTo(0, 0);
+        return;
+      }
+      renderIndex();
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", route);
+
+    /* The “Return to the First Page” buttons are plain #/ links, but a tap on
+       one must always work — even when the address already ends in #/, where
+       the click changes nothing and no hashchange fires. Catch the tap
+       directly: go back to the directory and scroll to its very top. */
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== document) {
+        if (t.classList && t.classList.contains("back-page1-btn")) {
+          e.preventDefault();
+          renderIndex();
+          window.scrollTo(0, 0);
+          return;
+        }
+        t = t.parentNode;
+      }
+    });
+
+    /* ---- The data (the prop-page shape, Clay's order, 2026-12-09): the
+       entries stand in gilded-data.json, in the order they are shown.
+       This page reads that file when it opens; when an entry changes,
+       only the data file changes. ---- */
+    var ALL_ITEMS = [];
+    var CAT_BY_ID = {};
+    function buildIndex() {
+      CAT_BY_ID = {};
+      CATEGORIES.forEach(function (c) { CAT_BY_ID[c.id] = c; });
+      ALL_ITEMS = [];
+      for (var i = 0; i < ENTRIES.length; i++) {
+        var c = CAT_BY_ID[ENTRIES[i].category];
+        if (c) ALL_ITEMS.push({ v: ENTRIES[i], cat: c });
+      }
+    }
+    function showDataError() {
+      app.innerHTML = '<main><p style="max-width:1200px;margin:30px auto;padding:0 16px;font-size:18px">The ledger can’t be reached just now \u2014 a flash flood blocks the road ahead. Try again in a little while.</p></main>';
+    }
+    fetch("https://raw.githubusercontent.com/claypnw/gilded-pages/data/gilded-data.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("the data read failed");
+      return r.json();
+    }).then(function (data) {
+      CATEGORIES = data.categories;
+      ENTRIES = data.entries;
+      VENDORS = ENTRIES.filter(function (e) { return !e.big; });
+      BIG_VENDORS = ENTRIES.filter(function (e) { return e.big; });
+      FICTION = data.fiction;
+      JEST_LABEL = data.jestLabel;
+      computeRenderOrder();
+      buildIndex();
+      route();
+    }).catch(showDataError);
+</script>
+<script>
+/* The return road (Clay, 2026-12-08): every page remembers the
+   menu its reader came from and sends them back to that menu.
+   The menu that opened the visit named itself in the address
+   (?from=...); the page stores that name for the whole visit,
+   so the name survives pages whose links do not carry it. The
+   name is also carried onward on links to our own pages. No
+   stored name and no name in the address: the Menu button keeps
+   the Hearth (guest) address printed in the page, so a guest
+   can never be sent to the Admin menu. */
+(function () {
+  var MENUS = {
+    "admin": "https://claypnw.github.io/menu/admin-menu.html",
+    "locals": "https://claypnw.github.io/menu/locals-menu.html",
+    "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+    "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+    "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+    "front": "https://claypnw.github.io/menu/"
+  };
+  var HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
+    "test-stand-6ku.pages.dev", "gilded-pages.pages.dev",
+    "my-daily-review.pages.dev", "report-on-muse-ai-communities.pages.dev",
+    "class-c-motorhome-search.pages.dev"];
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && MENUS[from]) {
+    try { sessionStorage.setItem("menuFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("menuFrom"); } catch (e) {}
+  }
+  if (!from || !MENUS[from]) return;
+  var back = document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+  var links = document.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) {
+    var a = links[j];
+    if (a.classList && (a.classList.contains("menu-back") ||
+        a.classList.contains("menu-back-foot"))) continue;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#") continue;
+    if (/\.pdf($|\?)/i.test(h)) continue;
+    if (/[?&]from=/.test(h)) continue;
+    var host = "";
+    var m = h.match(/^https?:\/\/([^\/]+)/i);
+    if (m) host = m[1];
+    if (host && HOSTS.indexOf(host) < 0) continue;
+    if (!/(\.html|\/)([?#]|$)/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
+      "from=" + encodeURIComponent(from));
+  }
+})();
+</script>
+<script src="https://claypnw.github.io/test-stand/journal-picks.js"></script>
+</body>
+</html>

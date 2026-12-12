@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-mh-nochrome>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mogollon's Journal — Thy Trip List</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:12px;min-height:100vh;min-height:100dvh;
+  }
+  .mast{text-align:center;padding:6px 0 0}
+  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:.5px}
+  .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
+  a{color:#e8b34b}
+  .note{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:14px 0;
+    font-size:16px;line-height:1.45;background:#2e2013;
+  }
+  .note b{color:#e8b34b}
+  .daytabs{margin:14px 0 4px}
+  .daytab{
+    background:#33240d;color:#f3e5c3;border:1px solid #6b5320;border-radius:8px;
+    padding:10px 14px;margin:0 6px 8px 0;font-size:18px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .daytab.on{background:#e8b34b;color:#171008;font-weight:bold;border:2px solid #fff2cf}
+  .btn{
+    display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
+    border:2px solid #e8b34b;border-radius:10px;
+    padding:12px;font-size:21px;line-height:1.2;min-height:56px;width:100%;
+    margin:0 0 10px;cursor:pointer;font-family:Georgia,serif;
+  }
+  .btn.plain{background:#2e2013;color:#f3e5c3;border-color:#6b5320;font-size:19px}
+  .btn.danger{background:#8f2f1d;color:#fdf3d8;border-color:#e0a458;font-size:19px}
+  .makeup{font-size:17px;color:#c9b18a;font-style:italic;margin:6px 0 10px}
+  .dayname{font-size:26px;color:#e8b34b;margin:18px 0 2px}
+  .pickrow{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#241809;
+  }
+  .pickrow .pos{font-size:20px;color:#e8b34b;font-weight:bold}
+  .pickrow h3{margin:2px 0 4px;font-size:21px;color:#f3e5c3}
+  .pickrow .from{font-size:15px;color:#c9b18a}
+  .pickrow .dist{font-size:15px;color:#c9b18a;font-style:italic}
+  .pickrow .desc{font-size:16px;line-height:1.45;margin:6px 0}
+  .pickrow .huntline{font-size:16px;font-style:italic;color:#f3e2b3}
+  .pickrow .maplink{font-size:16px;margin:6px 0 0}
+  .rowctl{margin:10px 0 0}
+  .rowctl label{font-size:16px;color:#c9b18a}
+  .rowctl input.ord{
+    width:56px;text-align:center;background:#171008;color:#efe3c2;border:1px solid #6b5320;
+    border-radius:6px;padding:8px;font-size:17px;font-family:Georgia,serif;
+  }
+  .rowctl select{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;max-width:210px;
+  }
+  .rowctl button{
+    background:#6b5320;color:#fff;border:0;border-radius:6px;padding:9px 12px;
+    font-size:16px;cursor:pointer;font-family:Georgia,serif;margin:4px 4px 0 0;
+  }
+  .rowctl button.take{background:#8f2f1d;color:#fdf3d8;border:2px solid #e0a458}
+  .empty{font-size:18px;line-height:1.5;text-align:center;margin:26px 0}
+  .leftout{font-size:16px;color:#c9b18a;font-style:italic;margin:10px 0}
+  .foot{margin:18px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+</style>
+</head>
+<body>
+  <div class="mast">
+    <h1>Mogollon's Journal</h1>
+    <p class="sub">Thy trip list — the places picked for this visit.</p>
+  </div>
+
+  <div class="note" id="listnote">
+    This list lives only on this tablet, for this visit. It holds only the
+    places picked — the whole list of places never stands inside it.
+    It is wiped when the visit ends.
+  </div>
+
+  <div id="app">
+    <p class="empty">The book is opening — reading the list of places&hellip;</p>
+  </div>
+
+  <a class="btn plain" href="journal-menu.html">&larr; Back to the Menu</a>
+  <button class="btn danger" id="wipebtn" type="button">Start fresh — wipe this trip list</button>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script src="journal-picks.js"></script>
+<script>
+(function () {
+  var JP = window.MHJournalPicks;
+  if (!JP) {
+    /* The picking road itself failed to load — say so plainly and stop,
+       rather than leaving a page that looks whole and does nothing. */
+    document.getElementById("app").innerHTML =
+      '<p class="empty">The picking road could not be read, so this trip list cannot open. Try opening it again.</p>';
+    return;
+  }
+  var HEARTH = null, BYID = {};
+  var days = [];          /* days[i] = array of pick objects for that day */
+  var curDay = 0;
+  var leftOut = [];       /* picks that could not stand, with the reason */
+  var ORDINALS = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth",
+    "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
+  function dayName(i) { return "Day the " + (ORDINALS[i] || (i + 1)); }
+  function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function round1(x) { return Math.round(x * 10) / 10; }
+  function havMi(a, b) {
+    var R = 3958.8, la1 = a.lat * Math.PI / 180, lo1 = a.lng * Math.PI / 180,
+        la2 = b.lat * Math.PI / 180, lo2 = b.lng * Math.PI / 180;
+    var h = Math.sin((la2 - la1) / 2) * Math.sin((la2 - la1) / 2) +
+      Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) * Math.sin((lo2 - lo1) / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function hasPoint(s) { return !!s && s.lat !== null && s.lat !== undefined; }
+
+  /* The order of a day, the trip planner's own rule: numbered picks first
+     by their number, then the "?" picks with a point, farthest from the
+     Hearth first and homeward bound, then the "?" picks with no point. */
+  function resolvedOrder(items) {
+    var numbered = [], askedPoint = [], askedBare = [];
+    items.forEach(function (it, idx) {
+      var s = BYID[it.id]; if (!s) return;
+      var rec = { it: it, s: s, idx: idx, dist: hasPoint(s) ? havMi(HEARTH, s) : null };
+      if (it.ord && it.ord !== "?") numbered.push(rec);
+      else if (rec.dist === null) askedBare.push(rec);
+      else askedPoint.push(rec);
+    });
+    numbered.sort(function (a, b) { return (parseInt(a.it.ord, 10) - parseInt(b.it.ord, 10)) || (a.idx - b.idx); });
+    askedPoint.sort(function (a, b) { return b.dist - a.dist; });
+    return numbered.concat(askedPoint).concat(askedBare);
+  }
+  function roadOrder(items) { return resolvedOrder(items).filter(function (r) { return hasPoint(r.s); }); }
+  function mapsLink(items) {
+    var ord = roadOrder(items);
+    var url = "https://www.google.com/maps/dir/?api=1&travelmode=driving";
+    url += "&origin=" + HEARTH.lat + "," + HEARTH.lng;
+    url += "&destination=" + HEARTH.lat + "," + HEARTH.lng;
+    if (ord.length) url += "&waypoints=" + ord.map(function (r) { return r.s.lat + "," + r.s.lng; }).join("|");
+    return url;
+  }
+  function singleMapLink(s) {
+    return "https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng;
+  }
+
+  function rebuildDays() {
+    var picks = JP.loadPicks();
+    days = [];
+    leftOut = [];
+    picks.forEach(function (p) {
+      var s = BYID[p.id];
+      if (!s) { leftOut.push({ id: p.id, why: "no such place stands in the list of places" }); return; }
+      if (JP.isBarred(s)) { leftOut.push({ id: p.id, name: s.name, why: "it cannot stand upon a day's road" }); return; }
+      var d = (p.day === undefined ? 0 : p.day);
+      while (days.length <= d) days.push([]);
+      days[d].push({ id: p.id, day: d, ord: (p.ord === undefined ? "?" : p.ord) });
+    });
+    if (!days.length) days = [[]];
+    if (curDay >= days.length) curDay = days.length - 1;
+  }
+  function persist() {
+    var out = [];
+    days.forEach(function (items, d) {
+      items.forEach(function (it) { out.push({ id: it.id, day: d, ord: it.ord }); });
+    });
+    JP.setPicks(out);
+  }
+
+  function makeupLine(items) {
+    var shops = 0, trails = 0;
+    items.forEach(function (it) { var s = BYID[it.id]; if (!s) return; if (s.source === "gilded") shops++; else trails++; });
+    if (!items.length) return "No stops yet — pick places on the Gilded Pages or on Trails and Finds, and they will stand here.";
+    var line = "This day holds " + items.length + (items.length === 1 ? " stop" : " stops") + ": " +
+      shops + (shops === 1 ? " shop" : " shops") + " from the Gilded Pages, " +
+      trails + (trails === 1 ? " trail" : " trails") + " from Trails and Finds.";
+    if (shops * 2 > items.length) line += " Mostly shops.";
+    else if (trails * 2 > items.length) line += " Mostly trails.";
+    else line += " Half shops, half trails.";
+    return line;
+  }
+
+  function render() {
+    var app = document.getElementById("app");
+    var total = 0;
+    days.forEach(function (items) { total += items.length; });
+    var h = "";
+    h += '<div class="daytabs">';
+    days.forEach(function (items, i) {
+      h += '<button type="button" class="daytab' + (i === curDay ? " on" : "") + '" data-day="' + i + '">' +
+        dayName(i) + (items.length ? " (" + items.length + ")" : "") + "</button>";
+    });
+    h += '<button type="button" class="daytab" data-day="new">+ Another day</button>';
+    h += "</div>";
+    if (!total) {
+      h += '<p class="empty">No stops picked yet.</p>' +
+        '<p class="empty">Go to <a href="https://gilded-pages.pages.dev/">the Gilded Pages</a> or ' +
+        '<a href="trails-and-finds.html">Trails and Finds</a> and tap \u201CAdd to my Journal\u201D on a card.</p>';
+    } else {
+      var items = days[curDay] || [];
+      h += '<h2 class="dayname">' + dayName(curDay) + "</h2>";
+      h += '<p class="makeup">' + esc(makeupLine(items)) + "</p>";
+      h += '<p class="makeup">Write a number in a stop\u2019s box to set its place in the road \u2014 or write <b>?</b> and the road ' +
+        "will be set for thee: farthest from the Hearth first, then homeward bound. The day begins and ends at the Hearth.</p>";
+      var ord = resolvedOrder(items);
+      if (!items.length) h += '<p class="empty">This day holds no stops yet.</p>';
+      ord.forEach(function (r, pos) {
+        var s = r.s, it = r.it;
+        h += '<div class="pickrow" data-id="' + esc(it.id) + '">';
+        h += '<span class="pos">' + (pos + 1) + ".</span> ";
+        h += "<h3>" + esc(s.name) + "</h3>";
+        h += '<p class="from">' + (s.source === "gilded" ? "From the Gilded Pages" : "From Trails and Finds") +
+          (s.town ? " \u2014 " + esc(s.town) : "") + "</p>";
+        if (r.dist === null) h += '<p class="dist">No point stands for this stop \u2014 it stands in the day\u2019s words, not upon the map.</p>';
+        else h += '<p class="dist">Some ' + round1(r.dist) + " miles from the Hearth, as the raven flies.</p>";
+        if (s.desc) h += '<p class="desc">' + esc(s.desc) + "</p>";
+        if (s.hunt) h += '<p class="huntline">A hunt \u2014 ' + esc(s.hunt_line || "Find it and take its picture.") + "</p>";
+        if (s.pick_one) h += '<p class="desc">' + esc(s.note || "") + "</p>";
+        if (hasPoint(s)) h += '<p class="maplink"><a href="' + singleMapLink(s) + '" target="_blank" rel="noopener">' +
+          s.lat + "," + s.lng + " \u2014 see it on the map</a></p>";
+        h += '<div class="rowctl">';
+        h += '<label>Place in the road: <input class="ord" type="text" value="' + esc(it.ord || "?") + '" data-ord="' + esc(it.id) + '" title="A number, or ?"></label> ';
+        h += '<button type="button" data-up="' + esc(it.id) + '" title="Move this stop earlier in the day">Move up</button>';
+        h += '<button type="button" data-down="' + esc(it.id) + '" title="Move this stop later in the day">Move down</button>';
+        h += '<label> Day: <select data-moveday="' + esc(it.id) + '">';
+        days.forEach(function (ditems, di) {
+          h += '<option value="' + di + '"' + (di === curDay ? " selected" : "") + ">" + dayName(di) + "</option>";
+        });
+        h += "</select></label> ";
+        h += '<button type="button" class="take" data-take="' + esc(it.id) + '">Take from the day</button>';
+        h += "</div></div>";
+      });
+      var road = roadOrder(items);
+      if (road.length) {
+        h += '<a class="btn" href="' + mapsLink(items) + '" target="_blank" rel="noopener">Open this day\u2019s road in Google Maps</a>';
+      }
+    }
+    if (leftOut.length) {
+      h += '<p class="leftout">Left out of this list: ' + leftOut.map(function (o) {
+        return esc(o.name || o.id) + " \u2014 " + esc(o.why);
+      }).join("; ") + ".</p>";
+    }
+    app.innerHTML = h;
+  }
+
+  function normalizeDay(items) {
+    /* Give every pick in the day a number from the order as it stands,
+       so a move up or down swaps two plain numbers. */
+    var ord = resolvedOrder(items);
+    ord.forEach(function (r, pos) { r.it.ord = String(pos + 1); });
+  }
+  function movePick(id, dir) {
+    var items = days[curDay];
+    normalizeDay(items);
+    var ord = resolvedOrder(items);
+    var pos = -1;
+    for (var i = 0; i < ord.length; i++) if (ord[i].it.id === id) pos = i;
+    var swap = pos + dir;
+    if (pos < 0 || swap < 0 || swap >= ord.length) return;
+    var a = ord[pos].it.ord, b = ord[swap].it.ord;
+    ord[pos].it.ord = b; ord[swap].it.ord = a;
+    persist(); render();
+  }
+
+  document.getElementById("app").addEventListener("click", function (e) {
+    var t = e.target || e.srcElement;
+    while (t && t !== document) {
+      if (t.getAttribute) {
+        var d = t.getAttribute("data-day");
+        if (d !== null && d !== undefined) {
+          if (d === "new") { days.push([]); curDay = days.length - 1; }
+          else curDay = parseInt(d, 10) || 0;
+          render();
+          return;
+        }
+        var up = t.getAttribute("data-up");
+        if (up) { movePick(up, -1); return; }
+        var dn = t.getAttribute("data-down");
+        if (dn) { movePick(dn, 1); return; }
+        var tk = t.getAttribute("data-take");
+        if (tk) {
+          var items = days[curDay];
+          for (var i = items.length - 1; i >= 0; i--) if (items[i].id === tk) items.splice(i, 1);
+          persist(); render();
+          return;
+        }
+      }
+      t = t.parentNode;
+    }
+  });
+  document.getElementById("app").addEventListener("change", function (e) {
+    var t = e.target || e.srcElement;
+    if (!t.getAttribute) return;
+    var oi = t.getAttribute("data-ord");
+    if (oi) {
+      var items = days[curDay];
+      for (var i = 0; i < items.length; i++) if (items[i].id === oi) items[i].ord = (t.value || "?").replace(/^\s+|\s+$/g, "") || "?";
+      persist(); render();
+      return;
+    }
+    var md = t.getAttribute("data-moveday");
+    if (md) {
+      var nd = parseInt(t.value, 10) || 0;
+      var items2 = days[curDay];
+      for (var j = items2.length - 1; j >= 0; j--) {
+        if (items2[j].id === md) {
+          var pick = items2.splice(j, 1)[0];
+          pick.day = nd;
+          while (days.length <= nd) days.push([]);
+          days[nd].push(pick);
+        }
+      }
+      curDay = nd;
+      persist(); render();
+    }
+  });
+  document.getElementById("wipebtn").onclick = function () {
+    if (!window.confirm("Wipe the whole trip list? The picks will be gone, and the list will start empty.")) return;
+    JP.clearPicks();
+    days = [[]]; curDay = 0; leftOut = [];
+    render();
+  };
+
+  JP.mergeUrlPicks();
+  JP.onReady(function (record) {
+    if (!record) {
+      document.getElementById("app").innerHTML =
+        '<p class="empty">The list of places could not be read. The trip list itself is whole \u2014 try opening it again.</p>';
+      return;
+    }
+    HEARTH = record.hearth;
+    BYID = record.byId;
+    rebuildDays();
+    render();
+  });
+})();
+</script>
+</body>
+</html>
