@@ -13166,6 +13166,7 @@
   },
   {
    "id": "trails-event-center-gila-county-trail",
+   "code": "A01",
    "name": "Event Center / Gila County Trail",
    "source": "trails",
    "town": "",
@@ -13182,6 +13183,7 @@
   },
   {
    "id": "trails-payson-event-center",
+   "code": "A02",
    "name": "Payson Event Center",
    "source": "trails",
    "town": "",
@@ -13198,6 +13200,7 @@
   },
   {
    "id": "trails-trek-trails-longhorn-bike-park",
+   "code": "A03",
    "name": "Trek Trails Longhorn Bike Park",
    "source": "trails",
    "town": "",
@@ -13214,6 +13217,7 @@
   },
   {
    "id": "trails-american-gulch-trail",
+   "code": "A04",
    "name": "American Gulch Trail",
    "source": "trails",
    "town": "",
@@ -13230,6 +13234,7 @@
   },
   {
    "id": "trails-goat-camp-trail",
+   "code": "A05",
    "name": "Goat Camp Trail",
    "source": "trails",
    "town": "",
@@ -13246,6 +13251,7 @@
   },
   {
    "id": "trails-boulders-loop-trail",
+   "code": "A06",
    "name": "Boulders Loop Trail",
    "source": "trails",
    "town": "",
@@ -13262,6 +13268,7 @@
   },
   {
    "id": "trails-cypress-trail",
+   "code": "A07",
    "name": "Cypress Trail",
    "source": "trails",
    "town": "",
@@ -13277,6 +13284,7 @@
   },
   {
    "id": "trails-deming-park",
+   "code": "A08",
    "name": "Deming Park",
    "source": "trails",
    "town": "",
@@ -13293,6 +13301,7 @@
   },
   {
    "id": "trails-green-valley-park",
+   "code": "A09",
    "name": "Green Valley Park",
    "source": "trails",
    "town": "",
@@ -13308,6 +13317,7 @@
   },
   {
    "id": "trails-houston-loop-trail",
+   "code": "A10",
    "name": "Houston Loop Trail",
    "source": "trails",
    "town": "",
@@ -13324,6 +13334,7 @@
   },
   {
    "id": "trails-houston-trail",
+   "code": "A11",
    "name": "Houston Trail",
    "source": "trails",
    "town": "",
@@ -13339,6 +13350,7 @@
   },
   {
    "id": "trails-monument-peak-loop-trail",
+   "code": "A12",
    "name": "Monument Peak Loop Trail",
    "source": "trails",
    "town": "",
@@ -13355,6 +13367,7 @@
   },
   {
    "id": "trails-mustang-neighborhood-park",
+   "code": "A13",
    "name": "Mustang Neighborhood Park",
    "source": "trails",
    "town": "",
@@ -13371,6 +13384,7 @@
   },
   {
    "id": "trails-payson-public-library",
+   "code": "A14",
    "name": "Payson Public Library",
    "source": "trails",
    "town": "",
@@ -13386,6 +13400,7 @@
   },
   {
    "id": "trails-round-valley-trail",
+   "code": "A15",
    "name": "Round Valley Trail",
    "source": "trails",
    "town": "",
@@ -13402,6 +13417,7 @@
   },
   {
    "id": "trails-rumsey-park",
+   "code": "A16",
    "name": "Rumsey Park",
    "source": "trails",
    "town": "",
@@ -13417,6 +13433,7 @@
   },
   {
    "id": "trails-rumsey-park-center-trail",
+   "code": "A17",
    "name": "Rumsey Park Center Trail",
    "source": "trails",
    "town": "",
@@ -13433,6 +13450,7 @@
   },
   {
    "id": "trails-rumsey-park-water-tower-trail",
+   "code": "A18",
    "name": "Rumsey Park Water Tower Trail",
    "source": "trails",
    "town": "",
@@ -13449,6 +13467,7 @@
   },
   {
    "id": "trails-the-american-gulch-fence-mural",
+   "code": "A19",
    "name": "The American Gulch Fence Mural",
    "source": "trails",
    "town": "",
@@ -13467,6 +13486,7 @@
   },
   {
    "id": "trails-the-heron-hotel-mural",
+   "code": "A20",
    "name": "The Heron Hotel Mural",
    "source": "trails",
    "town": "",
@@ -13485,6 +13505,7 @@
   },
   {
    "id": "trails-the-payson-elk-parade",
+   "code": "A21",
    "name": "The Payson Elk Parade",
    "source": "trails",
    "town": "",
@@ -13503,6 +13524,7 @@
   },
   {
    "id": "trails-the-sawmill-mural",
+   "code": "A22",
    "name": "The Sawmill Mural",
    "source": "trails",
    "town": "",
@@ -13521,6 +13543,7 @@
   },
   {
    "id": "trails-town-recreation-programs-special-events",
+   "code": "A23",
    "name": "Town recreation programs & special events",
    "source": "trails",
    "town": "",
@@ -13538,6 +13561,7 @@
   },
   {
    "id": "trails-the-thrifting-trail-a-trail-of-shops-in-the-town",
+   "code": "A24",
    "name": "The Thrifting Trail — a trail of shops in the town",
    "source": "trails",
    "town": "",
@@ -13554,6 +13578,7 @@
   },
   {
    "id": "trails-payson-municipal-airport-and-the-roundabout-airplane-watch-the-planes",
+   "code": "A25",
    "name": "Payson Municipal Airport and the Roundabout Airplane — watch the planes",
    "source": "trails",
    "town": "",
@@ -13570,6 +13595,7 @@
   },
   {
    "id": "trails-houston-mesa-road-forest-road-199-the-front-door-to-the-north-country",
+   "code": "A26",
    "name": "Houston Mesa Road (Forest Road 199) — the front door to the north country",
    "source": "trails",
    "town": "",
@@ -13585,6 +13611,7 @@
   },
   {
    "id": "trails-control-road-forest-road-64-the-classic-drive-under-the-rim",
+   "code": "A27",
    "name": "Control Road (Forest Road 64) — the classic drive under the Rim",
    "source": "trails",
    "town": "",
@@ -13600,6 +13627,7 @@
   },
   {
    "id": "trails-cracker-jack-mine-trail-forest-road-209",
+   "code": "A28",
    "name": "Cracker Jack Mine Trail (Forest Road 209)",
    "source": "trails",
    "town": "",
@@ -13616,6 +13644,7 @@
   },
   {
    "id": "trails-east-verde-river-trail",
+   "code": "A29",
    "name": "East Verde River Trail",
    "source": "trails",
    "town": "",
@@ -13631,6 +13660,7 @@
   },
   {
    "id": "trails-peach-orchard-loop-trail",
+   "code": "A30",
    "name": "Peach Orchard Loop Trail",
    "source": "trails",
    "town": "",
@@ -13704,6 +13734,7 @@
   },
   {
    "id": "trails-west-main-street-shops-payson",
+   "code": "A32",
    "name": "West Main Street Shops — Payson",
    "source": "trails",
    "town": "",
@@ -13720,6 +13751,7 @@
   },
   {
    "id": "trails-water-wheel-falls",
+   "code": "B01",
    "name": "Water Wheel Falls",
    "source": "trails",
    "town": "",
@@ -13735,6 +13767,7 @@
   },
   {
    "id": "trails-flowing-springs-east-verde-river-day-use-area",
+   "code": "B02",
    "name": "Flowing Springs — East Verde River day-use area",
    "source": "trails",
    "town": "",
@@ -13750,6 +13783,7 @@
   },
   {
    "id": "trails-shoofly-village-ruin",
+   "code": "B03",
    "name": "Shoofly Village Ruin",
    "source": "trails",
    "town": "",
@@ -13765,6 +13799,7 @@
   },
   {
    "id": "trails-first-crossing-east-verde-river",
+   "code": "B04",
    "name": "First Crossing — East Verde River",
    "source": "trails",
    "town": "",
@@ -13780,6 +13815,7 @@
   },
   {
    "id": "trails-tonto-natural-bridge-state-park",
+   "code": "B05",
    "name": "Tonto Natural Bridge State Park",
    "source": "trails",
    "town": "",
@@ -13795,6 +13831,7 @@
   },
   {
    "id": "trails-barnhardt-trail",
+   "code": "C01",
    "name": "Barnhardt Trail",
    "source": "trails",
    "town": "",
@@ -13810,6 +13847,7 @@
   },
   {
    "id": "trails-horton-creek-trail",
+   "code": "C02",
    "name": "Horton Creek Trail",
    "source": "trails",
    "town": "",
@@ -13825,6 +13863,7 @@
   },
   {
    "id": "trails-ellison-creek-cascades",
+   "code": "C03",
    "name": "Ellison Creek Cascades",
    "source": "trails",
    "town": "",
@@ -13840,6 +13879,7 @@
   },
   {
    "id": "trails-the-pine-strawberry-trail-system-and-the-pine-loop",
+   "code": "C04",
    "name": "The Pine–Strawberry Trail System and the Pine Loop",
    "source": "trails",
    "town": "",
@@ -13856,6 +13896,7 @@
   },
   {
    "id": "trails-pine-trailhead-the-highline-trail-and-the-arizona-trail",
+   "code": "C05",
    "name": "Pine Trailhead — the Highline Trail and the Arizona Trail",
    "source": "trails",
    "town": "",
@@ -13871,6 +13912,7 @@
   },
   {
    "id": "trails-washington-park-trailhead-and-the-colonel-devin-trail",
+   "code": "C06",
    "name": "Washington Park Trailhead and the Colonel Devin Trail",
    "source": "trails",
    "town": "",
@@ -13887,6 +13929,7 @@
   },
   {
    "id": "trails-the-railroad-tunnel-tunnel-trail-390",
+   "code": "C07",
    "name": "The Railroad Tunnel — Tunnel Trail #390",
    "source": "trails",
    "town": "",
@@ -13902,6 +13945,7 @@
   },
   {
    "id": "trails-the-strawberry-schoolhouse",
+   "code": "C08",
    "name": "The Strawberry Schoolhouse",
    "source": "trails",
    "town": "",
@@ -13917,6 +13961,7 @@
   },
   {
    "id": "trails-pyeatt-draw-payson-s-most-famous-hard-trail",
+   "code": "C09",
    "name": "Pyeatt Draw — Payson's most famous hard trail",
    "source": "trails",
    "town": "",
@@ -13932,6 +13977,7 @@
   },
   {
    "id": "trails-diamond-point-lookout-road",
+   "code": "C10",
    "name": "Diamond Point Lookout Road",
    "source": "trails",
    "town": "",
@@ -13947,6 +13993,7 @@
   },
   {
    "id": "trails-the-pine-thrifting-trail-thrift-and-antique-shops-in-pine",
+   "code": "C11",
    "name": "The Pine Thrifting Trail — thrift and antique shops in Pine",
    "source": "trails",
    "town": "",
@@ -13963,6 +14010,7 @@
   },
   {
    "id": "trails-strawberry-the-farm-stand-and-the-festival-street",
+   "code": "C12",
    "name": "Strawberry — the farm stand and the festival street",
    "source": "trails",
    "town": "",
@@ -13978,6 +14026,7 @@
   },
   {
    "id": "trails-see-canyon-trail",
+   "code": "D01",
    "name": "See Canyon Trail",
    "source": "trails",
    "town": "",
@@ -13993,6 +14042,7 @@
   },
   {
    "id": "trails-box-canyon-christopher-creek",
+   "code": "D02",
    "name": "Box Canyon — Christopher Creek",
    "source": "trails",
    "town": "",
@@ -14009,6 +14059,7 @@
   },
   {
    "id": "trails-bob-bear-trailhead-the-hiking-door-into-fossil-creek",
+   "code": "D03",
    "name": "Bob Bear Trailhead — the hiking door into Fossil Creek",
    "source": "trails",
    "town": "",
@@ -14024,6 +14075,7 @@
   },
   {
    "id": "trails-tonto-creek-fish-hatchery",
+   "code": "D04",
    "name": "Tonto Creek Fish Hatchery",
    "source": "trails",
    "town": "",
@@ -14040,6 +14092,7 @@
   },
   {
    "id": "trails-mogollon-rim-visitor-center-and-the-rim-top-overlooks",
+   "code": "D05",
    "name": "Mogollon Rim Visitor Center and the Rim Top Overlooks",
    "source": "trails",
    "town": "",
@@ -14056,6 +14109,7 @@
   },
   {
    "id": "trails-rim-lakes-vista-trail-trail-622",
+   "code": "D06",
    "name": "Rim Lakes Vista Trail (Trail 622)",
    "source": "trails",
    "town": "",
@@ -14071,6 +14125,7 @@
   },
   {
    "id": "trails-willow-springs-lake",
+   "code": "D07",
    "name": "Willow Springs Lake",
    "source": "trails",
    "town": "",
@@ -14086,6 +14141,7 @@
   },
   {
    "id": "trails-woods-canyon-lake",
+   "code": "D08",
    "name": "Woods Canyon Lake",
    "source": "trails",
    "town": "",
@@ -14101,6 +14157,7 @@
   },
   {
    "id": "trails-bear-canyon-lake",
+   "code": "D09",
    "name": "Bear Canyon Lake",
    "source": "trails",
    "town": "",
@@ -14116,6 +14173,7 @@
   },
   {
    "id": "trails-rim-road-forest-road-300-the-mogollon-rim-drive",
+   "code": "D10",
    "name": "Rim Road (Forest Road 300) — the Mogollon Rim drive",
    "source": "trails",
    "town": "",
@@ -14131,6 +14189,7 @@
   },
   {
    "id": "trails-milk-ranch-point-forest-road-218",
+   "code": "D11",
    "name": "Milk Ranch Point (Forest Road 218)",
    "source": "trails",
    "town": "",
@@ -14146,6 +14205,7 @@
   },
   {
    "id": "trails-the-cabin-loop-the-old-lookout-cabins-on-top-of-the-rim",
+   "code": "D12",
    "name": "The Cabin Loop — the old lookout cabins on top of the Rim",
    "source": "trails",
    "town": "",
@@ -14162,6 +14222,7 @@
   },
   {
    "id": "trails-four-peaks-road-forest-road-143",
+   "code": "D13",
    "name": "Four Peaks Road (Forest Road 143)",
    "source": "trails",
    "town": "",
@@ -14177,6 +14238,7 @@
   },
   {
    "id": "trails-the-rolls-ohv-area",
+   "code": "D14",
    "name": "The Rolls OHV Area",
    "source": "trails",
    "town": "",
@@ -14192,6 +14254,7 @@
   },
   {
    "id": "trails-montezuma-castle-trail-camp-verde-country",
+   "code": "E01",
    "name": "Montezuma Castle Trail — Camp Verde country",
    "source": "trails",
    "town": "",
@@ -14207,6 +14270,7 @@
   },
   {
    "id": "trails-verde-river-greenway-trails-camp-verde-country",
+   "code": "E02",
    "name": "Verde River Greenway Trails — Camp Verde country",
    "source": "trails",
    "town": "",
@@ -14222,6 +14286,7 @@
   },
   {
    "id": "trails-tonto-national-monument-lower-cliff-dwelling-trail-roosevelt",
+   "code": "E03",
    "name": "Tonto National Monument — Lower Cliff Dwelling Trail — Roosevelt",
    "source": "trails",
    "town": "",
@@ -14237,6 +14302,7 @@
   },
   {
    "id": "trails-inspiration-point-and-theodore-roosevelt-dam-overlooks-roosevelt",
+   "code": "E04",
    "name": "Inspiration Point and Theodore Roosevelt Dam Overlooks — Roosevelt",
    "source": "trails",
    "town": "",
@@ -14253,6 +14319,7 @@
   },
   {
    "id": "trails-cottonwood-cove-picnic-area-roosevelt-lake",
+   "code": "E05",
    "name": "Cottonwood Cove Picnic Area — Roosevelt Lake",
    "source": "trails",
    "town": "",
@@ -14268,6 +14335,7 @@
   },
   {
    "id": "trails-black-canyon-lake-heber-overgaard-country",
+   "code": "E06",
    "name": "Black Canyon Lake — Heber-Overgaard country",
    "source": "trails",
    "town": "",
@@ -14283,6 +14351,7 @@
   },
   {
    "id": "trails-chevelon-canyon-lake-heber-overgaard-country",
+   "code": "E07",
    "name": "Chevelon Canyon Lake — Heber-Overgaard country",
    "source": "trails",
    "town": "",
@@ -14298,6 +14367,7 @@
   },
   {
    "id": "trails-fort-verde-state-historic-park-camp-verde",
+   "code": "E08",
    "name": "Fort Verde State Historic Park — Camp Verde",
    "source": "trails",
    "town": "",
@@ -14313,6 +14383,7 @@
   },
   {
    "id": "trails-fossil-creek-dixon-lewis-waterfall-trailhead",
+   "code": "E09",
    "name": "Fossil Creek — Dixon Lewis (Waterfall) Trailhead",
    "source": "trails",
    "town": "",
@@ -14328,6 +14399,7 @@
   },
   {
    "id": "trails-the-apache-trail-state-route-88-roosevelt-country",
+   "code": "E10",
    "name": "The Apache Trail (State Route 88) — Roosevelt country",
    "source": "trails",
    "town": "",
@@ -14343,6 +14415,7 @@
   },
   {
    "id": "trails-bulldog-canyon-ohv-permit-zone",
+   "code": "E11",
    "name": "Bulldog Canyon OHV Permit Zone",
    "source": "trails",
    "town": "",
@@ -14359,6 +14432,7 @@
   },
   {
    "id": "trails-lower-sycamore-ohv-recreation-area",
+   "code": "E12",
    "name": "Lower Sycamore OHV Recreation Area",
    "source": "trails",
    "town": "",
@@ -14375,6 +14449,7 @@
   },
   {
    "id": "trails-chevelon-lake-trail-white-mountains",
+   "code": "E13",
    "name": "Chevelon Lake Trail — White Mountains",
    "source": "trails",
    "town": "",
@@ -14390,6 +14465,7 @@
   },
   {
    "id": "trails-south-main-street-camp-verde",
+   "code": "E14",
    "name": "South Main Street — Camp Verde",
    "source": "trails",
    "town": "",
@@ -14405,6 +14481,7 @@
   },
   {
    "id": "trails-out-of-africa-wildlife-park-camp-verde",
+   "code": "E15",
    "name": "Out of Africa Wildlife Park — Camp Verde",
    "source": "trails",
    "town": "",
@@ -14420,6 +14497,7 @@
   },
   {
    "id": "trails-show-low-lake-trail-show-low",
+   "code": "F01",
    "name": "Show Low Lake Trail — Show Low",
    "source": "trails",
    "town": "",
@@ -14435,6 +14513,7 @@
   },
   {
    "id": "trails-timber-mesa-trail-show-low",
+   "code": "F02",
    "name": "Timber Mesa Trail — Show Low",
    "source": "trails",
    "town": "",
@@ -14450,6 +14529,7 @@
   },
   {
    "id": "trails-montezuma-well-rimrock",
+   "code": "F03",
    "name": "Montezuma Well — Rimrock",
    "source": "trails",
    "town": "",
@@ -14465,6 +14545,7 @@
   },
   {
    "id": "trails-workman-creek-falls-sierra-ancha-near-young",
+   "code": "F04",
    "name": "Workman Creek Falls — Sierra Ancha, near Young",
    "source": "trails",
    "town": "",
@@ -14480,6 +14561,7 @@
   },
   {
    "id": "trails-fool-hollow-lake-recreation-area-show-low",
+   "code": "F05",
    "name": "Fool Hollow Lake Recreation Area — Show Low",
    "source": "trails",
    "town": "",
@@ -14495,6 +14577,7 @@
   },
   {
    "id": "trails-pintail-lake-allen-severson-memorial-wildlife-area-show-low",
+   "code": "F06",
    "name": "Pintail Lake — Allen Severson Memorial Wildlife Area — Show Low",
    "source": "trails",
    "town": "",
@@ -14510,6 +14593,7 @@
   },
   {
    "id": "trails-show-low-bluff-trail-and-show-low-creek-meadow-show-low",
+   "code": "F07",
    "name": "Show Low Bluff Trail and Show Low Creek Meadow — Show Low",
    "source": "trails",
    "town": "",
@@ -14526,6 +14610,7 @@
   },
   {
    "id": "trails-dead-horse-ranch-state-park-and-the-lime-kiln-trail-cottonwood",
+   "code": "F08",
    "name": "Dead Horse Ranch State Park and the Lime Kiln Trail — Cottonwood",
    "source": "trails",
    "town": "",
@@ -14542,6 +14627,7 @@
   },
   {
    "id": "trails-tuzigoot-national-monument-clarkdale",
+   "code": "F09",
    "name": "Tuzigoot National Monument — Clarkdale",
    "source": "trails",
    "town": "",
@@ -14557,6 +14643,7 @@
   },
   {
    "id": "trails-jerome-state-historic-park-the-douglas-mansion-jerome",
+   "code": "F10",
    "name": "Jerome State Historic Park — the Douglas Mansion — Jerome",
    "source": "trails",
    "town": "",
@@ -14572,6 +14659,7 @@
   },
   {
    "id": "trails-besh-ba-gowah-archaeological-park-and-museum-globe",
+   "code": "F11",
    "name": "Besh-Ba-Gowah Archaeological Park and Museum — Globe",
    "source": "trails",
    "town": "",
@@ -14587,6 +14675,7 @@
   },
   {
    "id": "trails-old-dominion-historic-mine-park-globe",
+   "code": "F12",
    "name": "Old Dominion Historic Mine Park — Globe",
    "source": "trails",
    "town": "",
@@ -14602,6 +14691,7 @@
   },
   {
    "id": "trails-round-mountain-park-globe",
+   "code": "F13",
    "name": "Round Mountain Park — Globe",
    "source": "trails",
    "town": "",
@@ -14617,6 +14707,7 @@
   },
   {
    "id": "trails-hayfield-draw-ohv-area-cottonwood-country",
+   "code": "F14",
    "name": "Hayfield Draw OHV Area — Cottonwood country",
    "source": "trails",
    "town": "",
@@ -14633,6 +14724,7 @@
   },
   {
    "id": "trails-main-street-jerome",
+   "code": "F15",
    "name": "Main Street — Jerome",
    "source": "trails",
    "town": "",
@@ -14648,6 +14740,7 @@
   },
   {
    "id": "trails-taliesin-west-scottsdale",
+   "code": "F16",
    "name": "Taliesin West — Scottsdale",
    "source": "trails",
    "town": "",
@@ -14663,6 +14756,7 @@
   },
   {
    "id": "trails-cathedral-rock-trail-sedona",
+   "code": "G01",
    "name": "Cathedral Rock Trail — Sedona",
    "source": "trails",
    "town": "",
@@ -14678,6 +14772,7 @@
   },
   {
    "id": "trails-devil-s-bridge-trail-sedona",
+   "code": "G02",
    "name": "Devil's Bridge Trail — Sedona",
    "source": "trails",
    "town": "",
@@ -14693,6 +14788,7 @@
   },
   {
    "id": "trails-arizona-trail-passage-31-marshall-lake-to-fisher-point",
+   "code": "G03",
    "name": "Arizona Trail Passage 31 — Marshall Lake to Fisher Point",
    "source": "trails",
    "town": "",
@@ -14708,6 +14804,7 @@
   },
   {
    "id": "trails-fisher-point-overlook-by-way-of-sandys-canyon",
+   "code": "G04",
    "name": "Fisher Point Overlook — by way of Sandys Canyon",
    "source": "trails",
    "town": "",
@@ -14724,6 +14821,7 @@
   },
   {
    "id": "trails-sixshooter-canyon-trail-pinal-mountains-globe",
+   "code": "G05",
    "name": "Sixshooter Canyon Trail — Pinal Mountains, Globe",
    "source": "trails",
    "town": "",
@@ -14739,6 +14837,7 @@
   },
   {
    "id": "trails-icehouse-canyon-trail-pinal-mountains-globe",
+   "code": "G06",
    "name": "Icehouse Canyon Trail — Pinal Mountains, Globe",
    "source": "trails",
    "town": "",
@@ -14754,6 +14853,7 @@
   },
   {
    "id": "trails-besh-ba-gowah-archaeological-park-and-museum-globe",
+   "code": "G07",
    "name": "Besh-Ba-Gowah Archaeological Park and Museum — Globe",
    "source": "trails",
    "town": "",
@@ -14769,6 +14869,7 @@
   },
   {
    "id": "trails-spur-cross-ranch-dragonfly-trail-and-jewel-of-the-creek-cave-creek",
+   "code": "G08",
    "name": "Spur Cross Ranch — Dragonfly Trail and Jewel of the Creek, Cave Creek",
    "source": "trails",
    "town": "",
@@ -14784,6 +14885,7 @@
   },
   {
    "id": "trails-black-mountain-summit-trail-cave-creek",
+   "code": "G09",
    "name": "Black Mountain Summit Trail — Cave Creek",
    "source": "trails",
    "town": "",
@@ -14799,6 +14901,7 @@
   },
   {
    "id": "trails-bell-rock-pathway-sedona",
+   "code": "G10",
    "name": "Bell Rock Pathway — Sedona",
    "source": "trails",
    "town": "",
@@ -14814,6 +14917,7 @@
   },
   {
    "id": "trails-fay-canyon-trail-sedona",
+   "code": "G11",
    "name": "Fay Canyon Trail — Sedona",
    "source": "trails",
    "town": "",
@@ -14829,6 +14933,7 @@
   },
   {
    "id": "trails-airport-mesa-loop-and-the-scenic-overlook-sedona",
+   "code": "G12",
    "name": "Airport Mesa Loop and the Scenic Overlook — Sedona",
    "source": "trails",
    "town": "",
@@ -14845,6 +14950,7 @@
   },
   {
    "id": "trails-soldier-pass-trail-sedona",
+   "code": "G13",
    "name": "Soldier Pass Trail — Sedona",
    "source": "trails",
    "town": "",
@@ -14860,6 +14966,7 @@
   },
   {
    "id": "trails-west-fork-trail-oak-creek-canyon-sedona-country",
+   "code": "G14",
    "name": "West Fork Trail — Oak Creek Canyon, Sedona country",
    "source": "trails",
    "town": "",
@@ -14875,6 +14982,7 @@
   },
   {
    "id": "trails-bloody-basin-road-agua-fria-country-to-crown-king",
+   "code": "G15",
    "name": "Bloody Basin Road — Agua Fria country to Crown King",
    "source": "trails",
    "town": "",
@@ -14890,6 +14998,7 @@
   },
   {
    "id": "trails-the-bumble-bee-route-and-the-crown-king-front-road",
+   "code": "G16",
    "name": "The Bumble Bee Route and the Crown King Front Road",
    "source": "trails",
    "town": "",
@@ -14906,6 +15015,7 @@
   },
   {
    "id": "trails-schnebly-hill-road-forest-road-153-sedona",
+   "code": "G17",
    "name": "Schnebly Hill Road (Forest Road 153) — Sedona",
    "source": "trails",
    "town": "",
@@ -14921,6 +15031,7 @@
   },
   {
    "id": "trails-montana-mountain-loop-superior-and-queen-valley-country",
+   "code": "G18",
    "name": "Montana Mountain Loop — Superior and Queen Valley country",
    "source": "trails",
    "town": "",
@@ -14936,6 +15047,7 @@
   },
   {
    "id": "trails-maverick-trail-white-mountains",
+   "code": "G19",
    "name": "Maverick Trail — White Mountains",
    "source": "trails",
    "town": "",
@@ -14951,6 +15063,7 @@
   },
   {
    "id": "trails-alto-pit-ohv-area-prescott",
+   "code": "G20",
    "name": "Alto Pit OHV Area — Prescott",
    "source": "trails",
    "town": "",
@@ -14966,6 +15079,7 @@
   },
   {
    "id": "trails-uptown-sedona-the-main-street-strip",
+   "code": "G21",
    "name": "Uptown Sedona — the Main Street strip",
    "source": "trails",
    "town": "",
@@ -14981,6 +15095,7 @@
   },
   {
    "id": "trails-the-shops-at-pi-on-pointe-sedona",
+   "code": "G22",
    "name": "The Shops at Piñon Pointe — Sedona",
    "source": "trails",
    "town": "",
@@ -14996,6 +15111,7 @@
   },
   {
    "id": "trails-tlaquepaque-arts-shopping-village-sedona",
+   "code": "G23",
    "name": "Tlaquepaque Arts & Shopping Village — Sedona",
    "source": "trails",
    "town": "",
@@ -15011,6 +15127,7 @@
   },
   {
    "id": "trails-hillside-sedona-sedona",
+   "code": "G24",
    "name": "Hillside Sedona — Sedona",
    "source": "trails",
    "town": "",
@@ -15026,6 +15143,7 @@
   },
   {
    "id": "trails-hozho-and-gallery-row-sedona",
+   "code": "G25",
    "name": "Hozho and Gallery Row — Sedona",
    "source": "trails",
    "town": "",
@@ -15042,6 +15160,7 @@
   },
   {
    "id": "trails-west-sedona-the-crystal-shop-corridor",
+   "code": "G26",
    "name": "West Sedona — the crystal-shop corridor",
    "source": "trails",
    "town": "",
@@ -15057,6 +15176,7 @@
   },
   {
    "id": "trails-village-of-oak-creek-the-collective-and-bell-rock-plaza",
+   "code": "G27",
    "name": "Village of Oak Creek — The Collective and Bell Rock Plaza",
    "source": "trails",
    "town": "",
@@ -15072,6 +15192,7 @@
   },
   {
    "id": "trails-1st-friday-in-the-galleries-sedona",
+   "code": "G28",
    "name": "1st Friday in the Galleries — Sedona",
    "source": "trails",
    "town": "",
@@ -15088,6 +15209,7 @@
   },
   {
    "id": "trails-the-cougar-shadow-superstition-mountain-apache-junction",
+   "code": "G29",
    "name": "The Cougar Shadow — Superstition Mountain, Apache Junction",
    "source": "trails",
    "town": "",
@@ -15103,6 +15225,7 @@
   },
   {
    "id": "trails-arcosanti-near-cordes-junction",
+   "code": "G30",
    "name": "Arcosanti — near Cordes Junction",
    "source": "trails",
    "town": "",
@@ -15118,6 +15241,7 @@
   },
   {
    "id": "trails-rim-trail-grand-canyon-south-rim",
+   "code": "H01",
    "name": "Rim Trail — Grand Canyon, South Rim",
    "source": "trails",
    "town": "",
@@ -15133,6 +15257,7 @@
   },
   {
    "id": "trails-bright-angel-trail-grand-canyon-south-rim",
+   "code": "H02",
    "name": "Bright Angel Trail — Grand Canyon, South Rim",
    "source": "trails",
    "town": "",
@@ -15148,6 +15273,7 @@
   },
   {
    "id": "trails-south-kaibab-trail-grand-canyon-south-rim",
+   "code": "H03",
    "name": "South Kaibab Trail — Grand Canyon, South Rim",
    "source": "trails",
    "town": "",
@@ -15163,6 +15289,7 @@
   },
   {
    "id": "trails-hermit-trail-grand-canyon-south-rim",
+   "code": "H04",
    "name": "Hermit Trail — Grand Canyon, South Rim",
    "source": "trails",
    "town": "",
@@ -15178,6 +15305,7 @@
   },
   {
    "id": "trails-blue-mesa-trail-petrified-forest-national-park",
+   "code": "H05",
    "name": "Blue Mesa Trail — Petrified Forest National Park",
    "source": "trails",
    "town": "",
@@ -15193,6 +15321,7 @@
   },
   {
    "id": "trails-puerco-pueblo-trail-petrified-forest-national-park",
+   "code": "H06",
    "name": "Puerco Pueblo Trail — Petrified Forest National Park",
    "source": "trails",
    "town": "",
@@ -15208,6 +15337,7 @@
   },
   {
    "id": "trails-painted-desert-rim-trail-petrified-forest-national-park",
+   "code": "H07",
    "name": "Painted Desert Rim Trail — Petrified Forest National Park",
    "source": "trails",
    "town": "",
@@ -15223,6 +15353,7 @@
   },
   {
    "id": "trails-meteor-crater-natural-landmark-winslow-country",
+   "code": "H08",
    "name": "Meteor Crater Natural Landmark — Winslow country",
    "source": "trails",
    "town": "",
@@ -15238,6 +15369,7 @@
   },
   {
    "id": "trails-lava-flow-trail-sunset-crater-volcano-national-monument",
+   "code": "H09",
    "name": "Lava Flow Trail — Sunset Crater Volcano National Monument",
    "source": "trails",
    "town": "",
@@ -15253,6 +15385,7 @@
   },
   {
    "id": "trails-wupatki-pueblo-trail-wupatki-national-monument",
+   "code": "H10",
    "name": "Wupatki Pueblo Trail — Wupatki National Monument",
    "source": "trails",
    "town": "",
@@ -15268,6 +15401,7 @@
   },
   {
    "id": "trails-valley-view-overlook-trail-saguaro-national-park-west-district",
+   "code": "H11",
    "name": "Valley View Overlook Trail — Saguaro National Park, west district",
    "source": "trails",
    "town": "",
@@ -15283,6 +15417,7 @@
   },
   {
    "id": "trails-cactus-forest-loop-drive-saguaro-national-park-east-district",
+   "code": "H12",
    "name": "Cactus Forest Loop Drive — Saguaro National Park, east district",
    "source": "trails",
    "town": "",
@@ -15298,6 +15433,7 @@
   },
   {
    "id": "trails-echo-canyon-loop-chiricahua-national-monument",
+   "code": "H13",
    "name": "Echo Canyon Loop — Chiricahua National Monument",
    "source": "trails",
    "town": "",
@@ -15313,6 +15449,7 @@
   },
   {
    "id": "trails-heart-of-rocks-loop-chiricahua-national-monument",
+   "code": "H14",
    "name": "Heart of Rocks Loop — Chiricahua National Monument",
    "source": "trails",
    "town": "",
@@ -15328,6 +15465,7 @@
   },
   {
    "id": "trails-ajo-mountain-drive-and-the-desert-view-trail-organ-pipe-cactus-national-monument",
+   "code": "H15",
    "name": "Ajo Mountain Drive and the Desert View Trail — Organ Pipe Cactus National Monument",
    "source": "trails",
    "town": "",
@@ -15344,6 +15482,7 @@
   },
   {
    "id": "trails-lake-havasu-state-park-and-the-london-bridge-lake-havasu-city",
+   "code": "H16",
    "name": "Lake Havasu State Park and the London Bridge — Lake Havasu City",
    "source": "trails",
    "town": "",
@@ -15359,6 +15498,7 @@
   },
   {
    "id": "trails-antelope-canyon-lake-powell-navajo-tribal-park-page-country",
+   "code": "H17",
    "name": "Antelope Canyon — Lake Powell Navajo Tribal Park, Page country",
    "source": "trails",
    "town": "",
@@ -15374,6 +15514,7 @@
   },
   {
    "id": "trails-horseshoe-bend-overlook-page-country",
+   "code": "H18",
    "name": "Horseshoe Bend Overlook — Page country",
    "source": "trails",
    "town": "",
@@ -15389,6 +15530,7 @@
   },
   {
    "id": "trails-valley-drive-and-the-wildcat-trail-monument-valley-navajo-tribal-park",
+   "code": "H19",
    "name": "Valley Drive and the Wildcat Trail — Monument Valley Navajo Tribal Park",
    "source": "trails",
    "town": "",
@@ -15404,6 +15546,7 @@
   },
   {
    "id": "trails-the-backway-to-crown-king",
+   "code": "H20",
    "name": "The Backway to Crown King",
    "source": "trails",
    "town": "",
@@ -15420,6 +15563,7 @@
   },
   {
    "id": "trails-senator-highway-forest-road-52-prescott-to-crown-king",
+   "code": "H21",
    "name": "Senator Highway (Forest Road 52) — Prescott to Crown King",
    "source": "trails",
    "town": "",
@@ -15436,6 +15580,7 @@
   },
   {
    "id": "trails-el-camino-del-diablo-ajo-to-yuma",
+   "code": "H22",
    "name": "El Camino del Diablo — Ajo to Yuma",
    "source": "trails",
    "town": "",
@@ -15451,6 +15596,7 @@
   },
   {
    "id": "trails-lowell-observatory-flagstaff",
+   "code": "H23",
    "name": "Lowell Observatory — Flagstaff",
    "source": "trails",
    "town": "",
@@ -15466,6 +15612,7 @@
   },
   {
    "id": "trails-biosphere-2-oracle",
+   "code": "H24",
    "name": "Biosphere 2 — Oracle",
    "source": "trails",
    "town": "",
@@ -15481,6 +15628,7 @@
   },
   {
    "id": "trails-grand-canyon-railway-williams",
+   "code": "H25",
    "name": "Grand Canyon Railway — Williams",
    "source": "trails",
    "town": "",
@@ -15496,6 +15644,7 @@
   },
   {
    "id": "trails-bearizona-wildlife-park-williams",
+   "code": "H26",
    "name": "Bearizona Wildlife Park — Williams",
    "source": "trails",
    "town": "",
@@ -15511,6 +15660,7 @@
   },
   {
    "id": "trails-pima-air-space-museum-tucson",
+   "code": "H27",
    "name": "Pima Air & Space Museum — Tucson",
    "source": "trails",
    "town": "",
@@ -15526,6 +15676,7 @@
   },
   {
    "id": "trails-arizona-sonora-desert-museum-tucson",
+   "code": "H28",
    "name": "Arizona-Sonora Desert Museum — Tucson",
    "source": "trails",
    "town": "",
@@ -15541,6 +15692,7 @@
   },
   {
    "id": "trails-old-tucson-tucson",
+   "code": "H29",
    "name": "Old Tucson — Tucson",
    "source": "trails",
    "town": "",
@@ -15556,6 +15708,7 @@
   },
   {
    "id": "trails-titan-missile-museum-green-valley",
+   "code": "H30",
    "name": "Titan Missile Museum — Green Valley",
    "source": "trails",
    "town": "",
@@ -15571,6 +15724,7 @@
   },
   {
    "id": "trails-kartchner-caverns-state-park-south-of-benson",
+   "code": "H31",
    "name": "Kartchner Caverns State Park — south of Benson",
    "source": "trails",
    "town": "",
