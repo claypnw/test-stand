@@ -2,9 +2,10 @@
  "generated": "2026-12-09",
  "hearth": {
   "name": "Mogollon's Hearth",
-  "lat": 34.2406479,
-  "lng": -111.323026,
-  "note": "Stand-in point: Payson town center, geocoded from OpenStreetMap. The Hearth's own exact point is set in a later stage."
+  "address": "513 E Bonita St, Payson, AZ 85541",
+  "lat": 34.2364562,
+  "lng": -111.3156265,
+  "note": "The Hearth's own point, set 2026-12-12 from Clay's address on file, at his word: a house-level geocode (Nominatim), cross-checked as a full-address match by a second geocoder. The address stands on the stop at Clay's word — guests staying at the house need it."
  },
  "stops": [
   {
