@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>During the Visit — Mogollon's Journal</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b}
+  .stepword{margin:0;text-align:center;font-size:15px;color:#8a744e;font-style:italic}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:20px;line-height:1.2;min-height:58px;width:100%;
+    font-family:inherit;cursor:pointer;
+  }
+  .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  .btn.quiet{font-size:17px;min-height:48px;color:#c9b18a}
+  .btn.back{font-size:18px;min-height:50px}
+  .btn.on{background:#4a3418;border-color:#e8b34b;color:#ffe9b0;box-shadow:0 0 0 1px #e8b34b inset}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.4;
+  }
+  .panel{display:none}
+  .panel.on{display:block}
+  .panel>*{margin:0 0 12px}
+  .panel>*:last-child{margin-bottom:0}
+  label{display:block;font-size:16px;color:#c9b18a;margin:0 0 4px}
+  input[type="text"],textarea{
+    width:100%;background:#171008;color:#f3e5c3;
+    border:2px solid #6b5320;border-radius:8px;
+    font-family:inherit;font-size:19px;padding:11px 12px;
+  }
+  textarea{line-height:1.4;resize:vertical}
+  .codein{font-size:24px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+  .answer{margin:0;font-size:17px;line-height:1.4;color:#f3e5c3}
+  .answer.bad{color:#e8a34b}
+  .placename{margin:0;font-size:26px;color:#e8b34b;font-weight:normal}
+  .codeline{margin:0;font-size:15px;color:#8a744e}
+  .wordsbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:17px;line-height:1.45;
+    max-height:290px;overflow:auto;white-space:pre-wrap;
+  }
+  .frame{
+    border:2px solid #e8b34b;border-radius:8px;background:#171008;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    min-height:120px;
+  }
+  .frame img{display:block;max-width:100%;max-height:520px}
+  .frame.small img{max-height:280px}
+  .frame.approve img{max-height:340px}
+  .frame .none{color:#8a744e;font-style:italic;font-size:16px;padding:18px 12px;text-align:center}
+  .wholine{margin:0;font-size:16px;color:#c9b18a;line-height:1.4}
+  .storyline{margin:0;font-size:16px;color:#c9b18a}
+  .storylist{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:10px 14px;font-size:16px;line-height:1.5;max-height:170px;overflow:auto;
+  }
+  .storylist p{margin:0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+</style>
+</head>
+<body>
+  <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
+  <h1>During the Visit</h1>
+  <p class="stepword" id="stepWord"></p>
+
+  <!-- STEP 1 — where are you -->
+  <div class="panel" id="stepWhere">
+    <div class="note">Name where you are by its code. A shop in the Gilded Pages carries a G code — G and five numbers, like G00001. A place in Trails and Finds carries a letter and two numbers, like A02. The code stands on the place's own card.</div>
+    <div>
+      <label for="codeInp">The place's code</label>
+      <input type="text" id="codeInp" class="codein" autocomplete="off" placeholder="G00001 or A02">
+    </div>
+    <button class="btn gold" id="findBtn" type="button">Find the Place</button>
+    <p class="answer" id="codeAnswer"></p>
+    <div id="stagingBox"></div>
+    <button class="btn" id="createBtn" type="button">The place is not one of ours</button>
+    <div id="createBox" style="display:none">
+      <div>
+        <label for="newName">The place's name</label>
+        <input type="text" id="newName" autocomplete="off">
+      </div>
+      <div style="margin-top:10px">
+        <label for="newWhere">Where it stands</label>
+        <input type="text" id="newWhere" autocomplete="off">
+      </div>
+      <button class="btn gold" id="keepPlaceBtn" type="button" style="margin-top:10px">Keep This Place</button>
+    </div>
+    <p class="storyline" id="storyLine"></p>
+    <div class="storylist" id="storyList" style="display:none"></div>
+    <button class="btn quiet" id="resumeBtn" type="button" style="display:none">Take up thy unfinished piece</button>
+  </div>
+
+  <!-- STEP 2 — the place -->
+  <div class="panel" id="stepPlace">
+    <h2 class="placename" id="placeName"></h2>
+    <p class="codeline" id="placeCode"></p>
+    <div class="wordsbox" id="placeWords"></div>
+    <button class="btn gold" id="toPictureBtn" type="button">Take a Picture Here</button>
+    <button class="btn quiet" id="anotherPlaceBtn" type="button">Name Another Place</button>
+  </div>
+
+  <!-- STEP 3 — the picture -->
+  <div class="panel" id="stepPicture">
+    <div class="frame" id="picFrame"><span class="none">No picture yet.</span></div>
+    <input type="file" id="picFile" accept="image/*" style="display:none">
+    <button class="btn gold" id="picBtn" type="button">Take or Pick a Picture</button>
+    <button class="btn" id="toTaleBtn" type="button" style="display:none">Go On to Thy Tale</button>
+    <button class="btn quiet" id="picBackBtn" type="button">Back to the Place</button>
+  </div>
+
+  <!-- STEP 4 — the tale -->
+  <div class="panel" id="stepTale">
+    <div class="frame small" id="taleFrame"></div>
+    <button class="btn gold" id="voiceBtn" type="button">Tell It in Your Voice</button>
+    <p class="answer" id="voiceNote"></p>
+    <div>
+      <label for="wordsBox">Thy tale, in words — read them and right them</label>
+      <textarea id="wordsBox" rows="5"></textarea>
+    </div>
+    <button class="btn gold" id="toWhoseBtn" type="button">Go On</button>
+    <button class="btn quiet" id="taleBackBtn" type="button">Back to the Picture</button>
+  </div>
+
+  <!-- STEP 5 — whose is this -->
+  <div class="panel" id="stepWhose">
+    <div class="note">Whose is this? Tap every character who was there. The piece keeps the names you tap, so the book can be made any way when the visit ends.</div>
+    <div id="whoBox"></div>
+    <p class="answer" id="whoNote"></p>
+    <button class="btn gold" id="toApproveBtn" type="button">Go On</button>
+    <button class="btn quiet" id="whoseBackBtn" type="button">Back to Thy Tale</button>
+  </div>
+
+  <!-- STEP 6 — approve -->
+  <div class="panel" id="stepApprove">
+    <div class="frame approve" id="apprFrame"></div>
+    <div class="wordsbox" id="apprWords" style="max-height:170px"></div>
+    <p class="wholine" id="apprWho"></p>
+    <p class="wholine" id="apprPlace"></p>
+    <button class="btn gold" id="saveBtn" type="button">Save It to Thy Story</button>
+    <button class="btn quiet" id="rightBtn" type="button">Not Yet — Let Me Right It</button>
+  </div>
+
+  <!-- STEP 7 — done -->
+  <div class="panel" id="stepDone">
+    <div class="note" id="doneNote">Kept in thy story &#10003;</div>
+    <button class="btn gold" id="addAnotherBtn" type="button">Add Another Piece</button>
+    <a class="btn" href="journal-menu.html">Back to the Menu</a>
+  </div>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script>
+(function(){
+  "use strict";
+  var VISIT_KEY = "mhJournalVisit";
+  var CHAR_KEY = "mhJournalCharacters";
+  var RECORD_REL = "stop-points.json";
+  var RECORD_ABS = "https://claypnw.github.io/test-stand/stop-points.json";
+  var TRAILS_REL = "trails-data.json";
+  var TRAILS_ABS = "https://claypnw.github.io/test-stand/trails-data.json";
+
+  /* ---------- keeping: the visit store, on this tablet only ---------- */
+  function blankVisit(){ return { guestPlaces: [], pieces: [], draft: null }; }
+  function readVisit(){
+    try{
+      var raw = localStorage.getItem(VISIT_KEY);
+      if(!raw) return blankVisit();
+      var v = JSON.parse(raw);
+      if(!v || typeof v !== "object") return blankVisit();
+      if(!v.guestPlaces) v.guestPlaces = [];
+      if(!v.pieces) v.pieces = [];
+      if(v.draft === undefined) v.draft = null;
+      return v;
+    }catch(e){ return blankVisit(); }
+  }
+  function saveVisit(){
+    try{ localStorage.setItem(VISIT_KEY, JSON.stringify(visit)); }catch(e){}
+  }
+  function readChars(){
+    try{
+      var raw = localStorage.getItem(CHAR_KEY);
+      if(!raw) return [];
+      var v = JSON.parse(raw);
+      return (v && v.length !== undefined) ? v : [];
+    }catch(e){ return []; }
+  }
+
+  var visit = readVisit();
+  /* the piece in the making: {placeName, placeCode, placeKind, img, words, who[]} */
+  var draft = visit.draft || null;
+  function keepDraft(){
+    visit.draft = draft;
+    saveVisit();
+  }
+  function newDraft(place){
+    draft = { placeName: place.name, placeCode: place.code || "",
+              placeKind: place.kind, img: "", words: "", who: [] };
+    keepDraft();
+  }
+
+  /* ---------- the record: read fresh at the opening ---------- */
+  var stops = null;            // the list of places (stop-points.json)
+  var trailsCodes = null;      // letter code -> {name, stop} from trails-data.json
+  var trailsTried = false;
+
+  function fetchJson(rel, abs){
+    function attempt(url){
+      return fetch(url, { cache: "no-store" }).then(function(r){
+        if(!r.ok) throw new Error("read failed");
+        return r.json();
+      });
+    }
+    return attempt(rel).catch(function(){ return attempt(abs); });
+  }
+  function normName(s){
+    return String(s || "").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;/g, "'")
+      .replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "").toLowerCase();
+  }
+  function decodeHtml(s){
+    var t = document.createElement("textarea");
+    t.innerHTML = s;
+    return t.value;
+  }
+  function buildTrailsCodes(data){
+    var map = {};
+    if(!data || !data.sections) return map;
+    var byName = {};
+    if(stops){
+      for(var i = 0; i < stops.length; i++){
+        if(stops[i].source === "trails") byName[normName(stops[i].name)] = stops[i];
+      }
+    }
+    data.sections.forEach(function(sec){
+      (sec.cards || []).forEach(function(htmlStr){
+        var nm = /<h3>([\s\S]*?)<\/h3>/.exec(htmlStr);
+        var codes = String(htmlStr).match(/>([A-H]\d{2})<\/div>/g);
+        if(!nm || !codes) return;
+        var name = decodeHtml(nm[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        var code = codes[codes.length - 1].replace(/[><\/div]/g, "");
+        map[code] = { name: name, stop: byName[normName(name)] || null };
+      });
+    });
+    return map;
+  }
+  function loadRecord(){
+    fetchJson(RECORD_REL, RECORD_ABS).then(function(data){
+      stops = (data && data.stops) ? data.stops : [];
+      fetchJson(TRAILS_REL, TRAILS_ABS).then(function(tdata){
+        trailsCodes = buildTrailsCodes(tdata);
+        trailsTried = true;
+      }).catch(function(){
+        trailsCodes = null;
+        trailsTried = true;
+      });
+    }).catch(function(){
+      stops = null;
+      var a = document.getElementById("codeAnswer");
+      a.textContent = "The list of places can't be read just now. Try again in a little while.";
+      a.className = "answer bad";
+    });
+  }
+
+  /* ---------- the steps ---------- */
+  var STEPS = ["stepWhere", "stepPlace", "stepPicture", "stepTale", "stepWhose", "stepApprove", "stepDone"];
+  var STEP_WORDS = {
+    stepWhere: "Where are you?",
+    stepPlace: "The place",
+    stepPicture: "The picture",
+    stepTale: "Thy tale",
+    stepWhose: "Whose is this?",
+    stepApprove: "Read it and say if it stands",
+    stepDone: "Kept"
+  };
+  function show(id){
+    for(var i = 0; i < STEPS.length; i++){
+      document.getElementById(STEPS[i]).className = "panel" + (STEPS[i] === id ? " on" : "");
+    }
+    document.getElementById("stepWord").textContent = STEP_WORDS[id] || "";
+    window.scrollTo(0, 0);
+  }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- step 1: where are you ---------- */
+  var codeInp = document.getElementById("codeInp");
+  var codeAnswer = document.getElementById("codeAnswer");
+  var stagingBox = document.getElementById("stagingBox");
+
+  function setAnswer(text, bad){
+    codeAnswer.textContent = text || "";
+    codeAnswer.className = "answer" + (bad ? " bad" : "");
+  }
+  function storyLine(){
+    var n = visit.pieces.length;
+    var line = document.getElementById("storyLine");
+    line.textContent = n === 0 ? "Thy story holds no pieces yet."
+      : "Thy story holds " + (n === 1 ? "one piece." : n + " pieces.");
+    var rb = document.getElementById("resumeBtn");
+    rb.style.display = (draft && draft.img) ? "" : "none";
+    var list = document.getElementById("storyList");
+    list.innerHTML = "";
+    if(n === 0){ list.style.display = "none"; return; }
+    visit.pieces.forEach(function(p){
+      var who = (p.who && p.who.length) ? " — " + p.who.join(", ") : "";
+      list.appendChild(el("p", null, p.placeName + who));
+    });
+    list.style.display = "";
+  }
+  function openPlace(place){
+    newDraft(place);
+    document.getElementById("placeName").textContent = place.name;
+    document.getElementById("placeCode").textContent =
+      place.kind === "guest" ? "A place of your own finding"
+        : (place.code ? "Code " + place.code : "");
+    document.getElementById("placeWords").textContent = place.words || "";
+    show("stepPlace");
+  }
+  function findPlace(){
+    stagingBox.innerHTML = "";
+    var raw = String(codeInp.value || "").replace(/\s+/g, "").toUpperCase();
+    if(!raw){ setAnswer("Write the place's code first.", true); return; }
+    if(!stops){ setAnswer("The list of places can't be read just now. Try again in a little while.", true); return; }
+    var m = /^G(\d+)$/.exec(raw);
+    if(m){
+      var num = String(parseInt(m[1], 10));
+      var gcode = "G" + ("00000" + num).slice(-5);
+      for(var i = 0; i < stops.length; i++){
+        if(stops[i].code === gcode){
+          setAnswer("");
+          openPlace({ name: stops[i].name, code: gcode, kind: "ours", words: stops[i].desc || "" });
+          return;
+        }
+      }
+      setAnswer("No shop of ours carries the code " + gcode + ". Check the code on the shop's card, or name the place as your own below.", true);
+      return;
+    }
+    m = /^([A-H])(\d{1,2})$/.exec(raw);
+    if(m){
+      var tcode = m[1] + ("0" + parseInt(m[2], 10)).slice(-2);
+      if(!trailsTried || !trailsCodes){
+        setAnswer("The Trails and Finds codes can't be read just now. Try again in a little while.", true);
+        return;
+      }
+      var hit = trailsCodes[tcode];
+      if(!hit){
+        setAnswer("No place of ours carries the code " + tcode + ". Check the code in the corner of the place's card, or name the place as your own below.", true);
+        return;
+      }
+      if(hit.stop){
+        setAnswer("");
+        openPlace({ name: hit.stop.name, code: tcode, kind: "ours", words: hit.stop.desc || "" });
+        return;
+      }
+      /* the one card whose place now stands as three: the OHV project card */
+      var areas = stops.filter(function(s){ return /staging area/i.test(s.name); });
+      setAnswer(hit.name + " — this ground is kept as three staging areas. Tap the one you stand at:");
+      areas.forEach(function(s){
+        var b = el("button", "btn", s.name);
+        b.type = "button";
+        b.style.marginTop = "10px";
+        b.addEventListener("click", function(){
+          openPlace({ name: s.name, code: "", kind: "ours", words: s.desc || "" });
+        });
+        stagingBox.appendChild(b);
+      });
+      return;
+    }
+    setAnswer("That is no code of ours. A shop's code is G and five numbers; a Trails place's code is a letter and two numbers.", true);
+  }
+  document.getElementById("findBtn").addEventListener("click", findPlace);
+  codeInp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); findPlace(); } });
+
+  document.getElementById("createBtn").addEventListener("click", function(){
+    var box = document.getElementById("createBox");
+    box.style.display = box.style.display === "none" ? "" : "none";
+  });
+  document.getElementById("keepPlaceBtn").addEventListener("click", function(){
+    var name = String(document.getElementById("newName").value || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    var where = String(document.getElementById("newWhere").value || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    if(!name){ setAnswer("Give the place a name first.", true); return; }
+    var gp = { name: name, where: where };
+    visit.guestPlaces.push(gp);
+    saveVisit();
+    setAnswer("");
+    openPlace({ name: name, code: "", kind: "guest",
+                words: where ? "A place of your own finding. It stands: " + where : "A place of your own finding." });
+  });
+  document.getElementById("resumeBtn").addEventListener("click", function(){
+    if(!draft) return;
+    document.getElementById("placeName").textContent = draft.placeName;
+    document.getElementById("placeCode").textContent = draft.placeCode ? "Code " + draft.placeCode : "";
+    document.getElementById("placeWords").textContent = "";
+    show("stepPlace");
+  });
+
+  /* ---------- step 2: the place ---------- */
+  document.getElementById("toPictureBtn").addEventListener("click", function(){
+    renderPicStep();
+    show("stepPicture");
+  });
+  document.getElementById("anotherPlaceBtn").addEventListener("click", function(){
+    storyLine();
+    show("stepWhere");
+  });
+
+  /* ---------- step 3: the picture ---------- */
+  var picFile = document.getElementById("picFile");
+  function frameWith(frameEl, img){
+    frameEl.innerHTML = "";
+    if(img){
+      var im = document.createElement("img");
+      im.src = img;
+      im.alt = "Thy picture";
+      frameEl.appendChild(im);
+    } else {
+      frameEl.appendChild(el("span", "none", "No picture yet."));
+    }
+  }
+  function renderPicStep(){
+    frameWith(document.getElementById("picFrame"), draft && draft.img);
+    document.getElementById("toTaleBtn").style.display = (draft && draft.img) ? "" : "none";
+    document.getElementById("picBtn").textContent = (draft && draft.img) ? "Take the Picture Again" : "Take or Pick a Picture";
+  }
+  document.getElementById("picBtn").addEventListener("click", function(){ picFile.click(); });
+  picFile.addEventListener("change", function(){
+    var f = picFile.files && picFile.files[0];
+    if(f) takePicture(f, function(){ renderPicStep(); });
+  });
+  document.getElementById("toTaleBtn").addEventListener("click", function(){
+    renderTaleStep();
+    show("stepTale");
+  });
+  document.getElementById("picBackBtn").addEventListener("click", function(){ show("stepPlace"); });
+
+  /* read the picked picture, settle it to a size this tablet can hold,
+     and keep it in the draft (implementation choice: at most 1024px) */
+  function takePicture(file, done){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var dataUrl = String(reader.result || "");
+      var image = new Image();
+      image.onload = function(){
+        try{
+          var maxDim = 1024;
+          var w = image.width, h = image.height;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(w * scale));
+          cv.height = Math.max(1, Math.round(h * scale));
+          var ctx = cv.getContext("2d");
+          ctx.drawImage(image, 0, 0, cv.width, cv.height);
+          draft.img = cv.toDataURL("image/jpeg", 0.85);
+        }catch(e){
+          draft.img = dataUrl;
+        }
+        keepDraft();
+        done();
+      };
+      image.onerror = function(){ draft.img = dataUrl; keepDraft(); done(); };
+      image.src = dataUrl;
+    };
+    reader.onerror = function(){ done(); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- step 4: the tale ---------- */
+  var wordsBox = document.getElementById("wordsBox");
+  var voiceBtn = document.getElementById("voiceBtn");
+  var voiceNote = document.getElementById("voiceNote");
+  var recog = null;
+  function renderTaleStep(){
+    frameWith(document.getElementById("taleFrame"), draft && draft.img);
+    wordsBox.value = draft ? (draft.words || "") : "";
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(SR){
+      voiceBtn.style.display = "";
+      voiceNote.textContent = "Tap the button and tell thy tale aloud. Thy words will stand in the box, where you can read them and right them.";
+    } else {
+      /* the speech road does not stand on this screen: the words box
+         stands for the guest to read and right, in plain words */
+      voiceBtn.style.display = "none";
+      voiceNote.textContent = "This screen's speech road does not stand here, so no voice can be taken on it. Write thy tale in the words box below.";
+    }
+  }
+  voiceBtn.addEventListener("click", function(){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR) return;
+    if(recog){ try{ recog.stop(); }catch(e){} recog = null; voiceBtn.textContent = "Tell It in Your Voice"; return; }
+    var base = wordsBox.value ? wordsBox.value.replace(/\s+$/g, "") + " " : "";
+    try{
+      recog = new SR();
+      recog.lang = "en-US";
+      recog.interimResults = true;
+      recog.continuous = true;
+      recog.onresult = function(ev){
+        var said = "";
+        for(var i = 0; i < ev.results.length; i++){ said += ev.results[i][0].transcript; }
+        wordsBox.value = base + said;
+        draft.words = wordsBox.value;
+        keepDraft();
+      };
+      recog.onend = function(){ recog = null; voiceBtn.textContent = "Tell It in Your Voice"; };
+      recog.onerror = function(){ recog = null; voiceBtn.textContent = "Tell It in Your Voice"; };
+      recog.start();
+      voiceBtn.textContent = "Stop — I Am Done Telling";
+    }catch(e){
+      recog = null;
+      voiceNote.textContent = "The voice would not start on this screen. Write thy tale in the words box below.";
+    }
+  });
+  wordsBox.addEventListener("input", function(){
+    if(draft){ draft.words = wordsBox.value; keepDraft(); }
+  });
+  document.getElementById("toWhoseBtn").addEventListener("click", function(){
+    if(draft){ draft.words = wordsBox.value; keepDraft(); }
+    renderWhoseStep();
+    show("stepWhose");
+  });
+  document.getElementById("taleBackBtn").addEventListener("click", function(){
+    if(draft){ draft.words = wordsBox.value; keepDraft(); }
+    renderPicStep();
+    show("stepPicture");
+  });
+
+  /* ---------- step 5: whose is this ---------- */
+  function renderWhoseStep(){
+    var box = document.getElementById("whoBox");
+    box.innerHTML = "";
+    var chars = readChars().filter(function(c){ return c && c.name && String(c.name).replace(/\s+/g, "") !== ""; });
+    document.getElementById("whoNote").textContent = chars.length === 0
+      ? "No characters stand on the character page yet. This piece can still be kept; it will carry no name."
+      : "";
+    chars.forEach(function(c){
+      var name = String(c.name);
+      var b = el("button", "btn" + (draft.who.indexOf(name) >= 0 ? " on" : ""), name);
+      b.type = "button";
+      b.style.marginBottom = "10px";
+      b.addEventListener("click", function(){
+        var i = draft.who.indexOf(name);
+        if(i >= 0) draft.who.splice(i, 1); else draft.who.push(name);
+        keepDraft();
+        renderWhoseStep();
+      });
+      box.appendChild(b);
+    });
+  }
+  document.getElementById("toApproveBtn").addEventListener("click", function(){
+    frameWith(document.getElementById("apprFrame"), draft && draft.img);
+    document.getElementById("apprWords").textContent = (draft && draft.words) ? draft.words : "(No words stand on this piece.)";
+    document.getElementById("apprWho").textContent = (draft && draft.who.length)
+      ? "Whose it is: " + draft.who.join(", ") : "Whose it is: no name tapped.";
+    document.getElementById("apprPlace").textContent = "The place: " + (draft ? draft.placeName : "") +
+      (draft && draft.placeCode ? " (" + draft.placeCode + ")" : "");
+    show("stepApprove");
+  });
+  document.getElementById("whoseBackBtn").addEventListener("click", function(){
+    renderTaleStep();
+    show("stepTale");
+  });
+
+  /* ---------- step 6: approve and save ---------- */
+  document.getElementById("saveBtn").addEventListener("click", function(){
+    if(!draft) return;
+    visit.pieces.push({
+      placeName: draft.placeName,
+      placeCode: draft.placeCode || "",
+      placeKind: draft.placeKind || "ours",
+      img: draft.img || "",
+      words: draft.words || "",
+      who: (draft.who || []).slice(),
+      when: new Date().toISOString()
+    });
+    draft = null;
+    visit.draft = null;
+    saveVisit();
+    var n = visit.pieces.length;
+    document.getElementById("doneNote").innerHTML =
+      "Kept in thy story &#10003; — thy story now holds " + (n === 1 ? "one piece." : n + " pieces.");
+    show("stepDone");
+  });
+  document.getElementById("rightBtn").addEventListener("click", function(){
+    renderTaleStep();
+    show("stepTale");
+  });
+  document.getElementById("addAnotherBtn").addEventListener("click", function(){
+    codeInp.value = "";
+    setAnswer("");
+    stagingBox.innerHTML = "";
+    storyLine();
+    show("stepWhere");
+  });
+
+  /* ---------- open ---------- */
+  storyLine();
+  show("stepWhere");
+  loadRecord();
+})();
+</script>
+</body>
+</html>
