@@ -83,6 +83,7 @@
   .rowctl button.take{background:#8f2f1d;color:#fdf3d8;border:2px solid #e0a458}
   .empty{font-size:18px;line-height:1.5;text-align:center;margin:26px 0}
   .leftout{font-size:16px;color:#c9b18a;font-style:italic;margin:10px 0}
+  .mailnote{font-size:16px;color:#c9b18a;font-style:italic;margin:10px 0}
   .foot{margin:18px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
 </style>
 </head>
@@ -120,6 +121,57 @@
       '<p class="empty">The picking road could not be read, so this trip list cannot open. Try opening it again.</p>';
     return;
   }
+  /* The Courier's keeper — the small Google program that carries a
+     page's ask into Clay's Drive, where the Courier reads it (the
+     Page Marks Keeper's road). Its address and key are filled in
+     when the keeper is deployed; until then the ask is kept on this
+     tablet and rides the trip's upload at the Hearth, so no ask is
+     ever lost and no button stands dead. */
+  var COURIER_KEEPER_URL = "";
+  var COURIER_KEEPER_KEY = "";
+  var MAIL_OUTBOX_KEY = "mhJournalMailOutbox";
+  var CHAR_KEY = "mhJournalCharacters";
+
+  function bookEmail() {
+    try {
+      var chars = JSON.parse(window.localStorage.getItem(CHAR_KEY) || "[]");
+      for (var i = 0; i < chars.length; i++) if (chars[i].book && chars[i].email) return chars[i].email;
+    } catch (e) {}
+    return "";
+  }
+  function keepMailRequest(req) {
+    try {
+      var box = JSON.parse(window.localStorage.getItem(MAIL_OUTBOX_KEY) || "[]");
+      box.push(req);
+      window.localStorage.setItem(MAIL_OUTBOX_KEY, JSON.stringify(box));
+    } catch (e) {}
+  }
+  function mailLinkAsk(note) {
+    var to = bookEmail();
+    if (!to) {
+      note.textContent = "No email stands on the character page yet, so there is nowhere to send the link. The book's email stands on the character page, on the one person the book is sent to.";
+      return;
+    }
+    var req = { kind: "maps-link", to: to, dayWords: dayName(curDay),
+                url: mapsLink(days[curDay]), madeAt: new Date().toISOString() };
+    if (COURIER_KEEPER_URL) {
+      note.textContent = "Sending\u2026";
+      fetch(COURIER_KEEPER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ key: COURIER_KEEPER_KEY, road: "mail", request: req })
+      }).then(function () {
+        note.textContent = "On its way. The link will come to " + to + " from Muggy, on behalf of Clay.";
+      }).catch(function () {
+        keepMailRequest(req);
+        note.textContent = "The sending road could not be reached, so the ask is kept on this tablet. It will go out when the trip is loaded to thy story at the Hearth.";
+      });
+    } else {
+      keepMailRequest(req);
+      note.textContent = "Kept on this tablet. The link will be sent to " + to + " when the trip is loaded to thy story at the Hearth.";
+    }
+  }
+
   var HEARTH = null, BYID = {};
   var days = [];          /* days[i] = array of pick objects for that day */
   var curDay = 0;
@@ -362,6 +414,8 @@
       }
       if (road.length) {
         h += '<a class="btn" href="' + mapsLink(items) + '" target="_blank" rel="noopener">Open this day\u2019s road in Google Maps</a>';
+        h += '<button class="btn" type="button" data-maillink="1">Email this link to me</button>';
+        h += '<p class="mailnote" id="mailnote"></p>';
       }
       if (items.length) {
         h += '<button class="btn gold" type="button" data-mapit="1">Map it for me \u2014 make this day\u2019s scroll (PDF)</button>';
@@ -529,6 +583,11 @@
           var items = days[curDay];
           for (var i = items.length - 1; i >= 0; i--) if (items[i].id === tk) items.splice(i, 1);
           persist(); render();
+          return;
+        }
+        if (t.getAttribute("data-maillink")) {
+          var note = document.getElementById("mailnote");
+          if (note) mailLinkAsk(note);
           return;
         }
         if (t.getAttribute("data-mapit")) {
