@@ -821,6 +821,28 @@
         '<a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' +
         q + " \u2014 see it on the map</a></p>";
     }
+    /* The points for the map lines stand in the list of places
+       (stop-points.json on the test stand) — the same record the
+       picking road reads when the page opens. The book's own data
+       carries no point in a house's locations, so a card whose own
+       data gives it no point takes the record's point for its stop.
+       The record is read before the first card is drawn; if the
+       read fails, the cards stand as they stood, with no line. */
+    var GP_POINTS = null;
+    function gpRecordPoint(id) {
+      if (!GP_POINTS) return null;
+      var p = GP_POINTS[id];
+      return p ? p : null;
+    }
+    var gpPointsReady = fetch("https://claypnw.github.io/test-stand/stop-points.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("the record read failed");
+      return r.json();
+    }).then(function (rec) {
+      GP_POINTS = {};
+      (rec.stops || []).forEach(function (s) {
+        if (s.lat != null && s.lng != null) GP_POINTS[s.id] = { lat: s.lat, lng: s.lng };
+      });
+    }).catch(function () { GP_POINTS = {}; });
     function gpAccessLine(access) {
       if (access === "come-to-you") return '<p class="map-line">Comes to you \u2014 there is no place to drive to.</p>';
       if (access === "call-only") return '<p class="map-line">Call only \u2014 there is no place to drive to.</p>';
@@ -833,9 +855,10 @@
        picking road ever fails to load; the road itself turns the tap
        into an add-and-stay on the page. A house with no driving point
        carries no tap — its come-to-you or call-only line stands instead.
-       A card whose stop stands nowhere in the list of places (Sedona
-       Beer Company) gets its tap hidden by the road once the record
-       is read, the same way its map line was never drawn. */
+       A card whose stop stands nowhere in the list of places gets its
+       tap hidden by the road once the record is read. (Sedona Beer
+       Company stood in that case until 2026-12-12, when its stop was
+       written into the record and its tap and map line stood up.) */
     function gpJournalHref(id) {
       var enc = "";
       try { enc = btoa(JSON.stringify([{ id: id, day: 0, ord: "?" }])).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); } catch (e) {}
@@ -910,7 +933,12 @@
       v.locations.forEach(function (L) { if (holdsSeen.indexOf(L.hold) === -1) holdsSeen.push(L.hold); });
       h += '<p class="featured-line">' + holdsSeen.map(function (hd) { return esc(hd); }).join(" \u00B7 ") + "</p>";
       v.locations.forEach(function (L, li) {
-        if (L.lat != null && L.lng != null) h += gpMapLine(L.lat, L.lng, v.locations.length > 1 ? L.hold : null);
+        var lat = L.lat, lng = L.lng;
+        if (lat == null || lng == null) {
+          var rp = gpRecordPoint("gilded-" + v.slug + "-" + li);
+          if (rp) { lat = rp.lat; lng = rp.lng; }
+        }
+        if (lat != null && lng != null) h += gpMapLine(lat, lng, v.locations.length > 1 ? L.hold : null);
       });
       h += gpAccessLine(v.access);
       h += '<div class="card-foot"><a class="open-link" href="#/big/' + v.slug + '">Open its page \u2192</a></div>';
@@ -1074,7 +1102,12 @@
       if (v.sweetroll) h += '<p class="sw-line"><span class="sw-label">Sweetroll Watch \u2014 </span>' + esc(v.sweetroll) + '</p>';
       h += '<p class="featured-line"><a href="' + editionURL(v) + '">' + esc(scrollCite(v)) + '</a></p>';
       h += '<p class="checked-line"><span class="cl-label">Last Courier\u2019s Scroll on</span> ' + esc(v.lastChecked || LAST_CHECKED) + '</p>';
-      if (v.lat != null && v.lng != null) h += gpMapLine(v.lat, v.lng, null);
+      var fLat = v.lat, fLng = v.lng;
+      if (fLat == null || fLng == null) {
+        var fRp = gpRecordPoint("gilded-" + v.slug + "-0");
+        if (fRp) { fLat = fRp.lat; fLng = fRp.lng; }
+      }
+      if (fLat != null && fLng != null) h += gpMapLine(fLat, fLng, null);
       h += gpAccessLine(v.access);
       h += '<div class="card-foot"><span class="featured-line">' + addrLink(v.address) + ' \u00B7 ' + esc(v.phone) + '</span>';
       h += '<a class="open-link" href="#/vendor/' + v.slug + '">Open its page \u2192</a></div>';
@@ -1480,7 +1513,7 @@
       JEST_LABEL = data.jestLabel;
       computeRenderOrder();
       buildIndex();
-      route();
+      gpPointsReady.then(function () { route(); });
     }).catch(showDataError);
 </script>
 <script>
@@ -1500,7 +1533,8 @@
     "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
     "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
     "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
-    "front": "https://claypnw.github.io/menu/"
+    "front": "https://claypnw.github.io/menu/",
+    "journal": "https://claypnw.github.io/test-stand/journal-menu.html"
   };
   var HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
     "test-stand-6ku.pages.dev", "gilded-pages.pages.dev",

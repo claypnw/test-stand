@@ -1234,6 +1234,20 @@
    "how": "photon:name+town (pass2)"
   },
   {
+   "id": "gilded-sedona-beer-company-0",
+   "code": "G00076",
+   "name": "Sedona Beer Company",
+   "source": "gilded",
+   "town": "Sedona",
+   "kind": "meadhalls",
+   "desc": "A Uptown Sedona brewhouse pouring its own beers from a 5-barrel brewery, with the Motherclucker Chicken Sandwich famous among travelers.",
+   "address": "",
+   "lat": 34.8736,
+   "lng": -111.76133,
+   "quality": "clean",
+   "how": "map-geocode:address (2026-12-12)"
+  },
+  {
    "id": "gilded-rim-country-recreation-rentals-0",
    "code": "G00077",
    "name": "Rim Country Recreation Rentals",
