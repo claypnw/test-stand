@@ -139,6 +139,16 @@
     <div class="note">Whose is this? Tap every character who was there. The piece keeps the names you tap, so the book can be made any way when the visit ends.</div>
     <div id="whoBox"></div>
     <p class="answer" id="whoNote"></p>
+    <div id="shareBox" style="display:none">
+      <div class="note">Your stories stand each their own, so say this too: is this piece a combined story, shared by you all — or an individual story, standing in one book alone? The mark you set here says which book or books the piece stands in.</div>
+      <button class="btn" id="shareCombinedBtn" type="button">A combined story — shared by us</button>
+      <button class="btn" id="shareIndivBtn" type="button" style="margin-top:10px">An individual story — mine alone</button>
+      <div id="makerBox" style="display:none;margin-top:12px">
+        <p class="answer" id="makerLine"></p>
+        <div id="makerBtns"></div>
+      </div>
+      <p class="answer" id="shareNote"></p>
+    </div>
     <button class="btn gold" id="toApproveBtn" type="button">Go On</button>
     <button class="btn quiet" id="whoseBackBtn" type="button">Back to Thy Tale</button>
   </div>
@@ -148,6 +158,7 @@
     <div class="frame approve" id="apprFrame"></div>
     <div class="wordsbox" id="apprWords" style="max-height:170px"></div>
     <p class="wholine" id="apprWho"></p>
+    <p class="wholine" id="apprShare"></p>
     <p class="wholine" id="apprPlace"></p>
     <p class="wholine" id="apprDate"></p>
     <button class="btn gold" id="saveBtn" type="button">Save It to Thy Story</button>
@@ -198,6 +209,18 @@
       return (v && v.length !== undefined) ? v : [];
     }catch(e){ return []; }
   }
+  function charList(){
+    return readChars().filter(function(c){ return c && c.name && String(c.name).replace(/\s+/g, "") !== ""; });
+  }
+  /* the party's story shape, as the character page keeps it, stamped on
+     every card: "together" | "each" | "single" */
+  function partyShape(){
+    var chars = readChars();
+    for(var i = 0; i < chars.length; i++){
+      if(chars[i] && chars[i].storyShape) return String(chars[i].storyShape);
+    }
+    return "";
+  }
 
   /* the day a piece is made, in the keeping's own shape (2026-12-12):
      every kept piece carries its date, so the days never mix */
@@ -218,15 +241,23 @@
   }
 
   var visit = readVisit();
-  /* the piece in the making: {placeName, placeCode, placeKind, img, words, who[]} */
+  /* the piece in the making: {placeName, placeCode, placeKind, img, words,
+     who[], share, maker} — share and maker are the book mark Clay ruled
+     2026-12-12: "combined" | "individual", and whose book an individual
+     piece stands in. A draft kept before the mark carries neither field. */
   var draft = visit.draft || null;
+  if(draft){
+    if(draft.share === undefined) draft.share = "";
+    if(draft.maker === undefined) draft.maker = "";
+  }
   function keepDraft(){
     visit.draft = draft;
     saveVisit();
   }
   function newDraft(place){
     draft = { placeName: place.name, placeCode: place.code || "",
-              placeKind: place.kind, img: "", words: "", who: [] };
+              placeKind: place.kind, img: "", words: "", who: [],
+              share: "", maker: "" };
     keepDraft();
   }
 
@@ -562,7 +593,7 @@
   function renderWhoseStep(){
     var box = document.getElementById("whoBox");
     box.innerHTML = "";
-    var chars = readChars().filter(function(c){ return c && c.name && String(c.name).replace(/\s+/g, "") !== ""; });
+    var chars = charList();
     document.getElementById("whoNote").textContent = chars.length === 0
       ? "No characters stand on the character page yet. This piece can still be kept; it will carry no name."
       : "";
@@ -579,12 +610,95 @@
       });
       box.appendChild(b);
     });
+    renderShareStep();
   }
+
+  /* the book mark (Clay, 2026-12-12): for a party whose stories stand
+     each their own, the guest marks the piece at its making — combined,
+     and it stands in every book; or individual, and it stands in its
+     maker's book alone. For a together party, or one person, the mark
+     changes nothing and does not stand in the guest's way. */
+  function renderShareStep(){
+    var box = document.getElementById("shareBox");
+    var each = partyShape() === "each";
+    box.style.display = each ? "" : "none";
+    if(!each) return;
+    document.getElementById("shareCombinedBtn").className =
+      "btn" + (draft.share === "combined" ? " on" : "");
+    document.getElementById("shareIndivBtn").className =
+      "btn" + (draft.share === "individual" ? " on" : "");
+    var mbox = document.getElementById("makerBox");
+    if(draft.share !== "individual"){ mbox.style.display = "none"; return; }
+    mbox.style.display = "";
+    var line = document.getElementById("makerLine");
+    var btns = document.getElementById("makerBtns");
+    btns.innerHTML = "";
+    var who = draft.who || [];
+    if(who.length === 1){
+      /* one name tapped above: that one is the maker */
+      if(draft.maker !== who[0]){ draft.maker = who[0]; keepDraft(); }
+      line.textContent = "This piece stands in " + who[0] + "'s book alone — the one name tapped above.";
+      return;
+    }
+    line.textContent = draft.maker
+      ? "This piece stands in " + draft.maker + "'s book alone. Tap another name to change it:"
+      : "Whose book does it stand in? Tap the one:";
+    charList().forEach(function(c){
+      var name = String(c.name);
+      var b = el("button", "btn" + (draft.maker === name ? " on" : ""), name);
+      b.type = "button";
+      b.style.marginBottom = "10px";
+      b.addEventListener("click", function(){
+        draft.maker = name;
+        keepDraft();
+        renderWhoseStep();
+      });
+      btns.appendChild(b);
+    });
+  }
+  document.getElementById("shareCombinedBtn").addEventListener("click", function(){
+    if(!draft) return;
+    draft.share = "combined";
+    draft.maker = "";
+    keepDraft();
+    renderWhoseStep();
+  });
+  document.getElementById("shareIndivBtn").addEventListener("click", function(){
+    if(!draft) return;
+    draft.share = "individual";
+    keepDraft();
+    renderWhoseStep();
+  });
+
   document.getElementById("toApproveBtn").addEventListener("click", function(){
+    if(draft && partyShape() === "each"){
+      var snote = document.getElementById("shareNote");
+      if(!draft.share){
+        snote.textContent = "Say first whether this piece is a combined story or an individual one.";
+        return;
+      }
+      if(draft.share === "individual" && !draft.maker){
+        snote.textContent = "Tap whose book this piece stands in.";
+        return;
+      }
+      snote.textContent = "";
+    }
     frameWith(document.getElementById("apprFrame"), draft && draft.img);
     document.getElementById("apprWords").textContent = (draft && draft.words) ? draft.words : "(No words stand on this piece.)";
     document.getElementById("apprWho").textContent = (draft && draft.who.length)
       ? "Whose it is: " + draft.who.join(", ") : "Whose it is: no name tapped.";
+    var apprShare = document.getElementById("apprShare");
+    if(draft && draft.share === "combined"){
+      apprShare.textContent = "The story: a combined one, shared by us — it stands in both books.";
+      apprShare.style.display = "";
+    } else if(draft && draft.share === "individual"){
+      apprShare.textContent = "The story: an individual one — it stands in " +
+        (draft.maker || "one book") + "'s book alone.";
+      apprShare.style.display = "";
+    } else {
+      apprShare.textContent = "";
+      apprShare.style.display = "none";
+    }
     document.getElementById("apprPlace").textContent = "The place: " + (draft ? draft.placeName : "") +
       (draft && draft.placeCode ? " (" + draft.placeCode + ")" : "");
     if(draft){ draft.date = todayDate(); keepDraft(); }
@@ -606,6 +720,8 @@
       img: draft.img || "",
       words: draft.words || "",
       who: (draft.who || []).slice(),
+      share: draft.share || "",
+      maker: draft.share === "individual" ? (draft.maker || "") : "",
       date: draft.date || todayDate(),
       when: new Date().toISOString()
     });
