@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mogollon's Journal — Thy Trip List</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -32,10 +33,29 @@
     padding:12px;font-size:21px;line-height:1.2;min-height:56px;width:100%;
     margin:0 0 10px;cursor:pointer;font-family:Georgia,serif;
   }
+  .btn.gold{background:#e8b34b;color:#171008;font-weight:bold}
   .btn.plain{background:#2e2013;color:#f3e5c3;border-color:#6b5320;font-size:19px}
   .btn.danger{background:#8f2f1d;color:#fdf3d8;border-color:#e0a458;font-size:19px}
   .makeup{font-size:17px;color:#c9b18a;font-style:italic;margin:6px 0 10px}
   .dayname{font-size:26px;color:#e8b34b;margin:18px 0 2px}
+  .journeyname{font-size:30px;color:#e8b34b;text-align:center;margin:14px 0 2px}
+  .journeysub{font-size:16px;color:#c9b18a;font-style:italic;text-align:center;margin:0 0 8px}
+  .questbox{font-size:17px;margin:8px 0 4px}
+  .questbox label{cursor:pointer}
+  .questbox input[type=checkbox]{width:20px;height:20px;vertical-align:-3px}
+  .questline{color:#f3e2b3;font-size:16px;margin:8px 0 0}
+  .questline input{
+    width:68%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
+  }
+  .mapbox{
+    height:340px;border:2px solid #6b5320;border-radius:10px;background:#241809;
+    margin:14px 0;overflow:hidden;
+  }
+  .mapbox.mapnone{height:auto;padding:14px}
+  .mapnone{font-size:16px;color:#c9b18a;font-style:italic;margin:0;line-height:1.45}
+  .numicon{background:#e8b34b;color:#171008;border:2px solid #6b5320;border-radius:50%;text-align:center;font-weight:bold;line-height:26px;font-size:14px}
+  .hearthicon{background:#8f2f1d;color:#fdf3d8;border:2px solid #e0a458;border-radius:50%;text-align:center;font-weight:bold;line-height:26px;font-size:13px}
   .pickrow{
     border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#241809;
   }
@@ -88,6 +108,8 @@
   <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
 
 <script src="journal-picks.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function () {
   var JP = window.MHJournalPicks;
@@ -106,6 +128,7 @@
     "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
   function dayName(i) { return "Day the " + (ORDINALS[i] || (i + 1)); }
   function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function escA(x) { return esc(x).replace(/"/g, "&quot;"); }
   function round1(x) { return Math.round(x * 10) / 10; }
   function havMi(a, b) {
     var R = 3958.8, la1 = a.lat * Math.PI / 180, lo1 = a.lng * Math.PI / 180,
@@ -113,6 +136,13 @@
     var h = Math.sin((la2 - la1) / 2) * Math.sin((la2 - la1) / 2) +
       Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) * Math.sin((lo2 - lo1) / 2);
     return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function bearingWord(a, b) {
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180, dl = (b.lng - a.lng) * Math.PI / 180;
+    var y = Math.sin(dl) * Math.cos(la2), x = Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(dl);
+    var br = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    var words = ["north","north-east","east","south-east","south","south-west","west","north-west"];
+    return words[Math.round(br / 45) % 8];
   }
   function hasPoint(s) { return !!s && s.lat !== null && s.lat !== undefined; }
 
@@ -141,8 +171,55 @@
     if (ord.length) url += "&waypoints=" + ord.map(function (r) { return r.s.lat + "," + r.s.lng; }).join("|");
     return url;
   }
+  function legLink(a, b) {
+    return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + a.lat + "," + a.lng + "&destination=" + b.lat + "," + b.lng;
+  }
   function singleMapLink(s) {
     return "https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng;
+  }
+
+  /* ---------- the quest mark, kept with the trip list on this tablet ----------
+     A day's quest mark (the guest marks the day as a quest, and writes its
+     aim) stands in the tablet's own storage under its own key, by day
+     number — the way the trip planner holds it for its days. */
+  var QUEST_KEY = "mhJournalQuest";
+  var questStore = null;
+  function loadQuest() {
+    if (questStore) return questStore;
+    var raw = null;
+    try { raw = window.localStorage.getItem(QUEST_KEY); } catch (e) { raw = null; }
+    try { questStore = raw ? JSON.parse(raw) : {}; } catch (e) { questStore = {}; }
+    if (!questStore || typeof questStore !== "object") questStore = {};
+    return questStore;
+  }
+  function saveQuest() {
+    try { window.localStorage.setItem(QUEST_KEY, JSON.stringify(questStore || {})); } catch (e) {}
+  }
+  function questOf(i) {
+    var q = loadQuest()[String(i)];
+    return { quest: !!(q && q.quest), goal: (q && q.goal) || "" };
+  }
+  function setQuest(i, quest, goal) {
+    var store = loadQuest();
+    store[String(i)] = { quest: !!quest, goal: goal || "" };
+    saveQuest();
+  }
+
+  /* ---------- the journey's name, by the settled rule ---------- */
+  function journeyName(items, q) {
+    if (q && q.quest) return "The Dragon Bridge";
+    var shops = 0;
+    items.forEach(function (it) { var s = BYID[it.id]; if (s && s.source === "gilded") shops++; });
+    if (items.length && shops * 2 > items.length) return "The Caravan Ledger";
+    return "The Pilgrim's Road";
+  }
+  function journeySub(items, q) {
+    if (q && q.quest) return "A quest day — the road bends toward one aim" + (q.goal ? ": " + q.goal : "") + ".";
+    var shops = 0, trails = 0;
+    items.forEach(function (it) { var s = BYID[it.id]; if (!s) return; if (s.source === "gilded") shops++; else trails++; });
+    if (items.length && shops * 2 > items.length) return "More than half this day's stops are shops and markets of the Gilded Pages.";
+    if (items.length) return "This day's road runs mostly among trails and parks of the Holds.";
+    return "No stops yet — pick places on the Gilded Pages or on Trails and Finds, and the day will earn its name.";
   }
 
   function rebuildDays() {
@@ -181,6 +258,42 @@
     return line;
   }
 
+  /* ---------- the drawn map (the trip planner's pattern) ---------- */
+  var lmap = null;
+  function renderMap() {
+    var box = document.getElementById("daymap");
+    if (lmap) { try { lmap.remove(); } catch (e) {} lmap = null; }
+    if (!box || !HEARTH) return;
+    var items = days[curDay] || [];
+    var road = roadOrder(items);
+    if (!road.length) return;
+    if (typeof L === "undefined") {
+      box.innerHTML = '<p class="mapnone">The map could not be drawn — the day\u2019s stops stand in the list above, and its road stands in the Google Maps button below.</p>';
+      return;
+    }
+    try {
+      lmap = L.map(box).setView([HEARTH.lat, HEARTH.lng], 11);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(lmap);
+      var layer = L.layerGroup().addTo(lmap);
+      var pts = [[HEARTH.lat, HEARTH.lng]];
+      L.marker([HEARTH.lat, HEARTH.lng], { icon: L.divIcon({ className: "", html: '<div class="hearthicon">H</div>', iconSize: [30, 30] }) })
+        .addTo(layer).bindPopup("Mogollon\u2019s Hearth — the day begins and ends here");
+      resolvedOrder(items).forEach(function (r, pos) {
+        if (!hasPoint(r.s)) return; /* no point — it keeps its place in the day's words; no marker, no road drawn to it */
+        pts.push([r.s.lat, r.s.lng]);
+        L.marker([r.s.lat, r.s.lng], { icon: L.divIcon({ className: "", html: '<div class="numicon">' + (pos + 1) + "</div>", iconSize: [30, 30] }) })
+          .addTo(layer).bindPopup((pos + 1) + ". " + r.s.name);
+      });
+      pts.push([HEARTH.lat, HEARTH.lng]);
+      L.polyline(pts, { color: "#e8b34b", weight: 3 }).addTo(layer);
+      lmap.fitBounds(L.latLngBounds(pts).pad(0.15));
+      setTimeout(function () { if (lmap) { try { lmap.invalidateSize(); } catch (e) {} } }, 60);
+    } catch (e) {
+      box.innerHTML = '<p class="mapnone">The map could not be drawn — the day\u2019s stops stand in the list above, and its road stands in the Google Maps button below.</p>';
+    }
+  }
+
   function render() {
     var app = document.getElementById("app");
     var total = 0;
@@ -199,8 +312,18 @@
         '<a href="trails-and-finds.html">Trails and Finds</a> and tap \u201CAdd to my Journal\u201D on a card.</p>';
     } else {
       var items = days[curDay] || [];
+      var q = questOf(curDay);
       h += '<h2 class="dayname">' + dayName(curDay) + "</h2>";
+      h += '<div class="journeyname" id="journeyname">' + esc(journeyName(items, q)) + "</div>";
+      h += '<p class="journeysub" id="journeysub">' + esc(journeySub(items, q)) + "</p>";
       h += '<p class="makeup">' + esc(makeupLine(items)) + "</p>";
+      h += '<div class="questbox"><label><input type="checkbox" data-quest="1"' + (q.quest ? " checked" : "") +
+        '> This day is a <b>Quest</b></label>';
+      if (q.quest) {
+        h += '<p class="questline">The quest\u2019s aim, in thy words: ' +
+          '<input type="text" data-questgoal="1" value="' + escA(q.goal) + '" placeholder="To find the roundabout aeroplane and take its picture"></p>';
+      }
+      h += "</div>";
       h += '<p class="makeup">Write a number in a stop\u2019s box to set its place in the road \u2014 or write <b>?</b> and the road ' +
         "will be set for thee: farthest from the Hearth first, then homeward bound. The day begins and ends at the Hearth.</p>";
       var ord = resolvedOrder(items);
@@ -233,7 +356,15 @@
       });
       var road = roadOrder(items);
       if (road.length) {
+        h += '<div id="daymap" class="mapbox"></div>';
+      } else if (items.length) {
+        h += '<div class="mapbox mapnone"><p class="mapnone">No stop on this day carries a point, so no road is drawn upon the map. The day\u2019s stops stand in its words above.</p></div>';
+      }
+      if (road.length) {
         h += '<a class="btn" href="' + mapsLink(items) + '" target="_blank" rel="noopener">Open this day\u2019s road in Google Maps</a>';
+      }
+      if (items.length) {
+        h += '<button class="btn gold" type="button" data-mapit="1">Map it for me \u2014 make this day\u2019s scroll (PDF)</button>';
       }
     }
     if (leftOut.length) {
@@ -242,6 +373,7 @@
       }).join("; ") + ".</p>";
     }
     app.innerHTML = h;
+    renderMap();
   }
 
   function normalizeDay(items) {
@@ -262,6 +394,120 @@
     ord[pos].it.ord = b; ord[swap].it.ord = a;
     persist(); render();
   }
+
+  /* ---------- the day's scroll (PDF) — the trip planner's shape ---------- */
+  function buildPDF(items, dayIndex) {
+    var jspdf = window.jspdf; if (!jspdf) return null;
+    var q = questOf(dayIndex);
+    var doc = new jspdf.jsPDF({ unit: "pt", format: "letter" });
+    var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    var ord = resolvedOrder(items), road = roadOrder(items), name = journeyName(items, q);
+    var posOf = {}; ord.forEach(function (r, pos) { posOf[r.s.id] = pos + 1; });
+    var cream = [239, 227, 194], ink = [36, 24, 9], gold = [232, 179, 75];
+    function pageBase() {
+      doc.setFillColor(cream[0], cream[1], cream[2]); doc.rect(0, 0, W, H, "F");
+      doc.setTextColor(ink[0], ink[1], ink[2]);
+    }
+    /* — page the first: the map — */
+    pageBase();
+    doc.setFont("times", "bold"); doc.setFontSize(15); doc.setTextColor(143, 47, 29);
+    doc.text("Mogollon's Hearth", W / 2, 52, { align: "center" });
+    doc.setTextColor(ink[0], ink[1], ink[2]); doc.setFontSize(24);
+    doc.text(name, W / 2, 84, { align: "center" });
+    doc.setFont("times", "italic"); doc.setFontSize(13); doc.setTextColor(107, 83, 32);
+    doc.text(dayName(dayIndex) + " of the journey", W / 2, 106, { align: "center" });
+    doc.setTextColor(ink[0], ink[1], ink[2]); doc.setFontSize(12);
+    if (q.quest && q.goal) { doc.setFont("times", "italic"); doc.text("The quest's aim: " + q.goal, W / 2, 126, { align: "center" }); doc.setFont("times", "normal"); }
+    /* schematic map: the pointed stops plotted true to their bearings */
+    var pts = [HEARTH].concat(road.map(function (r) { return r.s; })).concat([HEARTH]);
+    var minLa = 1e9, maxLa = -1e9, minLo = 1e9, maxLo = -1e9;
+    pts.forEach(function (p) { minLa = Math.min(minLa, p.lat); maxLa = Math.max(maxLa, p.lat); minLo = Math.min(minLo, p.lng); maxLo = Math.max(maxLo, p.lng); });
+    if (maxLa - minLa < 0.02) { maxLa += 0.01; minLa -= 0.01; } if (maxLo - minLo < 0.02) { maxLo += 0.01; minLo -= 0.01; }
+    var mx = 70, my = 150, mw = W - 140, mh = 300;
+    doc.setDrawColor(107, 83, 32); doc.setLineWidth(2); doc.setFillColor(247, 240, 216);
+    doc.rect(mx, my, mw, mh, "FD");
+    function X(p) { return mx + (p.lng - minLo) / (maxLo - minLo) * mw; }
+    function Y(p) { return my + (maxLa - p.lat) / (maxLa - minLa) * mh; }
+    doc.setDrawColor(201, 168, 106); doc.setLineWidth(2.5);
+    for (var i = 0; i < pts.length - 1; i++) doc.line(X(pts[i]), Y(pts[i]), X(pts[i + 1]), Y(pts[i + 1]));
+    doc.setFont("times", "bold"); doc.setFontSize(11); doc.setTextColor(107, 83, 32);
+    doc.text("N", mx + mw - 14, my + 18); doc.line(mx + mw - 18, my + 22, mx + mw - 18, my + 40);
+    doc.setFillColor(143, 47, 29); doc.circle(X(HEARTH), Y(HEARTH), 11, "F");
+    doc.setTextColor(253, 243, 216); doc.setFontSize(11); doc.text("H", X(HEARTH), Y(HEARTH) + 4, { align: "center" });
+    doc.setTextColor(ink[0], ink[1], ink[2]);
+    road.forEach(function (r) {
+      doc.setFillColor(gold[0], gold[1], gold[2]); doc.circle(X(r.s), Y(r.s), 11, "F");
+      doc.setFontSize(11); doc.text(String(posOf[r.s.id]), X(r.s), Y(r.s) + 4, { align: "center" });
+    });
+    doc.setFontSize(10); doc.setFont("times", "italic"); doc.setTextColor(107, 83, 32);
+    doc.text("The map is drawn true to bearing, as the raven flies. For the road's true turns, open the Google Maps road below.", W / 2, my + mh + 22, { align: "center" });
+    doc.setTextColor(ink[0], ink[1], ink[2]); doc.setFont("times", "normal"); doc.setFontSize(12.5);
+    var y = my + mh + 52, total = 0;
+    var legs = [{ s: HEARTH, name: "Mogollon's Hearth" }].concat(road.map(function (r) { return { s: r.s, name: r.s.name, n: posOf[r.s.id] }; })).concat([{ s: HEARTH, name: "Mogollon's Hearth — home again" }]);
+    for (var j = 1; j < legs.length; j++) {
+      var dm = havMi(legs[j - 1].s, legs[j].s); total += dm;
+      var legHead = legs[j].n ? (legs[j].n + ".  ") : "";
+      var legLines = doc.splitTextToSize(legHead + legs[j].name + " — some " + round1(dm) + " miles " + bearingWord(legs[j - 1].s, legs[j].s) + " from the stop before", W - 2 * mx);
+      doc.text(legLines, mx, y);
+      y += 19 * legLines.length; if (y > H - 90) { doc.addPage(); pageBase(); y = 70; }
+    }
+    ord.forEach(function (r) {
+      if (hasPoint(r.s)) return;
+      var bareLines = doc.splitTextToSize(posOf[r.s.id] + ".  " + r.s.name + " — no road is drawn to this stop. " + (r.s.note || ""), W - 2 * mx);
+      doc.text(bareLines, mx, y);
+      y += 19 * bareLines.length; if (y > H - 90) { doc.addPage(); pageBase(); y = 70; }
+    });
+    doc.setFont("times", "italic");
+    doc.text("The whole road, as the raven flies: some " + round1(total) + " miles. The driven road runs longer.", mx, y + 6);
+    doc.setFont("times", "normal"); doc.setFontSize(10.5);
+    doc.textWithLink("Open the whole road in Google Maps", mx, y + 30, { url: mapsLink(items) });
+    /* — one page for each stop — */
+    var prevPointed = HEARTH, prevPointedName = "Mogollon's Hearth";
+    ord.forEach(function (r, pos) {
+      doc.addPage(); pageBase();
+      doc.setFont("times", "bold"); doc.setFontSize(13); doc.setTextColor(143, 47, 29);
+      doc.text(name + " — " + dayName(dayIndex), 54, 56);
+      doc.setTextColor(ink[0], ink[1], ink[2]); doc.setFontSize(21);
+      doc.text("The " + ORDINALS[pos] + " Stop", 54, 88);
+      doc.setFontSize(17); doc.text(doc.splitTextToSize(r.s.name, W - 108), 54, 116);
+      doc.setFont("times", "italic"); doc.setFontSize(12); doc.setTextColor(107, 83, 32);
+      doc.text((r.s.source === "gilded" ? "From the Gilded Pages" : "From Trails and Finds") + (r.s.town ? " — " + r.s.town : "") + (r.s.address ? " — " + r.s.address : ""), 54, 140);
+      doc.setTextColor(ink[0], ink[1], ink[2]); doc.setFont("times", "normal"); doc.setFontSize(12.5);
+      var lines = doc.splitTextToSize(r.s.desc || "No words stand written for this stop yet.", W - 108);
+      doc.text(lines, 54, 172);
+      var yy = 172 + lines.length * 16 + 18;
+      if (r.s.hunt) {
+        doc.setFont("times", "italic"); doc.setFontSize(12.5);
+        doc.text(doc.splitTextToSize("A hunt — " + (r.s.hunt_line || "Find it and take its picture."), W - 108), 54, yy);
+        yy += 24; doc.setFont("times", "normal");
+      }
+      if (!hasPoint(r.s)) {
+        doc.setFont("times", "bold"); doc.setFontSize(13.5); doc.text("No Road Is Drawn", 54, yy); yy += 20;
+        doc.setFont("times", "normal"); doc.setFontSize(12.5);
+        doc.text(doc.splitTextToSize(r.s.note || "No point stands for this stop, so no road is drawn to it.", W - 108), 54, yy);
+      } else {
+        var prev = prevPointed, prevName = prevPointedName;
+        doc.setFont("times", "bold"); doc.setFontSize(13.5); doc.text("The Road Hither", 54, yy); yy += 20;
+        doc.setFont("times", "normal"); doc.setFontSize(12.5);
+        var dm2 = havMi(prev, r.s);
+        doc.text(doc.splitTextToSize("From " + prevName + ", the road runs " + bearingWord(prev, r.s) + ", some " + round1(dm2) +
+          " miles as the raven flies — near " + round1(dm2 * 1.35) + " miles by the driven road.", W - 108), 54, yy); yy += 34;
+        doc.text("For the true turns, open this leg of the road in Google Maps:", 54, yy); yy += 18;
+        doc.setFontSize(10.5);
+        doc.textWithLink("Open this leg in Google Maps", 54, yy, { url: legLink(prev, r.s) });
+        if (r.s.pick_one) {
+          yy += 26; doc.setFontSize(11.5); doc.setFont("times", "italic");
+          doc.text(doc.splitTextToSize(r.s.note || "", W - 108), 54, yy);
+          doc.setFont("times", "normal");
+        }
+        prevPointed = r.s; prevPointedName = r.s.name;
+      }
+      doc.setFontSize(10); doc.setTextColor(107, 83, 32); doc.setFont("times", "italic");
+      doc.text("Leave each place as you found it, whole and clean.", 54, H - 48);
+    });
+    return doc;
+  }
+  function buildDayScroll() { return buildPDF(days[curDay] || [], curDay); }
 
   document.getElementById("app").addEventListener("click", function (e) {
     var t = e.target || e.srcElement;
@@ -285,6 +531,15 @@
           persist(); render();
           return;
         }
+        if (t.getAttribute("data-mapit")) {
+          /* Map it: a fresh map and a fresh scroll from the list as it
+             stands at this tap, replacing the older one (item 15). */
+          renderMap();
+          var doc = buildDayScroll();
+          if (doc) doc.save("the-days-scroll-" + (curDay + 1) + ".pdf");
+          else window.alert("The scroll-maker is still loading — try again in a breath.");
+          return;
+        }
       }
       t = t.parentNode;
     }
@@ -292,6 +547,12 @@
   document.getElementById("app").addEventListener("change", function (e) {
     var t = e.target || e.srcElement;
     if (!t.getAttribute) return;
+    if (t.getAttribute("data-quest")) {
+      var q = questOf(curDay);
+      setQuest(curDay, !!t.checked, q.goal);
+      render();
+      return;
+    }
     var oi = t.getAttribute("data-ord");
     if (oi) {
       var items = days[curDay];
@@ -315,11 +576,32 @@
       persist(); render();
     }
   });
+  document.getElementById("app").addEventListener("input", function (e) {
+    var t = e.target || e.srcElement;
+    if (!t.getAttribute) return;
+    if (t.getAttribute("data-questgoal")) {
+      var q = questOf(curDay);
+      setQuest(curDay, q.quest, t.value);
+      var sub = document.getElementById("journeysub");
+      if (sub) sub.textContent = journeySub(days[curDay] || [], questOf(curDay));
+    }
+  });
   document.getElementById("wipebtn").onclick = function () {
     if (!window.confirm("Wipe the whole trip list? The picks will be gone, and the list will start empty.")) return;
     JP.clearPicks();
+    questStore = {};
+    try { window.localStorage.removeItem(QUEST_KEY); } catch (e) {}
     days = [[]]; curDay = 0; leftOut = [];
     render();
+  };
+
+  /* The day's workings, named on the window the way the trip planner's
+     stand — the harness drives the scroll-maker through this handle. */
+  window.MHJournalDay = {
+    buildDayScroll: buildDayScroll,
+    journeyName: journeyName,
+    journeySub: journeySub,
+    questOf: questOf
   };
 
   JP.mergeUrlPicks();
