@@ -8,7 +8,28 @@
    The trip list page (journal.html) reads the same store. A guest
    crossing from the Gilded Pages carries the picks in the trip-list
    link itself (?picks=...), because the two pages stand on different
-   ground and cannot share the tablet's storage between them. */
+   ground and cannot share the tablet's storage between them.
+
+   THE EXIT SAVE-ASK AND THE TOP BOX (the Admin, 2026-12-13): picks
+   are written as they are tapped and removed as they are untapped —
+   no confirmation of any kind stands on a tap. When the guest goes
+   to leave a book page with a day's picks changed since they came
+   in (or since the last Yes), the page's own pop-up asks first:
+   "Save these destinations to Day One — [the date in words]?" with
+   the picked destinations listed under the question, each on one
+   line, in the order the guest selected them, and Yes and No under
+   the list. Yes writes a saved mark on each changed day (its date
+   and its destinations, in the keeping mhJournalSavedDays) and
+   takes the guest back out to the menu; No closes the pop-up and
+   the guest stays, free to keep changing. The browser's own roads
+   (its return arrow, closing the tab) cannot carry the page's
+   words, so while changes stand unsaved the browser's standard
+   leave-ask stands armed instead (beforeunload), and a box at the
+   very top of each book page tells the guest in plain words: "Do
+   not use the browser's return arrow. Use the Back button on this
+   page." — the browser's control is called "the browser's return
+   arrow" in every word a guest reads, the Admin's naming, so it is
+   never confused with the page's Back button. */
 (function () {
   var PICKS_KEY = "mhJournalPicks";
   var DAY_KEY = "mhJournalDay";
@@ -277,6 +298,62 @@
   function setPicks(list) { memPicks = list || []; savePicks(); }
   function clearPicks() { memPicks = []; savePicks(); }
 
+  /* ---------- the saved marks and the changed days (the exit save-ask) ----------
+     A saved mark stands on a day when the guest answered Yes to the
+     exit ask: the day's date and its destinations as they stood at
+     the Yes, kept under mhJournalSavedDays. The Journal page reads
+     the same keeping to show whether a day stands saved. A day
+     stands saved when its mark names the day's date as it stands
+     now and the same destinations stand on it. */
+  var SAVED_KEY = "mhJournalSavedDays";
+  var JOURNAL_MENU_URL = "https://claypnw.github.io/test-stand/journal-menu.html";
+  var RETURN_WORDS = "Do not use the browser\u2019s return arrow. Use the Back button on this page.";
+  function loadSavedDays() {
+    var raw = lsGet(SAVED_KEY), v = {};
+    try { v = raw ? JSON.parse(raw) : {}; } catch (e) { mhErrLog("reading the saved days keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the next Yes writes the keeping whole"); v = {}; }
+    if (!v || typeof v !== "object" || v.length !== undefined) v = {};
+    return v;
+  }
+  function saveSavedDays(m) { lsSet(SAVED_KEY, JSON.stringify(m || {})); }
+  function picksOfDay(d) { return loadPicks().filter(function (p) { return p.day === d; }); }
+  function dayStandsSaved(d) {
+    var mark = loadSavedDays()[String(d)];
+    if (!mark || mark.date !== dayDateISO(d)) return false;
+    var ids = picksOfDay(d).map(function (p) { return p.id; });
+    var kept = mark.picks || [];
+    if (ids.length !== kept.length) return false;
+    var seen = {};
+    kept.forEach(function (id) { seen[id] = true; });
+    return ids.every(function (id) { return seen[id]; });
+  }
+  /* What stood when the guest came in (and again after each Yes):
+     each day's destinations in their standing order, and each day's
+     date. A day counts as changed when its destinations differ from
+     that snapshot, or when its date moved while destinations stand
+     on it — the saved lock names a date, so a moved date is a change
+     the ask must cover. Switching the day alone changes nothing. */
+  var entrySnap = null;
+  function takeSnapshot() {
+    var s = { picks: {}, dates: {} }, top = maxDay();
+    loadPicks().forEach(function (p) { (s.picks[p.day] = s.picks[p.day] || []).push(p.id); });
+    for (var i = 0; i <= top; i++) s.dates[i] = dayDateISO(i);
+    return s;
+  }
+  function changedDays() {
+    if (!entrySnap) return [];
+    var now = takeSnapshot(), seen = {}, out = [];
+    Object.keys(entrySnap.picks).forEach(function (k) { seen[k] = true; });
+    Object.keys(now.picks).forEach(function (k) { seen[k] = true; });
+    Object.keys(seen).forEach(function (k) {
+      var d = +k;
+      var a = (entrySnap.picks[d] || []).join("\u0001"), b = (now.picks[d] || []).join("\u0001");
+      if (a !== b) { out.push(d); return; }
+      if (entrySnap.dates[d] !== undefined && now.dates[d] !== entrySnap.dates[d] &&
+        ((entrySnap.picks[d] || []).length > 0 || (now.picks[d] || []).length > 0)) out.push(d);
+    });
+    return out.sort(function (x, y) { return x - y; });
+  }
+
   /* ---------- carrying picks in a link (the road between the two pages) ---------- */
   function b64encode(str) {
     try { return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); } catch (e) { return ""; }
@@ -307,7 +384,7 @@
   }
 
   /* ---------- the day line and the trip strip (the picking pages only) ---------- */
-  var barEl = null, stripEl = null, stripLink = null;
+  var barEl = null, stripEl = null, stripLink = null, boxEl = null;
   function maxDay() {
     var m = getDay();
     loadPicks().forEach(function (p) { if (p.day > m) m = p.day; });
@@ -396,12 +473,114 @@
       barEl.setAttribute("role", "group");
       document.body.insertBefore(barEl, document.body.firstChild);
     }
+    if (!boxEl) {
+      /* The top box (the Admin, 2026-12-13): the same words on both
+         book pages, standing at the very top, above the day line —
+         each page's own style keeps it clear of the Back button. */
+      boxEl = document.createElement("div");
+      boxEl.className = "mh-returnbox";
+      boxEl.textContent = RETURN_WORDS;
+      document.body.insertBefore(boxEl, barEl);
+    }
     if (!stripEl) {
       stripEl = document.createElement("div");
       stripEl.className = "mh-strip";
       document.body.appendChild(stripEl);
     }
     refreshChrome();
+  }
+
+  /* ---------- the exit save-ask (the picking pages only) ----------
+     Leaving by a road the page controls — the Back button at the
+     top, the Back button at the foot, the trip strip's link — first
+     shows the ask when a day's picks have changed. The ask carries
+     the picked destinations themselves: each title on one line (the
+     page's style shortens a long title rather than wrapping it), in
+     the order the guest selected them, with Yes and No under the
+     list. Yes writes the saved marks and goes back out to the menu;
+     No closes the ask and picking goes on. While changes stand
+     unsaved, the browser's standard leave-ask stands armed for the
+     browser's own roads, which cannot carry the page's words. */
+  var askEl = null;
+  function escHtml(s) {
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function pickName(id) { var s = stopById(id); return s && s.name ? s.name : id; }
+  function menuUrl() {
+    var back = document.querySelector("a.menu-back");
+    if (back && back.href) return back.href;
+    return JOURNAL_MENU_URL;
+  }
+  function openExitAsk() {
+    if (askEl) return;
+    var days = changedDays();
+    if (!days.length) return;
+    var names = days.map(function (d) { return dayName(d) + " \u2014 " + dayDateWords(d); });
+    var h = '<div class="mh-exit-box" role="dialog" aria-modal="true" aria-label="Save these destinations">';
+    h += '<p class="mh-exit-q">Save these destinations to ' + escHtml(names.join(" and ")) + "?</p>";
+    days.forEach(function (d) {
+      if (days.length > 1) h += '<p class="mh-exit-day">' + escHtml(dayName(d) + " \u2014 " + dayDateWords(d)) + "</p>";
+      var items = picksOfDay(d);
+      if (!items.length) h += '<p class="mh-exit-item mh-exit-none">No destinations stand on this day now.</p>';
+      items.forEach(function (p) { h += '<p class="mh-exit-item">' + escHtml(pickName(p.id)) + "</p>"; });
+    });
+    h += '<div class="mh-exit-btns"><button type="button" class="mh-exit-yes" data-mh-exit="yes">Yes</button>' +
+      '<button type="button" class="mh-exit-no" data-mh-exit="no">No</button></div></div>';
+    askEl = document.createElement("div");
+    askEl.className = "mh-exit-ask";
+    askEl.innerHTML = h;
+    document.body.appendChild(askEl);
+  }
+  function closeExitAsk() {
+    if (askEl && askEl.parentNode) askEl.parentNode.removeChild(askEl);
+    askEl = null;
+  }
+  function answerYes() {
+    var marks = loadSavedDays();
+    changedDays().forEach(function (d) {
+      marks[String(d)] = { date: dayDateISO(d), picks: picksOfDay(d).map(function (p) { return p.id; }) };
+    });
+    saveSavedDays(marks);
+    entrySnap = takeSnapshot();
+    closeExitAsk();
+    window.location.href = menuUrl();
+  }
+  function exitAnchor(t) {
+    while (t && t !== document) {
+      if (t.tagName === "A" && t.classList &&
+        (t.classList.contains("menu-back") || t.classList.contains("menu-back-foot") ||
+          t.classList.contains("mh-strip-link"))) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  function onExitClick(e) {
+    if (askEl) {
+      /* the ask stands open: its own buttons answer it, and no tap
+         anywhere else on the page goes through under it */
+      var t = e.target || e.srcElement, act = null;
+      while (t && t !== document) {
+        if (t.getAttribute && t.getAttribute("data-mh-exit")) { act = t.getAttribute("data-mh-exit"); break; }
+        t = t.parentNode;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      if (act === "yes") answerYes();
+      else if (act === "no") closeExitAsk();
+      return;
+    }
+    if (!exitAnchor(e.target || e.srcElement)) return;
+    if (!changedDays().length) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openExitAsk();
+  }
+  function onBeforeUnload(e) {
+    if (changedDays().length) {
+      e.preventDefault();
+      try { e.returnValue = ""; } catch (err) {}
+    }
   }
 
   /* ---------- the taps on the cards ---------- */
@@ -513,6 +692,13 @@
   }
   function init() {
     injectChrome();
+    if (barEl) {
+      /* the picking pages only: the exit ask guards the roads out,
+         and the snapshot names what stood when the guest came in */
+      entrySnap = takeSnapshot();
+      document.addEventListener("click", onExitClick, true);
+      window.addEventListener("beforeunload", onBeforeUnload, false);
+    }
     document.addEventListener("click", onDocClick, false);
     document.addEventListener("change", function (e) {
       var t = e.target || e.srcElement;
@@ -539,6 +725,7 @@
     tripsUrl: tripsUrl, encodePicks: encodePicks, decodePicks: decodePicks,
     refreshChrome: refreshChrome, stopById: stopById, isBarred: isBarred,
     setPicks: setPicks, clearPicks: clearPicks,
-    dayDateWords: dayDateWords, dayDateISO: dayDateISO, setDayDate: setDayDate
+    dayDateWords: dayDateWords, dayDateISO: dayDateISO, setDayDate: setDayDate,
+    changedDays: changedDays, savedDays: loadSavedDays, dayStandsSaved: dayStandsSaved
   };
 })();
