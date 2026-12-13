@@ -126,6 +126,87 @@ rb.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();rb.textContent='Re
    the Hearth (guest) address printed in the page, so a guest
    can never be sent to the Admin menu. */
 (function () {
+/* ================= THE ERROR ROUTINE (Clay's standard, 2026-12-13) =================
+   This routine stands in this page from the start, general, not built
+   for one named error: any error that occurs goes into the routine and
+   is worked there; a specific handling may stand in front of it, with
+   this general routine standing behind it.
+   - WORKING THE ERROR COMES FIRST: the routine looks at the error and
+     resolves it or mitigates it. Waiting and trying again is one tool,
+     used only when the error calls for it (mhWaitsWorth below: a
+     network failure, a short outage); what else may be wrong is
+     checked before any wait is spent, and every try reads fresh.
+   - A RECORD THE PROGRAM EXPECTS THAT IS NOT THERE IS A HANDLED
+     ERROR, NEVER AN ABNORMAL END: it is written down in full in the
+     Journal's shared error record (the device's own keeping, under
+     the localStorage key "mhJournalErrors", each entry naming its
+     page), the page adjusts, and the page goes on.
+   - ONLY AN ERROR THE ROUTINE CANNOT WORK PAST STOPS A ROAD, and
+     then only after the tries that error calls for, written up in
+     full in that same record first.
+   THE AIM: mitigate any abnormal end; an abnormal end is the last
+   resort only. THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where
+   these notes name how an error is worked, the ITIL standards are
+   the standing behind the routine. */
+var MH_JOURNAL_PAGE = "trails-and-finds";
+function mhErrLog(where, err, action) {
+  try {
+    var list = [];
+    try {
+      var raw = window.localStorage.getItem("mhJournalErrors");
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) list = parsed;
+      }
+    } catch (readErr) { list = []; }
+    list.push({
+      when: new Date().toISOString(),
+      page: MH_JOURNAL_PAGE,
+      where: String(where || ""),
+      error: String(err && err.message ? err.message : err),
+      detail: String(err && err.stack ? err.stack : ""),
+      action: String(action || "")
+    });
+    if (list.length > 50) list = list.slice(list.length - 50);
+    window.localStorage.setItem("mhJournalErrors", JSON.stringify(list));
+  } catch (logErr) {
+    /* The write itself is guarded: the error record can never break the page. */
+  }
+}
+/* The backstop: no fault escapes the routine unwritten. */
+window.addEventListener("error", function (ev) {
+  mhErrLog("a fault the page itself did not work", (ev && ev.error) || (ev && ev.message) || "unknown error",
+    "the fault was written in full in the Journal error record and the page goes on");
+});
+window.addEventListener("unhandledrejection", function (ev) {
+  mhErrLog("a promise the page did not work was refused", ev && ev.reason,
+    "the refusal was written in full in the Journal error record and the page goes on");
+});
+/* Does this error call for waiting and trying again? Only the
+   wait-worthy kind — a network failure, a short outage — earns a
+   wait. Every other error is worked, or stands, without one. */
+function mhWaitsWorth(err) {
+  var words = String(err && err.message ? err.message : err).toLowerCase();
+  return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+}
+/* The fetching road of the routine: fetch; on a refused try, if the
+   error is wait-worthy and tries remain, wait (700ms, then 1600ms)
+   and try again — each try reads fresh — up to 3 tries in all.
+   Otherwise the refusal stands for the caller's own handling. */
+function mhFetchRetry(url, opts) {
+  var waits = [700, 1600];
+  function tryOnce(tryNo) {
+    return fetch(url, opts).catch(function (err) {
+      if (tryNo < waits.length && mhWaitsWorth(err)) {
+        return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+          .then(function () { return tryOnce(tryNo + 1); });
+      }
+      throw err;
+    });
+  }
+  return tryOnce(0);
+}
+
   var MENUS = {
     "admin": "https://claypnw.github.io/menu/admin-menu.html",
     "locals": "https://claypnw.github.io/menu/locals-menu.html",
@@ -176,7 +257,7 @@ rb.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();rb.textContent='Re
   function showReadError() {
     root.innerHTML = '<p class="reader-error">' + "The ledger can't be reached just now — a flash flood blocks the road ahead. Try again in a little while." + '</p>';
   }
-  fetch('trails-data.json').then(function (r) {
+  mhFetchRetry('trails-data.json').then(function (r) {
     if (!r.ok) throw new Error('read failed');
     return r.json();
   }).then(function (data) {
@@ -208,7 +289,7 @@ rb.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();rb.textContent='Re
       else if (window.startTrails) { window.startTrails(); }
     }
     batch();
-  }).catch(showReadError);
+  }).catch(function (err) { mhErrLog('reading the ledger data (trails-data.json)', err, 'the data could not be reached; the page shows its standing words and goes on'); showReadError(); });
 })();
 </script>
 </body></html>
