@@ -36,6 +36,13 @@
     padding:10px 14px;margin:0 6px 8px 0;font-size:18px;font-family:Georgia,serif;cursor:pointer;
   }
   .daytab.on{background:#e8b34b;color:#171008;font-weight:bold;border:2px solid #fff2cf}
+  .daytab.dayfull{cursor:default;color:#c9b18a;font-style:italic}
+  .daydate{font-size:17px;color:#f3e5c3;margin:4px 0 10px}
+  .daydate input[type=date]{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;color-scheme:dark;
+  }
+  .daydatenote{color:#ff8a80;font-style:italic}
   .btn{
     display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
     border:2px solid #e8b34b;border-radius:10px;
@@ -337,7 +344,9 @@
   var leftOut = [];       /* picks that could not stand, with the reason */
   var ORDINALS = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth",
     "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
-  function dayName(i) { return "Day the " + (ORDINALS[i] || (i + 1)); }
+  var DAYWORDS = ["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
+    "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
+  function dayName(i) { return "Day " + (DAYWORDS[i] || (i + 1)); }
 
   /* ---------- the visit's dates (Clay's ruling, 2026-12-12) ----------
      Each day of the visit carries its date. The first day is the day
@@ -346,7 +355,17 @@
      the next date. The arrival day is kept on this tablet with the
      trip list (key mhJournalStart, as YYYY-MM-DD); until a guest
      picks one, it stands at the day this list was first opened, and
-     once it stands it stays, so a day's date never drifts. */
+     once it stands it stays, so a day's date never drifts.
+     THE ADMIN'S WORD, 2026-12-13 ~15:44–15:47 MST: a day's date can
+     be picked on its own, from a calendar — the plain date picker.
+     Picking the first day's date is setting the arrival day, through
+     this same road. Picking a later day's date re-dates that day and
+     every day after it, in order; a pick that would put a day before
+     the day before it is refused in plain words and changes nothing.
+     The days' dates stand in their own keeping (key
+     mhJournalDayDates, one YYYY-MM-DD per day, in day order); a
+     keeping that does not stand is built from the arrival day, so
+     the dates read exactly as they did before this keeping stood. */
   var START_KEY = "mhJournalStart";
   var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -365,12 +384,71 @@
     return raw;
   }
   var startISO = loadStart();
-  function dayDate(i) {
-    var p = startISO.split("-");
+  var DATES_KEY = "mhJournalDayDates";
+  function parseISO(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return null;
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    d.setDate(d.getDate() + i);
-    return d;
+    return isNaN(d.getTime()) ? null : d;
   }
+  function addDaysISO(iso, n) {
+    var d = parseISO(iso);
+    if (!d) return iso;
+    d.setDate(d.getDate() + n);
+    return isoOf(d);
+  }
+  function loadDayDates() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(DATES_KEY); } catch (e) { raw = null; }
+    var v = [];
+    try { v = raw ? JSON.parse(raw) : []; } catch (e) { mhErrLog("reading the days' dates keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the dates are built from the arrival day"); v = []; }
+    if (!v || v.length === undefined) v = [];
+    /* a keeping with a bad entry in it is read as not standing at
+       all — the dates are built from the arrival day instead */
+    if (v.some(function (s) { return !/^\d{4}-\d{2}-\d{2}$/.test(s || "") || !parseISO(s); })) v = [];
+    return v;
+  }
+  var dayDates = loadDayDates();
+  function saveDayDates() {
+    try { window.localStorage.setItem(DATES_KEY, JSON.stringify(dayDates)); } catch (e) {}
+  }
+  function dayDateISO(i) {
+    if (dayDates[i]) return dayDates[i];
+    if (dayDates.length) return addDaysISO(dayDates[dayDates.length - 1], i - (dayDates.length - 1));
+    return addDaysISO(startISO, i);
+  }
+  function ensureDayDates(n) {
+    var changed = false;
+    while (dayDates.length < n) { dayDates.push(dayDateISO(dayDates.length)); changed = true; }
+    if (changed) saveDayDates();
+  }
+  var dayNote = "";
+  /* Set one day's date, from a calendar pick. The first day's pick
+     is the arrival day itself. A later day's pick re-dates that day
+     and every day after it, in order; a pick that would put the day
+     before the day before it is refused — the note stands in plain
+     words on the page, and nothing changes. */
+  function setDayDate(i, iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "") || !parseISO(iso)) return false;
+    /* the order is checked before anything is written, so a refused
+       pick changes nothing at all — not even the keeping's shape */
+    if (i > 0 && iso <= dayDateISO(i - 1)) {
+      dayNote = "That date would put this day before the day before it, so nothing was changed \u2014 the days must stand in date order.";
+      return false;
+    }
+    ensureDayDates(i + 1);
+    for (var j = i; j < dayDates.length; j++) dayDates[j] = addDaysISO(iso, j - i);
+    saveDayDates();
+    if (i === 0) {
+      startISO = iso;
+      try { window.localStorage.setItem(START_KEY, startISO); } catch (e) {}
+      var si = document.getElementById("startdate");
+      if (si) si.value = startISO;
+    }
+    dayNote = "";
+    return true;
+  }
+  function dayDate(i) { return parseISO(dayDateISO(i)); }
   function dayDateWords(i) {
     var d = dayDate(i);
     return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
@@ -553,7 +631,11 @@
       h += '<button type="button" class="daytab' + (i === curDay ? " on" : "") + '" data-day="' + i + '">' +
         dayTitle(i) + (items.length ? " (" + items.length + ")" : "") + "</button>";
     });
-    h += '<button type="button" class="daytab" data-day="new">+ Another day \u2014 ' + dayDateWords(days.length) + "</button>";
+    if (days.length < 5) {
+      h += '<button type="button" class="daytab" data-day="new">+ Another day \u2014 ' + dayDateWords(days.length) + "</button>";
+    } else {
+      h += '<span class="daytab dayfull">The stay\u2019s days are full \u2014 five days stand.</span>';
+    }
     h += "</div>";
     if (!total) {
       h += '<p class="empty">No stops picked yet.</p>' +
@@ -563,6 +645,8 @@
       var items = days[curDay] || [];
       var q = questOf(curDay);
       h += '<h2 class="dayname">' + dayTitle(curDay) + "</h2>";
+      h += '<p class="daydate">This day\u2019s date: <input type="date" data-daydate="1" value="' + dayDateISO(curDay) + '">' +
+        (dayNote ? ' <span class="daydatenote">' + esc(dayNote) + "</span>" : "") + "</p>";
       h += '<div class="journeyname" id="journeyname">' + esc(journeyName(items, q)) + "</div>";
       h += '<p class="journeysub" id="journeysub">' + esc(journeySub(items, q)) + "</p>";
       h += '<p class="makeup">' + esc(makeupLine(items)) + "</p>";
@@ -599,7 +683,7 @@
         days.forEach(function (ditems, di) {
           h += '<option value="' + di + '"' + (di === curDay ? " selected" : "") + ">" + dayTitle(di) + "</option>";
         });
-        h += '<option value="new">Start a new day \u2014 ' + dayDateWords(days.length) + "</option>";
+        if (days.length < 5) h += '<option value="new">Start a new day \u2014 ' + dayDateWords(days.length) + "</option>";
         h += "</select></label> ";
         h += '<button type="button" class="take" data-take="' + esc(it.id) + '">Take from the day</button>';
         h += "</div></div>";
@@ -767,7 +851,13 @@
       if (t.getAttribute) {
         var d = t.getAttribute("data-day");
         if (d !== null && d !== undefined) {
-          if (d === "new") { days.push([]); curDay = days.length - 1; }
+          dayNote = "";
+          if (d === "new") {
+            /* the stay holds five days at most (the Admin, 2026-12-13):
+               the button does not stand at five, and this guard keeps
+               the cap even if a tap lands some other way */
+            if (days.length < 5) { days.push([]); curDay = days.length - 1; ensureDayDates(days.length); }
+          }
           else curDay = parseInt(d, 10) || 0;
           render();
           return;
@@ -804,6 +894,12 @@
   document.getElementById("app").addEventListener("change", function (e) {
     var t = e.target || e.srcElement;
     if (!t.getAttribute) return;
+    if (t.getAttribute("data-daydate")) {
+      /* the day's own date, picked from the calendar */
+      setDayDate(curDay, t.value);
+      render();
+      return;
+    }
     if (t.getAttribute("data-quest")) {
       var q = questOf(curDay);
       setQuest(curDay, !!t.checked, q.goal);
@@ -819,6 +915,7 @@
     }
     var md = t.getAttribute("data-moveday");
     if (md) {
+      if (t.value === "new" && days.length >= 5) return; /* five days at most — the choice does not stand at five */
       /* Set this entry to its day (Clay's ruling, 2026-12-12): another
          standing day, or a new day started for it. The entry goes
          whole — its map link and all its card's buttons ride in its
@@ -851,17 +948,14 @@
   });
   /* The arrival box: the guest picks the day they arrive, and every
      day of the visit is dated from it. Changing it re-dates the days
-     where they stand — no pick moves, only the dates are set right. */
+     where they stand — no pick moves, only the dates are set right.
+     It runs through setDayDate, the one road every day's date is set
+     by: the first day's pick IS the arrival day. */
   var startInput = document.getElementById("startdate");
   if (startInput) {
     startInput.value = startISO;
     startInput.addEventListener("change", function () {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(startInput.value || "")) {
-        startISO = startInput.value;
-        try { window.localStorage.setItem(START_KEY, startISO); } catch (e) {}
-      } else {
-        startInput.value = startISO;
-      }
+      if (!setDayDate(0, startInput.value)) startInput.value = startISO;
       render();
     });
   }
@@ -872,6 +966,8 @@
     questStore = {};
     try { window.localStorage.removeItem(QUEST_KEY); } catch (e) {}
     try { window.localStorage.removeItem(START_KEY); } catch (e) {}
+    try { window.localStorage.removeItem(DATES_KEY); } catch (e) {}
+    dayDates = []; dayNote = "";
     startISO = loadStart();
     var sdWipe = document.getElementById("startdate");
     if (sdWipe) sdWipe.value = startISO;
@@ -888,6 +984,9 @@
     questOf: questOf,
     dayTitle: dayTitle,
     dayDateWords: dayDateWords,
+    dayDateISO: dayDateISO,
+    setDayDate: setDayDate,
+    dayDates: function () { return dayDates.slice(); },
     startISO: function () { return startISO; }
   };
 
@@ -901,6 +1000,7 @@
     HEARTH = record.hearth;
     BYID = record.byId;
     rebuildDays();
+    ensureDayDates(days.length);
     render();
   });
 })();
