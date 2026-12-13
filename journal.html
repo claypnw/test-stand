@@ -131,6 +131,94 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function () {
+  /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, and every
+     road runs through it. Its aim: mitigate any abnormal end; an
+     abnormal end is the last resort only.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into the routine and is worked there. A specific error may
+       also carry its own specific handling, with the general routine
+       standing behind it for everything else (the backstop below:
+       window "error" and "unhandledrejection" listeners that write
+       the fault in full through mhErrLog and let the page go on).
+     - WORKING THE ERROR COMES FIRST. When a try fails, the routine
+       looks at the error and tries to resolve it or mitigate it; it
+       does not blindly wait and try again. Waiting and trying again
+       is one tool, used only when the error calls for it (mhWaitsWorth
+       below: a network fault, a short outage). Before any wait, what
+       else may be wrong is checked: mhFetchRetry reads fresh on every
+       try, so a record made since the last try is picked up first.
+     - A RECORD THE PROGRAM EXPECTS THAT IS NOT THERE IS A HANDLED
+       ERROR, NEVER AN ABNORMAL END. It is written down in full
+       through mhErrLog, the program adjusts, and it goes on: a
+       damaged keeping is read as not standing (empty), and the next
+       save writes the keeping whole, as the page already does.
+     - ONLY AN ERROR THE ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full before any end. Even a novel error has ALL its information
+       written to ONE named error place of the program's own before
+       any end: the device's own keeping under the localStorage key
+       "mhJournalErrors" — one shared error record for the Journal's
+       pages, each entry naming its page.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where this
+       program's notes name how it works an error, the ITIL standards
+       are the standing behind the routine. */
+  var MH_PAGE = "journal.html";
+  var MH_ERR_KEY = "mhJournalErrors";
+  function mhErrLog(where, err, action) {
+    try {
+      var raw = null;
+      try { raw = window.localStorage.getItem(MH_ERR_KEY); } catch (e) { raw = null; }
+      var list = [];
+      if (raw) {
+        try { var p = JSON.parse(raw); if (p && p.length !== undefined) list = p; } catch (e) { list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(), page: MH_PAGE, where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if (list.length > 50) list = list.slice(list.length - 50);
+      try { window.localStorage.setItem(MH_ERR_KEY, JSON.stringify(list)); } catch (e) {}
+    } catch (e) {}
+  }
+  function mhOnFault(event) {
+    try {
+      mhErrLog("an error the page did not work",
+        (event && (event.error || event.reason || event.message)) || event,
+        "the fault was written down in full in the mhJournalErrors keeping and the page went on");
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("error", mhOnFault, false);
+    window.addEventListener("unhandledrejection", mhOnFault, false);
+  } catch (e) {}
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind — a network fault, a short outage — earns a
+     wait. Every other error is worked, or stands, without one. */
+  function mhWaitsWorth(err) {
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Fetch through the routine: on a rejected try, if the error is
+     wait-worthy and tries remain, wait (700ms, then 1600ms) and try
+     again — each try reads fresh — up to 3 tries in all. Otherwise
+     the rejection stands for the caller's own handling. */
+  function mhFetchRetry(url, opts) {
+    var waits = [700, 1600];
+    function attempt(tryNo) {
+      return fetch(url, opts).catch(function (err) {
+        if (tryNo < waits.length && mhWaitsWorth(err)) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return attempt(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(0);
+  }
+
   var JP = window.MHJournalPicks;
   if (!JP) {
     /* The picking road itself failed to load — say so plainly and stop,
@@ -154,15 +242,19 @@
     try {
       var chars = JSON.parse(window.localStorage.getItem(CHAR_KEY) || "[]");
       for (var i = 0; i < chars.length; i++) if (chars[i].book && chars[i].email) return chars[i].email;
-    } catch (e) {}
+    } catch (e) { mhErrLog("reading the character keeping for the book's email", e, "the damaged keeping was read as not standing (empty) and the page went on"); }
     return "";
   }
   function keepMailRequest(req) {
+    var box = [];
     try {
-      var box = JSON.parse(window.localStorage.getItem(MAIL_OUTBOX_KEY) || "[]");
+      box = JSON.parse(window.localStorage.getItem(MAIL_OUTBOX_KEY) || "[]");
+      if (!box || box.length === undefined) box = [];
+    } catch (e) { mhErrLog("reading the mail outbox keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the save below writes the keeping whole"); box = []; }
+    try {
       box.push(req);
       window.localStorage.setItem(MAIL_OUTBOX_KEY, JSON.stringify(box));
-    } catch (e) {}
+    } catch (e) { mhErrLog("keeping the mail ask on this tablet", e, "the ask could not be kept in the outbox and the page went on"); }
   }
   function mailLinkAsk(note) {
     var to = bookEmail();
@@ -180,7 +272,8 @@
         body: JSON.stringify({ key: COURIER_KEEPER_KEY, road: "mail", request: req })
       }).then(function () {
         note.textContent = "On its way. The link will come to " + to + " from Muggy, on behalf of Clay.";
-      }).catch(function () {
+      }).catch(function (err) {
+        mhErrLog("sending the mail ask to the keeper", err, "no second send was tried (a second send could file the ask twice); the ask was kept on this tablet and the page said so, as settled");
         keepMailRequest(req);
         note.textContent = "The sending road could not be reached, so the ask is kept on this tablet. It will go out when the trip is loaded to thy story at the Hearth.";
       });
@@ -296,7 +389,7 @@
     if (questStore) return questStore;
     var raw = null;
     try { raw = window.localStorage.getItem(QUEST_KEY); } catch (e) { raw = null; }
-    try { questStore = raw ? JSON.parse(raw) : {}; } catch (e) { questStore = {}; }
+    try { questStore = raw ? JSON.parse(raw) : {}; } catch (e) { mhErrLog("reading the quest keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the next save writes the keeping whole"); questStore = {}; }
     if (!questStore || typeof questStore !== "object") questStore = {};
     return questStore;
   }
