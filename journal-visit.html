@@ -176,6 +176,100 @@
   var TRAILS_REL = "trails-data.json";
   var TRAILS_ABS = "https://claypnw.github.io/test-stand/trails-data.json";
 
+  /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, in the shape of
+     the keeper program's routine, in browser form.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into this routine and is worked there. A specific error may
+       also carry its own specific handling standing in front, with this
+       general routine behind it.
+     - WORKING THE ERROR COMES FIRST: look at the error, resolve it or
+       mitigate it. Waiting and trying again is one tool, used only when
+       the error calls for it (a network fault, a short outage --
+       mhWaitsWorth below); what else may be wrong is checked before any
+       wait, and every try reads fresh.
+     - A RECORD THIS PROGRAM EXPECTS THAT IS NOT THERE -- OR WHOSE WORDS
+       ARE DAMAGED -- IS A HANDLED ERROR, NEVER AN ABNORMAL END: it is
+       written down in full in this program's one named error place, the
+       device's own keeping under the localStorage key "mhJournalErrors"
+       (one shared error record for the Journal's pages, each entry
+       naming its page), the program adjusts, and it goes on.
+     - ONLY AN ERROR THIS ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full in that same error place. THE AIM: mitigate any abnormal
+       end; an abnormal end is the last resort only.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where these notes
+       name how this program works an error, the ITIL standards are the
+       standing behind the routine. */
+  var ERR_KEY = "mhJournalErrors";
+  var PAGE_NAME = "journal-visit.html";
+  function mhErrLog(where, err, action){
+    try{
+      var list = [];
+      var raw = null;
+      try{ raw = localStorage.getItem(ERR_KEY); }catch(getErr){ raw = null; }
+      if(raw){
+        try{
+          var parsed = JSON.parse(raw);
+          if(Array.isArray(parsed)) list = parsed;
+        }catch(parseErr){ list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(),
+        page: PAGE_NAME,
+        where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if(list.length > 50) list = list.slice(list.length - 50);
+      localStorage.setItem(ERR_KEY, JSON.stringify(list));
+    }catch(logErr){
+      /* The write itself is guarded: the error record can never break
+         the page. If the device's keeping itself is down, nothing more
+         stands to do on this side, and the page goes on. */
+    }
+  }
+  /* The general routine's backstop: no fault escapes the routine.
+     Anything this page did not work itself is written up in full in
+     the error place, and the page goes on. */
+  window.addEventListener("error", function(ev){
+    mhErrLog("a fault the page did not work (window error)",
+      (ev && ev.error) ? ev.error : new Error(ev && ev.message ? ev.message : "unknown error"),
+      "the fault was written in full and the page goes on");
+  });
+  window.addEventListener("unhandledrejection", function(ev){
+    mhErrLog("a fault the page did not work (unhandled rejection)",
+      (ev && ev.reason) ? ev.reason : new Error("unknown rejection"),
+      "the fault was written in full and the page goes on");
+  });
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind -- a network fault or a short outage -- earns a
+     wait. Every other error is worked, or stands for the caller's own
+     handling, without one. */
+  function mhWaitsWorth(err){
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Read a record over the network through the routine: on a rejected
+     try, if the error is wait-worthy and tries remain, wait (700ms,
+     then 1600ms) and try again -- each try reads fresh -- up to 3
+     tries in all. Otherwise the rejection stands for the caller's own
+     handling. */
+  function mhFetchRetry(url, opts){
+    var waits = [700, 1600];
+    function tryOnce(tryNo){
+      return fetch(url, opts).catch(function(err){
+        if(tryNo < waits.length && mhWaitsWorth(err)){
+          return new Promise(function(resolve){ setTimeout(resolve, waits[tryNo]); })
+            .then(function(){ return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+
   /* ---------- keeping: the visit store, on this tablet only ---------- */
   function blankVisit(){ return { guestPlaces: [], pieces: [], draft: null }; }
   function readVisit(){
@@ -188,10 +282,10 @@
       if(!v.pieces) v.pieces = [];
       if(v.draft === undefined) v.draft = null;
       return v;
-    }catch(e){ return blankVisit(); }
+    }catch(e){ mhErrLog("reading the visit keeping", e, "the damaged keeping was read as not standing (empty) and the page goes on; its next save writes the keeping whole"); return blankVisit(); }
   }
   function saveVisit(){
-    try{ localStorage.setItem(VISIT_KEY, JSON.stringify(visit)); }catch(e){}
+    try{ localStorage.setItem(VISIT_KEY, JSON.stringify(visit)); }catch(e){ mhErrLog("saving the visit keeping", e, "the save could not be kept; the error was written in full and the page goes on"); }
   }
   function readChars(){
     try{
@@ -199,7 +293,7 @@
       if(!raw) return [];
       var v = JSON.parse(raw);
       return (v && v.length !== undefined) ? v : [];
-    }catch(e){ return []; }
+    }catch(e){ mhErrLog("reading the character keeping", e, "the damaged keeping was read as not standing (empty) and the page goes on"); return []; }
   }
   function charList(){
     return readChars().filter(function(c){ return c && c.name && String(c.name).replace(/\s+/g, "") !== ""; });
@@ -245,7 +339,7 @@
 
   function fetchJson(rel, abs){
     function attempt(url){
-      return fetch(url, { cache: "no-store" }).then(function(r){
+      return mhFetchRetry(url, { cache: "no-store" }).then(function(r){
         if(!r.ok) throw new Error("read failed");
         return r.json();
       });
@@ -288,11 +382,13 @@
       fetchJson(TRAILS_REL, TRAILS_ABS).then(function(tdata){
         trailsCodes = buildTrailsCodes(tdata);
         trailsTried = true;
-      }).catch(function(){
+      }).catch(function(err){
+        mhErrLog("reading the Trails and Finds record", err, "the error was written in full; the Trails codes were read as not standing and the page goes on");
         trailsCodes = null;
         trailsTried = true;
       });
-    }).catch(function(){
+    }).catch(function(err){
+      mhErrLog("reading the list of places", err, "the error was written in full; the settled plain answer for a code that cannot be read was shown and the page goes on");
       stops = null;
       var a = document.getElementById("codeAnswer");
       a.textContent = "The list of places can't be read just now. Try again in a little while.";
@@ -495,15 +591,16 @@
           ctx.drawImage(image, 0, 0, cv.width, cv.height);
           draft.img = cv.toDataURL("image/jpeg", 0.85);
         }catch(e){
+          mhErrLog("settling the picture to a size this tablet can hold", e, "the error was written in full; the picture was kept as first read and the page goes on");
           draft.img = dataUrl;
         }
         keepDraft();
         done();
       };
-      image.onerror = function(){ draft.img = dataUrl; keepDraft(); done(); };
+      image.onerror = function(){ mhErrLog("reading the picked picture", new Error("the picture could not be read as an image"), "the error was written in full; the picture was kept as first read and the page goes on"); draft.img = dataUrl; keepDraft(); done(); };
       image.src = dataUrl;
     };
-    reader.onerror = function(){ done(); };
+    reader.onerror = function(){ mhErrLog("reading the picked picture file", reader.error || new Error("the picture file could not be read"), "the error was written in full; no picture was kept from that read and the page goes on"); done(); };
     reader.readAsDataURL(file);
   }
 
@@ -529,7 +626,7 @@
   voiceBtn.addEventListener("click", function(){
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR) return;
-    if(recog){ try{ recog.stop(); }catch(e){} recog = null; voiceBtn.textContent = "Tell It in Your Voice"; return; }
+    if(recog){ try{ recog.stop(); }catch(e){ mhErrLog("stopping the voice recognizer", e, "the error was written in full and the page goes on"); } recog = null; voiceBtn.textContent = "Tell It in Your Voice"; return; }
     var base = wordsBox.value ? wordsBox.value.replace(/\s+$/g, "") + " " : "";
     try{
       recog = new SR();
@@ -544,10 +641,11 @@
         keepDraft();
       };
       recog.onend = function(){ recog = null; voiceBtn.textContent = "Tell It in Your Voice"; };
-      recog.onerror = function(){ recog = null; voiceBtn.textContent = "Tell It in Your Voice"; };
+      recog.onerror = function(ev){ mhErrLog("the voice recognizer", (ev && ev.error) ? new Error(String(ev.error)) : new Error("the recognizer reported an error"), "the error was written in full; the recognizer stopped and the words box stands for the guest"); recog = null; voiceBtn.textContent = "Tell It in Your Voice"; };
       recog.start();
       voiceBtn.textContent = "Stop — I Am Done Telling";
     }catch(e){
+      mhErrLog("starting the voice recognizer", e, "the error was written in full; the settled plain note was shown and the words box stands for the guest");
       recog = null;
       voiceNote.textContent = "The voice would not start on this screen. Write thy tale in the words box below.";
     }
