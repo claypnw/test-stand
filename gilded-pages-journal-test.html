@@ -360,12 +360,30 @@
       /* Mogollon's Journal — the picking road (Stage 2, 2026-12-10):
          the day line at the top of the page, the tap on each card,
          and the trip strip along the bottom. */
-      /* The day line stands clear of the Back button (the Admin,
-         2026-12-13): the button floats at the top left of the page
-         and the day line is the first thing on the page, so the day
-         line starts below the button — the same top shape the
-         Trails page keeps with its 72px body padding. */
-      .mh-dayline{background:var(--card);border:2px solid var(--card-line);border-radius:10px;padding:10px 14px;margin:84px 0 14px;font-size:16px;line-height:1.5}
+      /* The top of the page stands clear of the Back button (the
+         Admin, 2026-12-13): the button floats at the top left, so
+         the first thing on the page starts below it. That first
+         thing is now the return-arrow box (the Admin, 2026-12-13):
+         it carries the 84px clearance, and the day line stands
+         clear under it — the same top shape the Trails page keeps
+         with its 72px body padding. */
+      .mh-returnbox{background:var(--quote-bg);border:2px solid var(--card-line);border-radius:10px;padding:10px 14px;margin:84px 0 10px;font-size:16px;line-height:1.5;text-align:center}
+      .mh-dayline{background:var(--card);border:2px solid var(--card-line);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:16px;line-height:1.5}
+      /* The exit save-ask (the Admin, 2026-12-13): the page's own
+         pop-up, in this page's dress. Each destination stands on
+         one line — a long title is shortened, never wrapped. */
+      .mh-exit-ask{position:fixed;inset:0;z-index:200;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+      .mh-exit-box{background:var(--card);border:2px solid var(--accent);border-radius:12px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px 20px;box-shadow:0 10px 40px var(--shadow)}
+      .mh-exit-q{font-size:18px;font-weight:bold;margin:0 0 12px;line-height:1.45}
+      .mh-exit-day{font-weight:bold;color:var(--accent-deep);margin:12px 0 4px}
+      .mh-exit-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0;font-size:16px}
+      .mh-exit-none{font-style:italic}
+      .mh-exit-btns{margin-top:16px;display:flex;gap:12px}
+      .mh-exit-yes{background:var(--accent);color:#fff;border:2px solid var(--accent-deep);border-radius:6px;padding:10px 26px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}
+      .mh-exit-no{background:var(--quote-bg);color:var(--ink);border:1px solid var(--card-line);border-radius:6px;padding:10px 26px;font-size:16px;cursor:pointer;font-family:inherit}
+      /* The fixed trip strip never covers the foot of the page
+         (the Admin, 2026-12-13): the page's end keeps its room. */
+      body{padding-bottom:84px}
       .mh-daytab{background:var(--quote-bg);color:var(--ink);border:1px solid var(--card-line);border-radius:6px;padding:7px 12px;margin:3px;font-size:15px;cursor:pointer;font-family:inherit}
       .mh-daytab.on{background:var(--accent);color:#fff;font-weight:bold;border:2px solid var(--accent-deep)}
       .mh-strip{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:2px solid var(--accent);padding:12px 16px;font-size:16px;text-align:center;box-shadow:0 -4px 18px var(--shadow)}
