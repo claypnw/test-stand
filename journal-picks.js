@@ -174,17 +174,40 @@
      nearest picked day before it — the first day from the arrival
      day — which is the standing dating rule of 2026-12-12, resting
      on the guest's pick, never on today.
-     Tapping a day button on a book page opens a CALENDAR in the true
+     THE DAY BUTTON'S ONE JOB, AND THE DATE'S OWN DOOR (the Admin,
+     2026-12-13 ~16:38 MST; his go ~16:40): a day button's tap does
+     ONE job — it switches the picking day, and nothing more: no
+     calendar opens, no day is added or taken away, no date changes.
+     A date is set or changed by its own door: the date standing
+     beside the day in the day line — or, where no date stands yet,
+     the words "Tap to pick the date" standing in its place — is
+     itself the tap that opens the CALENDAR, a calendar in the true
      sense, built by this page in its own dress: one month at a time,
      the month and year named at its top, arrows to go back and forth
      between the months, the days in their week rows; tapping a date
-     picks it and closes the calendar. Picking the first day's date
-     is setting the arrival day. Picking a later day's date re-dates
-     that day and every day after it, in order; a pick that would put
-     a day before the day before it is refused in plain words and
-     changes nothing. The two keepings are the Journal page's own,
-     shared where the pages stand on the same ground; where they do
-     not, this page keeps its own. */
+     picks it and closes the calendar. Adding a day keeps the flow
+     the Admin approved in the same sitting: the new day stands,
+     highlighted, and its calendar opens for its date. Picking the
+     first day's date is setting the arrival day. Picking a later
+     day's date re-dates that day and every day after it, in order;
+     a pick that would put a day before the day before it is refused
+     in plain words and changes nothing.
+     THE DAY-2 FAULT, found by the Admin in that sitting: he set
+     Day 1's date from the calendar, added Day 2 (its calendar opened
+     with the next day standing marked — "perfect, exactly how I
+     would like it to work"), picked the 27th, then tapped Day 1 to
+     go back and pick its places — the calendar opened again, and
+     Day 2 was gone. The cause stood in maxDay() below: the days
+     that stand were counted from the current day and the picks
+     alone, never from the dates keeping — so a day holding only a
+     date (no picks, and not the current day) had no button in the
+     bar, and switching the current day back to Day 1 left it
+     uncounted and unshown. The fix stands in maxDay() and in the
+     add-a-day tap: the standing days are counted from the dates
+     keeping too, and adding a day writes its (empty) place into
+     that keeping, so a day that stands, stands. The two keepings
+     are the Journal page's own, shared where the pages stand on
+     the same ground; where they do not, this page keeps its own. */
   var START_KEY = "mhJournalStart";
   var DATES_KEY = "mhJournalDayDates";
   var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -411,7 +434,13 @@
   /* ---------- the day line and the trip strip (the picking pages only) ---------- */
   var barEl = null, stripEl = null, stripLink = null, boxEl = null;
   function maxDay() {
+    /* The days that stand: the current day, any day holding a pick,
+       and any day standing in the dates keeping. A day that holds
+       only a date stands whole — counting it out was the Day-2
+       fault (2026-12-13): switch away from a date-only day and its
+       button vanished from the bar. */
     var m = getDay();
+    if (dayDates.length - 1 > m) m = dayDates.length - 1;
     loadPicks().forEach(function (p) { if (p.day > m) m = p.day; });
     return m;
   }
@@ -445,7 +474,13 @@
     if (!barEl) return;
     var cur = getDay(), top = maxDay(), h = "";
     var words = dayDateWords(cur);
-    h += '<span class="mh-dayline-text">Picks are going to <b>' + dayName(cur) + "</b>" + (words ? " \u2014 " + words : "") + ".</span> ";
+    /* The date standing beside the day is its own door: the words
+       stand as a button, and tapping them opens the calendar for
+       this day. Where no date stands, the door reads "Tap to pick
+       the date" — the Journal page's standing words for the same
+       door. The day buttons beside it only switch the day. */
+    h += '<span class="mh-dayline-text">Picks are going to <b>' + dayName(cur) + "</b> \u2014 " +
+      '<button type="button" class="mh-daydate" data-mh-daydate="1">' + (words ? words : "Tap to pick the date") + "</button>.</span> ";
     h += '<span class="mh-dayline-tabs">';
     for (var i = 0; i <= top; i++) {
       h += '<button type="button" class="mh-daytab' + (i === cur ? " on" : "") + '" data-mh-day="' + i + '">' + dayName(i) + "</button>";
@@ -462,8 +497,11 @@
     if (dayNote) h += ' <span class="mh-daynote">' + dayNote + "</span>";
     barEl.innerHTML = h;
   }
-  /* Tapping a day button opens the calendar for that day. The pick
-     runs through setDayDate when the guest taps a date. */
+  /* The calendar opens from the date's own door (the date standing
+     beside the day in the day line), or for a day just added. A day
+     button's tap never opens it — switching the day is that tap's
+     one job. The pick runs through setDayDate when the guest taps
+     a date. */
   function openCalendar(i) {
     calDay = i; calOpen = true;
     var iso = dayDateISO(i), d = iso ? parseISO(iso) : new Date();
@@ -518,6 +556,7 @@
         ".mh-cal-day{background:transparent;color:#efe3c2;border:1px solid transparent;border-radius:6px;padding:5px 0;font-size:14px;font-family:inherit;cursor:pointer}" +
         ".mh-cal-day.on{background:#e8b34b;color:#171008;font-weight:bold}" +
         ".mh-cal-blank{display:block}" +
+        ".mh-daydate{background:transparent;color:#e8b34b;border:1px solid #6b5320;border-radius:6px;padding:2px 9px;font-size:inherit;font-family:inherit;cursor:pointer;text-decoration:underline}" +
         ".mh-dayfull{color:#c9b18a;font-style:italic;margin:3px}" +
         ".mh-daynote{color:#ff8a80;font-style:italic}";
       (document.head || document.documentElement).appendChild(st);
@@ -663,22 +702,43 @@
           e.preventDefault();
           return;
         }
+        var daydate = t.getAttribute("data-mh-daydate");
+        if (daydate !== null && daydate !== undefined) {
+          /* The date's own door: the date standing beside the day
+             opens the calendar for the day the picks are going to —
+             or closes it again on a second tap, the Journal page's
+             standing way with its own date button. */
+          if (calOpen && calDay === getDay()) { calOpen = false; renderDayline(); }
+          else openCalendar(getDay());
+          e.preventDefault();
+          return;
+        }
         var day = t.getAttribute("data-mh-day");
         if (day !== null && day !== undefined) {
-          /* a day tap sets the day the picks go to, and opens the
-             calendar so the guest can pick that day's date */
           if (day === "new") {
+            /* Adding a day keeps the approved flow: the new day
+               stands — its (empty) place written into the dates
+               keeping, so the day stands whole from this moment —
+               is highlighted, and its calendar opens for its date. */
             if (maxDay() + 1 < 5) {
               var nd = maxDay() + 1;
+              while (dayDates.length <= nd) dayDates.push(null);
+              saveDayDates();
               setDay(nd);
               refreshChrome();
               openCalendar(nd);
             }
           } else {
+            /* A day button's one job: switch the picking day. No
+               calendar opens, no day is added or taken away, no
+               date changes — an open calendar closes, its day left,
+               and a refusal note left standing for another day goes
+               with it. */
             var dn = parseInt(day, 10) || 0;
             setDay(dn);
+            calOpen = false;
+            dayNote = "";
             refreshChrome();
-            openCalendar(dn);
           }
           e.preventDefault();
           return;
@@ -794,6 +854,7 @@
     refreshChrome: refreshChrome, stopById: stopById, isBarred: isBarred,
     setPicks: setPicks, clearPicks: clearPicks,
     dayDateWords: dayDateWords, dayDateISO: dayDateISO, setDayDate: setDayDate, dayTitle: dayTitle,
+    maxDay: maxDay,
     changedDays: changedDays, savedDays: loadSavedDays, dayStandsSaved: dayStandsSaved
   };
 })();
