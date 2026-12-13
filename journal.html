@@ -43,6 +43,8 @@
     padding:8px;font-size:16px;font-family:Georgia,serif;color-scheme:dark;
   }
   .daydatenote{color:#ff8a80;font-style:italic}
+  .daysaved{font-size:16px;color:#c9b18a;font-style:italic;margin:2px 0 8px}
+  .daysaved.saved{color:#e8b34b;font-style:normal}
   .btn{
     display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
     border:2px solid #e8b34b;border-radius:10px;
@@ -454,6 +456,27 @@
     return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
   }
   function dayTitle(i) { return dayName(i) + " \u2014 " + dayDateWords(i); }
+  /* The saved mark (the Admin, 2026-12-13): the book pages' exit
+     ask writes it when the guest answers Yes — the day's date and
+     its destinations, under mhJournalSavedDays, the same keeping
+     the picking road writes. A day stands saved when its mark
+     names the day's date as it stands now and the same destinations
+     stand on it (in any road order — ordering a day is not
+     unsaving it). A damaged keeping reads as no mark standing. */
+  var SAVED_KEY = "mhJournalSavedDays";
+  function dayStandsSaved(i, items) {
+    var mark = null;
+    try {
+      var m = JSON.parse(window.localStorage.getItem(SAVED_KEY) || "{}");
+      mark = m && m[String(i)];
+    } catch (e) { mark = null; }
+    if (!mark || mark.date !== dayDateISO(i)) return false;
+    var kept = mark.picks || [];
+    if (kept.length !== items.length) return false;
+    var seen = {};
+    kept.forEach(function (id) { seen[id] = true; });
+    return items.every(function (it) { return seen[it.id]; });
+  }
   function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function escA(x) { return esc(x).replace(/"/g, "&quot;"); }
   function round1(x) { return Math.round(x * 10) / 10; }
@@ -645,6 +668,11 @@
       var items = days[curDay] || [];
       var q = questOf(curDay);
       h += '<h2 class="dayname">' + dayTitle(curDay) + "</h2>";
+      if (items.length) {
+        var standsSaved = dayStandsSaved(curDay, items);
+        h += '<p class="daysaved' + (standsSaved ? " saved" : "") + '">' +
+          (standsSaved ? "This day stands saved." : "This day is not saved yet.") + "</p>";
+      }
       h += '<p class="daydate">This day\u2019s date: <input type="date" data-daydate="1" value="' + dayDateISO(curDay) + '">' +
         (dayNote ? ' <span class="daydatenote">' + esc(dayNote) + "</span>" : "") + "</p>";
       h += '<div class="journeyname" id="journeyname">' + esc(journeyName(items, q)) + "</div>";
