@@ -227,16 +227,72 @@
       '<p class="empty">The picking road could not be read, so this trip list cannot open. Try opening it again.</p>';
     return;
   }
-  /* The Courier's keeper — the small Google program that carries a
-     page's ask into Clay's Drive, where the Courier reads it (the
-     Page Marks Keeper's road). Its address and key are filled in
-     when the keeper is deployed; until then the ask is kept on this
-     tablet and rides the trip's upload at the Hearth, so no ask is
-     ever lost and no button stands dead. */
-  var COURIER_KEEPER_URL = "";
-  var COURIER_KEEPER_KEY = "";
+  /* The repo road — the Admin's word (2026-12-13): the simple way.
+     The "Email this link to me" ask is written by this page as one
+     file straight into the GitHub repo for Mogollon's Hearth, under
+     mail/, and the Courier reads it there and composes the letter.
+     The Google program (the keeper) is dropped — this page calls
+     nothing of Google's. Only if the write cannot be reached is the
+     ask kept on this tablet, to ride the trip's upload at the
+     Hearth, so no ask is ever lost and no button stands dead.
+     The write carries the NARROW WORD: a GitHub word that can write
+     to that one repo and nothing else. It stands in ONE named
+     place, the variable below, easy to find and change. In this
+     build the variable carries a plainly-named placeholder; the
+     Admin makes the real word himself in his GitHub settings,
+     later, and it takes this variable's place. */
+  var JOURNAL_REPO_OWNER = "claypnw";
+  var JOURNAL_REPO_NAME = "mogollons-stories";
+  var JOURNAL_REPO_WORD = "THE-NARROW-WORD-STANDS-HERE";
   var MAIL_OUTBOX_KEY = "mhJournalMailOutbox";
   var CHAR_KEY = "mhJournalCharacters";
+
+  function ghB64(text) {
+    return btoa(unescape(encodeURIComponent(String(text))));
+  }
+  /* One write of one file into the repo, worked through the error
+     routine: a wait-worthy failure (a network fault, a busy or
+     short-outage answer — 429 or 5xx) earns a wait and another try,
+     up to 3 tries in all; any other answer stands at once, since
+     waiting cannot mend it. The promise resolves on the write
+     standing, and rejects with the full answer otherwise, for the
+     caller's handling and mhErrLog. */
+  function ghPutFile(pathInRepo, text) {
+    var waits = [700, 1600];
+    var url = "https://api.github.com/repos/" + JOURNAL_REPO_OWNER + "/" +
+              JOURNAL_REPO_NAME + "/contents/" + pathInRepo;
+    var opts = {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + JOURNAL_REPO_WORD,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: "The Journal: a file from the guest's page",
+        content: ghB64(text)
+      })
+    };
+    function tryOnce(tryNo) {
+      return fetch(url, opts).then(function (r) {
+        if (r.ok) return r;
+        return r.text().then(function (bodyText) {
+          var err = new Error("the repo answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
 
   function bookEmail() {
     try {
@@ -264,23 +320,15 @@
     }
     var req = { kind: "maps-link", to: to, dayWords: dayTitle(curDay),
                 url: mapsLink(days[curDay]), madeAt: new Date().toISOString() };
-    if (COURIER_KEEPER_URL) {
-      note.textContent = "Sending\u2026";
-      fetch(COURIER_KEEPER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ key: COURIER_KEEPER_KEY, road: "mail", request: req })
-      }).then(function () {
-        note.textContent = "On its way. The link will come to " + to + " from Muggy, on behalf of Clay.";
-      }).catch(function (err) {
-        mhErrLog("sending the mail ask to the keeper", err, "no second send was tried (a second send could file the ask twice); the ask was kept on this tablet and the page said so, as settled");
-        keepMailRequest(req);
-        note.textContent = "The sending road could not be reached, so the ask is kept on this tablet. It will go out when the trip is loaded to thy story at the Hearth.";
-      });
-    } else {
+    note.textContent = "Sending\u2026";
+    var when = req.madeAt.replace(/[:.]/g, "-");
+    ghPutFile("mail/mail-" + when + ".json", JSON.stringify(req, null, 2)).then(function () {
+      note.textContent = "On its way. The link will come to " + to + " from Muggy, on behalf of Clay.";
+    }).catch(function (err) {
+      mhErrLog("sending the mail ask to the repo", err, "the write was worked through the routine and could not be worked past; the ask was kept on this tablet to ride the trip's upload, and the page said so plainly — nothing was claimed sent");
       keepMailRequest(req);
-      note.textContent = "Kept on this tablet. The link will be sent to " + to + " when the trip is loaded to thy story at the Hearth.";
-    }
+      note.textContent = "The sending road could not be reached, so the ask is kept on this tablet. It will go out when the trip is loaded to thy story at the Hearth.";
+    });
   }
 
   var HEARTH = null, BYID = {};
