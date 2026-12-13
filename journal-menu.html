@@ -175,9 +175,9 @@
   /* The trip list (Stage 2): how many stops stand picked, and on which days. */
   var ORDINALS = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth",
     "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
-  var DAYWORDS = ["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
-    "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
-  function dayName(i){ return "Day " + (DAYWORDS[i] || (i+1)); }
+  /* The day labels (the Admin's newest word, 2026-12-13): Day, then
+     the number as a digit — "Day 1", "Day 2" — never spelled out. */
+  function dayName(i){ return "Day " + (i+1); }
   var picks = [];
   try{
     var praw = localStorage.getItem("mhJournalPicks");
