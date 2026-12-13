@@ -32,16 +32,24 @@
   .card{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
     padding:14px;width:100%;max-width:100%;margin:0 0 12px;
+    overflow:hidden;
   }
   .card:last-child{margin-bottom:0}
   .card>*{margin:0 0 10px}
   .card>*:last-child{margin-bottom:0}
   .card h2{margin:0;font-size:23px;color:#e8b34b;font-weight:normal}
+  .cardrow{display:table;width:100%;border-spacing:0}
+  .wordscol{display:table-cell;vertical-align:top;padding-right:14px}
+  .wordscol>*{margin:0 0 10px}
+  .wordscol>*:last-child{margin-bottom:0}
+  .piccol{display:table-cell;width:200px;vertical-align:top}
+  .piccol>*{margin:0 0 10px}
+  .piccol>*:last-child{margin-bottom:0}
   .frame{
-    border:2px solid #e8b34b;border-radius:8px;background:#171008;
-    height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    border:2px solid #e8b34b;border-radius:8px;background:#171008;overflow:hidden;
   }
-  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .frame.empty{height:150px;display:flex;align-items:center;justify-content:center}
+  .frame img{width:100%;height:auto;max-height:280px;object-fit:contain;display:block;margin:0 auto}
   .frame .none{color:#8a744e;font-style:italic;font-size:16px;padding:0 12px;text-align:center}
   label{display:block;font-size:16px;color:#c9b18a;margin:0 0 4px}
   input[type="text"],input[type="email"]{
@@ -49,13 +57,13 @@
     border:2px solid #6b5320;border-radius:8px;
     font-family:inherit;font-size:19px;padding:11px 12px;
   }
-  .bookfields{display:none}
-  .bookfields.on{display:block}
+  .booklabel{margin:0;font-size:19px;color:#e8b34b}
   .bookfields>*{margin:0 0 10px}
   .bookfields>*:last-child{margin-bottom:0}
   .bookline{margin:0;font-size:15px;color:#c9b18a;font-style:italic}
   .kept{margin:0;font-size:15px;color:#8a744e}
   .kept.yes{color:#e8b34b}
+  .kept.bad{color:#e5484d}
   .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
   .pickblock{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
@@ -188,9 +196,39 @@
       return v;
     }catch(e){ mhErrLog("reading the character keeping", e, "the damaged keeping was read as not standing and the page went on; the next save writes the keeping whole"); return null; }
   }
+  /* The save-state line on every card tells the true state at all
+     times (the Admin's settled wording, 2026-12-13): the saved line
+     with its check mark when the write-through keeping confirms the
+     save — the written keeping is read back and must stand as
+     written — and the red not-saved line the moment a save does not
+     stand. A failed write is also written in full to the error
+     place by the error routine; the red line is the guest-facing
+     half of that same fact. */
+  var saveOk = true;
+  var saveLines = [];
+  function markOneSaveLine(elm){
+    if(saveOk){
+      elm.textContent = "\u2713 This character information has been saved on the tablet";
+      elm.className = "kept yes";
+    } else {
+      elm.textContent = "This character information has not been saved on this tablet. There seems to be a problem.";
+      elm.className = "kept bad";
+    }
+  }
+  function markSaveLines(){
+    for(var i=0;i<saveLines.length;i++) markOneSaveLine(saveLines[i]);
+  }
   function save(){
     stampPicks();
-    try{ localStorage.setItem(KEY, JSON.stringify(chars)); }catch(e){ mhErrLog("keeping the characters on this tablet", e, "the save could not be written and the page went on"); }
+    var text = JSON.stringify(chars);
+    try{
+      localStorage.setItem(KEY, text);
+      if(localStorage.getItem(KEY) !== text){
+        throw new Error("the keeping did not read back as written");
+      }
+      saveOk = true;
+    }catch(e){ saveOk = false; mhErrLog("keeping the characters on this tablet", e, "the save could not be written and the page went on"); }
+    markSaveLines();
   }
 
   /* The party's two picks — how their stories stand, and who may see
@@ -215,6 +253,29 @@
     else if(partyShape !== "each"){ partyShape = "together"; }
   }
 
+  /* The book person's mark: exactly one card carries it — the card
+     whose GOVMNT name and email fields stand open. A keeping that
+     already carries the mark keeps it on that card; a keeping with
+     no mark gives it to the first card; when the book person is
+     taken off, the first card standing takes it. No other card
+     keeps a GOVMNT name or an email. (The Admin's word, 2026-12-13:
+     the fields stand open on the book person's card — no button,
+     no expanding — and "The book is sent to this one" stands on
+     that card as a plain label.) */
+  function settleBook(){
+    var idx = -1, changed = false, i, j, want;
+    for(i=0;i<chars.length;i++){ if(chars[i].book){ idx = i; break; } }
+    if(idx === -1 && chars.length) idx = 0;
+    for(j=0;j<chars.length;j++){
+      want = (j === idx);
+      if(!!chars[j].book !== want){ chars[j].book = want; changed = true; }
+      if(!want && (chars[j].govname || chars[j].email)){
+        chars[j].govname = ""; chars[j].email = ""; changed = true;
+      }
+    }
+    return changed;
+  }
+
   var chars = read();
   if(!chars || chars.length === 0){ chars = [blank()]; save(); }
   for(var i=0;i<chars.length;i++){
@@ -231,6 +292,7 @@
   }
   if(partyVis !== "guests") partyVis = "private";
   settleShape();
+  settleBook();
   save();
 
   var cardsEl = document.getElementById("cards");
@@ -259,6 +321,8 @@
     var shapeBefore = partyShape;
     settleShape();
     if(partyShape !== shapeBefore) save();
+    if(settleBook()) save();
+    saveLines = [];
     cardsEl.innerHTML = "";
     for(var i=0;i<chars.length;i++){
       cardsEl.appendChild(buildCard(i));
@@ -320,8 +384,18 @@
     var h = el("h2", null, ORD[idx] || ("Character " + (idx + 1)));
     card.appendChild(h);
 
-    /* the portrait — plain, as taken or picked; the dressing is not built */
-    var frame = el("div", "frame");
+    /* the portrait — plain, as taken or picked; the dressing is not
+       built. The card stands in two parts (the Admin's word,
+       2026-12-13): the picture off to the RIGHT, whole — made
+       smaller to fit, never cropped, and no taller than the card's
+       words need — and the card's words on the LEFT. In his words:
+       "That way you're saving some real estate but you're showing
+       the whole picture." The kept picture itself does not change;
+       this is the showing only. */
+    var row = el("div", "cardrow");
+    var words = el("div", "wordscol");
+    var piccol = el("div", "piccol");
+    var frame = el("div", "frame" + (c.portrait ? "" : " empty"));
     var img = null, noneWord = null;
     if(c.portrait){
       img = document.createElement("img");
@@ -332,18 +406,21 @@
       noneWord = el("span", "none", "No portrait yet.");
       frame.appendChild(noneWord);
     }
-    card.appendChild(frame);
+    piccol.appendChild(frame);
 
     var fileInp = document.createElement("input");
     fileInp.type = "file";
     fileInp.accept = "image/*";
     fileInp.style.display = "none";
-    card.appendChild(fileInp);
+    piccol.appendChild(fileInp);
 
     var picBtn = el("button", "btn", c.portrait ? "Change the Portrait" : "Take or Pick a Portrait");
     picBtn.type = "button";
     picBtn.addEventListener("click", function(){ fileInp.click(); });
-    card.appendChild(picBtn);
+    piccol.appendChild(picBtn);
+    row.appendChild(words);
+    row.appendChild(piccol);
+    card.appendChild(row);
 
     fileInp.addEventListener("change", function(){
       var f = fileInp.files && fileInp.files[0];
@@ -351,60 +428,42 @@
     });
 
     var kept = el("p", "kept", "");
-    function markKept(){
-      if(c.name && String(c.name).replace(/\s+/g,"") !== ""){
-        kept.textContent = "Kept on this tablet \u2713";
-        kept.className = "kept yes";
-      } else {
-        kept.textContent = "Not kept yet \u2014 give the character a name, and the card is kept as you write.";
-        kept.className = "kept";
-      }
-    }
+    saveLines.push(kept);
 
-    card.appendChild(field("Character name", c.name, function(v){
-      c.name = v; save(); markKept();
+    words.appendChild(field("Character name", c.name, function(v){
+      c.name = v; save();
     }));
-    card.appendChild(field("By-name", c.byname, function(v){
+    words.appendChild(field("By-name", c.byname, function(v){
       c.byname = v; save();
     }));
-    card.appendChild(field("Where they came from", c.from, function(v){
+    words.appendChild(field("Where they came from", c.from, function(v){
       c.from = v; save();
     }));
-    card.appendChild(field("Where they are going", c.going, function(v){
+    words.appendChild(field("Where they are going", c.going, function(v){
       c.going = v; save();
     }));
 
-    /* the book person: GOVMNT name and email stand on one card only */
-    var bookBtn = el("button", "btn" + (c.book ? " gold" : ""),
-      c.book ? "\u2611 The book is sent to this one" : "\u2610 The book is sent to this one");
-    bookBtn.type = "button";
-    card.appendChild(bookBtn);
+    /* the book person: "The book is sent to this one" stands on this
+       card as a plain label — not a button — and the GOVMNT name and
+       email fields stand open under it at all times, filled in like
+       every other field on the page (the Admin's word, 2026-12-13:
+       no button, no tap-to-expand, no hidden step; the only ones who
+       see this page are the party themselves). Every other card
+       carries no GOVMNT name and no email, exactly as settled. */
+    if(c.book){
+      words.appendChild(el("p", "booklabel", "The book is sent to this one"));
+      var bookFields = el("div", "bookfields");
+      bookFields.appendChild(field("GOVMNT name", c.govname, function(v){
+        c.govname = v; save();
+      }));
+      bookFields.appendChild(field("Email", c.email, function(v){
+        c.email = v; save();
+      }, "email"));
+      bookFields.appendChild(el("p", "bookline", "The finished book is sent to this email."));
+      words.appendChild(bookFields);
+    }
 
-    var bookFields = el("div", "bookfields" + (c.book ? " on" : ""));
-    bookFields.appendChild(field("GOVMNT name", c.govname, function(v){
-      c.govname = v; save();
-    }));
-    bookFields.appendChild(field("Email", c.email, function(v){
-      c.email = v; save();
-    }, "email"));
-    bookFields.appendChild(el("p", "bookline", "The finished book is sent to this email."));
-    card.appendChild(bookFields);
-
-    bookBtn.addEventListener("click", function(){
-      if(c.book){ return; }
-      for(var j=0;j<chars.length;j++){
-        if(chars[j].book && j !== idx){
-          chars[j].book = false;
-          chars[j].govname = "";
-          chars[j].email = "";
-        }
-      }
-      c.book = true;
-      save();
-      render();
-    });
-
-    markKept();
+    markOneSaveLine(kept);
     card.appendChild(kept);
 
     var rmBtn = el("button", "btn quiet", "Take This Person Off");
