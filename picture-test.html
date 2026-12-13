@@ -57,6 +57,49 @@ a soft glow, fine grain, darkened edges. Tap again to take it off.</p>
 <p class="foot">A dummy test page &mdash; Mogollon&rsquo;s Journal picture dressing.</p>
 
 <script>
+/* THE ERROR ROUTINE (Clay's standard, 2026-12-13) stands in this
+   page from the start. Its aim: mitigate any abnormal end — an
+   abnormal end is the last resort only. Any error that occurs is
+   written down in full in the page's own error record (the
+   device's keeping under "mhJournalErrors", one shared record for
+   the Journal's pages, each entry naming its page) before any
+   end, so a novel error can be researched afterward and its
+   mitigation folded into the routine. A fault the page meets on a
+   named road (a picture that will not open) keeps its own settled
+   handling in front; the backstop below stands behind everything
+   else. This page reads no record and calls no outside service,
+   so no wait-and-try-again road stands in it: waiting is one tool,
+   used only when an error calls for it, and no error here does.
+   The ITIL standards stand behind this routine. */
+var MH_ERR_KEY = "mhJournalErrors";
+function mhErrLog(where, err, action) {
+  try {
+    var list = [];
+    try {
+      var raw = window.localStorage.getItem(MH_ERR_KEY);
+      if (raw) { var p = JSON.parse(raw); if (p && p.length !== undefined) list = p; }
+    } catch (e1) {}
+    list.push({
+      when: new Date().toISOString(),
+      page: "picture-test",
+      where: where,
+      error: String(err && err.message ? err.message : err),
+      detail: String(err && err.stack ? err.stack : ""),
+      action: action || ""
+    });
+    if (list.length > 50) list = list.slice(list.length - 50);
+    window.localStorage.setItem(MH_ERR_KEY, JSON.stringify(list));
+  } catch (e2) {}
+}
+window.addEventListener("error", function (ev) {
+  mhErrLog("a fault the page did not work", ev.error || ev.message,
+    "written down in full; the page goes on");
+});
+window.addEventListener("unhandledrejection", function (ev) {
+  mhErrLog("a promise the page did not work", ev.reason,
+    "written down in full; the page goes on");
+});
+
 var W = 960, H = 1200, RING = 40;
 var IX = RING, IY = RING, IW = W - 2 * RING, IH = H - 2 * RING;
 var PS = 1; /* the set-ins' scale, fitted to the picture's size */
@@ -415,9 +458,26 @@ function handleFile(file) {
   var reader = new FileReader();
   reader.onload = function () {
     var img = new Image();
-    img.onload = function () { buildFromImage(img); };
-    img.onerror = function () { setStatus('That picture would not open. Try another.'); };
+    img.onload = function () {
+      try {
+        buildFromImage(img);
+      } catch (e) {
+        mhErrLog("making the picked picture ready", e,
+          "written down in full; the settled answer for a picture that will not open was shown");
+        setStatus('That picture would not open. Try another.');
+      }
+    };
+    img.onerror = function (ev) {
+      mhErrLog("opening the picked picture", (ev && ev.type) || "the picture would not open",
+        "written down in full; the settled answer for a picture that will not open was shown");
+      setStatus('That picture would not open. Try another.');
+    };
     img.src = reader.result;
+  };
+  reader.onerror = function () {
+    mhErrLog("reading the picked picture file", reader.error || "the file would not read",
+      "written down in full; the settled answer for a picture that will not open was shown");
+    setStatus('That picture would not open. Try another.');
   };
   reader.readAsDataURL(file);
 }
