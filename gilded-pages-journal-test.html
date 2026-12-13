@@ -911,7 +911,14 @@ function mhFetchRetry(url, opts) {
        engraving loads only as the card nears the screen, then takes the
        small copy's place and the picture comes clear. If a small copy is
        missing, the full file stands in its place. ---- */
-    function gpSmall(img) { return String(img).replace(/\.[^.]+$/, "-small.webp"); }
+    /* The test copy stands on the test stand, away from the picture files,
+       which live beside the true page — so a bare picture name is read
+       from the true page's own address. (Test copy only, 2026-12-13: the
+       Admin found the cards standing without their pictures, because the
+       names resolved to the test stand, where no pictures stand.) */
+    var GP_IMG_BASE = "https://gilded-pages.pages.dev/";
+    function gpUrl(img) { img = String(img); return (/^(?:[a-z]+:)?\/\//i.test(img) || img.charAt(0) === "/") ? img : GP_IMG_BASE + img; }
+    function gpSmall(img) { return gpUrl(String(img).replace(/\.[^.]+$/, "-small.webp")); }
     function gpTopBtn() {
       return '<div class="card-top-wrap"><button type="button" class="gp-top-btn" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Top</button></div>';
     }
@@ -980,10 +987,10 @@ function mhFetchRetry(url, opts) {
         '</div>' + (tapsHtml ? '<div class="mh-addstack">' + tapsHtml + "</div>" : "") + "</div>";
     }
     function gpThumb(img, alt) {
-      return '<img class="thumb gp-img" src="' + gpSmall(img) + '" data-full="' + img + '" alt="' + esc(alt) + '" loading="lazy" />';
+      return '<img class="thumb gp-img" src="' + gpSmall(img) + '" data-full="' + gpUrl(img) + '" alt="' + esc(alt) + '" loading="lazy" />';
     }
     function gpFull(img, alt) {
-      return '<img class="gp-img" src="' + gpSmall(img) + '" data-full="' + img + '" alt="' + esc(alt) + '" loading="lazy" />';
+      return '<img class="gp-img" src="' + gpSmall(img) + '" data-full="' + gpUrl(img) + '" alt="' + esc(alt) + '" loading="lazy" />';
     }
     function gpSwap(el) {
       var full = el.getAttribute("data-full");
