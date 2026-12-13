@@ -15,8 +15,8 @@
   var TRIPS_URL = "https://claypnw.github.io/test-stand/journal.html";
   var RECORD_REL = "stop-points.json";
   var RECORD_ABS = "https://claypnw.github.io/test-stand/stop-points.json";
-  var ORDINALS = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth",
-    "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
+  var DAYWORDS = ["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
+    "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
   /* The one card whose stop was split into three: the Payson OHV project
      stands in the record as three staging areas, and the guest picks one. */
   var OHV_CARD_TITLE = "The Payson OHV Recreation Project \u2014 designated staging areas, and the rules of the ground";
@@ -115,7 +115,7 @@
     return attempt(0);
   }
 
-  function dayName(i) { return "Day the " + (ORDINALS[i] || (i + 1)); }
+  function dayName(i) { return "Day " + (DAYWORDS[i] || (i + 1)); }
 
   /* ---------- the tablet's own storage (guarded; a closed page loses nothing) ---------- */
   var memPicks = null, memDay = 0;
@@ -136,6 +136,87 @@
     return n;
   }
   function setDay(n) { memDay = n; lsSet(DAY_KEY, String(n)); }
+
+  /* ---------- the days' dates (the Admin, 2026-12-13) ----------
+     Each day of the visit carries its date, the way the Journal page
+     keeps them: the first day's date is the arrival day (key
+     mhJournalStart), and the days' dates stand in their own keeping
+     (key mhJournalDayDates, one YYYY-MM-DD per day, in day order),
+     built from the arrival day when that keeping does not stand.
+     Tapping a day button on a book page opens a calendar — the plain
+     date picker — and the guest picks that day's date. Picking the
+     first day's date is setting the arrival day. Picking a later
+     day's date re-dates that day and every day after it, in order;
+     a pick that would put a day before the day before it is refused
+     in plain words and changes nothing. The two keepings are the
+     Journal page's own, shared where the pages stand on the same
+     ground; where they do not, this page keeps its own. */
+  var START_KEY = "mhJournalStart";
+  var DATES_KEY = "mhJournalDayDates";
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function isoOf(d) {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  }
+  function parseISO(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDaysISO(iso, n) {
+    var d = parseISO(iso);
+    if (!d) return iso;
+    d.setDate(d.getDate() + n);
+    return isoOf(d);
+  }
+  function loadStartISO() {
+    var raw = lsGet(START_KEY);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(raw || "") || !parseISO(raw)) raw = isoOf(new Date());
+    return raw;
+  }
+  var startISO = loadStartISO();
+  function loadDayDates() {
+    var raw = lsGet(DATES_KEY), v = [];
+    try { v = raw ? JSON.parse(raw) : []; } catch (e) { mhErrLog("reading the days' dates keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the dates are built from the arrival day"); v = []; }
+    if (!v || v.length === undefined) v = [];
+    if (v.some(function (s) { return !/^\d{4}-\d{2}-\d{2}$/.test(s || "") || !parseISO(s); })) v = [];
+    return v;
+  }
+  var dayDates = loadDayDates();
+  function saveDayDates() { lsSet(DATES_KEY, JSON.stringify(dayDates)); }
+  function dayDateISO(i) {
+    if (dayDates[i]) return dayDates[i];
+    if (dayDates.length) return addDaysISO(dayDates[dayDates.length - 1], i - (dayDates.length - 1));
+    return addDaysISO(startISO, i);
+  }
+  function ensureDayDates(n) {
+    var changed = false;
+    while (dayDates.length < n) { dayDates.push(dayDateISO(dayDates.length)); changed = true; }
+    if (changed) saveDayDates();
+  }
+  function dayDateWords(i) {
+    var d = parseISO(dayDateISO(i));
+    return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+  }
+  var dayNote = "";
+  function setDayDate(i, iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "") || !parseISO(iso)) return false;
+    /* the order is checked before anything is written, so a refused
+       pick changes nothing at all — not even the keeping's shape */
+    if (i > 0 && iso <= dayDateISO(i - 1)) {
+      dayNote = "That date would put this day before the day before it, so nothing was changed \u2014 the days must stand in date order.";
+      return false;
+    }
+    ensureDayDates(i + 1);
+    for (var j = i; j < dayDates.length; j++) dayDates[j] = addDaysISO(iso, j - i);
+    saveDayDates();
+    if (i === 0) { startISO = iso; lsSet(START_KEY, iso); }
+    dayNote = "";
+    return true;
+  }
 
   /* ---------- the list of places, read fresh ---------- */
   var record = null, recordTried = false, readyFns = [];
@@ -232,17 +313,38 @@
     loadPicks().forEach(function (p) { if (p.day > m) m = p.day; });
     return m;
   }
+  var calDay = 0, calOpen = false;
   function renderDayline() {
     if (!barEl) return;
     var cur = getDay(), top = maxDay(), h = "";
-    h += '<span class="mh-dayline-text">Picks are going to <b>' + dayName(cur) + "</b>.</span> ";
+    h += '<span class="mh-dayline-text">Picks are going to <b>' + dayName(cur) + "</b> \u2014 " + dayDateWords(cur) + ".</span> ";
     h += '<span class="mh-dayline-tabs">';
     for (var i = 0; i <= top; i++) {
       h += '<button type="button" class="mh-daytab' + (i === cur ? " on" : "") + '" data-mh-day="' + i + '">' + dayName(i) + "</button>";
     }
-    h += '<button type="button" class="mh-daytab mh-addday" data-mh-day="new">+ Another day</button>';
+    /* five days at most (the Admin, 2026-12-13): at five the new day
+       is not offered — the bar says so in plain words instead */
+    if (top + 1 < 5) {
+      h += '<button type="button" class="mh-daytab mh-addday" data-mh-day="new">+ Another day</button>';
+    } else {
+      h += '<span class="mh-dayfull">The stay\u2019s days are full \u2014 five days stand.</span>';
+    }
     h += "</span>";
+    h += '<input type="date" class="mh-daycal" data-mh-daycal="1" value="' + dayDateISO(calDay) + '"' + (calOpen ? "" : " hidden") + ">";
+    if (dayNote) h += ' <span class="mh-daynote">' + dayNote + "</span>";
     barEl.innerHTML = h;
+  }
+  /* Tapping a day button opens the calendar for that day — the plain
+     date picker the page's own road can show. The pick runs through
+     setDayDate when the guest chooses. */
+  function openCalendar(i) {
+    calDay = i; calOpen = true;
+    renderDayline();
+    var inp = barEl ? barEl.querySelector("[data-mh-daycal]") : null;
+    if (inp) {
+      try { if (inp.showPicker) inp.showPicker(); else inp.focus(); }
+      catch (e) { try { inp.focus(); } catch (e2) {} }
+    }
   }
   function renderStrip() {
     if (!stripEl) return;
@@ -279,6 +381,15 @@
   function injectChrome() {
     if (document.documentElement.getAttribute("data-mh-nochrome") !== null) return;
     if (!document.body) return;
+    if (!document.getElementById("mh-daycal-style")) {
+      var st = document.createElement("style");
+      st.id = "mh-daycal-style";
+      st.textContent =
+        ".mh-daycal{background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;padding:7px;font-size:15px;font-family:inherit;color-scheme:dark;margin:3px}" +
+        ".mh-dayfull{color:#c9b18a;font-style:italic;margin:3px}" +
+        ".mh-daynote{color:#ff8a80;font-style:italic}";
+      (document.head || document.documentElement).appendChild(st);
+    }
     if (!barEl) {
       barEl = document.createElement("div");
       barEl.className = "mh-dayline";
@@ -300,9 +411,21 @@
       if (t.getAttribute) {
         var day = t.getAttribute("data-mh-day");
         if (day !== null && day !== undefined) {
-          if (day === "new") setDay(maxDay() + 1);
-          else setDay(parseInt(day, 10) || 0);
-          refreshChrome();
+          /* a day tap sets the day the picks go to, and opens the
+             calendar so the guest can pick that day's date */
+          if (day === "new") {
+            if (maxDay() + 1 < 5) {
+              var nd = maxDay() + 1;
+              setDay(nd);
+              refreshChrome();
+              openCalendar(nd);
+            }
+          } else {
+            var dn = parseInt(day, 10) || 0;
+            setDay(dn);
+            refreshChrome();
+            openCalendar(dn);
+          }
           e.preventDefault();
           return;
         }
@@ -391,7 +514,17 @@
   function init() {
     injectChrome();
     document.addEventListener("click", onDocClick, false);
-    try { window.addEventListener("storage", function (e) { if (e.key === PICKS_KEY) { memPicks = null; refreshChrome(); } }, false); } catch (e) {}
+    document.addEventListener("change", function (e) {
+      var t = e.target || e.srcElement;
+      if (t && t.getAttribute && t.getAttribute("data-mh-daycal")) {
+        setDayDate(calDay, t.value);
+        refreshChrome();
+      }
+    }, false);
+    try { window.addEventListener("storage", function (e) {
+      if (e.key === PICKS_KEY) { memPicks = null; refreshChrome(); }
+      if (e.key === DATES_KEY || e.key === START_KEY) { startISO = loadStartISO(); dayDates = loadDayDates(); refreshChrome(); }
+    }, false); } catch (e) {}
     observe();
     fetchRecord();
     onReady(function () { wireTrailsCards(); refreshAddButtons(); });
@@ -405,6 +538,7 @@
     hasPick: hasPick, onReady: onReady, mergeUrlPicks: mergeUrlPicks,
     tripsUrl: tripsUrl, encodePicks: encodePicks, decodePicks: decodePicks,
     refreshChrome: refreshChrome, stopById: stopById, isBarred: isBarred,
-    setPicks: setPicks, clearPicks: clearPicks
+    setPicks: setPicks, clearPicks: clearPicks,
+    dayDateWords: dayDateWords, dayDateISO: dayDateISO, setDayDate: setDayDate
   };
 })();
