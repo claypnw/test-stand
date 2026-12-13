@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trails and Finds in the Holds — Version 2.6</title>
 <style>
-body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:72px 20px 20px;position:relative} .menu-back{position:absolute;top:12px;left:12px;z-index:50;display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none} .menu-back-foot{display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none}
+body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:72px 20px 84px;position:relative} .menu-back{position:absolute;top:12px;left:12px;z-index:50;display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none} .menu-back-foot{display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none}
 h1{color:#e8b34b} h2{color:#e8b34b;border-bottom:1px solid #6b5320;padding-bottom:4px}
 .card{background:#241809;border:2px solid #6b5320;border-radius:10px;overflow:hidden;margin:0 0 18px}
 .picwrap{position:relative} .picwrap img{width:100%;height:230px;object-fit:cover;object-position:center;display:block} .card>img{width:100%;height:230px;object-fit:cover;object-position:center;display:block}
@@ -32,7 +32,20 @@ textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5
 /* Mogollon's Journal — the picking road (Stage 2, 2026-12-10):
    the day line at the top of the page, the tap on each card,
    and the trip strip along the bottom. */
+.mh-returnbox{background:#2e2013;border:2px solid #6b5320;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:1rem;line-height:1.5;color:#f3e2b3;text-align:center}
 .mh-dayline{background:#2e2013;border:2px solid #6b5320;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:1rem;line-height:1.5}
+/* The exit save-ask (the Admin, 2026-12-13): the page's own
+   pop-up, in this page's dress. Each destination stands on one
+   line — a long title is shortened, never wrapped. */
+.mh-exit-ask{position:fixed;inset:0;z-index:200;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.mh-exit-box{background:#241809;border:2px solid #e8b34b;border-radius:12px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px 20px}
+.mh-exit-q{font-size:1.15rem;font-weight:bold;margin:0 0 12px;line-height:1.45;color:#f3e2b3}
+.mh-exit-day{font-weight:bold;color:#e8b34b;margin:12px 0 4px}
+.mh-exit-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0;font-size:1rem;color:#efe3c2}
+.mh-exit-none{font-style:italic}
+.mh-exit-btns{margin-top:16px;display:flex;gap:12px}
+.mh-exit-yes{background:#e8b34b;color:#171008;border:2px solid #fff2cf;border-radius:6px;padding:10px 26px;font-size:1rem;font-weight:bold;cursor:pointer;font-family:Georgia,serif}
+.mh-exit-no{background:#33240d;color:#f3e2b3;border:1px solid #6b5320;border-radius:6px;padding:10px 26px;font-size:1rem;cursor:pointer;font-family:Georgia,serif}
 .mh-dayline-text{color:#f3e2b3}
 .mh-daytab{background:#33240d;color:#f3e2b3;border:1px solid #6b5320;border-radius:6px;padding:7px 12px;margin:3px;font-size:1rem;cursor:pointer;font-family:Georgia,serif}
 .mh-daytab.on{background:#e8b34b !important;color:#171008 !important;font-weight:bold;border:2px solid #fff2cf !important}
