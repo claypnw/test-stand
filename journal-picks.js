@@ -26,6 +26,95 @@
     { id: "trails-jim-jones-ohv-staging-area", label: "Jim Jones staging area" }
   ];
 
+
+  /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, and every
+     road runs through it. Its aim: mitigate any abnormal end; an
+     abnormal end is the last resort only.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into the routine and is worked there. A specific error may
+       also carry its own specific handling, with the general routine
+       standing behind it for everything else (the backstop below:
+       window "error" and "unhandledrejection" listeners that write
+       the fault in full through mhErrLog and let the page go on).
+     - WORKING THE ERROR COMES FIRST. When a try fails, the routine
+       looks at the error and tries to resolve it or mitigate it; it
+       does not blindly wait and try again. Waiting and trying again
+       is one tool, used only when the error calls for it (mhWaitsWorth
+       below: a network fault, a short outage). Before any wait, what
+       else may be wrong is checked: mhFetchRetry reads fresh on every
+       try, so a record made since the last try is picked up first.
+     - A RECORD THE PROGRAM EXPECTS THAT IS NOT THERE IS A HANDLED
+       ERROR, NEVER AN ABNORMAL END. It is written down in full
+       through mhErrLog, the program adjusts, and it goes on: a
+       damaged keeping is read as not standing (empty), and the next
+       save writes the keeping whole, as the page already does.
+     - ONLY AN ERROR THE ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full before any end. Even a novel error has ALL its information
+       written to ONE named error place of the program's own before
+       any end: the device's own keeping under the localStorage key
+       "mhJournalErrors" — one shared error record for the Journal's
+       pages, each entry naming its page.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where this
+       program's notes name how it works an error, the ITIL standards
+       are the standing behind the routine. */
+  var MH_PAGE = "journal-picks.js";
+  var MH_ERR_KEY = "mhJournalErrors";
+  function mhErrLog(where, err, action) {
+    try {
+      var raw = null;
+      try { raw = window.localStorage.getItem(MH_ERR_KEY); } catch (e) { raw = null; }
+      var list = [];
+      if (raw) {
+        try { var p = JSON.parse(raw); if (p && p.length !== undefined) list = p; } catch (e) { list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(), page: MH_PAGE, where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if (list.length > 50) list = list.slice(list.length - 50);
+      try { window.localStorage.setItem(MH_ERR_KEY, JSON.stringify(list)); } catch (e) {}
+    } catch (e) {}
+  }
+  function mhOnFault(event) {
+    try {
+      mhErrLog("an error the page did not work",
+        (event && (event.error || event.reason || event.message)) || event,
+        "the fault was written down in full in the mhJournalErrors keeping and the page went on");
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("error", mhOnFault, false);
+    window.addEventListener("unhandledrejection", mhOnFault, false);
+  } catch (e) {}
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind — a network fault, a short outage — earns a
+     wait. Every other error is worked, or stands, without one. */
+  function mhWaitsWorth(err) {
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Fetch through the routine: on a rejected try, if the error is
+     wait-worthy and tries remain, wait (700ms, then 1600ms) and try
+     again — each try reads fresh — up to 3 tries in all. Otherwise
+     the rejection stands for the caller's own handling. */
+  function mhFetchRetry(url, opts) {
+    var waits = [700, 1600];
+    function attempt(tryNo) {
+      return fetch(url, opts).catch(function (err) {
+        if (tryNo < waits.length && mhWaitsWorth(err)) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return attempt(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(0);
+  }
+
   function dayName(i) { return "Day the " + (ORDINALS[i] || (i + 1)); }
 
   /* ---------- the tablet's own storage (guarded; a closed page loses nothing) ---------- */
@@ -35,7 +124,7 @@
   function loadPicks() {
     if (memPicks) return memPicks;
     var raw = lsGet(PICKS_KEY), v = [];
-    try { v = raw ? JSON.parse(raw) : []; } catch (e) { v = []; }
+    try { v = raw ? JSON.parse(raw) : []; } catch (e) { mhErrLog("reading the picked places keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the next save writes the keeping whole"); v = []; }
     if (!v || v.length === undefined) v = [];
     memPicks = v.filter(function (p) { return p && p.id; });
     return memPicks;
@@ -53,11 +142,11 @@
   function onReady(fn) { if (recordTried) fn(record); else readyFns.push(fn); }
   function fetchRecord() {
     if (!window.fetch) { recordTried = true; fireReady(); return; }
-    fetch(RECORD_REL, { cache: "default" }).then(function (r) {
+    mhFetchRetry(RECORD_REL, { cache: "default" }).then(function (r) {
       if (!r.ok) throw new Error("read failed");
       return r.json();
     }).catch(function () {
-      return fetch(RECORD_ABS, { cache: "default" }).then(function (r) {
+      return mhFetchRetry(RECORD_ABS, { cache: "default" }).then(function (r) {
         if (!r.ok) throw new Error("read failed");
         return r.json();
       });
@@ -68,7 +157,7 @@
         if (s.source === "trails" && !record.byNameTrails[s.name]) record.byNameTrails[s.name] = s;
       });
       recordTried = true; fireReady();
-    }).catch(function () { recordTried = true; fireReady(); });
+    }).catch(function (err) { mhErrLog("reading the list of places", err, "the record could not be read on either road; the error was written down in full, picks still work from the address bridge, and the page went on"); recordTried = true; fireReady(); });
   }
   function fireReady() { var fns = readyFns; readyFns = []; fns.forEach(function (f) { try { f(record); } catch (e) {} }); }
   function stopById(id) { return record && record.byId ? record.byId[id] : null; }
@@ -116,7 +205,7 @@
   }
   function encodePicks(picks) { return b64encode(JSON.stringify(picks || loadPicks())); }
   function decodePicks(str) {
-    try { var v = JSON.parse(b64decode(str)); return (v && v.length !== undefined) ? v : []; } catch (e) { return []; }
+    try { var v = JSON.parse(b64decode(str)); return (v && v.length !== undefined) ? v : []; } catch (e) { mhErrLog("reading the picks carried in the link", e, "the carried picks were read as not standing (empty) and the page went on"); return []; }
   }
   function tripsUrl(picks) {
     var list = picks === undefined ? loadPicks() : picks;
