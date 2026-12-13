@@ -206,6 +206,16 @@ function mhFetchRetry(url, opts) {
   }
   return tryOnce(0);
 }
+/* The page's other scripts read their data through this same
+   routine (the ledger read stands in its own script below), so
+   the routine's roads are set on the window, where every script
+   on the page can reach them. (Fix, 2026-12-13: as swept in, the
+   routine stood inside this return-road wrapper only, and the
+   ledger read met "mhFetchRetry is not defined" and the cards
+   never drew — the Stage 2 live pass caught it.) */
+window.mhErrLog = mhErrLog;
+window.mhWaitsWorth = mhWaitsWorth;
+window.mhFetchRetry = mhFetchRetry;
 
   var MENUS = {
     "admin": "https://claypnw.github.io/menu/admin-menu.html",
