@@ -29,7 +29,12 @@
    not use the browser's return arrow. Use the Back button on this
    page." — the browser's control is called "the browser's return
    arrow" in every word a guest reads, the Admin's naming, so it is
-   never confused with the page's Back button. */
+   never confused with the page's Back button.
+
+   PICKS STAND PER DAY (the Admin, 2026-12-13, later): an entry is
+   a place on a day — the same place may stand once on each day it
+   is picked for, and a card's box always speaks for the day the
+   guest stands on. The full note stands at the picks section. */
 (function () {
   var PICKS_KEY = "mhJournalPicks";
   var DAY_KEY = "mhJournalDay";
@@ -315,8 +320,33 @@
     return !!s && (s.access === "come-to-you" || s.access === "call-only" || s.access === "town-wide-list");
   }
 
-  /* ---------- the picks ---------- */
+  /* ---------- the picks — ONE ENTRY PER PLACE PER DAY (the Admin, 2026-12-13) ----------
+     An entry is a place ON A DAY: the same place may stand once on
+     each day it is picked for, and each day holds its own picks.
+     The Admin's walk that settled it: he picked Walgreens and
+     Bashas' Pharmacy on Day 1, switched to Day 2, and both cards
+     still showed picked — "in thy Journal, tap to take it out" —
+     because the shape before this round was one entry per place
+     with a day mark, and a card's picked state was read from the
+     place alone, whichever day the guest stood on. His ruling:
+     when you switch days, the screen clears the day you left and
+     shows the day you are on — the picks stored for that day stand
+     selected, and nothing else does; and a place picked on one day
+     can be picked on another day too. So every card's box speaks
+     for the day the guest stands on: hasPickOn(id, day) is the
+     read the boxes are drawn from; hasPick(id) keeps its older,
+     wider meaning — the place stands on some day — for the roads
+     that ask that question. Taking a pick out by its card takes
+     it out of the day the guest stands on only; removePick with
+     no day named keeps the whole-place meaning the trip list's
+     roads were built on. The pick-one sets keep their standing
+     rule, unchanged: taking one staging area lifts the others out
+     of every day. */
   function hasPick(id) { return loadPicks().some(function (p) { return p.id === id; }); }
+  function hasPickOn(id, day) {
+    var d = (day === undefined ? getDay() : day);
+    return loadPicks().some(function (p) { return p.id === id && p.day === d; });
+  }
   function addPick(id, day) {
     var s = stopById(id);
     if (recordTried && record) {
@@ -324,6 +354,7 @@
       if (isBarred(s)) return false;   /* it cannot stand upon a day's road */
     }
     var picks = loadPicks();
+    var d = (day === undefined ? getDay() : day);
     if (s && s.pick_one) {
       /* A pick-one set: taking one staging area lifts the others out of every day. */
       for (var i = picks.length - 1; i >= 0; i--) {
@@ -331,14 +362,16 @@
         if (os && os.pick_one === s.pick_one && picks[i].id !== id) picks.splice(i, 1);
       }
     }
-    if (!hasPick(id)) picks.push({ id: id, day: (day === undefined ? getDay() : day), ord: "?" });
+    if (!picks.some(function (p) { return p.id === id && p.day === d; }))
+      picks.push({ id: id, day: d, ord: "?" });
     savePicks();
     refreshChrome();
     return true;
   }
-  function removePick(id) {
+  function removePick(id, day) {
     var picks = loadPicks();
-    for (var i = picks.length - 1; i >= 0; i--) if (picks[i].id === id) picks.splice(i, 1);
+    for (var i = picks.length - 1; i >= 0; i--)
+      if (picks[i].id === id && (day === undefined || picks[i].day === day)) picks.splice(i, 1);
     savePicks();
     refreshChrome();
   }
@@ -424,7 +457,12 @@
     var incoming = decodePicks(q), picks = loadPicks(), added = 0;
     incoming.forEach(function (p) {
       if (!p || !p.id) return;
-      if (!hasPick(p.id)) { picks.push({ id: p.id, day: (p.day === undefined ? 0 : p.day), ord: (p.ord === undefined ? "?" : p.ord) }); added++; }
+      /* an entry is a place on a day: a carried pick is already
+         standing only when that place stands on that same day */
+      var pd = (p.day === undefined ? 0 : p.day);
+      if (!picks.some(function (q) { return q.id === p.id && q.day === pd; })) {
+        picks.push({ id: p.id, day: pd, ord: (p.ord === undefined ? "?" : p.ord) }); added++;
+      }
     });
     if (added) savePicks();
     try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
@@ -531,7 +569,10 @@
       var s = stopById(id);
       if (recordTried && record && (!s || isBarred(s))) { b.style.display = "none"; continue; }
       b.style.display = "";
-      if (hasPick(id)) {
+      /* the box speaks for the day the guest stands on: picked on
+         THIS day, it offers to take it out of this day; picked only
+         on other days, it stands plain, ready to be added here too */
+      if (hasPickOn(id, getDay())) {
         b.textContent = "In thy Journal \u2713 \u2014 tap to take it out";
         b.classList.add("mh-added");
       } else {
@@ -968,7 +1009,10 @@
         }
         var id = t.getAttribute("data-mh-add");
         if (id) {
-          if (hasPick(id)) removePick(id);
+          /* the tap works on the day the guest stands on: it takes
+             the place out of THIS day only, or adds it to this day —
+             its standing on other days is untouched either way */
+          if (hasPickOn(id, getDay())) removePick(id, getDay());
           else addPick(id, getDay());
           refreshChrome();
           e.preventDefault();
@@ -1081,7 +1125,7 @@
   window.MHJournalPicks = {
     dayName: dayName, loadPicks: loadPicks, savePicks: savePicks,
     getDay: getDay, setDay: setDay, addPick: addPick, removePick: removePick,
-    hasPick: hasPick, onReady: onReady, mergeUrlPicks: mergeUrlPicks,
+    hasPick: hasPick, hasPickOn: hasPickOn, onReady: onReady, mergeUrlPicks: mergeUrlPicks,
     tripsUrl: tripsUrl, encodePicks: encodePicks, decodePicks: decodePicks,
     refreshChrome: refreshChrome, stopById: stopById, isBarred: isBarred,
     setPicks: setPicks, clearPicks: clearPicks,
