@@ -324,55 +324,44 @@
     return tryOnce(0);
   }
 
-  /* ---------- the repo road: the trip goes straight to GitHub ----------
-     The Admin's word (2026-12-13): the simple way. When the guest
-     picks "my trip is done — load it to my story," this page writes
-     the trip bundle as one file straight into the GitHub repo for
-     Mogollon's Hearth, under uploads/, and the Courier takes it in
-     from there. The Google program (the keeper) is dropped — this
-     page calls nothing of Google's.
-     The write carries the NARROW WORD: a GitHub word that can write
-     to that one repo and nothing else. It stands in ONE named place,
-     the variable below, easy to find and change. In this build the
-     variable carries a plainly-named placeholder; the Admin makes
-     the real word himself in his GitHub settings, later, and it
-     takes this variable's place. */
-  var JOURNAL_REPO_OWNER = "claypnw";
-  var JOURNAL_REPO_NAME = "mogollons-stories";
-  var JOURNAL_REPO_WORD = "THE-NARROW-WORD-STANDS-HERE";
+  /* ---------- the repo road: the trip goes through the small program ----------
+     The Admin's word (2026-12-13) was the simple way, and his order
+     of 2026-12-14 ("fix it") settled its standing form. When the
+     guest picks "my trip is done — load it to my story," this page
+     sends the trip bundle as one file to one small program on
+     Cloudflare — mogollons-journal-send — and that program writes
+     it into the GitHub repo for Mogollon's Hearth, under uploads/;
+     the Courier takes it in from there. The Google program (the
+     keeper) is dropped — this page calls nothing of Google's.
+     The page itself carries no key: GitHub refuses to publish any
+     page carrying one (its secret guard turned the key-carrying
+     pages back). The narrow GitHub key — a word that can write to
+     that one repo and nothing else — stands in the small program's
+     own keeping on Cloudflare, and in no page at all. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
 
-  function ghB64(text){
-    return btoa(unescape(encodeURIComponent(String(text))));
-  }
-  /* One write of one file into the repo, worked through the error
-     routine: a wait-worthy failure (a network fault, a busy or
-     short-outage answer — 429 or 5xx) earns a wait and another try,
-     up to 3 tries in all; any other answer stands at once, since
-     waiting cannot mend it (a word GitHub does not know, a path it
-     refuses). The promise resolves on the write standing, and
-     rejects with the full answer otherwise, for the caller's
+  /* One write of one file into the repo, through the small program
+     standing between, worked through the error routine: a
+     wait-worthy failure (a network fault, a busy or short-outage
+     answer — 429 or 5xx) earns a wait and another try, up to 3
+     tries in all; any other answer stands at once, since waiting
+     cannot mend it. The promise resolves on the write standing,
+     and rejects with the full answer otherwise, for the caller's
      handling and mhErrLog. */
   function ghPutFile(pathInRepo, text){
     var waits = [700, 1600];
-    var url = "https://api.github.com/repos/" + JOURNAL_REPO_OWNER + "/" +
-              JOURNAL_REPO_NAME + "/contents/" + pathInRepo;
     var opts = {
-      method: "PUT",
+      method: "POST",
       headers: {
-        "Authorization": "Bearer " + JOURNAL_REPO_WORD,
-        "Accept": "application/vnd.github+json",
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        message: "The Journal: a file from the guest's page",
-        content: ghB64(text)
-      })
+      body: JSON.stringify({ path: pathInRepo, text: text })
     };
     function tryOnce(tryNo){
-      return fetch(url, opts).then(function(r){
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function(r){
         if(r.ok) return r;
         return r.text().then(function(bodyText){
-          var err = new Error("the repo answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          var err = new Error("the send road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
           err.ghStatus = r.status;
           throw err;
         });
