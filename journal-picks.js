@@ -20,8 +20,16 @@
    line, in the order the guest selected them, and Yes and No under
    the list. Yes writes a saved mark on each changed day (its date
    and its destinations, in the keeping mhJournalSavedDays) and
-   takes the guest back out to the menu; No closes the pop-up and
-   the guest stays, free to keep changing. The browser's own roads
+   takes the guest back out to the menu. No does not save (the
+   Admin, 2026-12-13 ~17:59 MST, found in his own trying of the
+   built form, which closed the pop-up and left him on the page):
+   the day goes back to how it stood when the guest came in —
+   places added come out, a place taken out comes back, a moved
+   date moves back — no saved mark is written, and the guest goes
+   back out to the menu. A departure by the browser's own roads
+   with changes standing writes the same reset where the browser
+   gives the page the chance (the pagehide road below), so leaving
+   without saving means the same thing on every road. The browser's own roads
    (its return arrow, closing the tab) cannot carry the page's
    words, so while changes stand unsaved the browser's standard
    leave-ask stands armed instead (beforeunload), and a box at the
@@ -412,8 +420,38 @@
      date. A day counts as changed when its destinations differ from
      that snapshot, or when its date moved while destinations stand
      on it — the saved lock names a date, so a moved date is a change
-     the ask must cover. Switching the day alone changes nothing. */
+     the ask must cover. Switching the day alone changes nothing.
+     Beside the snapshot stands the raw keeping as it stood at the
+     same moment (entryRaw): the exit ask's No restores from it, so
+     a No puts back the very keepings that stood, not a rebuilding
+     of them. */
   var entrySnap = null;
+  var entryRaw = null;
+  function takeEntry() {
+    entrySnap = takeSnapshot();
+    entryRaw = {
+      picks: loadPicks().map(function (p) { return { id: p.id, day: p.day, ord: p.ord }; }),
+      dates: dayDates.slice(),
+      start: startISO
+    };
+  }
+  /* The exit ask's No (the Admin, 2026-12-13): the day goes back
+     to how it stood when the guest came in — the picks keeping,
+     the dates keeping, and the arrival day restored whole from
+     the raw entry keeping — and nothing stands changed after it. */
+  function restoreEntry() {
+    if (!entryRaw) return;
+    memPicks = entryRaw.picks.map(function (p) { return { id: p.id, day: p.day, ord: p.ord }; });
+    savePicks();
+    dayDates = entryRaw.dates.slice();
+    saveDayDates();
+    startISO = entryRaw.start;
+    if (startISO) lsSet(START_KEY, startISO);
+    else { try { window.localStorage.removeItem(START_KEY); } catch (e) {} }
+    if (getDay() > maxDay()) setDay(maxDay());
+    calOpen = false;
+    dayNote = "";
+  }
   function takeSnapshot() {
     var s = { picks: {}, dates: {} }, top = maxDay();
     loadPicks().forEach(function (p) { (s.picks[p.day] = s.picks[p.day] || []).push(p.id); });
@@ -645,9 +683,13 @@
      page's style shortens a long title rather than wrapping it), in
      the order the guest selected them, with Yes and No under the
      list. Yes writes the saved marks and goes back out to the menu;
-     No closes the ask and picking goes on. While changes stand
-     unsaved, the browser's standard leave-ask stands armed for the
-     browser's own roads, which cannot carry the page's words. */
+     No does not save — the day is restored to how it stood when
+     the guest came in (restoreEntry, above) and the guest goes
+     back out to the menu. While changes stand unsaved, the
+     browser's standard leave-ask stands armed for the browser's
+     own roads, which cannot carry the page's words; and on an
+     actual departure by such a road, the pagehide road writes the
+     same reset, so leaving without saving means the same No. */
   var askEl = null;
   function escHtml(s) {
     return String(s === undefined || s === null ? "" : s)
@@ -689,8 +731,15 @@
       marks[String(d)] = { date: dayDateISO(d), picks: picksOfDay(d).map(function (p) { return p.id; }) };
     });
     saveSavedDays(marks);
-    entrySnap = takeSnapshot();
+    takeEntry();
     closeExitAsk();
+    window.location.href = menuUrl();
+  }
+  function answerNo() {
+    restoreEntry();
+    takeEntry();
+    closeExitAsk();
+    refreshChrome();
     window.location.href = menuUrl();
   }
   function exitAnchor(t) {
@@ -733,7 +782,7 @@
       e.preventDefault();
       e.stopPropagation();
       if (act === "yes") answerYes();
-      else if (act === "no") closeExitAsk();
+      else if (act === "no") answerNo();
       return;
     }
     if (!exitAnchor(e.target || e.srcElement)) return;
@@ -747,6 +796,19 @@
       e.preventDefault();
       try { e.returnValue = ""; } catch (err) {}
     }
+  }
+  /* A departure by the browser's own roads, with changes standing:
+     the same No the ask's No gives — the day is restored to how it
+     stood when the guest came in. This road fires only on an actual
+     departure (a guest who answers the browser's ask by staying
+     never reaches it), and after a Yes nothing stands changed, so
+     it does nothing there. Where the browser gives the page no
+     such chance, the picks stand as written — the named limit of
+     the browser's roads. */
+  function onPageHide() {
+    if (!changedDays().length) return;
+    restoreEntry();
+    takeEntry();
   }
 
   /* ---------- removing a day: the long press (the Admin, 2026-12-13) ----------
@@ -864,7 +926,7 @@
     /* the discard carried its own ask and its own Yes: the entry
        picture is re-taken, so leaving does not ask again over
        destinations the guest just confirmed gone */
-    entrySnap = takeSnapshot();
+    takeEntry();
     closeDiscardAsk();
     refreshChrome();
   }
@@ -1097,9 +1159,10 @@
     if (barEl) {
       /* the picking pages only: the exit ask guards the roads out,
          and the snapshot names what stood when the guest came in */
-      entrySnap = takeSnapshot();
+      takeEntry();
       document.addEventListener("click", onExitClick, true);
       window.addEventListener("beforeunload", onBeforeUnload, false);
+      window.addEventListener("pagehide", onPageHide, false);
       /* the long press on a day button (the discard road): a press
          is a pointer held down — the mouse roads stand beside the
          pointer roads for screens that speak only mouse */
