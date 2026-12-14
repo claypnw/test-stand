@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help (Skyrim-y draft) — Mogollon's Journal</title>
+<style>
+  /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the heading takes the Scroll's
+     small-caps and letterspacing over a double gold rule,
+     panels take the hard offset shadow, buttons an inset
+     light and the same shadow, fields an inset depth.
+     Paint only — no layout, no wording changed. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{margin:0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h2{
+    margin:22px 0 10px;font-size:23px;color:#e8b34b;font-weight:normal;
+    border-bottom:3px double #6b5320;padding-bottom:4px;
+    font-variant:small-caps;letter-spacing:1px;
+  }
+  h3{margin:16px 0 6px;font-size:19px;color:#ffe9b0;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
+  p,li{font-size:17px;line-height:1.5}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 10px;padding-left:24px}
+  li{margin:0 0 6px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
+    font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  /* The Back button (the Admin, 2026-12-13): the standing floating
+     form — fixed at the window's top-left, traveling with the
+     window as the page scrolls, so a guest can always go back from
+     any place on the page. The same dress as the menu-return
+     road's button; print drops it. The body's top room (64px)
+     clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.45;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note>*{margin:0 0 10px}
+  .note>*:last-child{margin-bottom:0}
+  .note p,.note li{font-size:16px}
+  .stuck{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;margin:14px 0;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .stuck h3{margin:0 0 8px;color:#e8b34b}
+  .stuck p{font-size:16px}
+  .stuck p:last-child{margin-bottom:0}
+  .flowbox{
+    border:2px solid #6b5320;border-radius:10px;background:#2e2013;
+    padding:12px 14px;text-align:center;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .flowbox .fname{font-size:20px;color:#ffe9b0}
+  .flowbox .fwhat{font-size:15px;color:#c9b18a;margin-top:2px}
+  .flowarrow{text-align:center;font-size:20px;color:#e8b34b;line-height:1.1;margin:2px 0}
+  .indexbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:12px 14px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .indexbox p{margin:0 0 6px}
+  .indexbox p:last-child{margin-bottom:0}
+  .indexbox a{color:#ffe9b0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  /* The screen pictures (the Admin, 2026-12-13): one small picture
+     of the true screen inside a part, so a guest can match what
+     they see. HIS CONDITION stands as a rule from this round on:
+     every time an application changes, its help picture is re-shot
+     in the same round — the help's own check set
+     (hidden_files/help-checks/) names, for each picture, the page
+     it shows and that page's mark at shot time, so a page change
+     with a stale picture fails the set. */
+  .helpic{margin:10px 0 14px;text-align:center}
+  .helpic img{width:560px;max-width:100%;height:auto;border:2px solid #6b5320;border-radius:10px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+  .helpic p{font-size:14px;color:#c9b18a;font-style:italic;margin:4px 0 0}
+</style>
+</head>
+<body>
+  <a class="menu-back" href="https://claypnw.github.io/test-stand/journal-menu.html">&larr; Back</a>
+
+  <h1>Help</h1>
+  <p class="sub">Stuck, or need a hand? The answers stand here.</p>
+  <p class="sub">From the pine country under the Rim, for the roads out of it.</p>
+
+  <div class="note">
+    <p><b>A draft, in a Skyrim-y tongue.</b> This page is the theme panel's light hand on the standing help. Every decided word in it stands word for word as it stands in the help itself — nothing settled was rewritten. The new lines are few, and they are additions only. The standing help stands at <a href="help.html" style="color:#ffe9b0">Help</a>.</p>
+  </div>
+
+  <div class="indexbox">
+    <p><b>The parts of this help:</b></p>
+    <p><a href="#road">Thy visit, from start to end</a></p>
+    <p><a href="#menu">The menu</a></p>
+    <p><a href="#character">The Character Page</a></p>
+    <p><a href="#picking">Picking places — the two books</a></p>
+    <p><a href="#journal">The Journal page</a></p>
+    <p><a href="#visit">During the Visit</a></p>
+    <p><a href="#ending">The ending and the book</a></p>
+    <p><a href="#host">Still stuck?</a></p>
+    <p><a href="#words">Words we use</a></p>
+  </div>
+
+  <h2 id="road">Thy Visit, From Start to End</h2>
+  <p><i>Every road out of the Hearth starts at its door — and every part of the visit starts at the menu.</i></p>
+  <p>The whole visit, in the order you meet its parts. You land on the menu, and you come back to the menu after every part. Nothing has to be done in one sitting — everything is kept on this tablet as you make it, so a closed page loses nothing.</p>
+
+  <div class="flowbox"><div class="fname">The Menu</div><div class="fwhat">The door of the whole visit. Every part stands on it.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">1 &middot; The Character Page</div><div class="fwhat">Who you are, where the book will go, and how your stories stand.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">2 &middot; Picking Places</div><div class="fwhat">The two books — The Gilded Pages and Trails and Finds. Choose places, day by day.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">3 &middot; The Journal</div><div class="fwhat">Set each day in the order you will go, and make the day's map.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">4 &middot; During the Visit</div><div class="fwhat">Pictures and tales, made out on the trip and kept on this tablet.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">5 &middot; The Ending and the Book</div><div class="fwhat">End the visit once, at the very end. Your book is made and sent by email.</div></div>
+
+  <h2 id="menu">The Menu</h2>
+  <p>The menu is the door of the whole visit. Every part stands on it as a choice, and when a part is done you come back here and pick the next one.</p>
+  <div class="helpic"><img src="help-pic-menu.png" data-page="journal-menu.html" alt="The Journal menu, with its choices standing"><p>The menu, as it stands.</p></div>
+  <ul>
+    <li>The line under <b>The Character Page</b> tells you whether a character stands yet.</li>
+    <li>The line under <b>The Journal</b> tells you how many stops stand picked, and on which days.</li>
+    <li>Under the heading <b>Pick your places</b> stand the two books: <b>The Gilded Pages</b> and <b>Trails and Finds</b>. They open from this menu, and their road back leads to this menu.</li>
+    <li><b>During the Visit</b> and <b>The visit has ended</b> stand on this same menu.</li>
+  </ul>
+  <div class="stuck">
+    <h3>If you are stuck</h3>
+    <p><b>The line says no character stands yet, and I filled the page in.</b> The line reads what stands on this tablet. Open the Character Page and check that a character name stands filled in — the page keeps what you write as you write it.</p>
+    <p><b>I am looking for the Hearth's other menus.</b> This menu is the Journal's own, and every Back road inside the Journal leads back to it. The Hearth's menus for everyone stand outside the Journal, on the tablet.</p>
+  </div>
+
+  <h2 id="character">The Character Page</h2>
+  <p>One card for each person in your party. Fill in one card each:</p>
+  <ul>
+    <li>The <b>character name</b> and <b>by-name</b> — the names your story will know you by.</li>
+    <li><b>Where they came from</b>, and <b>where they are going</b>.</li>
+    <li>A <b>portrait picture</b>. It stands whole at the right of the card — a tall or wide picture is shown whole, only smaller.</li>
+  </ul>
+  <div class="helpic"><img src="help-pic-character.png" data-page="journal-character.html" alt="The Character Page, with two cards standing"><p>The Character Page, as it stands.</p></div>
+  <p>The page saves as you fill it in. The line on a card tells you it stands saved: &ldquo;This character information has been saved on the tablet.&rdquo;</p>
+  <h3>The book person's card</h3>
+  <p>One card carries the words <b>&ldquo;The book is sent to this one.&rdquo;</b> On that card only, two more fields stand open: the <b>GOVMNT name</b> and the <b>email</b>. They are asked once, of one person only, and they are used only to send the book. The GOVMNT name never stands in the story or in the book — the story knows character names only.</p>
+  <p>How do you say <b>GOVMNT</b>? Draw it out slow, with a drawl: <i>GUV-uh-munt</i> — the name the government knows you by, spoken with all the love that name has earned, which is not much. It never stands in your story; it is here for the sending only.</p>
+  <h3>The party's two picks</h3>
+  <ul>
+    <li><b>&ldquo;How do your stories stand?&rdquo;</b> — <i>Together, one story for us all</i>, or <i>Each our own, a story for each person</i>. A person travelling alone needs no pick.</li>
+    <li><b>&ldquo;Who may see your story?&rdquo;</b> — <i>Other guests may see it</i>, or <i>Keep it private</i>. Private stands until you pick else.</li>
+  </ul>
+  <p>The page is never locked. You can change anything on it at any time up to the end of the visit, and only the latest form stands.</p>
+  <div class="stuck">
+    <h3>If you are stuck</h3>
+    <p><b>I can't find where the email goes.</b> It stands on one card only — the card that says &ldquo;The book is sent to this one.&rdquo; The book is sent to the email on that card, so check that it stands right; you can change it at any time before the visit ends.</p>
+    <p><b>A line on my card stands in red and says the information has not been saved.</b> The page is telling you the keeping failed. Try the change once more; if the red line stands again, tell your host.</p>
+    <p><b>My portrait looks cut off.</b> It is not cut. The whole picture stands at the right of your card.</p>
+  </div>
+
+  <h2 id="picking">Picking Places — The Two Books</h2>
+  <p>Open one of the two books from the menu. <b>The Gilded Pages</b> holds shops and services; <b>Trails and Finds</b> holds trails, parks, and sights. You look through the cards, and you tap the places you want into your Journal. At the top of the book's page stands the day your picks are going to.</p>
+  <div class="helpic"><img src="help-pic-picking.png" data-page="gilded-pages-journal-test.html" alt="The top of a book's page, with the day line standing at its top"><p>The top of a book's page, as it stands — the day line stands at its top.</p></div>
+
+  <h3>The days, at the top of the page</h3>
+  <ul>
+    <li>The <b>day buttons</b> stand at the top. Tapping a day button does one thing only: it makes that the day you are picking for. No calendar opens, no date changes, and no day is ever taken away by a switch.</li>
+    <li>The <b>date beside the day</b> is its own tap. Tap it, and a <b>calendar</b> opens — one month at a time, its month and year named at the top, arrows to go back and forth between the months. Tap a date in it, and that day takes that date.</li>
+    <li>A date stands <b>blank until you pick it</b>. No date is ever filled in for you.</li>
+    <li><b>Day 1's date is the day you arrive.</b> Picking a later day's date sets that day and every day after it, in order. A date that would put a day before the day before it is refused in plain words, and nothing changes.</li>
+    <li>A stay holds <b>five days at most</b>. When five days stand, no new day is offered, and the page says the stay's days are full.</li>
+    <li>To add a day, tap <b>&ldquo;+ Another day.&rdquo;</b> The new day stands, and its calendar opens for its date.</li>
+    <li>To take a day away, <b>press and hold the last day's button</b>. The page asks, &ldquo;Discard Day 3?&rdquo; — naming the day's date, and the places standing on it, because they go with it. <b>Yes</b> takes the day away; <b>No</b> changes nothing. Only the last day can be taken, so days are always taken away from the end, one at a time. A long press on any other day does nothing.</li>
+  </ul>
+
+  <h3>Picking a place</h3>
+  <ul>
+    <li>Each card carries a small box: <b>&ldquo;Add to my Journal.&rdquo;</b> One tap puts that place on the day you stand on. Tap it again, and the place comes off that day.</li>
+    <li>The box speaks for the day you stand on. A place picked on this day reads <b>&ldquo;In thy Journal — tap to take it out.&rdquo;</b> A place not picked on this day stands ready to be picked — even if it stands picked on another day.</li>
+    <li>Each day holds its own picks. The same place can stand on Day 1 and on Day 2, and taking it off one day leaves the other day's pick standing.</li>
+    <li>When you switch days, the cards change with you: the day you land on shows its own picks standing picked, and nothing else.</li>
+    <li>Some cards carry no box. Places that come to you, places that are call-only, and town-wide places can be read, never picked.</li>
+    <li>The three OHV staging areas are a pick-one set: picking one takes the other two off every day.</li>
+  </ul>
+
+  <h3>Who goes first? Setting the order of your day</h3>
+  <p>This is the question this page cannot answer by itself, so here it stands plain:</p>
+  <ul>
+    <li><b>Picking a place does not set the order you will go in.</b> Picking says only: this place, on this day.</li>
+    <li>On the book's page, and in the list you are shown when you leave, a day's places stand <b>in the order they stand in the book</b> — the first shop in the book first, the last one last. That is the book's order, for reading. It is not the order of your road.</li>
+    <li><b>The order you will go in is set on the Journal page.</b> There, a day's places first stand ordered closest to the Hearth first, farthest last — and you can move any place up or down until the day stands as you want it. When you tap <b>Map it</b> there, the road is drawn in that order, and the stops are numbered in the order you will go.</li>
+    <li>So: choose your places here, in either book, in any order you like. Set the going order afterwards, on the Journal page.</li>
+  </ul>
+
+  <h3>Leaving the book — the save ask</h3>
+  <ul>
+    <li>While you pick, nothing asks you anything. A tap writes the place in at once, and a tap again takes it out at once.</li>
+    <li>When you go to leave — by the Back button at the top of the page, a Back button at the foot, or the trip list link — and a day's picks have changed since you came in, the page asks first: <b>&ldquo;Save these destinations to Day 1 — Saturday, December 19?&rdquo;</b> The places stand under the question, each on its own line, in the order they stand in the book.</li>
+    <li><b>Yes</b> — the day is locked in to its date, and you go back to the menu. The Journal page then shows the day as saved.</li>
+    <li><b>No</b> — the day goes back to how it stood when you came onto the page: places you added come off, and a place you took off comes back. Nothing is saved, and you go back to the menu.</li>
+    <li>If nothing changed since you came in, leaving asks nothing.</li>
+    <li>The box at the very top of the page says: <b>&ldquo;Do not use the browser's return arrow. Use the Back button on this page.&rdquo;</b> It stands there because the browser's own roads cannot bring up this page's ask. The browser's return arrow, and closing the tab, are those roads. Leave by one of them, and the browser may show its own plain leave-ask, in its own words — and the changes you made since you came onto the page can be lost that way.</li>
+    <li>If the browser is shut down hard, the page gets no chance at all, and your picks stand just as you left them. Open the book again and check the day before you trust it.</li>
+    <li>So leave a book's page by its own Back button, every time. That is the road that brings the ask — and the ask is what lets you choose what is kept.</li>
+  </ul>
+
+  <div class="stuck">
+    <h3>If you are stuck</h3>
+    <p><b>The calendar will not take the date I want.</b> A day cannot stand before the day before it. Set the days' dates in order, starting with Day 1 — or change the earlier day's date first.</p>
+    <p><b>I held a day's button down and nothing happened.</b> Only the last day can be taken away, and only by pressing and holding its button. Take the days away from the end, one at a time.</p>
+    <p><b>A place I picked is not on the day I expected.</b> Every tap lands on the day named at the top of the page. Check that day before you tap.</p>
+    <p><b>The places I picked are gone.</b> They were lost on the browser's own roads. If you left the book by the browser's return arrow, or by closing its tab, the page's save ask never came up, and the changes you made since you came onto the page were thrown away. What an earlier Yes saved stands safe — only the changes made after that Yes are gone. Leave by the page's own Back button, and the ask comes up first, so nothing is thrown away without your word.</p>
+  </div>
+
+  <h2 id="journal">The Journal Page</h2>
+  <p>The Journal page holds the places you picked, day by day, and it is where each day is shaped and made into a road.</p>
+  <div class="helpic"><img src="help-pic-journal.png" data-page="journal.html" alt="The Journal page, with one day and its stops standing"><p>The Journal page, as it stands.</p></div>
+  <ul>
+    <li>The box at the top, <b>&ldquo;The day you arrive,&rdquo;</b> sets the first day. It stands blank until you pick the day — no date is filled in for you. Each day after takes the next date, until a day's own date is picked from its calendar.</li>
+    <li>Every day's heading carries its date in words once one stands picked — &ldquo;Day 1 — Saturday, December 19&rdquo; — and its label alone until then.</li>
+    <li>Under a day's heading, a line tells you whether the day stands saved: <b>&ldquo;This day stands saved.&rdquo;</b> or <b>&ldquo;This day is not saved yet.&rdquo;</b> The mark comes from the Yes you said when leaving a book's page. Your picks stand on this page either way.</li>
+    <li>Inside a day, a pick can be <b>moved up</b> or <b>moved down</b> — the arrows on those buttons point the way they move — or set straight to its place: tap the <b>number</b> beside the pick and a wheel of numbers stands, 1 to 99, with the pick's present place marked in gold; tap the new place and the pick takes it. A pick can also be <b>moved to another day</b> (or onto a new day), or <b>taken out</b>. Adding places is done in the two books, never here.</li>
+    <li>A place picked for more than one day stands under each of its days, once on each. Taking it out of one day leaves it standing on the others.</li>
+    <li>A day's picks first stand ordered <b>closest to the Hearth first</b>. Move them until the day stands in the order you will go.</li>
+    <li>Each day takes its <b>journey name</b> from what stands in it: a day mostly of shops is <b>The Caravan Ledger</b>; a day mostly of trails is <b>The Pilgrim's Road</b>; a day you mark as a quest is <b>The Dragon Bridge</b>. A line under the name says why. You can mark a day as a quest and write its aim in your own words.</li>
+  </ul>
+  <h3>Map it — the day's road</h3>
+  <ul>
+    <li>One tap on <b>Map it</b> makes the day's road fresh, all three at once: the <b>drawn map</b> on the page — the Hearth marked H, the stops numbered in road order, the road drawn in gold; the day's <b>scroll</b> — a file with the map page first, then one page for each stop, with the road to it from the stop before; and a <b>Google Maps link</b> with the day's places in order, to carry on your phone.</li>
+    <li>Each Map it replaces the older map and scroll, so make it again after any change.</li>
+    <li>A stop with no point on the map keeps its place in the order. No road is drawn to it, and its scroll page carries its words and says &ldquo;No Road Is Drawn.&rdquo;</li>
+    <li><b>&ldquo;Email this link to me&rdquo;</b> stands beside the Google Maps link, and sends the link to the book person's email. If the sending cannot be made when you tap, your ask is kept on this tablet and sent with your trip's load — no ask is lost.</li>
+    <li><b>Start fresh</b> wipes the picks, the quest marks, and the arrival day, so a new visit can begin.</li>
+  </ul>
+  <div class="stuck">
+    <h3>If you are stuck</h3>
+    <p><b>My places stand on the wrong day.</b> Use &ldquo;Move to another day&rdquo; on the pick. Moving a place onto a day it already stands on leaves it there once, and takes it off the day it left.</p>
+    <p><b>The drawn map left one of my stops out.</b> A stop with no point keeps its place in the list and in the scroll; only the drawn road skips it, and its scroll page says so.</p>
+    <p><b>The page says my day is not saved yet.</b> The mark tells you a Yes stands over the day as it now stands, said when leaving a book's page. Your picks are kept either way — nothing is lost.</p>
+  </div>
+
+  <h2 id="visit">During the Visit</h2>
+  <p><i>Out on the road, where the pines stand thick — the tablet keeps what you make till you are home again.</i></p>
+  <p>During the Visit is its own app, for out on the trip. It works one screen at a time, in these steps:</p>
+  <div class="helpic"><img src="help-pic-visit.png" data-page="journal-visit.html" alt="During the Visit, its first screen standing"><p>During the Visit, its first screen, as it stands.</p></div>
+  <ol>
+    <li><b>&ldquo;Where are you?&rdquo;</b> — Name where you are by the place's <b>code</b>. A shop's code is <b>G and five numbers</b>, like G00001. A trail place's code is <b>a letter and two numbers</b>, like A02. The code stands on the place's own card in its book. The place's name and its words come up for you to check. A wrong code is answered in plain words. A place that stands in neither book can be made here, by its name and where it stands.</li>
+    <li><b>&ldquo;The place&rdquo;</b> — Check the place stands right.</li>
+    <li><b>&ldquo;The picture&rdquo;</b> — Take the picture on the spot, or pick one. It is settled to a size the tablet can hold before it is kept.</li>
+    <li><b>&ldquo;Thy tale&rdquo;</b> — Leave your voice on the picture. The spoken words are written out on the screen, so you can read them and right them before they stand. You can also write the words by hand.</li>
+    <li><b>&ldquo;Whose is this?&rdquo;</b> — The party's names stand as boxes. Tap the names whose story this piece stands in — one name, or more than one. At least one name must be tapped, or the piece is not kept; the page says so in plain words.</li>
+    <li><b>&ldquo;Read it and say if it stands&rdquo;</b> — The picture, the words, the names, the place, and the day are shown together. On your yes, the piece is kept to the story. Every piece carries the date it was made, so one day's pieces never mix with the next day's.</li>
+  </ol>
+  <h3>Loading the trip to your story</h3>
+  <p>Out on a trip there may be no internet, and that is fine — your pictures and tales stay on this tablet. When you are back at the Hearth and the tablet is on the internet, open During the Visit and pick <b>&ldquo;My trip is done — load it to my story&rdquo;</b> from its menu. It stands there at all times; nothing pops up to ask you. Your trip is sent to where your story is kept, and your book is made from there. If the sending cannot be made, the trip stays whole on the tablet and you are told so in plain words. Nothing is lost.</p>
+  <div class="stuck">
+    <h3>If you are stuck</h3>
+    <p><b>The code I typed was answered as wrong.</b> Read the code off the place's card in its book, letter for letter. Shops carry a G code; trail places carry a letter code.</p>
+    <p><b>Speaking my tale did not work.</b> Write the words by hand instead — that road always stands. Either way, the words stand on the screen for you to right before the piece is kept.</p>
+    <p><b>I never loaded my trip.</b> The pieces stay on the tablet until you load them. When you are back at the Hearth, open During the Visit and pick &ldquo;My trip is done — load it to my story.&rdquo;</p>
+  </div>
+
+  <h2 id="ending">The Ending and the Book</h2>
+  <ul>
+    <li>When the stay is over, tap <b>&ldquo;The visit has ended&rdquo;</b> on the menu. A thank-you page tells you what will happen, and you confirm. The visit ends <b>once</b>, at the very end of the stay — never at the end of a day.</li>
+    <li>The ending needs a character standing and the book email on the book person's card. Without them, the page says so in plain words, and nothing is written.</li>
+    <li>After the ending, your story is gathered and made into your <b>book</b>: one book for the party together, or a book for each person — by the pick you made on the character page. The days stand in date order, and the place names carry their map links.</li>
+    <li>The book comes <b>by email</b>, to the book person's email. It is an email book only — no printed book is handed over. Your host gets a copy too.</li>
+    <li>A book already sent is not unsent.</li>
+  </ul>
+  <div class="helpic"><img src="help-pic-ending.png" data-page="journal-end.html" alt="The ending page, ready to end the visit"><p>The ending page, as it stands.</p></div>
+  <div class="stuck">
+    <h3>If you are stuck</h3>
+    <p><b>I ended the visit, and I want to add one more thing.</b> Tell your host. He can have the visit reopened; you make your change, end the visit again the same way, and a new book comes as a new sending.</p>
+    <p><b>My book has not come.</b> The book is made after the ending and sent to the email on the book person's card. Check that the email stands right on the character page — and ask your host.</p>
+  </div>
+
+  <h2 id="host">Still Stuck? Ask Thy Host</h2>
+  <p>Your host is the one person to ask about anything in this Journal. Nothing here needs anyone else, and nothing needs fixing from outside while you use it. If a page ever tells you in plain words that something could not be done, tell your host what it said — those words are the fastest road to setting it right.</p>
+
+  <h2 id="words">Words We Use</h2>
+  <p>A few words in this Journal are the house's own. Here is what each one means:</p>
+  <ul>
+    <li><b>GOVMNT</b> — the name the government knows you by, said slow with a drawl: <i>GUV-uh-munt</i>. It stands on the book person's card only, and it is used only to send the book. It never stands in your story.</li>
+    <li><b>Character name</b> — the name you pick for yourself on the Character Page. It is the name your story and your book know you by.</li>
+    <li><b>By-name</b> — the second name on your card, the one that stands with your character name — like &ldquo;the Tall&rdquo; standing with Bram.</li>
+    <li><b>The book person</b> — the one person whose card says &ldquo;The book is sent to this one.&rdquo; The book is sent to the email on that card.</li>
+    <li><b>A place's code</b> — the short mark on a place's own card in its book. A shop's code is G and five numbers, like G00001. A trail place's code is a letter and two numbers, like A02. During the Visit, you name where you are by its code.</li>
+    <li><b>The scroll</b> — the file made when you tap &ldquo;Map it&rdquo; on the Journal page: the day's map page first, then one page for each stop.</li>
+    <li><b>A quest</b> — a day you mark as a quest on the Journal page, with its aim written in your own words. A quest day's journey name is The Dragon Bridge.</li>
+  </ul>
+
+  <a class="btn" href="journal-menu.html">&larr; Back to the Menu</a>
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script>
+(function(){
+  /* ---------- THE ERROR ROUTINE (the Admin's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, in the shape of
+     the other Journal pages' routine.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into the routine and is worked there. A specific error may
+       also carry its own specific handling, with the general routine
+       standing behind it (the backstop below: window "error" and
+       "unhandledrejection" listeners that write the fault in full
+       through mhErrLog and let the page go on).
+     - WORKING THE ERROR COMES FIRST. When a try fails, the routine
+       looks at the error and tries to resolve it or mitigate it; it
+       does not blindly wait and try again. Waiting and trying again
+       is one tool, used only when the error calls for it (mhWaitsWorth
+       below: a network fault, a short outage).
+     - A RECORD THE PROGRAM EXPECTS THAT IS NOT THERE IS A HANDLED
+       ERROR, NEVER AN ABNORMAL END. It is written down in full
+       through mhErrLog, the program adjusts, and it goes on.
+     - ONLY AN ERROR THE ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full before any end. Even a novel error has ALL its information
+       written to ONE named error place of the program's own before
+       any end: the device's own keeping under the localStorage key
+       "mhJournalErrors" — one shared error record for the Journal's
+       pages, each entry naming its page.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where this
+       program's notes name how it works an error, the ITIL standards
+       are the standing behind the routine. */
+  var MH_PAGE = "help-skyrim-draft.html";
+  var MH_ERR_KEY = "mhJournalErrors";
+  function mhErrLog(where, err, action) {
+    try {
+      var raw = null;
+      try { raw = window.localStorage.getItem(MH_ERR_KEY); } catch (e) { raw = null; }
+      var list = [];
+      if (raw) {
+        try { var p = JSON.parse(raw); if (p && p.length !== undefined) list = p; } catch (e) { list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(), page: MH_PAGE, where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if (list.length > 50) list = list.slice(list.length - 50);
+      try { window.localStorage.setItem(MH_ERR_KEY, JSON.stringify(list)); } catch (e) {}
+    } catch (e) {}
+  }
+  function mhOnFault(event) {
+    try {
+      mhErrLog("an error the page did not work",
+        (event && (event.error || event.reason || event.message)) || event,
+        "the fault was written down in full in the mhJournalErrors keeping and the page went on");
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("error", mhOnFault, false);
+    window.addEventListener("unhandledrejection", mhOnFault, false);
+  } catch (e) {}
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind — a network fault, a short outage — earns a
+     wait. Every other error is worked, or stands, without one. */
+  function mhWaitsWorth(err) {
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Fetch through the routine: on a rejected try, if the error is
+     wait-worthy and tries remain, wait (700ms, then 1600ms) and try
+     again — each try reads fresh — up to 3 tries in all. Otherwise
+     the rejection stands for the caller's own handling. */
+  function mhFetchRetry(url, opts) {
+    var waits = [700, 1600];
+    function attempt(tryNo) {
+      return fetch(url, opts).catch(function (err) {
+        if (tryNo < waits.length && mhWaitsWorth(err)) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return attempt(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(0);
+  }
+})();
+</script>
+<script>
+/* The help page's return road (2026-12-13): the standing road's
+   form, turned to the guest pages. The band-aid on each guest page
+   names that page in the address (?from=...); this page stores the
+   name for the whole visit, so the name survives the help page
+   being opened again without it. The Back button then takes the
+   guest back to the very page they came from. No stored name and
+   no name in the address: the button keeps the Journal menu
+   address printed in the page, so a guest always has a road back. */
+(function () {
+  var PAGES = {
+    "menu": "https://claypnw.github.io/test-stand/journal-menu.html",
+    "character": "https://claypnw.github.io/test-stand/journal-character.html",
+    "gilded": "https://claypnw.github.io/test-stand/gilded-pages-journal-test.html",
+    "trails": "https://claypnw.github.io/test-stand/trails-and-finds.html",
+    "journal": "https://claypnw.github.io/test-stand/journal.html",
+    "visit": "https://claypnw.github.io/test-stand/journal-visit.html",
+    "ending": "https://claypnw.github.io/test-stand/journal-end.html",
+    "admin-end": "https://claypnw.github.io/test-stand/journal-admin-end.html"
+  };
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && PAGES[from]) {
+    try { sessionStorage.setItem("helpFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("helpFrom"); } catch (e) {}
+  }
+  if (!from || !PAGES[from]) return;
+  var back = document.querySelectorAll("a.menu-back");
+  for (var i = 0; i < back.length; i++) back[i].href = PAGES[from];
+})();
+</script>
+</body>
+</html>
