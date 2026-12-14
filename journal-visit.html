@@ -22,6 +22,8 @@
   body>*:last-child{margin-bottom:0}
   h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
   .stepword{margin:0;text-align:center;font-size:15px;color:#8a744e;font-style:italic}
+  .flavorline{margin:6px 0 0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  .loadline{margin:6px 0 0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
@@ -124,6 +126,7 @@
 <body>
   <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
   <h1>During the Visit</h1>
+  <p class="flavorline">Out on the road — name where you stand, and the tale begins.</p>
   <p class="stepword" id="stepWord"></p>
 
   <!-- STEP 1 — where are you -->
@@ -152,6 +155,7 @@
     <div class="storylist" id="storyList" style="display:none"></div>
     <button class="btn quiet" id="resumeBtn" type="button" style="display:none">Take up thy unfinished piece</button>
     <button class="btn gold" id="loadTripBtn" type="button" style="margin-top:12px">My trip is done — load it to my story</button>
+    <p class="loadline">Home again — send the tale to where the story is kept.</p>
     <p class="answer" id="loadTripNote"></p>
   </div>
 
@@ -179,7 +183,7 @@
     <button class="btn gold" id="voiceBtn" type="button">Tell It in Your Voice</button>
     <p class="answer" id="voiceNote"></p>
     <div>
-      <label for="wordsBox">Thy tale, in words — read them and right them</label>
+      <label for="wordsBox">Your tale, in words — read them and right them</label>
       <textarea id="wordsBox" rows="5"></textarea>
     </div>
     <button class="btn gold" id="toWhoseBtn" type="button">Go On</button>
@@ -510,7 +514,7 @@
     stepWhere: "Where are you?",
     stepPlace: "The place",
     stepPicture: "The picture",
-    stepTale: "Thy tale",
+    stepTale: "Your tale",
     stepWhose: "Whose is this?",
     stepApprove: "Read it and say if it stands",
     stepDone: "Kept"
