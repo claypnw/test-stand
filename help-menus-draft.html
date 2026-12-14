@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — The Hearth and Locals Menus (draft)</title>
+<style>
+  /* The Journal help's dress, carried whole (the model, 2026-12-13):
+     dark ground, gold headings, Georgia serif — internal fonts only,
+     no outside font is called by any draft in this run. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{margin:0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h2{
+    margin:22px 0 10px;font-size:23px;color:#e8b34b;font-weight:normal;
+    border-bottom:3px double #6b5320;padding-bottom:4px;
+    font-variant:small-caps;letter-spacing:1px;
+  }
+  h3{margin:16px 0 6px;font-size:19px;color:#ffe9b0;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
+  p,li{font-size:17px;line-height:1.5}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 10px;padding-left:24px}
+  li{margin:0 0 6px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
+    font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.45;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note>*{margin:0 0 10px}
+  .note>*:last-child{margin-bottom:0}
+  .note p,.note li{font-size:16px}
+  .stuck{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;margin:14px 0;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .stuck h3{margin:0 0 8px;color:#e8b34b}
+  .stuck p{font-size:16px}
+  .stuck p:last-child{margin-bottom:0}
+  .flowbox{
+    border:2px solid #6b5320;border-radius:10px;background:#2e2013;
+    padding:12px 14px;text-align:center;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .flowbox .fname{font-size:20px;color:#ffe9b0}
+  .flowbox .fwhat{font-size:15px;color:#c9b18a;margin-top:2px}
+  .flowarrow{text-align:center;font-size:20px;color:#e8b34b;line-height:1.1;margin:2px 0}
+  .flowback{text-align:center;font-size:14px;color:#c9b18a;margin:2px 0 6px}
+  .indexbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:12px 14px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .indexbox p{margin:0 0 6px}
+  .indexbox p:last-child{margin-bottom:0}
+  .indexbox a{color:#ffe9b0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .draftnote{
+    background:#241a12;border:2px dashed #8a744e;border-radius:10px;
+    padding:10px 14px;font-size:15px;line-height:1.45;color:#c9b18a;
+  }
+  /* THE HELP TAB (the standing drawing, carried whole): the one
+     Band-Aid mark of help. On a draft it marks the page as help and
+     leads back to the draft's own parts list. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
+  }
+</style>
+</head>
+<body>
+  <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+  <a class="mh-help-tab" href="#parts" aria-label="Help — stuck? Need a hand?"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">Stuck?<br>Need a<br>hand?</span></a>
+
+  <h1>Help</h1>
+  <p class="sub">Stuck, or need a hand? The answers stand here.</p>
+
+  <div class="draftnote">This page is a draft of the help for the Hearth and Locals menus. It stands beside the place, for the Admin's word. The place itself is unchanged.</div>
+
+  <div class="indexbox" id="parts">
+    <p><b>The parts of this help:</b></p>
+    <p><a href="#road">The menus at a glance</a></p>
+    <p><a href="#reading">Reading a menu</a></p>
+    <p><a href="#choices">The choices, one by one</a></p>
+    <p><a href="#return">Coming back</a></p>
+    <p><a href="#keeper">The keeper's door</a></p>
+    <p><a href="#words">Words we use</a></p>
+    <p><a href="#host">Still stuck?</a></p>
+    <p><b>Find your trouble.</b> Tap a line, and you land on its answer.</p>
+    <p><a href="#q-reading-wrong">I am on the wrong menu.</a></p>
+    <p><a href="#q-choices-open">A choice will not open.</a></p>
+    <p><a href="#q-return-lost">I opened a page and cannot get back.</a></p>
+  </div>
+
+  <h2 id="road">The Menus at a Glance</h2>
+  <p>The Hearth keeps three menus. Each one is a page of doors. Tap a door, and the place behind it opens.</p>
+  <div class="flowbox"><div class="fname">The Hearth Menu</div><div class="fwhat">For our guests — the house and the holds.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Locals Menu</div><div class="fwhat">For our neighbors. It holds all the guest doors, and one more.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Keeper's Menu</div><div class="fwhat">The keeper's own doors. Its help stands with the keeper's pages.</div></div>
+  <p>This help covers the two outer menus — the guests' and the locals'. They work the same way, and every word here holds for both.</p>
+
+  <h2 id="reading">Reading a Menu</h2>
+  <p>At the top stands the house's name, then the menu's name, then a line telling who the menu is for. Read that line first. It tells you if you stand on your own menu.</p>
+  <p>Under it stand the choices. Each choice is two lines:</p>
+  <ul>
+    <li>The <b>name</b> of the place, in big letters.</li>
+    <li>A <b>short line</b> under it, telling what stands behind the door.</li>
+  </ul>
+  <p>Tap a choice, and its place opens in the browser. Nothing needs to be put on the tablet. The foot of the menu says so: <i>opens in your browser, no apps needed</i>.</p>
+  <p>Nothing on a menu is filled in, and nothing is kept there. A menu only opens doors.</p>
+  <div class="stuck">
+    <h3>If you are stuck — Reading a Menu</h3>
+    <p id="q-reading-wrong"><b>I am on the wrong menu.</b> Read the line under the menu's name. It tells who the menu is for. If it is not your menu, tell your host. He can put your own menu on the screen for you.</p>
+  </div>
+
+  <h2 id="choices">The Choices, One by One</h2>
+  <p>On the <b>Hearth Menu</b>, for guests:</p>
+  <ul>
+    <li><b>The Payson Morning Scroll</b> — today's paper. Its own help stands with it.</li>
+    <li><b>Trails and Finds in the Holds</b> — trails, parks, and painted wonders of the holds.</li>
+    <li><b>Yard &amp; Estate Sales</b> — this week's sheet of sales.</li>
+    <li><b>The Gilded Pages of the Holds</b> — the directory of shops and services.</li>
+    <li><b>Mogollon's Hearth Build Page</b> — the house's builds, and its list of props.</li>
+  </ul>
+  <p>On the <b>Locals Menu</b>, for neighbors, the same doors stand, and one more at the head:</p>
+  <ul>
+    <li><b>The Steward's Ledger</b> — the public meetings of the Hold: what will be taken up, what was decided, and a guide to the meeting's film.</li>
+  </ul>
+  <div class="stuck">
+    <h3>If you are stuck — The Choices</h3>
+    <p id="q-choices-open"><b>A choice will not open.</b> The doors open in the browser, so the tablet needs the internet for them. If a door will not open, wait a moment and tap it once more. If it still will not open, tell your host.</p>
+  </div>
+
+  <h2 id="return">Coming Back</h2>
+  <p>Every place these menus open carries a <b>Back button</b> at its top left. It leads back to the menu you came from — the guests' menu if you came from there, the locals' if you came from there. The button travels with the window, so it stands there however far you have scrolled.</p>
+  <p>Nothing behind these doors is filled in or kept, so leaving a page loses nothing. Come back whenever you like, and open the next door.</p>
+  <div class="stuck">
+    <h3>If you are stuck — Coming Back</h3>
+    <p id="q-return-lost"><b>I opened a page and cannot get back.</b> Look at the top left of the screen. The Back button stands there, gold on the dark ground. Tap it, and you stand on your menu again.</p>
+  </div>
+
+  <h2 id="keeper">The Keeper's Door</h2>
+  <p>The last choice on both menus reads <b>Return to Admin Menu</b> — back to the keeper's menu. That door is the keeper's own road back to his pages. Guests and locals have no need of it. Everything made for you stands above it.</p>
+
+  <h2 id="words">Words We Use</h2>
+  <ul>
+    <li><b>Keeper</b> — the house's keeper: the Admin, who keeps the Hearth and its pages.</li>
+    <li><b>Hold</b> — a town and the country round it. Payson is a hold.</li>
+    <li><b>Sheet</b> — a page of listings, like the week's sales.</li>
+    <li><b>Directory</b> — a book of names and places, with the road to each.</li>
+  </ul>
+
+  <h2 id="host">Still Stuck? Ask Thy Host</h2>
+  <p>If this help does not hold your answer, ask your host at the Hearth, face to face. He can put any menu, and any door on it, on the screen for you.</p>
+
+  <a class="mh-help-footlink" href="#parts">Help — stuck? Need a hand?</a>
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+</body>
+</html>
