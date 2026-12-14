@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — The Gilded Pages (draft)</title>
+<style>
+  /* The Journal help's dress, carried whole (the model, 2026-12-13):
+     dark ground, gold headings, Georgia serif — internal fonts only,
+     no outside font is called by any draft in this run. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{margin:0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h2{
+    margin:22px 0 10px;font-size:23px;color:#e8b34b;font-weight:normal;
+    border-bottom:3px double #6b5320;padding-bottom:4px;
+    font-variant:small-caps;letter-spacing:1px;
+  }
+  h3{margin:16px 0 6px;font-size:19px;color:#ffe9b0;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
+  p,li{font-size:17px;line-height:1.5}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 10px;padding-left:24px}
+  li{margin:0 0 6px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
+    font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.45;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note>*{margin:0 0 10px}
+  .note>*:last-child{margin-bottom:0}
+  .note p,.note li{font-size:16px}
+  .stuck{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;margin:14px 0;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .stuck h3{margin:0 0 8px;color:#e8b34b}
+  .stuck p{font-size:16px}
+  .stuck p:last-child{margin-bottom:0}
+  .flowbox{
+    border:2px solid #6b5320;border-radius:10px;background:#2e2013;
+    padding:12px 14px;text-align:center;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .flowbox .fname{font-size:20px;color:#ffe9b0}
+  .flowbox .fwhat{font-size:15px;color:#c9b18a;margin-top:2px}
+  .flowarrow{text-align:center;font-size:20px;color:#e8b34b;line-height:1.1;margin:2px 0}
+  .flowback{text-align:center;font-size:14px;color:#c9b18a;margin:2px 0 6px}
+  .indexbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:12px 14px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .indexbox p{margin:0 0 6px}
+  .indexbox p:last-child{margin-bottom:0}
+  .indexbox a{color:#ffe9b0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .draftnote{
+    background:#241a12;border:2px dashed #8a744e;border-radius:10px;
+    padding:10px 14px;font-size:15px;line-height:1.45;color:#c9b18a;
+  }
+  /* THE HELP TAB (the standing drawing, carried whole): the one
+     Band-Aid mark of help. On a draft it marks the page as help and
+     leads back to the draft's own parts list. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
+  }
+</style>
+</head>
+<body>
+  <a class="menu-back" href="https://gilded-pages.pages.dev/">&larr; Back</a>
+  <a class="mh-help-tab" href="#parts" aria-label="Help — stuck? Need a hand?"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">Stuck?<br>Need a<br>hand?</span></a>
+
+  <h1>Help</h1>
+  <p class="sub">Stuck, or need a hand? The answers stand here.</p>
+
+  <div class="draftnote">This page is a draft of the help for the Gilded Pages. It stands beside the place, for the Admin's word. The place itself is unchanged.</div>
+
+  <div class="indexbox" id="parts">
+    <p><b>The parts of this help:</b></p>
+    <p><a href="#road">The book at a glance</a></p>
+    <p><a href="#reading">Reading the book</a></p>
+    <p><a href="#searching">Finding a place</a></p>
+    <p><a href="#jest">The jest cards</a></p>
+    <p><a href="#words">Words we use</a></p>
+    <p><a href="#host">Still stuck?</a></p>
+    <p><b>Find your trouble.</b> Tap a line, and you land on its answer.</p>
+    <p><a href="#q-searching-none">The search found nothing.</a></p>
+    <p><a href="#q-reading-old">A card's facts look old.</a></p>
+    <p><a href="#q-reading-noweb">A card has no website.</a></p>
+    <p><a href="#q-reading-map">The map opens at the wrong place.</a></p>
+    <p><a href="#q-jest-real">Is this card a real place?</a></p>
+  </div>
+
+  <h2 id="road">The Book at a Glance</h2>
+  <p>The Gilded Pages is a book of the shops and services of the holds, Payson's country first. It holds more than eight hundred cards. One card stands for one business.</p>
+  <div class="flowbox"><div class="fname">The Sections</div><div class="fwhat">The cards stand in twenty-eight sections, one kind of place to a section.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Cards</div><div class="fwhat">Each card tells one place whole: its picture, its facts, and the road to it.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Search</div><div class="fwhat">Type a word, and the book shows the cards that hold it.</div></div>
+  <p class="flowback">&#8617; The Back button at the top left leads back to the menu you came from.</p>
+  <p>The book is for reading and finding. It takes nothing from you, and it keeps nothing. In Mogollon's Journal, the same book is where places are picked for a visit — that road stands in the Journal's own help.</p>
+  <p>One page of the same site stands apart: the <b>healthcare call sheet</b>. It holds the healthcare numbers in one plain list, made for calling.</p>
+
+  <h2 id="reading">Reading the Book</h2>
+  <p>The sections stand one after another, down the page. Each section's head names its kind in the house's dressed style, and a plain line under the name tells what the section holds. <b>Apothecaries</b> are pharmacies. <b>Larders &amp; Provisions</b> are food shops. <b>Wheels &amp; Road Services</b> are cars and roads. The plain line is always there, so the dressed name never has to be worked out.</p>
+  <p>Inside a section, the cards stand in a row order of the book's own. Each card tells its place the same way:</p>
+  <ul>
+    <li>A <b>picture</b> of the place, drawn as an engraving.</li>
+    <li>The place's <b>name</b> and its <b>town</b>.</li>
+    <li>A few words telling what the place is.</li>
+    <li>The <b>facts</b>: its hours, its address, its phone number, and its website, where it has one.</li>
+    <li>A <b>map line</b>. Tap it, and a map opens at the place's own address.</li>
+    <li>A <b>review</b>: words about the place, quoted, with where they were said.</li>
+    <li>An <b>if you go</b> line, where the card has one: the small thing worth knowing before you go.</li>
+    <li>The date the card's facts were <b>last checked</b>.</li>
+  </ul>
+  <p>Every card carries a <b>Top</b> button. Tap it, and you are back at the top of the book. The book is long, and the button is there so you never have to scroll back by hand.</p>
+  <div class="stuck">
+    <h3>If you are stuck — Reading the Book</h3>
+    <p id="q-reading-old"><b>A card's facts look old.</b> Each card names the date its facts were last checked. Facts can still change after that date — a shop can move, or close, or change its hours. If a card's facts fail you, tell your host. He can have the card checked and mended.</p>
+    <p id="q-reading-noweb"><b>A card has no website.</b> Some places have none, and the card says so. The phone number stands on the card, and the address and hours stand with it. You lose nothing by the missing site.</p>
+    <p id="q-reading-map"><b>The map opens at the wrong place.</b> The map line goes to the address written on the card. If the map's place and the card's address do not match, tell your host which card it is. He can have the card's address checked.</p>
+  </div>
+
+  <h2 id="searching">Finding a Place</h2>
+  <p>At the top of the book stands the search. Tap <b>Search the Gilded Pages</b>, and its panel opens.</p>
+  <ul>
+    <li>Type <b>one word, or a few words</b>, in the box. The book shows the cards that hold those words — in their names, their towns, or their text.</li>
+    <li>Under the box stand the <b>sections, each with its own box</b>. Only the ticked sections are searched. Buttons stand there to tick them all, or to clear them all.</li>
+    <li>A line tells you <b>how many cards</b> the search found.</li>
+    <li><b>Clear the search</b> empties the box, and the whole book stands again.</li>
+  </ul>
+  <div class="stuck">
+    <h3>If you are stuck — Finding a Place</h3>
+    <p id="q-searching-none"><b>The search found nothing.</b> First, check the section boxes: a section that is not ticked is not searched. Tick them all, and try again. Then try one word instead of a few — a place name or a town name is the best word to try.</p>
+  </div>
+
+  <h2 id="jest">The Jest Cards</h2>
+  <p>A few cards in the book are jokes, and the book says so. They stand in their own part, under a line that marks them as jest. They are not real places. No road leads to them, and no shop stands behind them. They are there for the smile, and the book never hides which ones they are.</p>
+  <div class="stuck">
+    <h3>If you are stuck — The Jest Cards</h3>
+    <p id="q-jest-real"><b>Is this card a real place?</b> If the card stands in the jest part, under the jest line, it is not real. Every other card in the book stands for a real place, with its address and phone number on it.</p>
+  </div>
+
+  <h2 id="words">Words We Use</h2>
+  <ul>
+    <li><b>Card</b> — one place's whole telling in the book: its picture, its facts, and its words. One card, one business.</li>
+    <li><b>Section</b> — one kind of place, with its cards standing together: pharmacies in one, eating places in another.</li>
+    <li><b>The East Empire Trading Company of Nirn</b> — the book's dressed name for the big chains: one company with shops in many towns. Its section stands last in the book.</li>
+    <li><b>Last checked</b> — the date a card's facts were last gone over and found right.</li>
+    <li><b>Hold</b> — a town and the country round it. Payson is a hold.</li>
+  </ul>
+
+  <h2 id="host">Still Stuck? Ask Thy Host</h2>
+  <p>If this help does not hold your answer, ask your host at the Hearth, face to face. He can put any card on the screen for you, and he keeps the book's facts mended.</p>
+
+  <a class="mh-help-footlink" href="#parts">Help — stuck? Need a hand?</a>
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+</body>
+</html>
