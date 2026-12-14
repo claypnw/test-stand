@@ -100,14 +100,37 @@
   .pickrow .maplink{font-size:16px;margin:6px 0 0}
   .rowctl{margin:10px 0 0}
   .rowctl label{font-size:16px;color:#c9b18a}
-  .rowctl input.ord{
-    width:56px;text-align:center;background:#171008;color:#efe3c2;border:1px solid #6b5320;
-    border-radius:6px;padding:8px;font-size:17px;font-family:Georgia,serif;
+  .rowctl button.ordbtn{
+    min-width:56px;text-align:center;background:#171008;color:#efe3c2;border:1px solid #6b5320;
+    border-radius:6px;padding:8px;font-size:17px;font-family:Georgia,serif;cursor:pointer;
   }
   .rowctl select{
     background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
-    padding:8px;font-size:16px;font-family:Georgia,serif;max-width:210px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
   }
+  /* "Move to another day" and its day box stand together on one
+     line (the Admin, 2026-12-13): they go together and are not
+     separated onto two lines, and the box carries no width cap —
+     the box grows to fit its text, the text never shrinks to fit
+     the box, so the longest day line stands whole inside it. */
+  .rowctl label.moveday{display:inline-block;white-space:nowrap;vertical-align:middle}
+  /* The number wheel (the Admin, 2026-12-13): a tap on a stop's
+     place number opens this pop-up in the page's dress — a
+     scrollable list of numbers, 1 to 99, opening at the top with
+     1 to 10 in view; the stop's present place stands marked in
+     gold, with "stands here" in its line. */
+  .jwheel{
+    margin:10px 0 2px;border:2px solid #e8b34b;border-radius:10px;
+    background:#241809;padding:10px 12px;
+  }
+  .jwheel-head{margin:0 0 8px;font-size:16px;color:#f3e2b3}
+  .jwheel-list{max-height:400px;overflow-y:auto;border:1px solid #6b5320;border-radius:8px}
+  .jwheel-num{
+    display:block;width:100%;text-align:left;background:#171008;color:#efe3c2;border:0;
+    border-bottom:1px solid #3a2a12;padding:8px 14px;font-size:18px;
+    font-family:Georgia,serif;cursor:pointer;
+  }
+  .jwheel-num.on{background:#e8b34b;color:#171008;font-weight:bold}
   .rowctl button{
     background:#6b5320;color:#fff;border:0;border-radius:6px;padding:9px 12px;
     font-size:16px;cursor:pointer;font-family:Georgia,serif;margin:4px 4px 0 0;
@@ -546,6 +569,45 @@
     day: { open: false, y: 0, m: 0 },
     arr: { open: false, y: 0, m: 0 }
   };
+  /* The number wheel's state (the Admin, 2026-12-13): the id of
+     the stop whose wheel stands open, or nothing. A plain tap on
+     a stop's place number opens it; a tap on a number in it sets
+     the stop's place and closes it; a tap on the number again, or
+     a press anywhere outside it, closes it with nothing changed. */
+  var wheelFor = null;
+  function wheelHTML(present) {
+    var h = '<div class="jwheel" data-jwheel="1">';
+    h += '<p class="jwheel-head">Tap the number for this stop\u2019s new place. ' +
+      "It stands at " + present + " now \u2014 that number stands marked in gold.</p>";
+    h += '<div class="jwheel-list">';
+    for (var n = 1; n <= 99; n++) {
+      var on = (n === present);
+      h += '<button type="button" class="jwheel-num' + (on ? " on" : "") +
+        '" data-wheelnum="' + n + '">' + n + (on ? " \u2014 stands here" : "") + "</button>";
+    }
+    h += "</div></div>";
+    return h;
+  }
+  /* Set a stop to the place the wheel's tap named: the day is
+     numbered from the order as it stands, the stop is lifted out
+     and set down at the named place — past the day's end, it takes
+     the last place — and every place is renumbered in the new
+     order, which the keeping then holds (the Admin's file-order
+     process: a reorder in the Journal is written back and stands). */
+  function setPlace(id, n) {
+    var items = days[curDay];
+    if (!items) return;
+    normalizeDay(items);
+    var ord = resolvedOrder(items);
+    var pos = -1;
+    for (var i = 0; i < ord.length; i++) if (ord[i].it.id === id) pos = i;
+    if (pos < 0) return;
+    var rec = ord.splice(pos, 1)[0];
+    var at = Math.min(Math.max(n, 1) - 1, ord.length);
+    ord.splice(at, 0, rec);
+    ord.forEach(function (r, p) { r.it.ord = String(p + 1); });
+    persist();
+  }
   function calOpenOn(scope, iso) {
     var st = calState[scope];
     st.open = true;
@@ -773,6 +835,7 @@
 
   function render() {
     var app = document.getElementById("app");
+    if (wheelFor && !(days[curDay] || []).some(function (it) { return it.id === wheelFor; })) wheelFor = null;
     var total = 0;
     days.forEach(function (items) { total += items.length; });
     var h = "";
@@ -816,8 +879,9 @@
           '<input type="text" data-questgoal="1" value="' + escA(q.goal) + '" placeholder="To find the roundabout aeroplane and take its picture"></p>';
       }
       h += "</div>";
-      h += '<p class="makeup">Write a number in a stop\u2019s box to set its place in the road \u2014 or write <b>?</b> and the road ' +
-        "will be set for thee: farthest from the Hearth first, then homeward bound. The day begins and ends at the Hearth.</p>";
+      h += '<p class="makeup">Tap the number beside a stop to set its place in the road \u2014 a wheel of numbers, ' +
+        "1 to 99, stands for the tapping, with the stop\u2019s present place marked in it. A stop left at <b>?</b> has its road " +
+        "set for thee: farthest from the Hearth first, then homeward bound. The day begins and ends at the Hearth.</p>";
       var ord = resolvedOrder(items);
       if (!items.length) h += '<p class="empty">This day holds no stops yet.</p>';
       ord.forEach(function (r, pos) {
@@ -835,10 +899,10 @@
         if (hasPoint(s)) h += '<p class="maplink"><a href="' + singleMapLink(s) + '" target="_blank" rel="noopener">' +
           s.lat + "," + s.lng + " \u2014 see it on the map</a></p>";
         h += '<div class="rowctl">';
-        h += '<label>Place in the road: <input class="ord" type="text" value="' + esc(it.ord || "?") + '" data-ord="' + esc(it.id) + '" title="A number, or ?"></label> ';
-        h += '<button type="button" data-up="' + esc(it.id) + '" title="Move this stop earlier in the day">Move up</button>';
-        h += '<button type="button" data-down="' + esc(it.id) + '" title="Move this stop later in the day">Move down</button>';
-        h += '<label> Move to another day: <select data-moveday="' + esc(it.id) + '">';
+        h += '<label>Place in the road: <button type="button" class="ordbtn" data-ordbtn="' + esc(it.id) + '" title="Tap to set this stop\u2019s place from the number wheel">' + esc(it.ord || "?") + '</button></label> ';
+        h += '<button type="button" data-up="' + esc(it.id) + '" title="Move this stop earlier in the day">\u2191 Move up</button>';
+        h += '<button type="button" data-down="' + esc(it.id) + '" title="Move this stop later in the day">\u2193 Move down</button>';
+        h += '<label class="moveday"> Move to another day: <select data-moveday="' + esc(it.id) + '">';
         days.forEach(function (ditems, di) {
           h += '<option value="' + di + '"' + (di === curDay ? " selected" : "") + ">" + dayTitle(di) + "</option>";
         });
@@ -848,7 +912,9 @@
         }
         h += "</select></label> ";
         h += '<button type="button" class="take" data-take="' + esc(it.id) + '">Take from the day</button>';
-        h += "</div></div>";
+        h += "</div>";
+        if (wheelFor === it.id) h += wheelHTML(pos + 1);
+        h += "</div>";
       });
       var road = roadOrder(items);
       if (road.length) {
@@ -1011,6 +1077,22 @@
 
   document.getElementById("app").addEventListener("click", function (e) {
     var t = e.target || e.srcElement;
+    if (wheelFor) {
+      /* the wheel stands open: a press outside it — anywhere but
+         the wheel itself or a stop's number — closes it with
+         nothing changed, and the press is spent; a press inside
+         the wheel but not on a number changes nothing either */
+      var inWheel = false, onBtn = false, n0 = t;
+      while (n0 && n0 !== document) {
+        if (n0.getAttribute) {
+          if (n0.getAttribute("data-jwheel")) inWheel = true;
+          if (n0.getAttribute("data-ordbtn")) onBtn = true;
+        }
+        n0 = n0.parentNode;
+      }
+      if (!inWheel && !onBtn) { wheelFor = null; render(); return; }
+      if (inWheel && !(t.getAttribute && t.getAttribute("data-wheelnum"))) return;
+    }
     while (t && t !== document) {
       if (t.getAttribute) {
         if (t.getAttribute("data-daycal")) {
@@ -1040,6 +1122,7 @@
         if (d !== null && d !== undefined) {
           dayNote = "";
           calState.day.open = false;
+          wheelFor = null;
           if (d === "new") {
             /* the stay holds five days at most (the Admin, 2026-12-13):
                the button does not stand at five, and this guard keeps
@@ -1047,6 +1130,22 @@
             if (days.length < 5) { days.push([]); curDay = days.length - 1; ensureDayDates(days.length); }
           }
           else curDay = parseInt(d, 10) || 0;
+          render();
+          return;
+        }
+        var ob = t.getAttribute("data-ordbtn");
+        if (ob) {
+          /* a plain tap on a stop's place number: the wheel opens
+             under that stop, or closes again on a second tap */
+          wheelFor = (wheelFor === ob) ? null : ob;
+          render();
+          return;
+        }
+        var wn = t.getAttribute("data-wheelnum");
+        if (wn && wheelFor) {
+          var wid = wheelFor;
+          wheelFor = null;
+          setPlace(wid, parseInt(wn, 10) || 1);
           render();
           return;
         }
@@ -1086,13 +1185,6 @@
       var q = questOf(curDay);
       setQuest(curDay, !!t.checked, q.goal);
       render();
-      return;
-    }
-    var oi = t.getAttribute("data-ord");
-    if (oi) {
-      var items = days[curDay];
-      for (var i = 0; i < items.length; i++) if (items[i].id === oi) items[i].ord = (t.value || "?").replace(/^\s+|\s+$/g, "") || "?";
-      persist(); render();
       return;
     }
     var md = t.getAttribute("data-moveday");
