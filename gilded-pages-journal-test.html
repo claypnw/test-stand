@@ -388,7 +388,12 @@
       .mh-daytab.on{background:var(--accent);color:#fff;font-weight:bold;border:2px solid var(--accent-deep)}
       .mh-strip{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:2px solid var(--accent);padding:12px 16px;font-size:16px;text-align:center;box-shadow:0 -4px 18px var(--shadow)}
       .mh-strip-link{display:inline-block;background:var(--accent);color:#fff !important;font-weight:bold;border-radius:6px;padding:8px 16px;margin-left:10px;text-decoration:none}
-      a.mh-addbtn{display:inline-block;background:var(--accent);color:#fff !important;font-weight:bold;border-radius:6px;padding:9px 14px;margin:8px 8px 8px 0;font-size:15px;cursor:pointer;text-decoration:none}
+      /* the tap stands at a quarter of its former size (the Admin,
+         2026-12-13): half the width, half the height, its text come
+         down with it so the words fit the halved width whole —
+         padding 9px 14px -> 4.5px 7px, text 15px -> 7.5px; measured
+         before and after in the day-button round's record */
+      a.mh-addbtn{display:inline-block;background:var(--accent);color:#fff !important;font-weight:bold;border-radius:3px;padding:4.5px 7px;margin:8px 8px 8px 0;font-size:7.5px;cursor:pointer;text-decoration:none}
       a.mh-addbtn.mh-added{background:var(--quote-bg) !important;color:var(--accent-deep) !important;border:2px solid var(--accent) !important}
       /* The tap at the top right of the card (Clay, 2026-12-12): the
          merchant name and the tap (or one tap per location, grouped)
