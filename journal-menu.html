@@ -16,19 +16,39 @@
   .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
   /* every button's height stands at a quarter of what it stood
      at (the Admin, 2026-12-13): the height-forming dress scaled
-     by a quarter — min-height, padding, text, border, corner —
-     the width untouched, the words unchanged. Before: the
-     character and book buttons 68px high, the three tall buttons
-     272px. After: 17px and 68px. Measured before and after in the
-     day-button round's record. */
+     by a quarter — min-height, padding, border, corner — the
+     width untouched, the words unchanged. Before: the character
+     and book buttons 68px high, the three tall buttons 272px.
+     After: 17px and 68px. Measured before and after in the
+     day-button round's record. (The 17px buttons later grew back
+     to 68px under the Admin's ruling on the words — see THE
+     WORDS below; every button now stands 68px high.)
+     THE WORDS (the Admin, 2026-12-13, later the same day): that
+     round also shrank the buttons' words with the boxes — about
+     5px, unreadable — and the side change went out unnamed; the
+     Admin found it himself. His first order: make the words
+     match the box. His ruling on the choice put to him: the
+     buttons stand at the Journal's size, and the text grows to
+     match the box. So the three short buttons (the Character
+     Page and the two books) grew taller to the tall buttons'
+     standing height — every button now stands 68px high, the
+     widths exactly as they stood — and every button's words
+     stand at one like size, 46px: the largest size that stands
+     whole on one line in the narrowest box (the Gilded Pages
+     button, its line 327px of the 335px standing inside it).
+     No button's words stand under the 12px readable floor
+     anywhere — the Stage 1 pass measures every button's words
+     against that floor. Measured in the menu-text round's
+     record. */
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
     border:1px solid #6b5320;border-radius:2.5px;
-    padding:3px;font-size:5.25px;line-height:1.2;min-height:15.5px;width:100%;
+    padding:0 3px;font-size:46px;line-height:1.2;min-height:68px;width:100%;
+    white-space:nowrap;
     margin:0 0 10px;
   }
-  .btn.primary{background:#4a3418;border-color:#e8b34b;color:#ffe9b0;font-size:5.75px;min-height:17px}
+  .btn.primary{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
   .btn.done{border-color:#e8b34b;box-shadow:0 0 0 1px #e8b34b inset}
   .btn.tall{min-height:68px}
   .state{margin:0 0 10px;text-align:center;font-size:16px;color:#c9b18a}
@@ -40,7 +60,7 @@
   .rowtab td{padding:0;vertical-align:top}
   .rowtab td:first-child{padding-right:5px}
   .rowtab td:last-child{padding-left:5px}
-  .rowtab .btn{margin:0;min-height:17px}
+  .rowtab .btn{margin:0;min-height:68px}
   .foot{margin:2px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
 </style>
 </head>
