@@ -557,6 +557,14 @@
         ".mh-cal-day.on{background:#e8b34b;color:#171008;font-weight:bold}" +
         ".mh-cal-blank{display:block}" +
         ".mh-daydate{background:transparent;color:#e8b34b;border:1px solid #6b5320;border-radius:6px;padding:2px 9px;font-size:inherit;font-family:inherit;cursor:pointer;text-decoration:underline}" +
+        ".mh-discard-ask{position:fixed;inset:0;z-index:210;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;padding:16px}" +
+        ".mh-discard-box{background:#241809;border:2px solid #e8b34b;border-radius:12px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px 20px;color:#efe3c2}" +
+        ".mh-discard-q{font-size:18px;font-weight:bold;margin:0 0 12px;line-height:1.45;color:#f3e2b3}" +
+        ".mh-discard-line{margin:4px 0}" +
+        ".mh-discard-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0}" +
+        ".mh-discard-btns{margin-top:16px;display:flex;gap:12px}" +
+        ".mh-discard-yes{background:#e8b34b;color:#171008;border:2px solid #fff2cf;border-radius:6px;padding:10px 26px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}" +
+        ".mh-discard-no{background:#33240d;color:#f3e2b3;border:1px solid #6b5320;border-radius:6px;padding:10px 26px;font-size:16px;cursor:pointer;font-family:inherit}" +
         ".mh-dayfull{color:#c9b18a;font-style:italic;margin:3px}" +
         ".mh-daynote{color:#ff8a80;font-style:italic}";
       (document.head || document.documentElement).appendChild(st);
@@ -650,6 +658,20 @@
     return null;
   }
   function onExitClick(e) {
+    if (discardEl) {
+      /* the discard ask stands open: its own buttons answer it,
+         and no tap anywhere else on the page goes through under it */
+      var td = e.target || e.srcElement, actd = null;
+      while (td && td !== document) {
+        if (td.getAttribute && td.getAttribute("data-mh-discard")) { actd = td.getAttribute("data-mh-discard"); break; }
+        td = td.parentNode;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      if (actd === "yes") discardLastDay();
+      else if (actd === "no") closeDiscardAsk();
+      return;
+    }
     if (askEl) {
       /* the ask stands open: its own buttons answer it, and no tap
          anywhere else on the page goes through under it */
@@ -675,6 +697,101 @@
       e.preventDefault();
       try { e.returnValue = ""; } catch (err) {}
     }
+  }
+
+  /* ---------- removing a day: the long press (the Admin, 2026-12-13) ----------
+     You always remove the last date first. A LONG PRESS on a day
+     button is the only road to removing a day, and only the LAST
+     day standing can be taken: its long press brings the page's
+     own ask — "Discard Day 3?" — naming the destinations standing
+     on it, which go with it. Yes takes the day away — its date,
+     its picks, and its saved mark with it — and the day before
+     becomes the last day. No changes nothing. A long press on any
+     other day does nothing at all: no ask stands, and the click
+     that follows the press is swallowed, so the press never also
+     fires the day switch or the calendar. Discarding the one day
+     standing clears its date (the arrival day with it) and its
+     picks, and the bar returns to the fresh state — one empty
+     Day 1 as the working day, no date standing — the state every
+     page already reads as a visit not yet begun. */
+  var discardEl = null;
+  var lpTimer = null, lpDay = -1, lpFiredDay = -1, lpFiredAt = 0;
+  function openDiscardAsk() {
+    if (discardEl) return;
+    var d = maxDay();
+    var items = picksOfDay(d);
+    var h = '<div class="mh-discard-box" role="dialog" aria-modal="true" aria-label="Discard this day">';
+    h += '<p class="mh-discard-q">Discard ' + escHtml(dayTitle(d)) + "?</p>";
+    if (items.length) {
+      h += '<p class="mh-discard-line">Its destinations go with it:</p>';
+      items.forEach(function (p) { h += '<p class="mh-discard-item">' + escHtml(pickName(p.id)) + "</p>"; });
+    }
+    h += '<div class="mh-discard-btns"><button type="button" class="mh-discard-yes" data-mh-discard="yes">Yes</button>' +
+      '<button type="button" class="mh-discard-no" data-mh-discard="no">No</button></div></div>';
+    discardEl = document.createElement("div");
+    discardEl.className = "mh-discard-ask";
+    discardEl.innerHTML = h;
+    document.body.appendChild(discardEl);
+  }
+  function closeDiscardAsk() {
+    if (discardEl && discardEl.parentNode) discardEl.parentNode.removeChild(discardEl);
+    discardEl = null;
+  }
+  function discardLastDay() {
+    var d = maxDay();
+    /* its picks go with it */
+    memPicks = loadPicks().filter(function (p) { return p.day !== d; });
+    savePicks();
+    /* its date goes with it: the dates keeping loses its last place */
+    if (dayDates.length > d) { dayDates.length = d; saveDayDates(); }
+    /* the first day's date is the arrival day — it goes with it too */
+    if (d === 0) {
+      startISO = null;
+      try { window.localStorage.removeItem(START_KEY); } catch (e) {}
+    }
+    /* its saved mark goes with it */
+    var marks = loadSavedDays();
+    if (marks[String(d)]) { delete marks[String(d)]; saveSavedDays(marks); }
+    /* the picking day falls back to the day before, where one stands */
+    if (getDay() >= d) setDay(d > 0 ? d - 1 : 0);
+    calOpen = false;
+    dayNote = "";
+    /* the discard carried its own ask and its own Yes: the entry
+       picture is re-taken, so leaving does not ask again over
+       destinations the guest just confirmed gone */
+    entrySnap = takeSnapshot();
+    closeDiscardAsk();
+    refreshChrome();
+  }
+  function lpTargetDay(t) {
+    while (t && t !== document) {
+      if (t.getAttribute) {
+        var v = t.getAttribute("data-mh-day");
+        if (v !== null && v !== undefined) return v === "new" ? -1 : (parseInt(v, 10) || 0);
+      }
+      t = t.parentNode;
+    }
+    return -1;
+  }
+  function lpStart(e) {
+    if (discardEl || askEl || lpTimer) return;
+    var d = lpTargetDay(e.target || e.srcElement);
+    if (d < 0) return;
+    lpDay = d;
+    lpTimer = window.setTimeout(function () {
+      lpTimer = null;
+      lpFiredDay = lpDay;
+      lpFiredAt = Date.now();
+      if (lpDay === maxDay()) openDiscardAsk();
+    }, 550);
+  }
+  function lpEnd() {
+    if (lpTimer) { window.clearTimeout(lpTimer); lpTimer = null; }
+  }
+  function lpContext(e) {
+    /* a long press on a touch screen also calls for the browser's
+       own menu — on a day button that menu never stands */
+    if (lpTargetDay(e.target || e.srcElement) >= 0) e.preventDefault();
   }
 
   /* ---------- the taps on the cards ---------- */
@@ -735,6 +852,15 @@
                and a refusal note left standing for another day goes
                with it. */
             var dn = parseInt(day, 10) || 0;
+            /* a click that belongs to a long press is not a tap:
+               the press already did its work (the discard ask, on
+               the last day) or its nothing (on any other day), and
+               the switch never fires under it */
+            if (lpFiredDay === dn && Date.now() - lpFiredAt < 1500) {
+              lpFiredDay = -1;
+              e.preventDefault();
+              return;
+            }
             setDay(dn);
             calOpen = false;
             dayNote = "";
@@ -833,6 +959,15 @@
       entrySnap = takeSnapshot();
       document.addEventListener("click", onExitClick, true);
       window.addEventListener("beforeunload", onBeforeUnload, false);
+      /* the long press on a day button (the discard road): a press
+         is a pointer held down — the mouse roads stand beside the
+         pointer roads for screens that speak only mouse */
+      document.addEventListener("pointerdown", lpStart, false);
+      document.addEventListener("mousedown", lpStart, false);
+      document.addEventListener("pointerup", lpEnd, false);
+      document.addEventListener("mouseup", lpEnd, false);
+      document.addEventListener("pointercancel", lpEnd, false);
+      document.addEventListener("contextmenu", lpContext, false);
     }
     document.addEventListener("click", onDocClick, false);
     try { window.addEventListener("storage", function (e) {
