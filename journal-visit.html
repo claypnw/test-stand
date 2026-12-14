@@ -70,6 +70,44 @@
   .storylist p{margin:0}
   .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
 </style>
+<style>
+  /* ---------- THE HELP TAB (the help round, 2026-12-13) ----------
+     A small band-aid button that travels with the window, standing
+     off to the right side, clear of the page's own words at every
+     scroll point, so no button covers any text (the Admin's
+     standing rule). This page reserves a 52px right gutter (the body rule below), so its content always stands clear of the tab's band.
+     At 560px and under, the tab hides and the in-flow foot
+     link below is the door instead. */
+  body{padding-right:52px}
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:560px){
+    body{padding-right:12px}
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
+  }
+</style>
 </head>
 <body>
   <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
@@ -948,5 +986,9 @@
   loadRecord();
 })();
 </script>
+  <!-- THE HELP TAB: the band-aid door to the help page, opening
+       it at this page's own part (the help round, 2026-12-13). -->
+  <a class="mh-help-tab" href="help.html#visit" aria-label="Help — stuck? Need a hand?"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">Stuck?<br>Need a<br>hand?</span></a>
+  <a class="mh-help-footlink" href="help.html#visit">Help — stuck? Need a hand?</a>
 </body>
 </html>
