@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — Trails and Finds (draft)</title>
+<style>
+  /* The Journal help's dress, carried whole (the model, 2026-12-13):
+     dark ground, gold headings, Georgia serif — internal fonts only,
+     no outside font is called by any draft in this run. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{margin:0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h2{
+    margin:22px 0 10px;font-size:23px;color:#e8b34b;font-weight:normal;
+    border-bottom:3px double #6b5320;padding-bottom:4px;
+    font-variant:small-caps;letter-spacing:1px;
+  }
+  h3{margin:16px 0 6px;font-size:19px;color:#ffe9b0;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
+  p,li{font-size:17px;line-height:1.5}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 10px;padding-left:24px}
+  li{margin:0 0 6px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
+    font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.45;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note>*{margin:0 0 10px}
+  .note>*:last-child{margin-bottom:0}
+  .note p,.note li{font-size:16px}
+  .stuck{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;margin:14px 0;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .stuck h3{margin:0 0 8px;color:#e8b34b}
+  .stuck p{font-size:16px}
+  .stuck p:last-child{margin-bottom:0}
+  .flowbox{
+    border:2px solid #6b5320;border-radius:10px;background:#2e2013;
+    padding:12px 14px;text-align:center;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .flowbox .fname{font-size:20px;color:#ffe9b0}
+  .flowbox .fwhat{font-size:15px;color:#c9b18a;margin-top:2px}
+  .flowarrow{text-align:center;font-size:20px;color:#e8b34b;line-height:1.1;margin:2px 0}
+  .flowback{text-align:center;font-size:14px;color:#c9b18a;margin:2px 0 6px}
+  .indexbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:12px 14px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .indexbox p{margin:0 0 6px}
+  .indexbox p:last-child{margin-bottom:0}
+  .indexbox a{color:#ffe9b0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .draftnote{
+    background:#241a12;border:2px dashed #8a744e;border-radius:10px;
+    padding:10px 14px;font-size:15px;line-height:1.45;color:#c9b18a;
+  }
+  /* THE HELP TAB (the standing drawing, carried whole): the one
+     Band-Aid mark of help. On a draft it marks the page as help and
+     leads back to the draft's own parts list. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
+  }
+</style>
+</head>
+<body>
+  <a class="menu-back" href="https://claypnw.github.io/test-stand/trails-and-finds.html">&larr; Back</a>
+  <a class="mh-help-tab" href="#parts" aria-label="Help — stuck? Need a hand?"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">Stuck?<br>Need a<br>hand?</span></a>
+
+  <h1>Help</h1>
+  <p class="sub">Stuck, or need a hand? The answers stand here.</p>
+
+  <div class="draftnote">This page is a draft of the help for Trails and Finds. It stands beside the place, for the Admin's word. The place itself is unchanged.</div>
+
+  <div class="indexbox" id="parts">
+    <p><b>The parts of this help:</b></p>
+    <p><a href="#road">The book at a glance</a></p>
+    <p><a href="#reading">Reading the cards</a></p>
+    <p><a href="#finding">Choosing your path</a></p>
+    <p><a href="#suggest">Suggest a trail, and leave a tale</a></p>
+    <p><a href="#words">Words we use</a></p>
+    <p><a href="#host">Still stuck?</a></p>
+    <p><b>Find your trouble.</b> Tap a line, and you land on its answer.</p>
+    <p><a href="#q-road-slow">The page is slow to stand.</a></p>
+    <p><a href="#q-finding-none">My word found nothing.</a></p>
+    <p><a href="#q-reading-nomap">A card has no map line.</a></p>
+    <p><a href="#q-reading-far">A place I want is not showing.</a></p>
+  </div>
+
+  <h2 id="road">The Book at a Glance</h2>
+  <p>Trails and Finds is a book of the roads and wonders of the Hearth's country. It holds trails, parks, and sights — 155 places in all. Every place in it stands with its ride from the Hearth's own door, told in miles.</p>
+  <div class="flowbox"><div class="fname">The Bands</div><div class="fwhat">The cards stand in eight bands, by how far each place is from the Hearth.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Cards</div><div class="fwhat">Each card tells one place: its picture, its words, its miles, and its code.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">Choose Your Path</div><div class="fwhat">Words and a distance narrow the book to the places you want.</div></div>
+  <p class="flowback">&#8617; The Back button leads back to the menu you came from.</p>
+  <p>At the top stands a welcome note from the page's maker. It asks one thing. If you see a thing that could be better, tell the Hearth. Name the place — or give the short code in the lower left corner of its card.</p>
+  <p>In Mogollon's Journal, this same book is where trail places are picked for a visit. That road stands in the Journal's own help. This help covers the book itself: reading it, and finding your places in it.</p>
+  <div class="stuck">
+    <h3>If you are stuck — The Book at a Glance</h3>
+    <p id="q-road-slow"><b>The page is slow to stand.</b> The book is heavy with pictures, so it comes in parts. A line at the top tells you the trails are on their way. The first cards stand soon, and the rest follow. You can read the first cards while the rest come in.</p>
+  </div>
+
+  <h2 id="reading">Reading the Cards</h2>
+  <p>The bands stand in order, near to far. The first band holds the places within five miles of the Hearth. The last holds the places over a hundred miles off. Each band's head names its reach, in miles, in plain words.</p>
+  <p>Each card tells its place the same way:</p>
+  <ul>
+    <li>A <b>picture</b> of the place.</li>
+    <li>The place's <b>name</b>, and words telling what stands there and why it is worth the road.</li>
+    <li>Its <b>miles from the Hearth</b> — the ride from the Hearth's own door.</li>
+    <li>A <b>map line</b>, on most cards. Tap it, and a map opens at the place.</li>
+    <li>Its <b>code</b>, in the lower left corner: a letter and a number, like C31. The letter tells the band. The number is the place's own.</li>
+  </ul>
+  <p>One card needs a slow read: the <b>OHV staging areas</b>. It names three places to start from, each with its own turnoff line and its warnings. Read its words whole before you plan around it.</p>
+  <div class="stuck">
+    <h3>If you are stuck — Reading the Cards</h3>
+    <p id="q-reading-nomap"><b>A card has no map line.</b> A few places in the book have no map point to give. Their cards tell the place in words instead. If you need the road to one of them, ask your host, and name the card's code.</p>
+    <p id="q-reading-far"><b>A place I want is not showing.</b> The finder may be hiding it. If a word or a distance stands set above, the book shows only the cards that match. Clear them, as the next part tells, and the whole book stands again.</p>
+  </div>
+
+  <h2 id="finding">Choosing Your Path</h2>
+  <p>Near the top of the page stands <b>Choose Your Path</b>. It narrows the book three ways, and the ways work together:</p>
+  <ul>
+    <li><b>The standing words.</b> A row of words stands ready — kinds of places and ways of going. Tap a word, and the book shows the cards that carry it. Tap it again, and the word comes off.</li>
+    <li><b>Your own word.</b> Write a word of your own in the box, and tap <b>Add it</b>. Your word stands as a chip under the box. It lasts for this visit only — the page does not save it. Tap the chip's close mark, and the word goes away.</li>
+    <li><b>How far will you journey?</b> Set a distance, and the book shows the places within that ride of the Hearth. Set it farther, and more of the book stands.</li>
+  </ul>
+  <p>A line tells you how many cards stand showing. When no word and no distance stands set, the whole book stands — all 155.</p>
+  <div class="stuck">
+    <h3>If you are stuck — Choosing Your Path</h3>
+    <p id="q-finding-none"><b>My word found nothing.</b> Your word is matched against the words on the cards. Try a plainer word — <i>waterfall</i>, <i>lake</i>, <i>shade</i> — or take the word off and use one of the standing words. A word with a small spelling slip finds nothing, so check the word as written.</p>
+  </div>
+
+  <h2 id="suggest">Suggest a Trail, and Leave a Tale</h2>
+  <p>Two boxes stand at the foot of the page, for word back to the Hearth:</p>  <ul>
+    <li><b>Suggest a Trail or an Outlook.</b> Know a road or a wonder that should stand in this book? Write its name in the box. The button runs a search for it in a new tab, so you can see what the world says of it. Then tell your host its name, and he can look into adding it.</li>
+    <li><b>Leave a tale.</b> Tell a tale of a place in your own words, written in the box or spoken aloud. There is no name to type — your name comes from your character page, in the Journal.</li>
+  </ul>
+  <p>Over both boxes stands <b>the Law of the Holds — Leave No Trace</b>. Look all you like, and take all the pictures you like. Then leave each place as you found it, whole and clean.</p>
+
+  <h2 id="words">Words We Use</h2>
+  <ul>
+    <li><b>Code</b> — a place's short name in this book: a letter and a number. The letter tells how far the place is: A is within five miles, and the letters run to H, over a hundred. The number is the place's own.</li>
+    <li><b>Band</b> — one of the book's eight parts, holding the places at one reach of miles.</li>
+    <li><b>Find</b> — a place worth the road: a sight, an outlook, a wonder.</li>
+    <li><b>Hold</b> — a town and the country round it. Payson is a hold.</li>
+  </ul>
+
+  <h2 id="host">Still Stuck? Ask Thy Host</h2>
+  <p>If this help does not hold your answer, ask your host at the Hearth, face to face. And the page's own welcome note asks the same road for anything you see that could be better. Tell the Hearth, and name the place, or give its card's code.</p>
+
+  <a class="mh-help-footlink" href="#parts">Help — stuck? Need a hand?</a>
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+</body>
+</html>
