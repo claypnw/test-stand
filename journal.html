@@ -588,24 +588,24 @@
     h += "</div></div>";
     return h;
   }
-  /* Set a stop to the place the wheel's tap named: the day is
-     numbered from the order as it stands, the stop is lifted out
-     and set down at the named place — past the day's end, it takes
-     the last place — and every place is renumbered in the new
-     order, which the keeping then holds (the Admin's file-order
-     process: a reorder in the Journal is written back and stands). */
+  /* Set a stop to the place the wheel's tap named: the place is
+     the stop's place in the day's list as it stands on file. The
+     stop is lifted out of the day's own list and set down at the
+     named place — past the day's end, it takes the last place —
+     the day is numbered in its new order, and the keeping is
+     written at once, so the new order stands on file and a later
+     opening shows it (the Admin's file-order process, 2026-12-13:
+     a reorder in the Journal is written back and stands). */
   function setPlace(id, n) {
     var items = days[curDay];
     if (!items) return;
-    normalizeDay(items);
-    var ord = resolvedOrder(items);
     var pos = -1;
-    for (var i = 0; i < ord.length; i++) if (ord[i].it.id === id) pos = i;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) pos = i;
     if (pos < 0) return;
-    var rec = ord.splice(pos, 1)[0];
-    var at = Math.min(Math.max(n, 1) - 1, ord.length);
-    ord.splice(at, 0, rec);
-    ord.forEach(function (r, p) { r.it.ord = String(p + 1); });
+    var rec = items.splice(pos, 1)[0];
+    var at = Math.min(Math.max(n, 1) - 1, items.length);
+    items.splice(at, 0, rec);
+    numberDayToFile(items);
     persist();
   }
   function calOpenOn(scope, iso) {
@@ -696,6 +696,25 @@
     return numbered.concat(askedPoint).concat(askedBare);
   }
   function roadOrder(items) { return resolvedOrder(items).filter(function (r) { return hasPoint(r.s); }); }
+  /* The day's list as it stands ON FILE (the Admin's file-order
+     process, 2026-12-13, ~18:34 MST): the Journal displays a
+     day's locations in the order they stand in the keeping, in
+     the order stored, and shows that — no re-sorting at display.
+     What stands on file at first is the web page's order, because
+     the book pages write a day's picks out in that order; a
+     reorder the guest makes here is written back to the keeping
+     at once, and a later opening reads the file and shows that
+     same order. The rule above (resolvedOrder) still sets the
+     road the map draws and the scroll walks — a different
+     process, the Admin ruled, not this one. */
+  function fileOrder(items) {
+    var out = [];
+    items.forEach(function (it, idx) {
+      var s = BYID[it.id]; if (!s) return;
+      out.push({ it: it, s: s, idx: idx, dist: hasPoint(s) ? havMi(HEARTH, s) : null });
+    });
+    return out;
+  }
   function mapsLink(items) {
     var ord = roadOrder(items);
     var url = "https://www.google.com/maps/dir/?api=1&travelmode=driving";
@@ -882,7 +901,7 @@
       h += '<p class="makeup">Tap the number beside a stop to set its place in the road \u2014 a wheel of numbers, ' +
         "1 to 99, stands for the tapping, with the stop\u2019s present place marked in it. A stop left at <b>?</b> has its road " +
         "set for thee: farthest from the Hearth first, then homeward bound. The day begins and ends at the Hearth.</p>";
-      var ord = resolvedOrder(items);
+      var ord = fileOrder(items);
       if (!items.length) h += '<p class="empty">This day holds no stops yet.</p>';
       ord.forEach(function (r, pos) {
         var s = r.s, it = r.it;
@@ -941,22 +960,24 @@
     renderMap();
   }
 
-  function normalizeDay(items) {
-    /* Give every pick in the day a number from the order as it stands,
-       so a move up or down swaps two plain numbers. */
-    var ord = resolvedOrder(items);
-    ord.forEach(function (r, pos) { r.it.ord = String(pos + 1); });
+  function numberDayToFile(items) {
+    /* Number the day in the order it stands on file, so the order
+       the guest made stands the same in the list on this page, in
+       the keeping, and in the road drawn from the day. */
+    items.forEach(function (it, p) { it.ord = String(p + 1); });
   }
   function movePick(id, dir) {
+    /* A move up or down swaps the stop with the one beside it in
+       the day's list as it stands on file, and the keeping is
+       written at once — the guest's new order stands on file (the
+       Admin's file-order process, 2026-12-13). */
     var items = days[curDay];
-    normalizeDay(items);
-    var ord = resolvedOrder(items);
     var pos = -1;
-    for (var i = 0; i < ord.length; i++) if (ord[i].it.id === id) pos = i;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) pos = i;
     var swap = pos + dir;
-    if (pos < 0 || swap < 0 || swap >= ord.length) return;
-    var a = ord[pos].it.ord, b = ord[swap].it.ord;
-    ord[pos].it.ord = b; ord[swap].it.ord = a;
+    if (pos < 0 || swap < 0 || swap >= items.length) return;
+    var t = items[pos]; items[pos] = items[swap]; items[swap] = t;
+    numberDayToFile(items);
     persist(); render();
   }
 
