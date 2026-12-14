@@ -1314,6 +1314,7 @@ function mhFetchRetry(url, opts) {
       var h = "";
       h += '<header class="masthead"><div class="rule-top"></div>';
       h += '<h1 class="dir-title fell-sc">The Gilded Pages of the Holds</h1>';
+      h += '<p class="dir-sub">Shops and services for every need on the road, gathered in one book.</p>';
       h += '<div class="masthead-grid"><div>';
       h += '<p class="dir-sub">A directory of the merchants featured in The Payson Morning Scroll \u2014 plus the great provisioning halls, inns, and road services of the Holds \u2014 gathered in one ledger and sorted by trade, so a guest of Mogollon\u2019s Hearth can find a feast, a forge, or a fine sweetroll without asking a single guard (because you know they\u2019re just waiting to tell you how they used to be an adventurer too, until they took an arrow to the knee!).</p>';
       h += '<p class="featured-line">New merchants are entered in this ledger as The Payson Morning Scroll commends them, week by week. Should any word here have grown stale \u2014 a door moved, an hour changed, a price gone astray \u2014 send word to the Hearth and we shall set the record straight.</p>';
@@ -1358,6 +1359,7 @@ function mhFetchRetry(url, opts) {
         } else {
           h += '<section class="cat-section" id="cat-' + c.id + '">';
           h += '<div class="cat-head"><h2>' + esc(c.name) + '</h2><span class="cat-gloss">' + esc(c.gloss) + '</span></div>';
+          if (c.id === "empire") h += '<p class="cat-intro">Their wagons reach from one end of the world to the other.</p>';
           if (c.intro) h += '<p class="cat-intro">' + esc(c.intro) + '</p>';
         }
         h += '<div class="vendor-list" id="list-' + c.id + '"></div><div class="back-page1-wrap"><a class="back-page1-btn" href="#/">\u21A9 Return to the First Page</a></div>';
