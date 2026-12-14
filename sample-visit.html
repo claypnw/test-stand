@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Sample Visit — Mogollon's Journal</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;min-height:100vh;min-height:100dvh;
+  }
+  /* The Back button (the Admin, 2026-12-13; made to float,
+     the Admin, 2026-12-14): the standing floating form, the
+     same as the help page's — fixed at the window's top-left,
+     traveling with the window as the page scrolls, so a guest
+     can always go back from any place on the page. Print drops
+     it. The body's top room (64px) clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+    /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the nameplate takes the Scroll's
+     small-caps and letterspacing over a double gold rule, the
+     day and journey heads take the same voice, and the panels,
+     rows, map box, wheel, and buttons take their depth.
+     Paint only — no behavior, wording, or measure changed. */
+.mast{text-align:center;padding:6px 0 10px;border-bottom:3px double #6b5320}
+  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps}
+  .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
+  a{color:#e8b34b}
+  .note{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:14px 0;
+    font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note b{color:#e8b34b}
+  .arrive{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 14px;
+    font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .arrive button#startdate,.daydate button.daydatebtn{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal{
+    background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;
+    margin:8px 0;max-width:302px;color:#efe3c2;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .jcal-title{font-weight:bold;color:#e8b34b;font-size:16px;font-variant:small-caps;letter-spacing:.5px}
+  .jcal-nav{
+    background:#241a0c;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:4px 11px;font-size:15px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-week,.jcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .jcal-week span{color:#c9b18a;font-size:12px;padding:2px 0}
+  .jcal-day{
+    background:transparent;color:#efe3c2;border:1px solid transparent;border-radius:6px;
+    padding:5px 0;font-size:14px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-day.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .jcal-day.past{color:#7d6c4a;background:transparent;font-weight:normal;cursor:default;opacity:.5}
+  .jcal-blank{display:block}
+  .arrive .arrivenote{color:#c9b18a}
+  .flavorline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:0 0 12px}
+  .mapline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:6px 0 0}
+  .daytabs{margin:14px 0 4px}
+  .daytab{
+    background:#33240d;color:#f3e5c3;border:1px solid #6b5320;border-radius:8px;
+    padding:10px 14px;margin:0 6px 8px 0;font-size:18px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .daytab.on{background:#e8b34b;color:#171008;font-weight:bold;border:2px solid #fff2cf}
+  .daytab.dayfull{cursor:default;color:#c9b18a;font-style:italic}
+  .daydate{font-size:17px;color:#f3e5c3;margin:4px 0 10px}
+  .daydatenote{color:#ff8a80;font-style:italic}
+  .daysaved{font-size:16px;color:#c9b18a;font-style:italic;margin:2px 0 8px}
+  .daysaved.saved{color:#e8b34b;font-style:normal}
+  .btn{
+    display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
+    border:2px solid #e8b34b;border-radius:10px;
+    padding:12px;font-size:21px;line-height:1.2;min-height:56px;width:100%;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+    margin:0 0 10px;cursor:pointer;font-family:Georgia,serif;
+  }
+  .btn.gold{background:#e8b34b;color:#171008;font-weight:bold}
+  .btn.plain{background:#2e2013;color:#f3e5c3;border-color:#6b5320;font-size:19px}
+  .btn.danger{background:#8f2f1d;color:#fdf3d8;border-color:#e0a458;font-size:19px}
+  .makeup{font-size:17px;color:#c9b18a;font-style:italic;margin:6px 0 10px}
+  .dayname{font-size:26px;color:#e8b34b;margin:18px 0 2px;font-variant:small-caps;letter-spacing:1px}
+  .journeyname{font-size:30px;color:#e8b34b;text-align:center;margin:14px 0 2px;font-variant:small-caps;letter-spacing:1px}
+  .journeysub{font-size:16px;color:#c9b18a;font-style:italic;text-align:center;margin:0 0 8px}
+  .questbox{font-size:17px;margin:8px 0 4px}
+  .questbox label{cursor:pointer}
+  .questbox input[type=checkbox]{width:20px;height:20px;vertical-align:-3px}
+  .questline{color:#f3e2b3;font-size:16px;margin:8px 0 0}
+  .questline input{
+    width:68%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  .mapbox{
+    height:340px;border:2px solid #6b5320;border-radius:10px;background:#241809;
+    margin:14px 0;overflow:hidden;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .mapbox.mapnone{height:auto;padding:14px}
+  .mapnone{font-size:16px;color:#c9b18a;font-style:italic;margin:0;line-height:1.45}
+  .pickrow{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#241809;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .pickrow .pos{font-size:20px;color:#e8b34b;font-weight:bold}
+  .pickrow h3{margin:2px 0 4px;font-size:21px;color:#f3e5c3}
+  .pickrow .from{font-size:15px;color:#c9b18a}
+  .pickrow .dist{font-size:15px;color:#c9b18a;font-style:italic}
+  .pickrow .desc{font-size:16px;line-height:1.45;margin:6px 0}
+  .pickrow .huntline{font-size:16px;font-style:italic;color:#f3e2b3}
+  .pickrow .maplink{font-size:16px;margin:6px 0 0}
+  .rowctl{margin:10px 0 0}
+  .rowctl label{font-size:16px;color:#c9b18a}
+  .rowctl button.ordbtn{
+    min-width:56px;text-align:center;background:#171008;color:#efe3c2;border:1px solid #6b5320;
+    border-radius:6px;padding:8px;font-size:17px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .rowctl select{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  /* "Move to another day" and its day box stand together on one
+     line (the Admin, 2026-12-13): they go together and are not
+     separated onto two lines, and the box carries no width cap —
+     the box grows to fit its text, the text never shrinks to fit
+     the box, so the longest day line stands whole inside it. */
+  .rowctl label.moveday{display:inline-block;white-space:nowrap;vertical-align:middle}
+  /* The number wheel (the Admin, 2026-12-13): a tap on a stop's
+     place number opens this pop-up in the page's dress — a
+     scrollable list of numbers, 1 to 99, opening at the top with
+     1 to 10 in view; the stop's present place stands marked in
+     gold, with "stands here" in its line. */
+  .jwheel{
+    margin:10px 0 2px;border:2px solid #e8b34b;border-radius:10px;
+    background:#241809;padding:10px 12px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jwheel-head{margin:0 0 8px;font-size:16px;color:#f3e2b3}
+  .jwheel-list{max-height:400px;overflow-y:auto;border:1px solid #6b5320;border-radius:8px}
+  .jwheel-num{
+    display:block;width:100%;text-align:left;background:#171008;color:#efe3c2;border:0;
+    border-bottom:1px solid #3a2a12;padding:8px 14px;font-size:18px;
+    font-family:Georgia,serif;cursor:pointer;
+  }
+  .jwheel-num.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .rowctl button{
+    background:#6b5320;color:#fff;border:0;border-radius:6px;padding:9px 12px;
+    font-size:16px;cursor:pointer;font-family:Georgia,serif;margin:4px 4px 0 0;
+  }
+  .rowctl button.take{background:#8f2f1d;color:#fdf3d8;border:2px solid #e0a458}
+  .empty{font-size:18px;line-height:1.5;text-align:center;margin:26px 0}
+  .leftout{font-size:16px;color:#c9b18a;font-style:italic;margin:10px 0}
+  .mailnote{font-size:16px;color:#c9b18a;font-style:italic;margin:10px 0}
+  .foot{margin:18px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+</style>
+</head>
+<body>
+  <div class="mast">
+    <h1>Mogollon's Journal</h1>
+    <p class="sub">Thy book of the visit, kept on this device.</p>
+  </div>
+
+  <div class="note">
+    <b>A sample visit.</b> Bram and Sella, the standing test pair, at the
+    Hearth for three days — made up, so everyone can look and see
+    what a visit looks like. No real guest stands behind it. Walk it as
+    the guests lived it: their character page as it stood, the three
+    days with their roads, and the book that was made at its end.
+  </div>
+
+  <p class="flavorline">Bram the Terrible and Sella the Mapmaker —
+  Friday, December 18 to Sunday, December 20, 2026.</p>
+<h2 class="dayname">Day 1 — Friday, December 18</h2><div class="journeyname">The Caravan Ledger</div><p class="journeysub">Arrival day. One stop, together: supper at El Rancho, just down the Beeline from the Hearth.</p><h2 class="dayname">Day 2 — Saturday, December 19</h2><div class="journeyname">The Dragon Bridge</div><p class="journeysub">The quest day. Breakfast in town, then north to the great stone bridge, the falls, and the front door to the north country.</p><h2 class="dayname">Day 3 — Sunday, December 20</h2><div class="journeyname">The Pilgrim's Road</div><p class="journeysub">A slow morning, a trail through the dells, a last feast — and the road home by the middle of the afternoon.</p>
+  <a class="btn" href="sample-character.html">The Character Page</a>
+  <a class="btn" href="sample-journal.html">The Journal — the three days and their roads</a>
+  <a class="btn gold" href="sample-visit-book.pdf">The Book of the Visit</a>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the Sky.</p>
+</body>
+</html>
