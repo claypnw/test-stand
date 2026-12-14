@@ -39,7 +39,29 @@
      No button's words stand under the 12px readable floor
      anywhere — the Stage 1 pass measures every button's words
      against that floor. Measured in the menu-text round's
-     record. */
+     record.
+     THE WORDS SIZE THEMSELVES TO THEIR BOX (the Admin, 2026-12-13,
+     later the same evening): the one like size did not match the
+     boxes box by box — in the Trails and Finds box the shorter
+     words sat well inside their box, and in the wide buttons the
+     words sat smaller than the box can hold. His word: "make the
+     words match the box," and a way should be found to code it so
+     the text sizes itself to the box. The finding, settled in the
+     menu-autosize round and named in the build log: no plain HTML
+     setting does it, and the nearest setting-like road — the
+     newer CSS container units, one hand-picked share for every
+     box — was tested on these six buttons and failed on five
+     (two ran past their boxes, three sat short), because one
+     picked share cannot fit words of different lengths. So the
+     size in this dress, 46px, now stands only as the size the
+     page opens with; the page's own script (THE WORDS SIZE
+     THEMSELVES, below) measures each button's words against
+     their box and sets the size so the word line fills the box
+     at the standing share — the Gilded box's standing fill,
+     327 of 335 — whole on one line, never past the box, never
+     under the 12px readable floor. It runs when the page opens
+     and again when the window's size changes, so the match
+     holds at any width. */
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
@@ -223,6 +245,94 @@
     pickState.className = "state done";
   } else {
     pickState.textContent = "No stops picked yet.";
+  }
+
+  /* ---------- THE WORDS SIZE THEMSELVES TO THEIR BOX ----------
+     (the Admin, 2026-12-13, evening — see the dress note above.)
+     Each button's words are measured against their box with a
+     hidden probe standing in the button's own dress, and the
+     size is set so the word line fills the box at the standing
+     share of its inside width — the Gilded box's standing fill,
+     327 of 335 — whole on one line, never past the box. The
+     first setting comes off the probe's measure at 100px; one
+     correction on the true measure follows, so the share lands
+     in whatever engine draws the page. The 12px readable floor
+     stands under the road: no button's words are set under it,
+     and a box ever too small for its words at the floor keeps
+     the floor (the step-down below stops there) — that case
+     does not stand on this menu at any width it is used at,
+     and the Stage 1 set's measure names the sizes it sets.
+     The road runs when the page opens, again when the window's
+     size changes, and again when the page's fonts stand ready.
+     Where no layout stands to measure — a headless test window
+     — the road stands down and the dress's size stands. A fault
+     in the road is written in full through mhErrLog and the
+     dress's size stands: the menu never waits on the sizing. */
+  var MH_SHARE = 0.976;  /* the standing share of the inside width: the Gilded box's fill, 327 of 335 */
+  var MH_FLOOR = 12;     /* the readable floor, in px */
+  function mhFitButton(btn) {
+    var cs = window.getComputedStyle(btn);
+    var inside = btn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!(inside > 0)) return;  /* no layout stands to measure — the dress's size stands */
+    var probe = document.createElement("span");
+    probe.style.position = "absolute";
+    probe.style.visibility = "hidden";
+    probe.style.whiteSpace = "nowrap";
+    probe.style.left = "-9999px";
+    probe.style.top = "0";
+    probe.style.fontFamily = cs.fontFamily;
+    probe.style.fontStyle = cs.fontStyle;
+    probe.style.fontWeight = cs.fontWeight;
+    probe.style.letterSpacing = cs.letterSpacing;
+    probe.textContent = btn.textContent;
+    document.body.appendChild(probe);
+    try {
+      var REF = 100;
+      probe.style.fontSize = REF + "px";
+      var w = probe.getBoundingClientRect().width;
+      if (!(w > 0)) return;
+      var size = REF * (MH_SHARE * inside) / w;
+      probe.style.fontSize = size + "px";
+      w = probe.getBoundingClientRect().width;
+      if (w > 0) size = size * (MH_SHARE * inside) / w;  /* one correction on the true measure */
+      if (size < MH_FLOOR) size = MH_FLOOR;
+      probe.style.fontSize = size + "px";
+      w = probe.getBoundingClientRect().width;
+      var guard = 0;
+      while (w > inside && size > MH_FLOOR && guard < 200) {  /* never past the box */
+        size -= 0.5;
+        probe.style.fontSize = size + "px";
+        w = probe.getBoundingClientRect().width;
+        guard++;
+      }
+      btn.style.fontSize = size + "px";
+    } finally {
+      if (probe.parentNode) probe.parentNode.removeChild(probe);
+    }
+  }
+  function mhFitMenu() {
+    try {
+      var btns = document.querySelectorAll("a.btn");
+      for (var i = 0; i < btns.length; i++) mhFitButton(btns[i]);
+    } catch (e) {
+      mhErrLog("sizing the menu buttons' words to their boxes", e,
+        "the sizing road stood down and the dress's size stands on every button");
+    }
+  }
+  mhFitMenu();
+  try {
+    window.addEventListener("load", mhFitMenu, false);
+    var mhFitTimer = null;
+    window.addEventListener("resize", function () {
+      if (mhFitTimer) window.clearTimeout(mhFitTimer);
+      mhFitTimer = window.setTimeout(mhFitMenu, 120);
+    }, false);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { mhFitMenu(); });
+    }
+  } catch (e) {
+    mhErrLog("standing the word-sizing hooks", e,
+      "the sizing ran at the page's opening and the hooks did not stand");
   }
 })();
 </script>
