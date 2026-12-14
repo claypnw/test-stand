@@ -14,54 +14,36 @@
   .mast{text-align:center;padding:6px 0 0}
   .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:.5px}
   .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
-  /* every button's height stands at a quarter of what it stood
-     at (the Admin, 2026-12-13): the height-forming dress scaled
-     by a quarter — min-height, padding, border, corner — the
-     width untouched, the words unchanged. Before: the character
-     and book buttons 68px high, the three tall buttons 272px.
-     After: 17px and 68px. Measured before and after in the
-     day-button round's record. (The 17px buttons later grew back
-     to 68px under the Admin's ruling on the words — see THE
-     WORDS below; every button now stands 68px high.)
-     THE WORDS (the Admin, 2026-12-13, later the same day): that
-     round also shrank the buttons' words with the boxes — about
-     5px, unreadable — and the side change went out unnamed; the
-     Admin found it himself. His first order: make the words
-     match the box. His ruling on the choice put to him: the
-     buttons stand at the Journal's size, and the text grows to
-     match the box. So the three short buttons (the Character
-     Page and the two books) grew taller to the tall buttons'
-     standing height — every button now stands 68px high, the
-     widths exactly as they stood — and every button's words
-     stand at one like size, 46px: the largest size that stands
-     whole on one line in the narrowest box (the Gilded Pages
-     button, its line 327px of the 335px standing inside it).
-     No button's words stand under the 12px readable floor
-     anywhere — the Stage 1 pass measures every button's words
-     against that floor. Measured in the menu-text round's
-     record.
-     THE WORDS SIZE THEMSELVES TO THEIR BOX (the Admin, 2026-12-13,
-     later the same evening): the one like size did not match the
-     boxes box by box — in the Trails and Finds box the shorter
-     words sat well inside their box, and in the wide buttons the
-     words sat smaller than the box can hold. His word: "make the
-     words match the box," and a way should be found to code it so
-     the text sizes itself to the box. The finding, settled in the
-     menu-autosize round and named in the build log: no plain HTML
-     setting does it, and the nearest setting-like road — the
-     newer CSS container units, one hand-picked share for every
-     box — was tested on these six buttons and failed on five
-     (two ran past their boxes, three sat short), because one
-     picked share cannot fit words of different lengths. So the
-     size in this dress, 46px, now stands only as the size the
-     page opens with; the page's own script (THE WORDS SIZE
-     THEMSELVES, below) measures each button's words against
-     their box and sets the size so the word line fills the box
-     at the standing share — the Gilded box's standing fill,
-     327 of 335 — whole on one line, never past the box, never
-     under the 12px readable floor. It runs when the page opens
-     and again when the window's size changes, so the match
-     holds at any width. */
+  /* THE BUTTONS AND THEIR WORDS — THE SETTLED FORM (the Admin,
+     2026-12-13, ~18:19 MST): every button stands at one height,
+     68px — the Journal's height after the heights were cut to a
+     quarter — the widths exactly as they stand, and every
+     button's words stand at one size, 46px: the size that stands
+     right in the book buttons' boxes. The words stand centered,
+     whole on one line, inside their boxes. No script sizes the
+     words; the size stands in this dress alone.
+     THE ROAD HERE, in short. The heights were cut to a quarter
+     (2026-12-13) and the words shrank with them, unnamed, to
+     about 5px — unreadable; the Admin found it himself. The
+     words were then grown to 46px at one like size, and the
+     three short buttons grown to stand at the tall buttons'
+     height. Then, at his word "match the text to the box," a
+     measuring road was built into the page (the menu-autosize
+     round) that sized each button's words to FILL its box edge
+     to edge. Fill was the wrong reading of match: the wide
+     buttons' words grew huge — the Journal's at 141px, its box
+     grown to about 172px tall — while the book buttons stood at
+     46 and 51, and the Admin's picture of the menu on his own
+     PC showed it: "you're way, way off on these the font size."
+     He ordered the road out the same evening. What he means by
+     match stands at the head of this note: words sized to sit
+     right in their box — one size across the menu, fitting
+     every box, boxes at the settled height.
+     The Stage 1 pass carries a cap beside its floor for these
+     words: every button's words measure at the standing size,
+     none over it, none under the 12px readable floor, each
+     whole on one line inside its 68px box. Measured before and
+     after in the menu rounds' records in the build log. */
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
@@ -247,93 +229,6 @@
     pickState.textContent = "No stops picked yet.";
   }
 
-  /* ---------- THE WORDS SIZE THEMSELVES TO THEIR BOX ----------
-     (the Admin, 2026-12-13, evening — see the dress note above.)
-     Each button's words are measured against their box with a
-     hidden probe standing in the button's own dress, and the
-     size is set so the word line fills the box at the standing
-     share of its inside width — the Gilded box's standing fill,
-     327 of 335 — whole on one line, never past the box. The
-     first setting comes off the probe's measure at 100px; one
-     correction on the true measure follows, so the share lands
-     in whatever engine draws the page. The 12px readable floor
-     stands under the road: no button's words are set under it,
-     and a box ever too small for its words at the floor keeps
-     the floor (the step-down below stops there) — that case
-     does not stand on this menu at any width it is used at,
-     and the Stage 1 set's measure names the sizes it sets.
-     The road runs when the page opens, again when the window's
-     size changes, and again when the page's fonts stand ready.
-     Where no layout stands to measure — a headless test window
-     — the road stands down and the dress's size stands. A fault
-     in the road is written in full through mhErrLog and the
-     dress's size stands: the menu never waits on the sizing. */
-  var MH_SHARE = 0.976;  /* the standing share of the inside width: the Gilded box's fill, 327 of 335 */
-  var MH_FLOOR = 12;     /* the readable floor, in px */
-  function mhFitButton(btn) {
-    var cs = window.getComputedStyle(btn);
-    var inside = btn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    if (!(inside > 0)) return;  /* no layout stands to measure — the dress's size stands */
-    var probe = document.createElement("span");
-    probe.style.position = "absolute";
-    probe.style.visibility = "hidden";
-    probe.style.whiteSpace = "nowrap";
-    probe.style.left = "-9999px";
-    probe.style.top = "0";
-    probe.style.fontFamily = cs.fontFamily;
-    probe.style.fontStyle = cs.fontStyle;
-    probe.style.fontWeight = cs.fontWeight;
-    probe.style.letterSpacing = cs.letterSpacing;
-    probe.textContent = btn.textContent;
-    document.body.appendChild(probe);
-    try {
-      var REF = 100;
-      probe.style.fontSize = REF + "px";
-      var w = probe.getBoundingClientRect().width;
-      if (!(w > 0)) return;
-      var size = REF * (MH_SHARE * inside) / w;
-      probe.style.fontSize = size + "px";
-      w = probe.getBoundingClientRect().width;
-      if (w > 0) size = size * (MH_SHARE * inside) / w;  /* one correction on the true measure */
-      if (size < MH_FLOOR) size = MH_FLOOR;
-      probe.style.fontSize = size + "px";
-      w = probe.getBoundingClientRect().width;
-      var guard = 0;
-      while (w > inside && size > MH_FLOOR && guard < 200) {  /* never past the box */
-        size -= 0.5;
-        probe.style.fontSize = size + "px";
-        w = probe.getBoundingClientRect().width;
-        guard++;
-      }
-      btn.style.fontSize = size + "px";
-    } finally {
-      if (probe.parentNode) probe.parentNode.removeChild(probe);
-    }
-  }
-  function mhFitMenu() {
-    try {
-      var btns = document.querySelectorAll("a.btn");
-      for (var i = 0; i < btns.length; i++) mhFitButton(btns[i]);
-    } catch (e) {
-      mhErrLog("sizing the menu buttons' words to their boxes", e,
-        "the sizing road stood down and the dress's size stands on every button");
-    }
-  }
-  mhFitMenu();
-  try {
-    window.addEventListener("load", mhFitMenu, false);
-    var mhFitTimer = null;
-    window.addEventListener("resize", function () {
-      if (mhFitTimer) window.clearTimeout(mhFitTimer);
-      mhFitTimer = window.setTimeout(mhFitMenu, 120);
-    }, false);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { mhFitMenu(); });
-    }
-  } catch (e) {
-    mhErrLog("standing the word-sizing hooks", e,
-      "the sizing ran at the page's opening and the hooks did not stand");
-  }
 })();
 </script>
 </body>
