@@ -8,11 +8,19 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
     max-width:720px;margin:0 auto;padding:12px;min-height:100vh;min-height:100dvh;
   }
-  .mast{text-align:center;padding:6px 0 0}
-  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:.5px}
+  /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the nameplate takes the Scroll's
+     small-caps and letterspacing over a double gold rule, the
+     section head takes the same voice, and the buttons take an
+     inset light and a hard offset shadow. Paint only — the
+     heights, widths, and word sizes settled in the rounds above
+     stand exactly as they stood, and the Stage 1 measure proves
+     them again after this dress. */
+  .mast{text-align:center;padding:6px 0 10px;border-bottom:3px double #6b5320}
+  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps}
   .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
   /* THE BUTTONS AND THEIR WORDS — THE SETTLED FORM (the Admin,
      2026-12-13, ~18:36 MST): every button stands at one height,
@@ -61,16 +69,18 @@
     background:#2e2013;color:#f3e5c3;text-decoration:none;
     border:1px solid #6b5320;border-radius:2.5px;
     padding:0 3px;font-size:46px;line-height:1.2;min-height:68px;width:100%;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
     white-space:nowrap;
     margin:0 0 10px;
   }
   .btn.primary{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
-  .btn.done{border-color:#e8b34b;box-shadow:0 0 0 1px #e8b34b inset}
+  .btn.done{border-color:#e8b34b;box-shadow:0 0 0 1px #e8b34b inset,2px 3px 0 rgba(0,0,0,.35)}
   .btn.tall{min-height:68px}
   .state{margin:0 0 10px;text-align:center;font-size:16px;color:#c9b18a}
   .state.done{color:#e8b34b}
   .pickhead{
     margin:4px 0 10px;text-align:center;font-size:22px;color:#e8b34b;font-weight:normal;
+    font-variant:small-caps;letter-spacing:1px;
   }
   .rowtab{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0 0 10px}
   .rowtab td{padding:0;vertical-align:top}
