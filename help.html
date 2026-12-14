@@ -84,6 +84,17 @@
   .indexbox p:last-child{margin-bottom:0}
   .indexbox a{color:#ffe9b0}
   .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  /* The screen pictures (the Admin, 2026-12-13): one small picture
+     of the true screen inside a part, so a guest can match what
+     they see. HIS CONDITION stands as a rule from this round on:
+     every time an application changes, its help picture is re-shot
+     in the same round — the help's own check set
+     (hidden_files/help-checks/) names, for each picture, the page
+     it shows and that page's mark at shot time, so a page change
+     with a stale picture fails the set. */
+  .helpic{margin:10px 0 14px;text-align:center}
+  .helpic img{width:560px;max-width:100%;height:auto;border:2px solid #6b5320;border-radius:10px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+  .helpic p{font-size:14px;color:#c9b18a;font-style:italic;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -102,6 +113,7 @@
     <p><a href="#visit">During the Visit</a></p>
     <p><a href="#ending">The ending and the book</a></p>
     <p><a href="#host">Still stuck?</a></p>
+    <p><a href="#words">Words we use</a></p>
   </div>
 
   <h2 id="road">Thy Visit, From Start to End</h2>
@@ -121,6 +133,7 @@
 
   <h2 id="menu">The Menu</h2>
   <p>The menu is the door of the whole visit. Every part stands on it as a choice, and when a part is done you come back here and pick the next one.</p>
+  <div class="helpic"><img src="help-pic-menu.png" data-page="journal-menu.html" alt="The Journal menu, with its choices standing"><p>The menu, as it stands.</p></div>
   <ul>
     <li>The line under <b>The Character Page</b> tells you whether a character stands yet.</li>
     <li>The line under <b>The Journal</b> tells you how many stops stand picked, and on which days.</li>
@@ -140,6 +153,7 @@
     <li><b>Where they came from</b>, and <b>where they are going</b>.</li>
     <li>A <b>portrait picture</b>. It stands whole at the right of the card — a tall or wide picture is shown whole, only smaller.</li>
   </ul>
+  <div class="helpic"><img src="help-pic-character.png" data-page="journal-character.html" alt="The Character Page, with two cards standing"><p>The Character Page, as it stands.</p></div>
   <p>The page saves as you fill it in. The line on a card tells you it stands saved: &ldquo;This character information has been saved on the tablet.&rdquo;</p>
   <h3>The book person's card</h3>
   <p>One card carries the words <b>&ldquo;The book is sent to this one.&rdquo;</b> On that card only, two more fields stand open: the <b>GOVMNT name</b> and the <b>email</b>. They are asked once, of one person only, and they are used only to send the book. The GOVMNT name never stands in the story or in the book — the story knows character names only.</p>
@@ -159,6 +173,7 @@
 
   <h2 id="picking">Picking Places — The Two Books</h2>
   <p>Open one of the two books from the menu. <b>The Gilded Pages</b> holds shops and services; <b>Trails and Finds</b> holds trails, parks, and sights. You look through the cards, and you tap the places you want into your Journal. At the top of the book's page stands the day your picks are going to.</p>
+  <div class="helpic"><img src="help-pic-picking.png" data-page="gilded-pages-journal-test.html" alt="The top of a book's page, with the day line standing at its top"><p>The top of a book's page, as it stands — the day line stands at its top.</p></div>
 
   <h3>The days, at the top of the page</h3>
   <ul>
@@ -212,6 +227,7 @@
 
   <h2 id="journal">The Journal Page</h2>
   <p>The Journal page holds the places you picked, day by day, and it is where each day is shaped and made into a road.</p>
+  <div class="helpic"><img src="help-pic-journal.png" data-page="journal.html" alt="The Journal page, with one day and its stops standing"><p>The Journal page, as it stands.</p></div>
   <ul>
     <li>The box at the top, <b>&ldquo;The day you arrive,&rdquo;</b> sets the first day. It stands blank until you pick the day — no date is filled in for you. Each day after takes the next date, until a day's own date is picked from its calendar.</li>
     <li>Every day's heading carries its date in words once one stands picked — &ldquo;Day 1 — Saturday, December 19&rdquo; — and its label alone until then.</li>
@@ -238,6 +254,7 @@
 
   <h2 id="visit">During the Visit</h2>
   <p>During the Visit is its own app, for out on the trip. It works one screen at a time, in these steps:</p>
+  <div class="helpic"><img src="help-pic-visit.png" data-page="journal-visit.html" alt="During the Visit, its first screen standing"><p>During the Visit, its first screen, as it stands.</p></div>
   <ol>
     <li><b>&ldquo;Where are you?&rdquo;</b> — Name where you are by the place's <b>code</b>. A shop's code is <b>G and five numbers</b>, like G00001. A trail place's code is <b>a letter and two numbers</b>, like A02. The code stands on the place's own card in its book. The place's name and its words come up for you to check. A wrong code is answered in plain words. A place that stands in neither book can be made here, by its name and where it stands.</li>
     <li><b>&ldquo;The place&rdquo;</b> — Check the place stands right.</li>
@@ -263,6 +280,7 @@
     <li>The book comes <b>by email</b>, to the book person's email. It is an email book only — no printed book is handed over. Your host gets a copy too.</li>
     <li>A book already sent is not unsent.</li>
   </ul>
+  <div class="helpic"><img src="help-pic-ending.png" data-page="journal-end.html" alt="The ending page, ready to end the visit"><p>The ending page, as it stands.</p></div>
   <div class="stuck">
     <h3>If you are stuck</h3>
     <p><b>I ended the visit, and I want to add one more thing.</b> Tell your host. He can have the visit reopened; you make your change, end the visit again the same way, and a new book comes as a new sending.</p>
@@ -271,6 +289,18 @@
 
   <h2 id="host">Still Stuck? Ask Thy Host</h2>
   <p>Your host is the one person to ask about anything in this Journal. Nothing here needs anyone else, and nothing needs fixing from outside while you use it. If a page ever tells you in plain words that something could not be done, tell your host what it said — those words are the fastest road to setting it right.</p>
+
+  <h2 id="words">Words We Use</h2>
+  <p>A few words in this Journal are the house's own. Here is what each one means:</p>
+  <ul>
+    <li><b>GOVMNT</b> — the name the government knows you by, said slow with a drawl: <i>GUV-uh-munt</i>. It stands on the book person's card only, and it is used only to send the book. It never stands in your story.</li>
+    <li><b>Character name</b> — the name you pick for yourself on the Character Page. It is the name your story and your book know you by.</li>
+    <li><b>By-name</b> — the second name on your card, the one that stands with your character name — like &ldquo;the Tall&rdquo; standing with Bram.</li>
+    <li><b>The book person</b> — the one person whose card says &ldquo;The book is sent to this one.&rdquo; The book is sent to the email on that card.</li>
+    <li><b>A place's code</b> — the short mark on a place's own card in its book. A shop's code is G and five numbers, like G00001. A trail place's code is a letter and two numbers, like A02. During the Visit, you name where you are by its code.</li>
+    <li><b>The scroll</b> — the file made when you tap &ldquo;Map it&rdquo; on the Journal page: the day's map page first, then one page for each stop.</li>
+    <li><b>A quest</b> — a day you mark as a quest on the Journal page, with its aim written in your own words. A quest day's journey name is The Dragon Bridge.</li>
+  </ul>
 
   <a class="btn" href="journal-menu.html">&larr; Back to the Menu</a>
   <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
