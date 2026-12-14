@@ -472,6 +472,10 @@
   }
   function renderDayline() {
     if (!barEl) return;
+    /* while a press stands on the bar, the rebuild waits (see THE
+       FLAKY LONG PRESS in the long-press section below): a rebuild
+       under a held press destroys the button the press stands on */
+    if (lpPressActive) { lpRenderDeferred = true; return; }
     var cur = getDay(), top = maxDay(), h = "";
     var words = dayDateWords(cur);
     /* The date standing beside the day is its own door: the words
@@ -668,6 +672,11 @@
       }
       e.preventDefault();
       e.stopPropagation();
+      /* a tap under the standing ask that is not on its buttons —
+         the release click of the press that opened it lands here,
+         on the ask's own ground — spends the fired press, so its
+         mark cannot outlive the ask and swallow a later tap */
+      if (!actd) { lpFiredDay = -1; lpFiredAt = 0; }
       if (actd === "yes") discardLastDay();
       else if (actd === "no") closeDiscardAsk();
       return;
@@ -713,9 +722,64 @@
      standing clears its date (the arrival day with it) and its
      picks, and the bar returns to the fresh state — one empty
      Day 1 as the working day, no date standing — the state every
-     page already reads as a visit not yet begun. */
+     page already reads as a visit not yet begun.
+
+     THE FLAKY LONG PRESS (the Admin's walk, 2026-12-13 ~17:54
+     MST; hunted and fixed in the same round). He discarded Day 3
+     by a long press on its button; then a long press on Day 2 —
+     the last day, and the picking day, the discard having set
+     the picking day back to it — brought no ask: the calendar
+     stood open instead, "as if I need to change Day 2's date."
+     A tap on Day 1, a tap back to Day 2, and the same long press
+     brought the ask. The cause stood in two places:
+     (1) THE PRESS COULD LAND ON THE DATE'S OWN DOOR. The road
+     armed only on an element carrying data-mh-day (a day
+     button). The date's door — the button in the day line
+     carrying the picking day's date — carries data-mh-daydate,
+     and nothing above it carries data-mh-day, so a press
+     landing on the door armed nothing at all; and the click on
+     its release took the door's own branch in onDocClick and
+     opened the calendar. The door stands in the very line that
+     names the picking day — the line a guest aims at for that
+     day — so the press that failed was the one on the picking
+     day's own line, and the presses that worked were the ones
+     that landed on the day buttons. His reading of it — a long
+     press seems to need the day highlighted — is this same
+     fault from the other side: the door stands only for the
+     highlighted day.
+     (2) THE BAR IS REBUILT WHOLE UNDER A PRESS. renderDayline
+     writes the bar's innerHTML anew at every refresh, and
+     refreshes land on their own schedule — the list of places
+     finishing its read, a word from the Journal page standing
+     in another tab (the storage listener), a pick taken. A
+     rebuild landing mid-press destroyed the button the press
+     stood on: on a touch screen the browser cancels such a
+     press outright (pointercancel, which lpEnd obeyed by
+     clearing the road's timer), and on any screen the
+     release's click was retargeted to whatever then stood
+     under the pointer — the bar changes height as the calendar
+     opens or closes, so that could be the date's door, whose
+     click opens the calendar — and the one swallow that kept
+     a fired press's click from doing its own work stood only
+     in the day-button branch, keyed to that same day, so a
+     retargeted release escaped it entirely.
+     THE FIX, in this section and at onDocClick's head: the
+     door counts as the picking day for arming (lpTargetDay),
+     so a press-and-hold on the last day brings the ask
+     whether it lands on the day button or on the date
+     standing beside it, and a press-and-hold landing on the
+     door of any other day does nothing at all; while a press
+     stands, the bar's rebuild waits and goes in when the
+     press ends or its road fires (lpPressActive, in
+     renderDayline), so the button under a press is never
+     destroyed under it; and the click ending a fired press is
+     swallowed at onDocClick's head wherever in the bar it
+     lands, so no press on the bar ever opens the calendar —
+     the calendar still opens only from the date's door,
+     tapped plainly. */
   var discardEl = null;
   var lpTimer = null, lpDay = -1, lpFiredDay = -1, lpFiredAt = 0;
+  var lpPressActive = false, lpRenderDeferred = false;
   function openDiscardAsk() {
     if (discardEl) return;
     var d = maxDay();
@@ -766,6 +830,10 @@
   function lpTargetDay(t) {
     while (t && t !== document) {
       if (t.getAttribute) {
+        /* the date's own door stands in the picking day's line
+           and carries that day: a press landing on it is a press
+           on the picking day (see THE FLAKY LONG PRESS, above) */
+        if (t.getAttribute("data-mh-daydate") !== null && t.getAttribute("data-mh-daydate") !== undefined) return getDay();
         var v = t.getAttribute("data-mh-day");
         if (v !== null && v !== undefined) return v === "new" ? -1 : (parseInt(v, 10) || 0);
       }
@@ -773,20 +841,37 @@
     }
     return -1;
   }
+  function lpFlushRender() {
+    if (!lpRenderDeferred) return;
+    lpRenderDeferred = false;
+    renderDayline();
+  }
   function lpStart(e) {
     if (discardEl || askEl || lpTimer) return;
     var d = lpTargetDay(e.target || e.srcElement);
     if (d < 0) return;
     lpDay = d;
-    lpTimer = window.setTimeout(function () {
-      lpTimer = null;
-      lpFiredDay = lpDay;
-      lpFiredAt = Date.now();
-      if (lpDay === maxDay()) openDiscardAsk();
-    }, 550);
+    /* the press stands: until it ends or its road fires, the
+       bar is not rebuilt under it (renderDayline waits) */
+    lpPressActive = true;
+    lpTimer = window.setTimeout(lpFire, 550);
+  }
+  function lpFire() {
+    lpTimer = null;
+    lpFiredDay = lpDay;
+    lpFiredAt = Date.now();
+    var wasLast = lpDay === maxDay();
+    /* the press's fate is settled, so the bar may be rebuilt
+       again, and any rebuild that waited goes in now — the
+       release click still to come is the press's own, and
+       onDocClick swallows it wherever in the bar it lands */
+    lpPressActive = false;
+    lpFlushRender();
+    if (wasLast) openDiscardAsk();
   }
   function lpEnd() {
     if (lpTimer) { window.clearTimeout(lpTimer); lpTimer = null; }
+    if (lpPressActive) { lpPressActive = false; lpFlushRender(); }
   }
   function lpContext(e) {
     /* a long press on a touch screen also calls for the browser's
@@ -797,6 +882,24 @@
   /* ---------- the taps on the cards ---------- */
   function onDocClick(e) {
     var t = e.target || e.srcElement;
+    /* the click that ends a fired long press is the press's
+       own, not a tap: wherever in the bar it lands — the day
+       button, the date's door, the bar itself after a rebuild —
+       it does nothing. (Before this round the swallowing stood
+       only in the day-button branch below, keyed to that same
+       day, so a release landing anywhere else did that place's
+       own work — on the door, it opened the calendar.) A click
+       outside the bar is never this click, and never swallowed. */
+    if (lpFiredAt && Date.now() - lpFiredAt < 1500) {
+      var inBar = false, tp = t;
+      while (tp && tp !== document) { if (tp === barEl) { inBar = true; break; } tp = tp.parentNode; }
+      if (inBar) {
+        lpFiredDay = -1;
+        lpFiredAt = 0;
+        e.preventDefault();
+        return;
+      }
+    }
     while (t && t !== document) {
       if (t.getAttribute) {
         var nav = t.getAttribute("data-mh-calnav");
@@ -852,15 +955,9 @@
                and a refusal note left standing for another day goes
                with it. */
             var dn = parseInt(day, 10) || 0;
-            /* a click that belongs to a long press is not a tap:
-               the press already did its work (the discard ask, on
-               the last day) or its nothing (on any other day), and
-               the switch never fires under it */
-            if (lpFiredDay === dn && Date.now() - lpFiredAt < 1500) {
-              lpFiredDay = -1;
-              e.preventDefault();
-              return;
-            }
+            /* a click that belongs to a long press never reaches
+               here: it stands swallowed at this road's head,
+               wherever in the bar it lands */
             setDay(dn);
             calOpen = false;
             dayNote = "";
