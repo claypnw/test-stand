@@ -603,6 +603,20 @@
    "how": "photon:name+town (pass2)"
   },
   {
+   "id": "gilded-la-sierra-mexican-restaurant-0",
+   "code": "G00825",
+   "name": "La Sierra Mexican Restaurant",
+   "source": "gilded",
+   "town": "Payson",
+   "kind": "feasts",
+   "desc": "A colorful, cozy Mexican eatery on the Beeline Highway — chimichangas, fajitas, and the pollo a la crema travelers cross the Hold to taste again.",
+   "address": "",
+   "lat": 34.25031,
+   "lng": -111.323,
+   "quality": "clean",
+   "how": "map-geocode:address (2026-12-14)"
+  },
+  {
    "id": "gilded-big-holidayinnexpress-0",
    "code": "G00042",
    "name": "Holiday Inn Express",
@@ -1396,7 +1410,7 @@
   },
   {
    "id": "gilded-carpenters-wife-antiques-0",
-   "code": "G00094",
+   "code": "G00087",
    "name": "Carpenter's Wife Antiques",
    "source": "gilded",
    "town": "Payson",
@@ -1494,21 +1508,6 @@
    "lng": -111.7626996,
    "quality": "clean",
    "how": "photon:name+town (pass2)"
-  },
-  {
-   "id": "gilded-carpenters-wife-antiques-0",
-   "code": "G00094",
-   "name": "Carpenter’s Wife Antiques",
-   "source": "gilded",
-   "town": "Payson",
-   "kind": "relics",
-   "desc": "A proper general-goods trader’s shop for the Hold: thirteen rooms packed to the ceiling with antique furniture, home decor, collectibles, boutique clothing, antique books, candles, and Western and Native pieces, plus loc",
-   "address": "",
-   "lat": 34.23485,
-   "lng": -111.324557,
-   "quality": "bestguess",
-   "how": "merchant pin — Dot guest driving pins (2026-12-10)",
-   "basis": "the merchant's own map pin, so Google Maps shows the merchant (Clay's pin rule, 2026-12-10); replaces the parking best guess"
   },
   {
    "id": "gilded-big-traders-corner-camp-verde-0",
@@ -3303,6 +3302,20 @@
    "lng": -111.3232402,
    "quality": "clean",
    "how": "photon:name+town (pass2)"
+  },
+  {
+   "id": "gilded-wildflower-bread-company-0",
+   "code": "G00824",
+   "name": "Wildflower Bread Company",
+   "source": "gilded",
+   "town": "Sedona",
+   "kind": "sweetrolls",
+   "desc": "An Arizona-born bakery café at the Shops at Piñon Pointe, where the breads are baked in-house every day.",
+   "address": "",
+   "lat": 34.86703,
+   "lng": -111.76264,
+   "quality": "clean",
+   "how": "map-geocode:address (2026-12-14)"
   },
   {
    "id": "gilded-big-scrvstorage-0",
