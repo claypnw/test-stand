@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — Class C Motorhome Search (draft)</title>
+<style>
+  /* The Journal help's dress, carried whole (the model, 2026-12-13):
+     dark ground, gold headings, Georgia serif — internal fonts only,
+     no outside font is called by any draft in this run. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{margin:0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h2{
+    margin:22px 0 10px;font-size:23px;color:#e8b34b;font-weight:normal;
+    border-bottom:3px double #6b5320;padding-bottom:4px;
+    font-variant:small-caps;letter-spacing:1px;
+  }
+  h3{margin:16px 0 6px;font-size:19px;color:#ffe9b0;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
+  p,li{font-size:17px;line-height:1.5}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 10px;padding-left:24px}
+  li{margin:0 0 6px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
+    font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.45;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note>*{margin:0 0 10px}
+  .note>*:last-child{margin-bottom:0}
+  .note p,.note li{font-size:16px}
+  .stuck{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;margin:14px 0;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .stuck h3{margin:0 0 8px;color:#e8b34b}
+  .stuck p{font-size:16px}
+  .stuck p:last-child{margin-bottom:0}
+  .flowbox{
+    border:2px solid #6b5320;border-radius:10px;background:#2e2013;
+    padding:12px 14px;text-align:center;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .flowbox .fname{font-size:20px;color:#ffe9b0}
+  .flowbox .fwhat{font-size:15px;color:#c9b18a;margin-top:2px}
+  .flowarrow{text-align:center;font-size:20px;color:#e8b34b;line-height:1.1;margin:2px 0}
+  .flowback{text-align:center;font-size:14px;color:#c9b18a;margin:2px 0 6px}
+  .indexbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:12px 14px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .indexbox p{margin:0 0 6px}
+  .indexbox p:last-child{margin-bottom:0}
+  .indexbox a{color:#ffe9b0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .draftnote{
+    background:#241a12;border:2px dashed #8a744e;border-radius:10px;
+    padding:10px 14px;font-size:15px;line-height:1.45;color:#c9b18a;
+  }
+  /* THE HELP TAB (the standing drawing, carried whole): the one
+     Band-Aid mark of help. On a draft it marks the page as help and
+     leads back to the draft's own parts list. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
+  }
+</style>
+</head>
+<body>
+  <a class="menu-back" href="https://class-c-motorhome-search.pages.dev/">&larr; Back</a>
+  <a class="mh-help-tab" href="#parts" aria-label="Help — stuck? Need a hand?"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">Stuck?<br>Need a<br>hand?</span></a>
+
+  <h1>Help</h1>
+  <p class="sub">Stuck, or need a hand? The answers stand here.</p>
+
+  <div class="draftnote">This page is a draft of the help for the motorhome search page. It stands beside the place, for the Admin's word. The place itself is unchanged.</div>
+
+  <div class="indexbox" id="parts">
+    <p><b>The parts of this help:</b></p>
+    <p><a href="#road">The report at a glance</a></p>
+    <p><a href="#reading">Reading the report</a></p>
+    <p><a href="#choosing">Making your choices</a></p>
+    <p><a href="#words">Words we use</a></p>
+    <p><a href="#host">Still stuck?</a></p>
+    <p><b>Find your trouble.</b> Tap a line, and you land on its answer.</p>
+    <p><a href="#q-choosing-stay">My choice did not stay.</a></p>
+    <p><a href="#q-reading-gone">One I liked stands in No longer listed.</a></p>
+    <p><a href="#q-reading-hidden">The search is hiding cards.</a></p>
+  </div>
+
+  <h2 id="road">The Report at a Glance</h2>
+  <p>This report searches for Class C motorhomes for sale, for the keeper's own road ahead. It is updated each night, and it is dated at its head.</p>
+  <div class="flowbox"><div class="fname">The Rules of the Hunt</div><div class="fwhat">Class C, under 30 feet, under $25,000 — Payson first, then wider.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Sections</div><div class="fwhat">Your Short List first, then by how far each one stands, then the set-asides.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Cards</div><div class="fwhat">Each motorhome with its number, its facts, its seller's whole telling, and its choices.</div></div>
+  <p>The hunt reads: Payson first, then within 100 miles, then up to 300 miles for a very good deal. Sellers who are private people are looked for first. Dealers stand in where they hold the best price and fit.</p>
+  <p>At the head stands <b>Closest to home</b>: the two nearest motorhomes still for sale, named in one line.</p>
+
+  <h2 id="reading">Reading the Report</h2>
+  <p>Boxes at the head name the sections and how many stand in each. Tap a box, and you land on that section:</p>
+  <ul>
+    <li><b>My Short List</b> — the ones you picked. It stands first.</li>
+    <li><b>For sale in Payson</b>, <b>Within 100 miles</b>, <b>Up to 300 miles away</b> — the rest, by distance.</li>
+    <li><b>Not for me</b> — the ones you set aside.</li>
+    <li><b>No longer listed</b> — the ones whose sale pages have come down.</li>
+  </ul>
+  <p>Inside a section, the newest listing stands on top. Each card keeps the seller's full write-up, so nothing the seller said is lost.</p>
+  <p>Three controls stand over the cards:</p>
+  <ul>
+    <li><b>Sort cards by</b> — newest first, price low or high, distance, miles, year, or the day it was listed.</li>
+    <li><b>Show sellers</b> — all sellers, private sellers only, or dealers only.</li>
+    <li><b>Search by name or town</b> — type a word, and only the cards that hold it stand.</li>
+  </ul>
+  <div class="stuck">
+    <h3>If you are stuck — Reading the Report</h3>
+    <p id="q-reading-gone"><b>One I liked stands in No longer listed.</b> Its sale page came down — sold, or taken off by its seller. The card keeps its number and its whole telling, so it can still be read and named. It cannot be bought from here.</p>
+    <p id="q-reading-hidden"><b>The search is hiding cards.</b> The name-or-town search shows only the cards that hold your word. Clear the box, and every card in the section stands again. The seller setting can hide cards too — set it back to all sellers.</p>
+  </div>
+
+  <h2 id="choosing">Making Your Choices</h2>
+  <ul>
+    <li>Each card carries its choices. <b>I am interested in this one</b> moves the card to My Short List at the top of the page.</li>
+    <li><b>Not for me</b> moves the card to its own section, out of your way.</li>
+    <li><b>Put this one back</b>, on a moved card, undoes the choice. Every choice can be undone on the card itself.</li>
+    <li>A tap moves the card <b>at once</b>. No passcode is asked. Your choices are kept, and they stand as you left them when you come back.</li>
+    <li>Every motorhome keeps <b>its number for good</b>. Tell Muggy a number, in the chat, and that motorhome will be moved to your Short List for you.</li>
+  </ul>
+  <div class="stuck">
+    <h3>If you are stuck — Making Your Choices</h3>
+    <p id="q-choosing-stay"><b>My choice did not stay.</b> Choices are kept as they are made. If a card stands back in its old section, tap its choice once more, and watch it move. Its number never changes, so the card can always be found and named by it.</p>
+  </div>
+
+  <h2 id="words">Words We Use</h2>
+  <ul>
+    <li><b>Class C</b> — a motorhome with a bunk or a cap over the cab, on a van or truck frame. It is the only kind this report hunts.</li>
+    <li><b>Short List</b> — the section at the head: the ones you picked with the interested button.</li>
+    <li><b>Listing</b> — a motorhome's own sale page, where its seller offers it.</li>
+  </ul>
+
+  <h2 id="host">Still Stuck?</h2>
+  <p>The report is the keeper's own page, and its own road stands written on it: tell Muggy a number. The chat is where that road leads — the <b>Read the rules now</b> door on the keeper's menu opens it. Ask there, and name the motorhome by its number.</p>
+
+  <a class="mh-help-footlink" href="#parts">Help — stuck? Need a hand?</a>
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+</body>
+</html>
