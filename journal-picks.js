@@ -15,8 +15,8 @@
    no confirmation of any kind stands on a tap. When the guest goes
    to leave a book page with a day's picks changed since they came
    in (or since the last Yes), the page's own pop-up asks first:
-   "Save these destinations to Day 1 — [the date in words]?" with
-   the picked destinations listed under the question, each on one
+   "Save these places to Day 1 — [the date in words]?" with
+   the picked places listed under the question, each on one
    line, in their book's order (the Admin, 2026-12-13 ~18:24 MST:
    the order the places stand in on the book's page — see the book
    order section below), and Yes and No under the list. Yes writes a saved mark on each changed day (its date
@@ -727,7 +727,7 @@
          THIS day, it offers to take it out of this day; picked only
          on other days, it stands plain, ready to be added here too */
       if (hasPickOn(id, getDay())) {
-        b.textContent = "In thy Journal \u2713 \u2014 tap to take it out";
+        b.textContent = "In your Journal \u2713 \u2014 tap to take it out";
         b.classList.add("mh-added");
       } else {
         var label = b.getAttribute("data-mh-label") || "Add to my Journal";
@@ -795,7 +795,7 @@
      Leaving by a road the page controls — the Back button at the
      top, the Back button at the foot, the trip strip's link — first
      shows the ask when a day's picks have changed. The ask carries
-     the picked destinations themselves: each title on one line (the
+     the picked places themselves: each title on one line (the
      page's style shortens a long title rather than wrapping it), in
      their book's order (the book order section, above), with Yes
      and No under the list. Yes writes the saved marks and goes back out to the menu;
@@ -822,12 +822,12 @@
     var days = changedDays();
     if (!days.length) return;
     var names = days.map(function (d) { return dayTitle(d); });
-    var h = '<div class="mh-exit-box" role="dialog" aria-modal="true" aria-label="Save these destinations">';
-    h += '<p class="mh-exit-q">Save these destinations to ' + escHtml(names.join(" and ")) + "?</p>";
+    var h = '<div class="mh-exit-box" role="dialog" aria-modal="true" aria-label="Save these places">';
+    h += '<p class="mh-exit-q">Save these places to ' + escHtml(names.join(" and ")) + "?</p>";
     days.forEach(function (d) {
       if (days.length > 1) h += '<p class="mh-exit-day">' + escHtml(dayTitle(d)) + "</p>";
       var items = inBookOrder(picksOfDay(d));
-      if (!items.length) h += '<p class="mh-exit-item mh-exit-none">No destinations stand on this day now.</p>';
+      if (!items.length) h += '<p class="mh-exit-item mh-exit-none">No places stand on this day now.</p>';
       items.forEach(function (p) { h += '<p class="mh-exit-item">' + escHtml(pickName(p.id)) + "</p>"; });
     });
     h += '<div class="mh-exit-btns"><button type="button" class="mh-exit-yes" data-mh-exit="yes">Yes</button>' +
