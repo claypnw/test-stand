@@ -746,9 +746,9 @@
       var st = document.createElement("style");
       st.id = "mh-daycal-style";
       st.textContent =
-        ".mh-calendar{background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;margin:6px 3px;max-width:302px;color:#efe3c2}" +
+        ".mh-calendar{background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;margin:6px 3px;max-width:302px;color:#efe3c2;box-shadow:3px 4px 0 rgba(0,0,0,.35)}" +
         ".mh-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}" +
-        ".mh-cal-title{font-weight:bold;color:#e8b34b;font-size:16px}" +
+        ".mh-cal-title{font-weight:bold;color:#e8b34b;font-size:16px;font-variant:small-caps;letter-spacing:.5px}" +
         ".mh-cal-nav{background:#241a0c;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;padding:4px 11px;font-size:15px;font-family:inherit;cursor:pointer}" +
         ".mh-cal-week,.mh-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}" +
         ".mh-cal-week span{color:#c9b18a;font-size:12px;padding:2px 0}" +
@@ -757,7 +757,7 @@
         ".mh-cal-blank{display:block}" +
         ".mh-daydate{background:transparent;color:#e8b34b;border:1px solid #6b5320;border-radius:6px;padding:2px 9px;font-size:inherit;font-family:inherit;cursor:pointer;text-decoration:underline}" +
         ".mh-discard-ask{position:fixed;inset:0;z-index:210;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;padding:16px}" +
-        ".mh-discard-box{background:#241809;border:2px solid #e8b34b;border-radius:12px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px 20px;color:#efe3c2}" +
+        ".mh-discard-box{background:#241809;border:2px solid #e8b34b;border-radius:12px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px 20px;color:#efe3c2;box-shadow:0 10px 40px rgba(0,0,0,.5)}" +
         ".mh-discard-q{font-size:18px;font-weight:bold;margin:0 0 12px;line-height:1.45;color:#f3e2b3}" +
         ".mh-discard-line{margin:4px 0}" +
         ".mh-discard-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0}" +
