@@ -21,6 +21,7 @@
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
   h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
@@ -128,6 +129,7 @@
 <body>
   <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
   <h1>The Character Page</h1>
+  <p class="sub">Tell it true — these are the names the story will know you by.</p>
 
   <div class="note">This page is never locked. You can change it at any time, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this tablet only.</div>
 
@@ -453,7 +455,7 @@
       img.alt = "The character's portrait";
       frame.appendChild(img);
     } else {
-      noneWord = el("span", "none", "No portrait yet.");
+      noneWord = el("span", "none", "No portrait yet — as the road will remember you.");
       frame.appendChild(noneWord);
     }
     piccol.appendChild(frame);
