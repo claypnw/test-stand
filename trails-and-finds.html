@@ -32,6 +32,7 @@ textarea,input{width:100%;background:#171008;color:#efe3c2;border:1px solid #6b5
 /* Mogollon's Journal — the picking road (Stage 2, 2026-12-10):
    the day line at the top of the page, the tap on each card,
    and the trip strip along the bottom. */
+.reader-loading{color:#f3e2b3;font-size:1.05rem;line-height:1.5;border:1px dashed #6b5320;border-radius:10px;padding:12px 14px}
 .mh-returnbox{background:#2e2013;border:2px solid #6b5320;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:1rem;line-height:1.5;color:#f3e2b3;text-align:center;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
 .mh-dayline{background:#2e2013;border:2px solid #6b5320;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:1rem;line-height:1.5;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
 /* The exit save-ask (the Admin, 2026-12-13): the page's own
@@ -118,7 +119,7 @@ a.mh-addbtn.mh-added{background:#33240d !important;color:#e8b34b !important;bord
 <div class="suggest"><h3>Suggest a Trail or an Outlook</h3>
 <p>Know a road or a wonder that should stand on this page? Write its name, and the button will run a Google search for it in a new tab, so you can see what the world says of it.</p>
 <input id="sug" type="text" placeholder="Name the trail or place"> <button id="sugbtn" type="button">Search Google for it</button></div>
-<main id="trails-root"></main>
+<main id="trails-root"><p class="reader-loading" id="trails-loading">The trails are on their way — the ledger is a heavy book, and its pages are brought in a few at a time.</p></main>
 
 <section><h2>The Law of the Holds — Leave No Trace</h2>
 <p>Look all you like. Take all the pictures you like. Carry the tale home and tell it well. Then leave each place as you found it, whole and clean.</p></section>
@@ -318,44 +319,103 @@ window.mhFetchRetry = mhFetchRetry;
 <script src="journal-picks.js"></script>
 <script>
 (function () {
+  /* THE LEDGER READ, IN PARTS (the trails load round, 2026-12-13).
+     The whole ledger once stood in one file of some 22 MB — 155
+     cards whose pictures, carried inside the data, are 98 of every
+     100 of its bytes — and a fresh reader waited for all of it
+     before the first card stood: the Admin's minute. The ledger
+     now stands in parts of about sixteen cards (trails-part-N.json,
+     named by trails-data-index.json, a few hundred bytes), read in
+     order; each part's cards are built as the part lands, so the
+     first cards stand after the first part — about a seventh of
+     the old wait — and the page fills in behind them. The whole
+     file (trails-data.json) still stands on the test stand for
+     its other reader, the during-the-visit page's code lookup.
+     A part that cannot be reached, after the fetching road's own
+     tries, is a handled error under the general error routine:
+     written in full, its place marked in plain words on the page,
+     and the road goes on to the next part; if nothing at all
+     lands, the standing read-error words stand as they always did. */
   var PAGE_SIZE = 50;
   var root = document.getElementById('trails-root');
   function showReadError() {
     root.innerHTML = '<p class="reader-error">' + "The ledger can't be reached just now — a flash flood blocks the road ahead. Try again in a little while." + '</p>';
   }
-  mhFetchRetry('trails-data.json').then(function (r) {
-    if (!r.ok) throw new Error('read failed');
-    return r.json();
-  }).then(function (data) {
-    if (!data || !data.sections || !data.sections.length) { showReadError(); return; }
+  function dropLoading() {
+    var el = document.getElementById('trails-loading');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+  var grids = [];
+  var sections = [];
+  function gridFor(part) {
+    var si = part.s;
+    if (grids[si]) return grids[si];
+    var el = document.createElement('section');
+    el.innerHTML = part.heading + part.sub + '<div class="grid"></div>';
+    root.appendChild(el);
+    grids[si] = el.querySelector('.grid');
+    sections[si] = el;
+    return grids[si];
+  }
+  function buildPart(part, done) {
     var queue = [];
-    data.sections.forEach(function (sec, si) {
-      sec.cards.forEach(function (html) { queue.push({ s: si, html: html }); });
-    });
-    if (!queue.length) { showReadError(); return; }
-    var grids = [];
-    function gridFor(si) {
-      if (grids[si]) return grids[si];
-      var sec = data.sections[si];
-      var el = document.createElement('section');
-      el.innerHTML = sec.heading + sec.sub + '<div class="grid"></div>';
-      root.appendChild(el);
-      grids[si] = el.querySelector('.grid');
-      return grids[si];
-    }
+    (part.cards || []).forEach(function (html) { queue.push(html); });
     var i = 0;
     function batch() {
       var stop = Math.min(i + PAGE_SIZE, queue.length);
+      var grid = gridFor(part);
       while (i < stop) {
-        var q = queue[i];
-        gridFor(q.s).insertAdjacentHTML('beforeend', q.html);
+        grid.insertAdjacentHTML('beforeend', queue[i]);
         i++;
       }
+      /* pictures below the fold need not be worked out by the
+         browser until the guest nears them */
+      var imgs = grid.querySelectorAll('img:not([loading])');
+      for (var k = 0; k < imgs.length; k++) {
+        imgs[k].setAttribute('loading', 'lazy');
+        imgs[k].setAttribute('decoding', 'async');
+      }
       if (i < queue.length) { window.setTimeout(batch, 50); }
-      else if (window.startTrails) { window.startTrails(); }
+      else done();
     }
     batch();
-  }).catch(function (err) { mhErrLog('reading the ledger data (trails-data.json)', err, 'the data could not be reached; the page shows its standing words and goes on'); showReadError(); });
+  }
+  function readPart(name) {
+    return mhFetchRetry(name).then(function (r) {
+      if (!r.ok) throw new Error('read failed');
+      return r.json();
+    });
+  }
+  mhFetchRetry('trails-data-index.json').then(function (r) {
+    if (!r.ok) throw new Error('read failed');
+    return r.json();
+  }).then(function (index) {
+    if (!index || !index.parts || !index.parts.length) { showReadError(); return; }
+    var names = index.parts;
+    var landed = 0;
+    var chain = Promise.resolve();
+    names.forEach(function (name) {
+      chain = chain.then(function () {
+        return readPart(name).then(function (part) {
+          if (!part || !part.cards || !part.cards.length) throw new Error('empty part');
+          dropLoading();
+          landed++;
+          return new Promise(function (res) { buildPart(part, res); });
+        }).catch(function (err) {
+          mhErrLog('reading one part of the ledger (' + name + ')', err, 'the part could not be reached; its place is marked on the page and the road goes on to the next part');
+          dropLoading();
+          var note = document.createElement('p');
+          note.className = 'reader-error';
+          note.textContent = "One part of the ledger can't be reached just now — a flash flood blocks that stretch of the road. The rest of the trails stand below and above.";
+          root.appendChild(note);
+        });
+      });
+    });
+    chain.then(function () {
+      if (!landed) { showReadError(); return; }
+      if (window.startTrails) { window.startTrails(); }
+    });
+  }).catch(function (err) { mhErrLog('reading the ledger index (trails-data-index.json)', err, 'the data could not be reached; the page shows its standing words and goes on'); showReadError(); });
 })();
 </script>
   <!-- THE HELP TAB: the band-aid door to the help page, opening
