@@ -15,7 +15,7 @@
   html,body{margin:0;padding:0}
   body{
     background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
-    max-width:720px;margin:0 auto;padding:12px;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
     min-height:100vh;min-height:100dvh;
   }
   body>*{margin:0 0 12px}
@@ -40,6 +40,18 @@
     font-family:inherit;cursor:pointer;
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
+  /* The Back button (the Admin, 2026-12-13): the standing floating
+     form — fixed at the window's top-left, traveling with the
+     window as the page scrolls, so a guest can always go back from
+     any place on the page. The same dress as the menu-return
+     road's button; print drops it. The body's top room (64px)
+     clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
   .note{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
     padding:12px 14px;font-size:16px;line-height:1.45;
@@ -75,7 +87,7 @@
 </style>
 </head>
 <body>
-  <a class="btn" href="journal-menu.html">&larr; Back to the Menu</a>
+  <a class="menu-back" href="https://claypnw.github.io/test-stand/journal-menu.html">&larr; Back</a>
 
   <h1>Help</h1>
   <p class="sub">Stuck, or need a hand? The answers stand here.</p>
@@ -131,6 +143,7 @@
   <p>The page saves as you fill it in. The line on a card tells you it stands saved: &ldquo;This character information has been saved on the tablet.&rdquo;</p>
   <h3>The book person's card</h3>
   <p>One card carries the words <b>&ldquo;The book is sent to this one.&rdquo;</b> On that card only, two more fields stand open: the <b>GOVMNT name</b> and the <b>email</b>. They are asked once, of one person only, and they are used only to send the book. The GOVMNT name never stands in the story or in the book — the story knows character names only.</p>
+  <p>How do you say <b>GOVMNT</b>? Draw it out slow, with a drawl: <i>GUV-uh-munt</i> — the name the government knows you by, spoken with all the love that name has earned, which is not much. It never stands in your story; it is here for the sending only.</p>
   <h3>The party's two picks</h3>
   <ul>
     <li><b>&ldquo;How do your stories stand?&rdquo;</b> — <i>Together, one story for us all</i>, or <i>Each our own, a story for each person</i>. A person travelling alone needs no pick.</li>
@@ -343,6 +356,37 @@
     }
     return attempt(0);
   }
+})();
+</script>
+<script>
+/* The help page's return road (2026-12-13): the standing road's
+   form, turned to the guest pages. The band-aid on each guest page
+   names that page in the address (?from=...); this page stores the
+   name for the whole visit, so the name survives the help page
+   being opened again without it. The Back button then takes the
+   guest back to the very page they came from. No stored name and
+   no name in the address: the button keeps the Journal menu
+   address printed in the page, so a guest always has a road back. */
+(function () {
+  var PAGES = {
+    "menu": "https://claypnw.github.io/test-stand/journal-menu.html",
+    "character": "https://claypnw.github.io/test-stand/journal-character.html",
+    "gilded": "https://claypnw.github.io/test-stand/gilded-pages-journal-test.html",
+    "trails": "https://claypnw.github.io/test-stand/trails-and-finds.html",
+    "journal": "https://claypnw.github.io/test-stand/journal.html",
+    "visit": "https://claypnw.github.io/test-stand/journal-visit.html",
+    "ending": "https://claypnw.github.io/test-stand/journal-end.html",
+    "admin-end": "https://claypnw.github.io/test-stand/journal-admin-end.html"
+  };
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && PAGES[from]) {
+    try { sessionStorage.setItem("helpFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("helpFrom"); } catch (e) {}
+  }
+  if (!from || !PAGES[from]) return;
+  var back = document.querySelectorAll("a.menu-back");
+  for (var i = 0; i < back.length; i++) back[i].href = PAGES[from];
 })();
 </script>
 </body>
