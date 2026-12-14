@@ -17,8 +17,9 @@
    in (or since the last Yes), the page's own pop-up asks first:
    "Save these destinations to Day 1 — [the date in words]?" with
    the picked destinations listed under the question, each on one
-   line, in the order the guest selected them, and Yes and No under
-   the list. Yes writes a saved mark on each changed day (its date
+   line, in their book's order (the Admin, 2026-12-13 ~18:24 MST:
+   the order the places stand in on the book's page — see the book
+   order section below), and Yes and No under the list. Yes writes a saved mark on each changed day (its date
    and its destinations, in the keeping mhJournalSavedDays) and
    takes the guest back out to the menu. No does not save (the
    Admin, 2026-12-13 ~17:59 MST, found in his own trying of the
@@ -314,9 +315,10 @@
         return r.json();
       });
     }).then(function (data) {
-      record = { hearth: data.hearth, byId: {}, byNameTrails: {} };
-      (data.stops || []).forEach(function (s) {
+      record = { hearth: data.hearth, byId: {}, byNameTrails: {}, pos: {} };
+      (data.stops || []).forEach(function (s, ix) {
         record.byId[s.id] = s;
+        record.pos[s.id] = ix;
         if (s.source === "trails" && !record.byNameTrails[s.name]) record.byNameTrails[s.name] = s;
       });
       recordTried = true; fireReady();
@@ -473,6 +475,85 @@
     return out.sort(function (x, y) { return x - y; });
   }
 
+  /* ---------- the book order (the Admin, 2026-12-13, ~18:24 MST) ----------
+     Wherever this road displays a day's places as a list — the
+     exit save-ask, the discard ask — the places stand in their
+     book's order: the order they stand in on the Gilded Pages /
+     on Trails and Finds, the first merchant first, the last
+     last. Not the order the guest picked them in. The list of
+     places is NOT the source of that order: its order and the
+     books' orders have drifted apart in places (this round's
+     proof stands in the round record: on the Trails page a
+     block of places stands on the page a dozen places away
+     from where the list of places holds them), so each book's
+     order is taken from the book itself — the sequence of the
+     taps down the page — and kept under mhJournalBookOrder,
+     refreshed whenever the page's taps are walked. A list
+     shown on one book's page can then order the other book's
+     places too, from the keeping that book's own page wrote
+     when the guest stood on it. The joining for a day holding
+     both books' places: the book in hand first, its places in
+     their order; then the other book's places in their own
+     order. A place missing from its book's kept order falls
+     back to its place in the list of places; a place missing
+     from both stands after those, in its standing order. */
+  var BOOK_ORDER_KEY = "mhJournalBookOrder";
+  function loadBookOrder() {
+    var raw = lsGet(BOOK_ORDER_KEY), v = {};
+    try { v = raw ? JSON.parse(raw) : {}; } catch (e) { mhErrLog("reading the book order keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the next refresh writes the keeping whole"); v = {}; }
+    if (!v || typeof v !== "object" || v.length !== undefined) v = {};
+    return v;
+  }
+  /* Which book this page belongs to: the list's source of the
+     first tap the list knows; where the list knows none, the
+     page's own address names it. */
+  function pageBook() {
+    var btns = document.querySelectorAll("[data-mh-add]");
+    for (var i = 0; i < btns.length; i++) {
+      var s = stopById(btns[i].getAttribute("data-mh-add"));
+      if (s && s.source) return s.source;
+    }
+    var p = String(window.location.href || "");
+    if (p.indexOf("gilded") >= 0) return "gilded";
+    if (p.indexOf("trails") >= 0) return "trails";
+    return null;
+  }
+  /* Keep this page's book order: the taps' sequence down the
+     page, exactly as a guest meets them. */
+  function noteBookOrder() {
+    var book = pageBook();
+    if (!book) return;
+    var btns = document.querySelectorAll("[data-mh-add]");
+    if (!btns.length) return;
+    var seq = [];
+    for (var i = 0; i < btns.length; i++) seq.push(btns[i].getAttribute("data-mh-add"));
+    var all = loadBookOrder();
+    if (JSON.stringify(all[book] || []) !== JSON.stringify(seq)) {
+      all[book] = seq;
+      lsSet(BOOK_ORDER_KEY, JSON.stringify(all));
+    }
+  }
+  function bookOf(id, order) {
+    var s = stopById(id);
+    if (s && s.source) return s.source;
+    for (var b in order) { if ((order[b] || []).indexOf(id) >= 0) return b; }
+    return pageBook();
+  }
+  function inBookOrder(items) {
+    var order = loadBookOrder(), mine = pageBook();
+    var pos = (record && record.pos) || {};
+    function keyOf(p, idx) {
+      var b = bookOf(p.id, order);
+      var group = (mine === null || b === mine) ? 0 : 1;
+      var at = (order[b] || []).indexOf(p.id);
+      if (at < 0) at = 1000000 + (pos[p.id] !== undefined ? pos[p.id] : 1000000 + idx);
+      return [group, at, idx];
+    }
+    return items.map(function (p, i) { return { p: p, k: keyOf(p, i) }; })
+      .sort(function (x, y) { return (x.k[0] - y.k[0]) || (x.k[1] - y.k[1]) || (x.k[2] - y.k[2]); })
+      .map(function (x) { return x.p; });
+  }
+
   /* ---------- carrying picks in a link (the road between the two pages) ---------- */
   function b64encode(str) {
     try { return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); } catch (e) { return ""; }
@@ -599,7 +680,7 @@
     h += ' <a class="mh-strip-link" href="' + tripsUrl() + '">See thy trip list \u2192</a>';
     stripEl.innerHTML = h;
   }
-  function refreshChrome() { renderDayline(); renderStrip(); refreshAddButtons(); }
+  function refreshChrome() { renderDayline(); renderStrip(); refreshAddButtons(); noteBookOrder(); }
   function refreshAddButtons() {
     var btns = document.querySelectorAll("[data-mh-add]");
     for (var i = 0; i < btns.length; i++) {
@@ -681,8 +762,8 @@
      shows the ask when a day's picks have changed. The ask carries
      the picked destinations themselves: each title on one line (the
      page's style shortens a long title rather than wrapping it), in
-     the order the guest selected them, with Yes and No under the
-     list. Yes writes the saved marks and goes back out to the menu;
+     their book's order (the book order section, above), with Yes
+     and No under the list. Yes writes the saved marks and goes back out to the menu;
      No does not save — the day is restored to how it stood when
      the guest came in (restoreEntry, above) and the guest goes
      back out to the menu. While changes stand unsaved, the
@@ -710,7 +791,7 @@
     h += '<p class="mh-exit-q">Save these destinations to ' + escHtml(names.join(" and ")) + "?</p>";
     days.forEach(function (d) {
       if (days.length > 1) h += '<p class="mh-exit-day">' + escHtml(dayTitle(d)) + "</p>";
-      var items = picksOfDay(d);
+      var items = inBookOrder(picksOfDay(d));
       if (!items.length) h += '<p class="mh-exit-item mh-exit-none">No destinations stand on this day now.</p>';
       items.forEach(function (p) { h += '<p class="mh-exit-item">' + escHtml(pickName(p.id)) + "</p>"; });
     });
@@ -886,7 +967,7 @@
   function openDiscardAsk() {
     if (discardEl) return;
     var d = maxDay();
-    var items = picksOfDay(d);
+    var items = inBookOrder(picksOfDay(d));
     var h = '<div class="mh-discard-box" role="dialog" aria-modal="true" aria-label="Discard this day">';
     h += '<p class="mh-discard-q">Discard ' + escHtml(dayTitle(d)) + "?</p>";
     if (items.length) {
