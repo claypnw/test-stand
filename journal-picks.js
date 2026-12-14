@@ -374,14 +374,17 @@
     }
     if (!picks.some(function (p) { return p.id === id && p.day === d; }))
       picks.push({ id: id, day: d, ord: "?" });
+    orderDayOnFile(d);
     savePicks();
     refreshChrome();
     return true;
   }
   function removePick(id, day) {
     var picks = loadPicks();
+    var touched = {};
     for (var i = picks.length - 1; i >= 0; i--)
-      if (picks[i].id === id && (day === undefined || picks[i].day === day)) picks.splice(i, 1);
+      if (picks[i].id === id && (day === undefined || picks[i].day === day)) { touched[picks[i].day] = true; picks.splice(i, 1); }
+    for (var td in touched) orderDayOnFile(parseInt(td, 10));
     savePicks();
     refreshChrome();
   }
@@ -554,6 +557,30 @@
       .map(function (x) { return x.p; });
   }
 
+  /* ---------- the file order (the Admin's process, 2026-12-13, ~18:34 MST) ----------
+     "The Journal program displays a day's locations in the order
+     they stand ON FILE — it picks up what is stored, in the order
+     stored, and shows that." And what stands on file at first is
+     the web page's order: "when the book pages write the picks out
+     to file, they write them in the web page's order." So every
+     write this road makes for a day — an add or a take-out alike —
+     leaves that day's entries standing in the book's order (the
+     order inBookOrder reads) in the very slots of the keeping
+     they already hold; the other days' entries are not moved.
+     Inside the Journal the guest may reorder a day, and that
+     order stands on file until a book-side save for that day
+     writes again — at that write the day's file order resets to
+     the book's order, as the Admin ruled. */
+  function orderDayOnFile(d) {
+    noteBookOrder();
+    var picks = loadPicks();
+    var slots = [], entries = [];
+    picks.forEach(function (p, i) { if (p.day === d) { slots.push(i); entries.push(p); } });
+    if (entries.length < 2) return;
+    var sorted = inBookOrder(entries);
+    for (var k = 0; k < slots.length; k++) picks[slots[k]] = sorted[k];
+  }
+
   /* ---------- carrying picks in a link (the road between the two pages) ---------- */
   function b64encode(str) {
     try { return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); } catch (e) { return ""; }
@@ -573,17 +600,25 @@
     var q = null;
     try { q = new URLSearchParams(window.location.search).get("picks"); } catch (e) { q = null; }
     if (!q) return 0;
-    var incoming = decodePicks(q), picks = loadPicks(), added = 0;
+    var incoming = decodePicks(q), picks = loadPicks(), added = 0, gained = {};
     incoming.forEach(function (p) {
       if (!p || !p.id) return;
       /* an entry is a place on a day: a carried pick is already
          standing only when that place stands on that same day */
       var pd = (p.day === undefined ? 0 : p.day);
       if (!picks.some(function (q) { return q.id === p.id && q.day === pd; })) {
-        picks.push({ id: p.id, day: pd, ord: (p.ord === undefined ? "?" : p.ord) }); added++;
+        picks.push({ id: p.id, day: pd, ord: (p.ord === undefined ? "?" : p.ord) }); added++; gained[pd] = true;
       }
     });
-    if (added) savePicks();
+    if (added) {
+      /* Carried picks that land on a book page are written to
+         file by that page, so the days they land on take the
+         book's order, as every book-side write does (the file-
+         order process above). On the Journal page itself the
+         carried order stands as it was carried. */
+      if (pageBook() !== null) for (var gd in gained) orderDayOnFile(parseInt(gd, 10));
+      savePicks();
+    }
     try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
     return added;
   }
