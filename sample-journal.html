@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-mh-nochrome>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Journal — a sample visit</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;min-height:100vh;min-height:100dvh;
+  }
+  /* The Back button (the Admin, 2026-12-13; made to float,
+     the Admin, 2026-12-14): the standing floating form, the
+     same as the help page's — fixed at the window's top-left,
+     traveling with the window as the page scrolls, so a guest
+     can always go back from any place on the page. Print drops
+     it. The body's top room (64px) clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+    /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the nameplate takes the Scroll's
+     small-caps and letterspacing over a double gold rule, the
+     day and journey heads take the same voice, and the panels,
+     rows, map box, wheel, and buttons take their depth.
+     Paint only — no behavior, wording, or measure changed. */
+.mast{text-align:center;padding:6px 0 10px;border-bottom:3px double #6b5320}
+  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps}
+  .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
+  a{color:#e8b34b}
+  .note{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:14px 0;
+    font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note b{color:#e8b34b}
+  .arrive{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 14px;
+    font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .arrive button#startdate,.daydate button.daydatebtn{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal{
+    background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;
+    margin:8px 0;max-width:302px;color:#efe3c2;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .jcal-title{font-weight:bold;color:#e8b34b;font-size:16px;font-variant:small-caps;letter-spacing:.5px}
+  .jcal-nav{
+    background:#241a0c;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:4px 11px;font-size:15px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-week,.jcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .jcal-week span{color:#c9b18a;font-size:12px;padding:2px 0}
+  .jcal-day{
+    background:transparent;color:#efe3c2;border:1px solid transparent;border-radius:6px;
+    padding:5px 0;font-size:14px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-day.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .jcal-day.past{color:#7d6c4a;background:transparent;font-weight:normal;cursor:default;opacity:.5}
+  .jcal-blank{display:block}
+  .arrive .arrivenote{color:#c9b18a}
+  .flavorline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:0 0 12px}
+  .mapline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:6px 0 0}
+  .daytabs{margin:14px 0 4px}
+  .daytab{
+    background:#33240d;color:#f3e5c3;border:1px solid #6b5320;border-radius:8px;
+    padding:10px 14px;margin:0 6px 8px 0;font-size:18px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .daytab.on{background:#e8b34b;color:#171008;font-weight:bold;border:2px solid #fff2cf}
+  .daytab.dayfull{cursor:default;color:#c9b18a;font-style:italic}
+  .daydate{font-size:17px;color:#f3e5c3;margin:4px 0 10px}
+  .daydatenote{color:#ff8a80;font-style:italic}
+  .daysaved{font-size:16px;color:#c9b18a;font-style:italic;margin:2px 0 8px}
+  .daysaved.saved{color:#e8b34b;font-style:normal}
+  .btn{
+    display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
+    border:2px solid #e8b34b;border-radius:10px;
+    padding:12px;font-size:21px;line-height:1.2;min-height:56px;width:100%;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+    margin:0 0 10px;cursor:pointer;font-family:Georgia,serif;
+  }
+  .btn.gold{background:#e8b34b;color:#171008;font-weight:bold}
+  .btn.plain{background:#2e2013;color:#f3e5c3;border-color:#6b5320;font-size:19px}
+  .btn.danger{background:#8f2f1d;color:#fdf3d8;border-color:#e0a458;font-size:19px}
+  .makeup{font-size:17px;color:#c9b18a;font-style:italic;margin:6px 0 10px}
+  .dayname{font-size:26px;color:#e8b34b;margin:18px 0 2px;font-variant:small-caps;letter-spacing:1px}
+  .journeyname{font-size:30px;color:#e8b34b;text-align:center;margin:14px 0 2px;font-variant:small-caps;letter-spacing:1px}
+  .journeysub{font-size:16px;color:#c9b18a;font-style:italic;text-align:center;margin:0 0 8px}
+  .questbox{font-size:17px;margin:8px 0 4px}
+  .questbox label{cursor:pointer}
+  .questbox input[type=checkbox]{width:20px;height:20px;vertical-align:-3px}
+  .questline{color:#f3e2b3;font-size:16px;margin:8px 0 0}
+  .questline input{
+    width:68%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  .mapbox{
+    height:340px;border:2px solid #6b5320;border-radius:10px;background:#241809;
+    margin:14px 0;overflow:hidden;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .mapbox.mapnone{height:auto;padding:14px}
+  .mapnone{font-size:16px;color:#c9b18a;font-style:italic;margin:0;line-height:1.45}
+  .pickrow{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#241809;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .pickrow .pos{font-size:20px;color:#e8b34b;font-weight:bold}
+  .pickrow h3{margin:2px 0 4px;font-size:21px;color:#f3e5c3}
+  .pickrow .from{font-size:15px;color:#c9b18a}
+  .pickrow .dist{font-size:15px;color:#c9b18a;font-style:italic}
+  .pickrow .desc{font-size:16px;line-height:1.45;margin:6px 0}
+  .pickrow .huntline{font-size:16px;font-style:italic;color:#f3e2b3}
+  .pickrow .maplink{font-size:16px;margin:6px 0 0}
+  .rowctl{margin:10px 0 0}
+  .rowctl label{font-size:16px;color:#c9b18a}
+  .rowctl button.ordbtn{
+    min-width:56px;text-align:center;background:#171008;color:#efe3c2;border:1px solid #6b5320;
+    border-radius:6px;padding:8px;font-size:17px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .rowctl select{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  /* "Move to another day" and its day box stand together on one
+     line (the Admin, 2026-12-13): they go together and are not
+     separated onto two lines, and the box carries no width cap —
+     the box grows to fit its text, the text never shrinks to fit
+     the box, so the longest day line stands whole inside it. */
+  .rowctl label.moveday{display:inline-block;white-space:nowrap;vertical-align:middle}
+  /* The number wheel (the Admin, 2026-12-13): a tap on a stop's
+     place number opens this pop-up in the page's dress — a
+     scrollable list of numbers, 1 to 99, opening at the top with
+     1 to 10 in view; the stop's present place stands marked in
+     gold, with "stands here" in its line. */
+  .jwheel{
+    margin:10px 0 2px;border:2px solid #e8b34b;border-radius:10px;
+    background:#241809;padding:10px 12px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jwheel-head{margin:0 0 8px;font-size:16px;color:#f3e2b3}
+  .jwheel-list{max-height:400px;overflow-y:auto;border:1px solid #6b5320;border-radius:8px}
+  .jwheel-num{
+    display:block;width:100%;text-align:left;background:#171008;color:#efe3c2;border:0;
+    border-bottom:1px solid #3a2a12;padding:8px 14px;font-size:18px;
+    font-family:Georgia,serif;cursor:pointer;
+  }
+  .jwheel-num.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .rowctl button{
+    background:#6b5320;color:#fff;border:0;border-radius:6px;padding:9px 12px;
+    font-size:16px;cursor:pointer;font-family:Georgia,serif;margin:4px 4px 0 0;
+  }
+  .rowctl button.take{background:#8f2f1d;color:#fdf3d8;border:2px solid #e0a458}
+  .empty{font-size:18px;line-height:1.5;text-align:center;margin:26px 0}
+  .leftout{font-size:16px;color:#c9b18a;font-style:italic;margin:10px 0}
+  .mailnote{font-size:16px;color:#c9b18a;font-style:italic;margin:10px 0}
+  .foot{margin:18px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+</style>
+</head>
+<body>
+  <a class="menu-back" href="sample-visit.html">&larr; Back</a>
+  <div class="mast">
+    <h1>Mogollon's Journal</h1>
+    <p class="sub">Thy trip list — the places picked for this visit.</p>
+  </div>
+
+  <div class="note">
+    This list lives only on this device, for this visit. It holds only the
+    places picked — the whole list of places never stands inside it.
+    You can move entries around, take an entry out, and set an entry to
+    the day it belongs to — move it to another day. To add entries, or
+    to add a day, turn to the Gilded Pages or Trails and Finds.
+  </div>
+
+  <div class="note">A sample visit — Bram and Sella's three days, as they stood at the visit's end. The working page's buttons are not copied; the days, their names, and their roads stand as the guests left them.</div>
+
+  <p class="flavorline">Every journey in this book starts with this day.</p>
+
+<div class="daytabs"><span class="daytab on">Day 1 — Friday, December 18 (1)</span></div><h2 class="dayname">Day 1 — Friday, December 18</h2><p class="daysaved saved">This day stands saved.</p><div class="journeyname">The Caravan Ledger</div><p class="journeysub">More than half this day's stops are shops and markets of the Gilded Pages.</p><p class="makeup">This day holds 1 stop: 1 shop from the Gilded Pages, 0 trails from Trails and Finds. Mostly shops.</p><div class="questbox"><label><input type="checkbox" disabled> This day is a <b>Quest</b></label></div><p class="makeup">The day begins and ends at the Hearth. The stops stand in the order the guests set for the road.</p><div class="pickrow"><span class="pos">1.</span> <h3>El Rancho Restaurant</h3><p class="from">From the Gilded Pages — Payson · G00039</p><p class="dist">Some 0.5 miles from the Hearth, as the raven flies.</p><p class="desc">A family-owned Mexican restaurant on the Beeline in Payson for over 40 years, serving authentic Mexican fare with some great American choices too — homemade green chili, Rio Grande Enchiladas, and the local-favorite Ques</p><p class="desc">200 S Beeline Hwy, Payson, AZ 85541</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.2389702,-111.3235527" target="_blank" rel="noopener">34.2389702,-111.3235527 — see it on the map</a></p></div><a class="btn" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=34.23649,-111.31504&destination=34.23649,-111.31504&waypoints=34.2389702,-111.3235527" target="_blank" rel="noopener">Open this day’s road in Google Maps</a><div class="daytabs"><span class="daytab on">Day 2 — Saturday, December 19 (4)</span></div><h2 class="dayname">Day 2 — Saturday, December 19</h2><p class="daysaved saved">This day stands saved.</p><div class="journeyname">The Dragon Bridge</div><p class="journeysub">A quest day — the road bends toward one aim: To stand beneath the great stone bridge at Tonto and take its picture..</p><p class="makeup">This day holds 4 stops: 1 shop from the Gilded Pages, 3 trails from Trails and Finds. Mostly trails.</p><div class="questbox"><label><input type="checkbox" checked disabled> This day is a <b>Quest</b></label><p class="questline">The quest’s aim, in thy words — To stand beneath the great stone bridge at Tonto and take its picture.</p></div><p class="makeup">The day begins and ends at the Hearth. The stops stand in the order the guests set for the road.</p><div class="pickrow"><span class="pos">1.</span> <h3>The Piñon Cafe</h3><p class="from">From the Gilded Pages — Payson · G00023</p><p class="dist">Some 0.9 miles from the Hearth, as the raven flies.</p><p class="desc">A family-run Beeline Highway diner serving breakfast, brunch, and lunch — home of the Mogollon Monster Breakfast Burger.</p><p class="desc">1001 S Beeline Hwy, Payson</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.2282235,-111.3276406" target="_blank" rel="noopener">34.2282235,-111.3276406 — see it on the map</a></p></div><div class="pickrow"><span class="pos">2.</span> <h3>Tonto Natural Bridge State Park</h3><p class="from">From Trails and Finds · B05</p><p class="dist">Some 9.9 miles from the Hearth, as the raven flies.</p><p class="desc">The one-of-a-kind wonder of this country, traveler: a state park built around what Arizona State Parks calls the largest natural travertine bridge in the world — 183 feet high over a 400-foot-long tunnel that measures 15</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.32284,-111.4538608" target="_blank" rel="noopener">34.32284,-111.4538608 — see it on the map</a></p></div><div class="pickrow"><span class="pos">3.</span> <h3>Water Wheel Falls</h3><p class="from">From Trails and Finds · B01</p><p class="dist">Some 8 miles from the Hearth, as the raven flies.</p><p class="desc">North of town on Houston Mesa Road, the trail runs about 1.6 miles out and back, up the East Verde River to the falls, the swimming holes, and the old rusted water wheel that gave the place its name. A federal day-use pa</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.3503761,-111.2855266" target="_blank" rel="noopener">34.3503761,-111.2855266 — see it on the map</a></p></div><div class="pickrow"><span class="pos">4.</span> <h3>Houston Mesa Road (Forest Road 199) — the front door to the north country</h3><p class="from">From Trails and Finds · A26</p><p class="dist">Some 3.6 miles from the Hearth, as the raven flies.</p><p class="desc">Traveler, this is the front door to Payson's north country. Recreation.gov's own directions: from Payson, north 1 mile to the junction of Highway 87 and Forest Road 199, then east. The Houston Mesa Campground stands just</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.2847938,-111.2911053" target="_blank" rel="noopener">34.2847938,-111.2911053 — see it on the map</a></p></div><a class="btn" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=34.23649,-111.31504&destination=34.23649,-111.31504&waypoints=34.2282235,-111.3276406|34.32284,-111.4538608|34.3503761,-111.2855266|34.2847938,-111.2911053" target="_blank" rel="noopener">Open this day’s road in Google Maps</a><div class="daytabs"><span class="daytab on">Day 3 — Sunday, December 20 (3)</span></div><h2 class="dayname">Day 3 — Sunday, December 20</h2><p class="daysaved saved">This day stands saved.</p><div class="journeyname">The Pilgrim's Road</div><p class="journeysub">This day's road runs mostly among trails and parks of the Holds.</p><p class="makeup">This day holds 3 stops: 1 shop from the Gilded Pages, 2 trails from Trails and Finds. Mostly trails.</p><div class="questbox"><label><input type="checkbox" disabled> This day is a <b>Quest</b></label></div><p class="makeup">The day begins and ends at the Hearth. The stops stand in the order the guests set for the road.</p><div class="pickrow"><span class="pos">1.</span> <h3>Green Valley Park</h3><p class="from">From Trails and Finds · A09</p><p class="dist">Some 1.7 miles from the Hearth, as the raven flies.</p><p class="desc">The town's great green at the end of Main Street — 43 acres built around three lakes, stocked for fishing (a license is needed) and open to your own kayak or canoe. Around the water stand a splash pad for the children, a</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.232653,-111.3452318" target="_blank" rel="noopener">34.232653,-111.3452318 — see it on the map</a></p></div><div class="pickrow"><span class="pos">2.</span> <h3>Cypress Trail</h3><p class="from">From Trails and Finds · A07</p><p class="dist">Some 1.6 miles from the Hearth, as the raven flies.</p><p class="desc">In town, the trail runs 2 miles through the Granite Dells, off Granite Dells Road. It is a newer trail, hikers only, and it runs over to Boulders Loop. Moderate.</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.2253955,-111.2907754" target="_blank" rel="noopener">34.2253955,-111.2907754 — see it on the map</a></p></div><div class="pickrow"><span class="pos">3.</span> <h3>La Sierra Mexican Restaurant</h3><p class="from">From the Gilded Pages — Payson · G00825</p><p class="dist">Some 1.1 miles from the Hearth, as the raven flies.</p><p class="desc">A colorful, cozy Mexican eatery on the Beeline Highway — chimichangas, fajitas, and the pollo a la crema travelers cross the Hold to taste again.</p><p class="desc">800 N Beeline Hwy, Payson</p><p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=34.25031,-111.323" target="_blank" rel="noopener">34.25031,-111.323 — see it on the map</a></p></div><a class="btn" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=34.23649,-111.31504&destination=34.23649,-111.31504&waypoints=34.232653,-111.3452318|34.2253955,-111.2907754|34.25031,-111.323" target="_blank" rel="noopener">Open this day’s road in Google Maps</a>
+  <div class="note">Sunday afternoon the visit ended, the standing way, and the book was made from the tales the guests left: <a href="sample-visit-book.pdf">The Book of the Visit</a>.</div>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the Sky.</p>
+</body>
+</html>
