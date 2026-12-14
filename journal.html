@@ -57,6 +57,8 @@
   .jcal-day.on{background:#e8b34b;color:#171008;font-weight:bold}
   .jcal-blank{display:block}
   .arrive .arrivenote{color:#c9b18a}
+  .flavorline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:0 0 12px}
+  .mapline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:6px 0 0}
   .daytabs{margin:14px 0 4px}
   .daytab{
     background:#33240d;color:#f3e5c3;border:1px solid #6b5320;border-radius:8px;
@@ -216,6 +218,7 @@
     first day is the day you arrive, and each day after takes the next date.</span>
     <div id="arrivecal"></div>
   </div>
+  <p class="flavorline">Every journey in this book starts with this day.</p>
 
   <div id="app">
     <p class="empty">The book is opening — reading the list of places&hellip;</p>
@@ -899,7 +902,7 @@
       h += '<div class="questbox"><label><input type="checkbox" data-quest="1"' + (q.quest ? " checked" : "") +
         '> This day is a <b>Quest</b></label>';
       if (q.quest) {
-        h += '<p class="questline">The quest\u2019s aim, in thy words: ' +
+        h += '<p class="questline">The quest\u2019s aim, in thy words \u2014 write it plain, as you would tell it at the fire: ' +
           '<input type="text" data-questgoal="1" value="' + escA(q.goal) + '" placeholder="To find the roundabout aeroplane and take its picture"></p>';
       }
       h += "</div>";
@@ -953,6 +956,7 @@
       }
       if (items.length) {
         h += '<button class="btn gold" type="button" data-mapit="1">Map it for me \u2014 make this day\u2019s scroll (PDF)</button>';
+        h += '<p class="mapline">The road, drawn in gold.</p>';
       }
     }
     if (leftOut.length) {
