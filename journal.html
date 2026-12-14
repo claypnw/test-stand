@@ -9,21 +9,29 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
     max-width:720px;margin:0 auto;padding:12px;min-height:100vh;min-height:100dvh;
   }
-  .mast{text-align:center;padding:6px 0 0}
-  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:.5px}
+    /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the nameplate takes the Scroll's
+     small-caps and letterspacing over a double gold rule, the
+     day and journey heads take the same voice, and the panels,
+     rows, map box, wheel, and buttons take their depth.
+     Paint only — no behavior, wording, or measure changed. */
+.mast{text-align:center;padding:6px 0 10px;border-bottom:3px double #6b5320}
+  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps}
   .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
   a{color:#e8b34b}
   .note{
     border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:14px 0;
     font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .note b{color:#e8b34b}
   .arrive{
     border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 14px;
     font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .arrive button#startdate,.daydate button.daydatebtn{
     background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
@@ -32,9 +40,10 @@
   .jcal{
     background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;
     margin:8px 0;max-width:302px;color:#efe3c2;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .jcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-  .jcal-title{font-weight:bold;color:#e8b34b;font-size:16px}
+  .jcal-title{font-weight:bold;color:#e8b34b;font-size:16px;font-variant:small-caps;letter-spacing:.5px}
   .jcal-nav{
     background:#241a0c;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
     padding:4px 11px;font-size:15px;font-family:Georgia,serif;cursor:pointer;
@@ -63,14 +72,15 @@
     display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
     border:2px solid #e8b34b;border-radius:10px;
     padding:12px;font-size:21px;line-height:1.2;min-height:56px;width:100%;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
     margin:0 0 10px;cursor:pointer;font-family:Georgia,serif;
   }
   .btn.gold{background:#e8b34b;color:#171008;font-weight:bold}
   .btn.plain{background:#2e2013;color:#f3e5c3;border-color:#6b5320;font-size:19px}
   .btn.danger{background:#8f2f1d;color:#fdf3d8;border-color:#e0a458;font-size:19px}
   .makeup{font-size:17px;color:#c9b18a;font-style:italic;margin:6px 0 10px}
-  .dayname{font-size:26px;color:#e8b34b;margin:18px 0 2px}
-  .journeyname{font-size:30px;color:#e8b34b;text-align:center;margin:14px 0 2px}
+  .dayname{font-size:26px;color:#e8b34b;margin:18px 0 2px;font-variant:small-caps;letter-spacing:1px}
+  .journeyname{font-size:30px;color:#e8b34b;text-align:center;margin:14px 0 2px;font-variant:small-caps;letter-spacing:1px}
   .journeysub{font-size:16px;color:#c9b18a;font-style:italic;text-align:center;margin:0 0 8px}
   .questbox{font-size:17px;margin:8px 0 4px}
   .questbox label{cursor:pointer}
@@ -79,10 +89,12 @@
   .questline input{
     width:68%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
     padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
   }
   .mapbox{
     height:340px;border:2px solid #6b5320;border-radius:10px;background:#241809;
     margin:14px 0;overflow:hidden;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .mapbox.mapnone{height:auto;padding:14px}
   .mapnone{font-size:16px;color:#c9b18a;font-style:italic;margin:0;line-height:1.45}
@@ -90,6 +102,7 @@
   .hearthicon{background:#8f2f1d;color:#fdf3d8;border:2px solid #e0a458;border-radius:50%;text-align:center;font-weight:bold;line-height:26px;font-size:13px}
   .pickrow{
     border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#241809;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .pickrow .pos{font-size:20px;color:#e8b34b;font-weight:bold}
   .pickrow h3{margin:2px 0 4px;font-size:21px;color:#f3e5c3}
@@ -107,6 +120,7 @@
   .rowctl select{
     background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
     padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
   }
   /* "Move to another day" and its day box stand together on one
      line (the Admin, 2026-12-13): they go together and are not
@@ -122,6 +136,7 @@
   .jwheel{
     margin:10px 0 2px;border:2px solid #e8b34b;border-radius:10px;
     background:#241809;padding:10px 12px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .jwheel-head{margin:0 0 8px;font-size:16px;color:#f3e2b3}
   .jwheel-list{max-height:400px;overflow-y:auto;border:1px solid #6b5320;border-radius:8px}
