@@ -5,28 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Visit Has Ended — Mogollon's Journal</title>
 <style>
+  /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the heading takes the Scroll's
+     small-caps and letterspacing over a double gold rule,
+     panels take the hard offset shadow, buttons an inset
+     light and the same shadow, fields an inset depth.
+     Paint only — no layout, no wording changed. */
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:#1d130a;color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
     max-width:720px;margin:0 auto;padding:12px;
     min-height:100vh;min-height:100dvh;
   }
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
-  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
     border:2px solid #6b5320;border-radius:10px;
     padding:12px;font-size:20px;line-height:1.2;min-height:58px;width:100%;
     font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
   .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
   .btn.back{font-size:18px;min-height:50px}
   .note{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
     padding:12px 14px;font-size:16px;line-height:1.4;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .note>*{margin:0 0 10px}
   .note>*:last-child{margin-bottom:0}
