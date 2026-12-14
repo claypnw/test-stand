@@ -659,11 +659,17 @@
     var picks = JP.loadPicks();
     days = [];
     leftOut = [];
+    var seenEntry = {};
     picks.forEach(function (p) {
       var s = BYID[p.id];
       if (!s) { leftOut.push({ id: p.id, why: "no such place stands in the list of places" }); return; }
       if (JP.isBarred(s)) { leftOut.push({ id: p.id, name: s.name, why: "it cannot stand upon a day's road" }); return; }
       var d = (p.day === undefined ? 0 : p.day);
+      /* an entry is a place on a day (the Admin, 2026-12-13): the
+         same place may stand once on each day, never twice on one */
+      var key = d + "|" + p.id;
+      if (seenEntry[key]) return;
+      seenEntry[key] = true;
       while (days.length <= d) days.push([]);
       days[d].push({ id: p.id, day: d, ord: (p.ord === undefined ? "?" : p.ord) });
     });
@@ -1067,7 +1073,12 @@
           var pick = items2.splice(j, 1)[0];
           pick.day = nd;
           while (days.length <= nd) days.push([]);
-          days[nd].push(pick);
+          /* a place stands once on a day: if this place already
+             stands on the day it is moving to (it may stand on
+             each day, since the per-day round), the entry there
+             stands and this one simply leaves its own day —
+             the place is on the new day either way, once */
+          if (!days[nd].some(function (it) { return it.id === pick.id; })) days[nd].push(pick);
         }
       }
       curDay = nd;
