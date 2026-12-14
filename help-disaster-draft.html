@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — Disaster Buy List (draft)</title>
+<style>
+  /* The Journal help's dress, carried whole (the model, 2026-12-13):
+     dark ground, gold headings, Georgia serif — internal fonts only,
+     no outside font is called by any draft in this run. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{margin:0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h2{
+    margin:22px 0 10px;font-size:23px;color:#e8b34b;font-weight:normal;
+    border-bottom:3px double #6b5320;padding-bottom:4px;
+    font-variant:small-caps;letter-spacing:1px;
+  }
+  h3{margin:16px 0 6px;font-size:19px;color:#ffe9b0;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
+  p,li{font-size:17px;line-height:1.5}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 10px;padding-left:24px}
+  li{margin:0 0 6px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#2e2013;color:#f3e5c3;text-decoration:none;
+    border:2px solid #6b5320;border-radius:10px;
+    padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
+    font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.45;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note>*{margin:0 0 10px}
+  .note>*:last-child{margin-bottom:0}
+  .note p,.note li{font-size:16px}
+  .stuck{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;margin:14px 0;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .stuck h3{margin:0 0 8px;color:#e8b34b}
+  .stuck p{font-size:16px}
+  .stuck p:last-child{margin-bottom:0}
+  .flowbox{
+    border:2px solid #6b5320;border-radius:10px;background:#2e2013;
+    padding:12px 14px;text-align:center;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .flowbox .fname{font-size:20px;color:#ffe9b0}
+  .flowbox .fwhat{font-size:15px;color:#c9b18a;margin-top:2px}
+  .flowarrow{text-align:center;font-size:20px;color:#e8b34b;line-height:1.1;margin:2px 0}
+  .flowback{text-align:center;font-size:14px;color:#c9b18a;margin:2px 0 6px}
+  .indexbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:12px 14px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .indexbox p{margin:0 0 6px}
+  .indexbox p:last-child{margin-bottom:0}
+  .indexbox a{color:#ffe9b0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .draftnote{
+    background:#241a12;border:2px dashed #8a744e;border-radius:10px;
+    padding:10px 14px;font-size:15px;line-height:1.45;color:#c9b18a;
+  }
+  /* THE HELP TAB (the standing drawing, carried whole): the one
+     Band-Aid mark of help. On a draft it marks the page as help and
+     leads back to the draft's own parts list. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
+  }
+</style>
+</head>
+<body>
+  <a class="menu-back" href="https://claypnw.github.io/menu/admin-menu.html">&larr; Back</a>
+  <a class="mh-help-tab" href="#parts" aria-label="Help — stuck? Need a hand?"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">Stuck?<br>Need a<br>hand?</span></a>
+
+  <h1>Help</h1>
+  <p class="sub">Stuck, or need a hand? The answers stand here.</p>
+
+  <div class="draftnote">This page is a draft of the help for the keeper's menu. It stands beside the place, for the Admin's word. The place itself is unchanged.</div>
+
+  <div class="indexbox" id="parts">
+    <p><b>The parts of this help:</b></p>
+    <p><a href="#road">The list at a glance</a></p>
+    <p><a href="#reading">Reading the list</a></p>
+    <p><a href="#words">Words we use</a></p>
+    <p><a href="#host">Still stuck?</a></p>
+    <p><b>Find your trouble.</b> Tap a line, and you land on its answer.</p>
+    <p><a href="#q-reading-price">The store's price is not the list's price.</a></p>
+    <p><a href="#q-reading-gone">An item is out of stock.</a></p>
+  </div>
+
+  <h2 id="road">The List at a Glance</h2>
+  <p>The disaster buy list names the things to buy first if the power and the water go out in Payson in winter. It is the ten most important things, in the order they matter, plus a bonus five.</p>
+  <div class="flowbox"><div class="fname">The Top 10</div><div class="fwhat">The gaps that matter most, in buying order, each with its price.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">The Bonus 5</div><div class="fwhat">Worth having after the ten stand in the house.</div></div>
+  <div class="flowarrow">&#8595;</div>
+  <div class="flowbox"><div class="fname">Already in the House</div><div class="fwhat">What is not on the list, because it already stands here.</div></div>
+  <p>The list is built for one person in Payson, about 4,900 feet up, facing no power, no internet, and no water for weeks — up to two or three months. There is no motorhome yet, so nothing on it counts on one.</p>
+  <p>This list is a Space: it stands in the app's sidebar, not on a site. This help is its draft page. On the list itself, the sidebar is the road back.</p>
+
+  <h2 id="reading">Reading the List</h2>
+  <ul>
+    <li><b>The order is the point.</b> Buy in the list's order. The first things keep a person alive and warm; the later ones make the weeks bearable.</li>
+    <li><b>The three numbers</b> at the head set the order: the water a person needs by the day, the cold Payson nights run to, and how long food keeps with no power.</li>
+    <li>Each item tells <b>what it is, why it stands where it stands, and what it costs</b>. The cheapest life-safety items stand on the same first trip as the costly ones — the list says which.</li>
+    <li>The list is <b>only the gaps</b>. The part named <i>Not on this list, because you already have it</i> tells what the house already holds, so nothing is bought twice.</li>
+    <li><b>Prices were checked on the day named at the head</b>, and they move fast in a pre-winter rush. The head gives the whole list's cost as a range, not a promise.</li>
+  </ul>
+  <div class="stuck">
+    <h3>If you are stuck — Reading the List</h3>
+    <p id="q-reading-price"><b>The store's price is not the list's price.</b> Prices move. Buy by the item and its place in the order, not by the exact price on the list. If a price has run far past the list's word, that is a thing to weigh — the list's head names the day its prices were checked.</p>
+    <p id="q-reading-gone"><b>An item is out of stock.</b> Take the next thing down the list, and come back for the missing one. The order tells you what can wait a trip and what cannot: the first things on the list are the ones to hunt at a second store.</p>
+  </div>
+
+  <h2 id="words">Words We Use</h2>
+  <ul>
+    <li><b>Outage</b> — the power, the water, or both gone, for days or weeks at a time.</li>
+    <li><b>Gap</b> — a thing the house needs and does not yet hold. The list is the gaps, in order.</li>
+    <li><b>Bonus 5</b> — the five things after the top ten: worth having, after the ten stand in the house.</li>
+  </ul>
+
+  <h2 id="host">Still Stuck?</h2>
+  <p>The list is the keeper's own page. For anything this help does not hold, the chat is the road: the <b>Read the rules now</b> door on the keeper's menu opens it. Ask there, and name the item by its place in the list.</p>
+
+  <a class="mh-help-footlink" href="#parts">Help — stuck? Need a hand?</a>
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+</body>
+</html>
