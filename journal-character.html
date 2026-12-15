@@ -15,9 +15,21 @@
   html,body{margin:0;padding:0}
   body{
     background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
-    max-width:720px;margin:0 auto;padding:12px;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
     min-height:100vh;min-height:100dvh;
   }
+  /* The Back button (the Admin, 2026-12-13; made to float,
+     the Admin, 2026-12-14): the standing floating form, the
+     same as the help page's — fixed at the window's top-left,
+     traveling with the window as the page scrolls, so a guest
+     can always go back from any place on the page. Print drops
+     it. The body's top room (64px) clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
   h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
@@ -127,17 +139,16 @@
 </style>
 </head>
 <body>
-  <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
+  <a class="menu-back" href="journal-menu.html">&larr; Back</a>
   <h1>The Character Page</h1>
   <p class="sub">Tell it true — these are the names the story will know you by.</p>
 
-  <div class="note">This page is never locked. You can change it at any time, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this tablet only.</div>
+  <div class="note">No lock stands upon this page. You may change it at any hour, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this device only.</div>
 
   <div id="cards"></div>
   <div id="picks"></div>
 
   <button class="btn" id="addBtn" type="button">Add Another Person</button>
-  <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
   <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
 
 <script>
@@ -260,10 +271,10 @@
   var saveLines = [];
   function markOneSaveLine(elm){
     if(saveOk){
-      elm.textContent = "\u2713 This character information has been saved on the tablet";
+      elm.textContent = "\u2713 This character information has been saved on the device";
       elm.className = "kept yes";
     } else {
-      elm.textContent = "This character information has not been saved on this tablet. There seems to be a problem.";
+      elm.textContent = "This character information has not been saved on this device. There seems to be a problem.";
       elm.className = "kept bad";
     }
   }
@@ -401,7 +412,7 @@
       sb.id = "shapeBlock";
       sb.appendChild(el("p", "pickq", "How do your stories stand?"));
       sb.appendChild(el("p", "picknote",
-        "At the end of your visit, your stories are made into a book. " +
+        "At your visit's end, your stories are bound into a book. " +
         "Together, the whole party shares one story. Each their own, " +
         "every person gets a story of their own."));
       sb.appendChild(pickBtn("Together \u2014 one story for us all",
@@ -418,8 +429,8 @@
     vb.id = "visBlock";
     vb.appendChild(el("p", "pickq", "Who may see your story?"));
     vb.appendChild(el("p", "picknote",
-      "Other guests: guests who stay at the Hearth may read your story. " +
-      "Private: no other guest sees it \u2014 the story goes only to you."));
+      "Other guests: those who stay at the Hearth may read your story. " +
+      "Private: no other guest sees it \u2014 the story goes to you alone."));
     vb.appendChild(pickBtn("Other guests may see it",
       partyVis === "guests",
       function(){ partyVis = "guests"; save(); renderPicks(); }));
@@ -531,7 +542,7 @@
     return card;
   }
 
-  /* read the picked picture, settle it to a size this tablet can hold,
+  /* read the picked picture, settle it to a size this device can hold,
      and keep it as the portrait */
   function takePortrait(idx, file, done){
     var reader = new FileReader();
