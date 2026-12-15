@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>During the Visit — Mogollon's Journal</title>
+<title>During the Visit — The Hearth's Door</title>
 <style>
   /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
      dress's worn glows, the heading takes the Scroll's
@@ -143,7 +143,7 @@
 
   <!-- STEP 1 — where are you -->
   <div class="panel" id="stepWhere">
-    <div class="note">Name where you stand by its code. A shop in the Gilded Pages carries a G code — G and five numbers, as G00001. A place in Trails and Finds carries a letter and two numbers, as A02. The code stands upon the place's own card.</div>
+    <div class="note">Name where you stand by its code. A shop in the Gilded Pages carries a G code — G and five numbers, as G00001. A place in Trails and Finds carries a letter and two numbers, as A02. The code stands upon the place’s own showing.</div>
     <div>
       <label for="codeInp">The place's code</label>
       <input type="text" id="codeInp" class="codein" autocomplete="off" placeholder="G00001 or A02">
@@ -595,7 +595,7 @@
           return;
         }
       }
-      setAnswer("No shop of ours carries the code " + gcode + ". Check the code on the shop's card, or name the place as your own below.", true);
+      setAnswer("No shop of ours carries the code " + gcode + ". Check the code on the shop's showing, or name the place as your own below.", true);
       return;
     }
     m = /^([A-H])(\d{1,2})$/.exec(raw);
@@ -607,7 +607,7 @@
       }
       var hit = trailsCodes[tcode];
       if(!hit){
-        setAnswer("No place of ours carries the code " + tcode + ". Check the code in the corner of the place's card, or name the place as your own below.", true);
+        setAnswer("No place of ours carries the code " + tcode + ". Check the code in the lower left corner of the place's showing, or name the place as your own below.", true);
         return;
       }
       if(hit.stop){
