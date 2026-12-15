@@ -1,6 +1,6 @@
 /* Mogollon's Journal — the shared picking road (Stage 2, 2026-12-10).
    One trip list, shared by Trails and Finds and the Gilded Pages.
-   The list lives only on this tablet, for this visit (localStorage,
+   The list lives only on this device, for this visit (localStorage,
    key mhJournalPicks) — it holds only the picked places, never the
    whole list of places. The list of places itself is read fresh from
    stop-points.json on the test stand every time a page opens, so no
@@ -8,7 +8,7 @@
    The trip list page (journal.html) reads the same store. A guest
    crossing from the Gilded Pages carries the picks in the trip-list
    link itself (?picks=...), because the two pages stand on different
-   ground and cannot share the tablet's storage between them.
+   ground and cannot share the device's storage between them.
 
    THE EXIT SAVE-ASK AND THE TOP BOX (the Admin, 2026-12-13): picks
    are written as they are tapped and removed as they are untapped —
@@ -153,7 +153,7 @@
      "Day 4", "Day 5" — never spelled out. */
   function dayName(i) { return "Day " + (i + 1); }
 
-  /* ---------- the tablet's own storage (guarded; a closed page loses nothing) ---------- */
+  /* ---------- the device's own storage (guarded; a closed page loses nothing) ---------- */
   var memPicks = null, memDay = 0;
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -206,6 +206,15 @@
      day's date re-dates that day and every day after it, in order;
      a pick that would put a day before the day before it is refused
      in plain words and changes nothing.
+     NO DATE BEFORE TODAY (the Admin, 2026-12-14): a date older
+     than today is not offered at all — in the calendar it stands
+     grayed out and its button is disabled, so it cannot be
+     picked; today and every day after pick as they always have.
+     "Today" is the date on the machine the guest is using, read
+     when the calendar is drawn. The one road a date is set by
+     (setDayDate) refuses a past date the same way, so no road —
+     the first day's pick or a later day's re-dating — can land a
+     day on a date that has already gone by.
      THE DAY-2 FAULT, found by the Admin in that sitting: he set
      Day 1's date from the calendar, added Day 2 (its calendar opened
      with the next day standing marked — "perfect, exactly how I
@@ -285,11 +294,19 @@
   var dayNote = "";
   function setDayDate(i, iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "") || !parseISO(iso)) return false;
+    /* a date before today is refused before anything is written
+       (the Admin, 2026-12-14): the calendar never offers one, and
+       this guard stands so no road can land a day on a date that
+       has already gone by */
+    if (iso < isoOf(new Date())) {
+      dayNote = "That date has already gone by, and a day\u2019s date must be today or a day still to come \u2014 so nothing was changed.";
+      return false;
+    }
     /* the order is checked before anything is written, so a refused
        pick changes nothing at all — not even the keeping's shape */
     var prev = i > 0 ? dayDateISO(i - 1) : null;
     if (prev && iso <= prev) {
-      dayNote = "That date would put this day before the day before it, so nothing was changed \u2014 the days must stand in date order.";
+      dayNote = "That date would set this day before the day before it, and the days must stand in date order \u2014 so nothing was changed.";
       return false;
     }
     var top = Math.max(maxDay(), dayDates.length - 1, i);
@@ -391,6 +408,19 @@
   /* Whole-list writes (the trip list page moves picks between days). */
   function setPicks(list) { memPicks = list || []; savePicks(); }
   function clearPicks() { memPicks = []; savePicks(); }
+  /* CLEAR ALL (the Admin, 2026-12-14): the bar's Clear all tap —
+     every pick on every day comes off at once, and the keeping
+     is written back in the same moment, so the trip list page
+     shows the same emptied days. The days themselves are not
+     touched: their count stands (the dates keeping is left
+     alone) and their dates stand as they stand. No ask stands
+     on this tap. The chrome is redrawn, so every card's tap
+     reads as unpicked again and the strip counts nothing. With
+     no picks standing the tap does nothing and harms nothing. */
+  function clearAllPicks() {
+    clearPicks();
+    refreshChrome();
+  }
 
   /* ---------- the saved marks and the changed days (the exit save-ask) ----------
      A saved mark stands on a day when the guest answered Yes to the
@@ -642,7 +672,10 @@
      to go back and forth between the months, the days in their week
      rows. It opens on the month of the day's date where one stands,
      else on this month — a month to look at, never a date filled in.
-     Tapping a date picks it and closes the calendar. */
+     Tapping a date picks it and closes the calendar. A date
+     before today stands grayed out and disabled in it — not
+     offered at all (the Admin, 2026-12-14; the rule stands in
+     full in the dates section above). */
   function calendarHTML() {
     var first = new Date(calViewY, calViewM, 1);
     var lead = first.getDay();
@@ -655,9 +688,14 @@
     h += '<div class="mh-cal-week"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>';
     h += '<div class="mh-cal-grid">';
     for (var b = 0; b < lead; b++) h += '<span class="mh-cal-blank"></span>';
+    /* a date before today stands grayed out and disabled — not
+       offered at all (the Admin, 2026-12-14); today is read from
+       this machine at the moment the calendar is drawn */
+    var todayISO = isoOf(new Date());
     for (var dn = 1; dn <= dim; dn++) {
       var iso = isoOf(new Date(calViewY, calViewM, dn));
-      h += '<button type="button" class="mh-cal-day' + (iso === sel ? " on" : "") + '" data-mh-caldate="' + iso + '">' + dn + "</button>";
+      var past = iso < todayISO;
+      h += '<button type="button" class="mh-cal-day' + (iso === sel ? " on" : "") + (past ? " past" : "") + '" data-mh-caldate="' + iso + '"' + (past ? " disabled" : "") + ">" + dn + "</button>";
     }
     h += "</div></div>";
     return h;
@@ -675,7 +713,7 @@
        this day. Where no date stands, the door reads "Tap to pick
        the date" — the Journal page's standing words for the same
        door. The day buttons beside it only switch the day. */
-    h += '<span class="mh-dayline-text">Picks are going to <b>' + dayName(cur) + "</b> \u2014 " +
+    h += '<span class="mh-dayline-text">Thy picks are bound for <b>' + dayName(cur) + "</b> \u2014 " +
       '<button type="button" class="mh-daydate" data-mh-daydate="1">' + (words ? words : "Tap to pick the date") + "</button>.</span> ";
     h += '<span class="mh-dayline-tabs">';
     for (var i = 0; i <= top; i++) {
@@ -688,6 +726,17 @@
     } else {
       h += '<span class="mh-dayfull">The stay\u2019s days are full \u2014 five days stand.</span>';
     }
+    /* CLEAR ALL (the Admin, 2026-12-14): at the right of the
+       another-day tap stands one more tap — "Clear all." One tap,
+       no ask, and every pick on every day comes off, so the guest
+       starts all over and picks again. The days themselves stand
+       as they stand — their count and their dates untouched; only
+       the picks come off. The tap stands whether or not the
+       another-day tap does, and whether or not any pick stands:
+       a tap with nothing picked does nothing and harms nothing.
+       Its road stands in onDocClick; the emptying itself stands
+       in clearAllPicks below. */
+    h += '<button type="button" class="mh-daytab mh-clearall" data-mh-clearall="1">Clear all</button>';
     h += "</span>";
     if (calOpen) h += calendarHTML();
     if (dayNote) h += ' <span class="mh-daynote">' + dayNote + "</span>";
@@ -711,7 +760,7 @@
     var h = "";
     if (!picks.length) h += "<span>Nothing picked yet \u2014 tap \u201CAdd to my Journal\u201D on a card.</span>";
     else h += "<span><b>" + picks.length + (picks.length === 1 ? " stop" : " stops") + "</b> in thy Journal" +
-      (today ? " \u2014 " + today + " going to " + dayName(cur) : "") + ".</span>";
+      (today ? " \u2014 " + today + " bound for " + dayName(cur) : "") + ".</span>";
     h += ' <a class="mh-strip-link" href="' + tripsUrl() + '">See thy trip list \u2192</a>';
     stripEl.innerHTML = h;
   }
@@ -754,6 +803,7 @@
         ".mh-cal-week span{color:#c9b18a;font-size:12px;padding:2px 0}" +
         ".mh-cal-day{background:transparent;color:#efe3c2;border:1px solid transparent;border-radius:6px;padding:5px 0;font-size:14px;font-family:inherit;cursor:pointer}" +
         ".mh-cal-day.on{background:#e8b34b;color:#171008;font-weight:bold}" +
+        ".mh-cal-day.past{color:#7d6c4a;background:transparent;font-weight:normal;cursor:default;opacity:.5}" +
         ".mh-cal-blank{display:block}" +
         ".mh-daydate{background:transparent;color:#e8b34b;border:1px solid #6b5320;border-radius:6px;padding:2px 9px;font-size:inherit;font-family:inherit;cursor:pointer;text-decoration:underline}" +
         ".mh-discard-ask{position:fixed;inset:0;z-index:210;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;padding:16px}" +
@@ -1006,7 +1056,7 @@
     var h = '<div class="mh-discard-box" role="dialog" aria-modal="true" aria-label="Discard this day">';
     h += '<p class="mh-discard-q">Discard ' + escHtml(dayTitle(d)) + "?</p>";
     if (items.length) {
-      h += '<p class="mh-discard-line">Its destinations go with it:</p>';
+      h += '<p class="mh-discard-line">Its places go with it:</p>';
       items.forEach(function (p) { h += '<p class="mh-discard-item">' + escHtml(pickName(p.id)) + "</p>"; });
     }
     h += '<div class="mh-discard-btns"><button type="button" class="mh-discard-yes" data-mh-discard="yes">Yes</button>' +
@@ -1149,6 +1199,15 @@
              standing way with its own date button. */
           if (calOpen && calDay === getDay()) { calOpen = false; renderDayline(); }
           else openCalendar(getDay());
+          e.preventDefault();
+          return;
+        }
+        var clearall = t.getAttribute("data-mh-clearall");
+        if (clearall !== null && clearall !== undefined) {
+          /* The Clear all tap (the Admin, 2026-12-14): one tap, no
+             ask — every pick on every day comes off, and the guest
+             starts all over. The days and their dates stand. */
+          clearAllPicks();
           e.preventDefault();
           return;
         }
