@@ -15,9 +15,21 @@
   html,body{margin:0;padding:0}
   body{
     background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
-    max-width:720px;margin:0 auto;padding:12px;
+    max-width:720px;margin:0 auto;padding:64px 12px 12px;
     min-height:100vh;min-height:100dvh;
   }
+  /* The Back button (the Admin, 2026-12-13; made to float,
+     the Admin, 2026-12-14): the standing floating form, the
+     same as the help page's — fixed at the window's top-left,
+     traveling with the window as the page scrolls, so a guest
+     can always go back from any place on the page. Print drops
+     it. The body's top room (64px) clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
   h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
@@ -124,14 +136,14 @@
 </style>
 </head>
 <body>
-  <a class="btn back" href="journal-menu.html">&larr; Back to the Menu</a>
+  <a class="menu-back" href="journal-menu.html">&larr; Back</a>
   <h1>During the Visit</h1>
   <p class="flavorline">Out on the road — name where you stand, and the tale begins.</p>
   <p class="stepword" id="stepWord"></p>
 
   <!-- STEP 1 — where are you -->
   <div class="panel" id="stepWhere">
-    <div class="note">Name where you are by its code. A shop in the Gilded Pages carries a G code — G and five numbers, like G00001. A place in Trails and Finds carries a letter and two numbers, like A02. The code stands on the place's own card.</div>
+    <div class="note">Name where you stand by its code. A shop in the Gilded Pages carries a G code — G and five numbers, as G00001. A place in Trails and Finds carries a letter and two numbers, as A02. The code stands upon the place's own card.</div>
     <div>
       <label for="codeInp">The place's code</label>
       <input type="text" id="codeInp" class="codein" autocomplete="off" placeholder="G00001 or A02">
@@ -382,7 +394,7 @@
     return tryOnce(0);
   }
 
-  /* ---------- keeping: the visit store, on this tablet only ---------- */
+  /* ---------- keeping: the visit store, on this device only ---------- */
   function blankVisit(){ return { guestPlaces: [], pieces: [], draft: null }; }
   function readVisit(){
     try{
@@ -684,7 +696,7 @@
   });
   document.getElementById("picBackBtn").addEventListener("click", function(){ show("stepPlace"); });
 
-  /* read the picked picture, settle it to a size this tablet can hold,
+  /* read the picked picture, settle it to a size this device can hold,
      and keep it in the draft (implementation choice: at most 1024px) */
   function takePicture(file, done){
     var reader = new FileReader();
@@ -782,7 +794,7 @@
     box.innerHTML = "";
     var chars = charList();
     document.getElementById("whoNote").textContent = chars.length === 0
-      ? "No characters stand on the character page yet. This piece can still be kept; it will carry no name."
+      ? "No characters yet stand on the character page. This piece can still be kept; it will carry no name."
       : "";
     chars.forEach(function(c){
       var name = String(c.name);
@@ -839,7 +851,7 @@
   document.getElementById("toApproveBtn").addEventListener("click", function(){
     if(nobodyChecked()){
       document.getElementById("whoGate").textContent =
-        "This piece is checked to nobody, so it would stand in no book. Tap at least one name above.";
+        "This piece is checked to no name, so it would stand in no book. Tap at least one name above.";
       return;
     }
     document.getElementById("whoGate").textContent = "";
@@ -863,7 +875,7 @@
     if(!draft) return;
     if(nobodyChecked()){
       document.getElementById("apprGate").textContent =
-        "This piece is checked to nobody, so it would stand in no book. Tap at least one name above.";
+        "This piece is checked to no name, so it would stand in no book. Tap at least one name above.";
       return;
     }
     visit.pieces.push({
@@ -899,12 +911,12 @@
   /* ---------- the upload: my trip is done, load it to my story ----------
      The guest's own pick, standing on this page at all times (Clay's
      ruling, 2026-12-12: a menu choice in this application, never a
-     prompt). The bundle is the visit as it stands on this tablet —
+     prompt). The bundle is the visit as it stands on this device —
      the characters as the character page keeps them (the Courier
      lifts the sending facts out on its side), the guest's own
      places, every piece with its date, the ending record if it
      stands, and any mail asks the Journal page had to keep on this
-     tablet when its own write could not be reached, so no ask is
+     device when its own write could not be reached, so no ask is
      ever lost. It goes as ONE file, under uploads/, named
      upload-<visitId>-<when>.json. */
   var DONE_KEY = "mhJournalVisitDone";
@@ -969,7 +981,7 @@
       if(b1) b1.disabled = false;
       if(b2) b2.disabled = false;
       /* the asks that rode this upload stand in the story now; the
-         tablet's keeping of them is emptied so they are not sent twice */
+         device's keeping of them is emptied so they are not sent twice */
       if(bundle.mailRequests.length){
         try{ window.localStorage.setItem(MAIL_OUTBOX_KEY, "[]"); }catch(e){ mhErrLog("emptying the kept mail asks after the upload", e, "the asks rode the upload and stand in the story; the keeping could not be emptied, so an ask may ride a later upload again — the error was written in full"); }
       }
@@ -979,7 +991,7 @@
       if(b1) b1.disabled = false;
       if(b2) b2.disabled = false;
       mhErrLog("loading the trip to the story (the repo write)", err, "the write was worked through the routine and could not be worked past; the trip stands kept whole on this tablet, nothing was claimed sent, and the page said so plainly");
-      setLoadNotes("Thy trip could not be sent just now. It stands kept whole on this tablet — nothing is lost. Try again when the connection is stronger.");
+      setLoadNotes("Thy trip could not be sent just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.");
     });
   }
   document.getElementById("loadTripBtn").addEventListener("click", loadTripToStory);
