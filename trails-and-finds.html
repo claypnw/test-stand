@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trails and Finds in the Holds — Version 2.6</title>
 <style>
-body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:72px 20px 84px;position:relative} .menu-back{position:absolute;top:12px;left:12px;z-index:50;display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none} .menu-back-foot{display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none}
+body{background:#171008;color:#efe3c2;font-family:Georgia,serif;margin:0;padding:72px 20px 84px;position:relative} .menu-back{position:fixed;top:10px;left:10px;z-index:60;display:inline-block;padding:8px 14px;color:#e8b64c;background:rgba(24,15,9,.88);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:11pt;text-decoration:none} @media print{.menu-back{display:none}} .menu-back-foot{display:inline-block;padding:10px 16px;color:#e8b64c;background:rgba(24,15,9,.85);border:2px solid #8f8068;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;text-decoration:none}
 h1{color:#e8b34b} h2{color:#e8b34b;border-bottom:1px solid #6b5320;padding-bottom:4px}
 .card{background:#241809;border:2px solid #6b5320;border-radius:10px;overflow:hidden;margin:0 0 18px}
 .picwrap{position:relative} .picwrap img{width:100%;height:230px;object-fit:cover;object-position:center;display:block} .card>img{width:100%;height:230px;object-fit:cover;object-position:center;display:block}
@@ -114,13 +114,13 @@ a.mh-addbtn.mh-added{background:#33240d !important;color:#e8b34b !important;bord
 <p>Traveler, the Holds' country lies open before you — 155 roads and wonders, each with its ride from the Hearth's own door, told true where it is measured.</p>
 <h2>Choose Your Path</h2>
 <div id="finder"></div>
-<p class="ownword">Or write your own word — for this visit only; your word is not saved to the page: <input id="ownword" type="text" placeholder="your word"> <button id="addword" type="button">Add it</button> <span id="ownchips"></span></p>
+<p class="ownword">Or write a word of your own — for this visit only; your word is not saved to the page: <input id="ownword" type="text" placeholder="your word"> <button id="addword" type="button">Add it</button> <span id="ownchips"></span></p>
 <h2>How Far Will You Journey?</h2>
 <p class="bandsub">the near bands first, the far bands last.</p>
 <div id="journey"></div>
 <p id="count"></p>
 <div class="suggest"><h3>Suggest a Trail or an Outlook</h3>
-<p>Know a road or a wonder that should stand on this page? Write its name, and the button will run a Google search for it in a new tab, so you can see what the world says of it.</p>
+<p>Know a road or a wonder that should stand on this page? Write its name, and the button will run a Google search for it in a new tab, so you may see what the world says of it.</p>
 <input id="sug" type="text" placeholder="Name the trail or place"> <button id="sugbtn" type="button">Search Google for it</button></div>
 <main id="trails-root"><p class="reader-loading" id="trails-loading">The trails are on their way — the ledger is a heavy book, and its pages are brought in a few at a time.</p></main>
 
@@ -134,7 +134,7 @@ a.mh-addbtn.mh-added{background:#33240d !important;color:#e8b34b !important;bord
 <p>Or tell it out loud:</p>
 <button id="recbtn" type="button">Record your voice</button>
 <audio id="recplay" controls style="display:none"></audio>
-<p id="talenote">In this version, your tale and voice stay on this page and are not saved or sent. The Courier that carries tales to the Hearth is still being built.</p>
+<p id="talenote">In this version, your tale and your voice stay on this page, neither saved nor sent. The Courier that carries tales to the Hearth is still being built.</p>
 <button id="closebtn" type="button">Close</button>
 </dialog>
 
