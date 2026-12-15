@@ -758,7 +758,7 @@
     var picks = loadPicks(), cur = getDay(), today = 0;
     picks.forEach(function (p) { if (p.day === cur) today++; });
     var h = "";
-    if (!picks.length) h += "<span>Nothing picked yet \u2014 tap \u201CAdd to my Journal\u201D on a card.</span>";
+    if (!picks.length) h += "<span>Nothing picked yet \u2014 tap \u201CAdd to my Journal\u201D beside a place\u2019s name.</span>";
     else h += "<span><b>" + picks.length + (picks.length === 1 ? " stop" : " stops") + "</b> in thy Journal" +
       (today ? " \u2014 " + today + " bound for " + dayName(cur) : "") + ".</span>";
     h += ' <a class="mh-strip-link" href="' + tripsUrl() + '">See thy trip list \u2192</a>';
