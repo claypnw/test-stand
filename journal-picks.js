@@ -871,6 +871,12 @@
        below, and its answer stands in the note beside the tap. */
     h += '<button type="button" class="mh-daytab mh-savevisit" data-mh-savevisit="1">Save my visit at the Hearth</button>';
     h += "</span>";
+    /* THE LINE UNDER CLEAR ALL (the Admin's answer to question
+       four, 2026-12-15): under the bar's taps stands one line in
+       plain words — Clear all takes out the picks alone; the
+       days and their dates stand untouched. It stands on both
+       book pages, under the shared bar both books carry. */
+    h += '<div class="mh-clearall-line">Clear all takes out thy picks alone \u2014 thy days and their dates stand as they stand.</div>';
     if (calOpen) h += calendarHTML();
     if (dayNote) h += ' <span class="mh-daynote">' + dayNote + "</span>";
     if (saveNote) h += ' <span class="mh-savenote' + (saveNoteBad ? " bad" : "") + '">' + saveNote + "</span>";
@@ -949,6 +955,7 @@
         ".mh-discard-yes{background:#e8b34b;color:#171008;border:2px solid #fff2cf;border-radius:6px;padding:10px 26px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}" +
         ".mh-discard-no{background:#33240d;color:#f3e2b3;border:1px solid #6b5320;border-radius:6px;padding:10px 26px;font-size:16px;cursor:pointer;font-family:inherit}" +
         ".mh-dayfull{color:#c9b18a;font-style:italic;margin:3px}" +
+        ".mh-clearall-line{color:#c9b18a;font-style:italic;margin-top:3px}" +
         ".mh-daynote{color:#ff8a80;font-style:italic}" +
         ".mh-savenote{color:#e8b34b;font-style:italic}" +
         ".mh-savenote.bad{color:#ff8a80}";
