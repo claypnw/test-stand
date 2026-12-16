@@ -19,7 +19,41 @@
      heights, widths, and word sizes settled in the rounds above
      stand exactly as they stood, and the Stage 1 measure proves
      them again after this dress. */
-  .mast{text-align:center;padding:6px 0 10px;border-bottom:3px double #6b5320}
+  .mast{text-align:center;padding:52px 0 10px;border-bottom:3px double #6b5320}
+  /* THE FETCH BUTTON (the cross-device round, 2026-12-15 — the
+     Admin's settling of its words and place): "Fetch my visit
+     from the Hearth" stands prominent at the menu's top-left, in
+     the corner where the other pages' Back button stands — the
+     menu is a main screen and carries no Back, so the corner is
+     free — fixed with the window, gold, so a guest sees it at
+     once. The masthead's top room (52px) clears it at rest, so
+     no button covers any text. Pressing it opens the fetch panel
+     below the masthead. Print drops it. */
+  .fetchbtn{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#ffe9b0;
+    background:#4a3418;border:2px solid #e8b34b;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;cursor:pointer}
+  @media print{.fetchbtn{display:none}}
+  .fetchbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:14px;margin:0 0 10px;box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .fetchbox>*{margin:0 0 10px}
+  .fetchbox>*:last-child{margin-bottom:0}
+  .fetchbox h2{margin:0;font-size:23px;color:#e8b34b;font-weight:normal;font-variant:small-caps;letter-spacing:1px}
+  .fetchbox p{margin:0;font-size:16px;line-height:1.4;color:#f3e5c3}
+  .fetchbox label{display:block;font-size:16px;color:#c9b18a;margin:0 0 4px}
+  .fetchbox input[type="text"],.fetchbox input[type="date"]{
+    width:100%;background:#171008;color:#f3e5c3;
+    border:2px solid #6b5320;border-radius:8px;
+    font-family:inherit;font-size:19px;padding:11px 12px;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  .fetchbox .btn{font-size:20px;min-height:58px;margin:0}
+  .fetchnote{margin:0;font-size:15px;color:#8a744e}
+  .fetchnote.yes{color:#e8b34b}
+  .fetchnote.bad{color:#e5484d}
   .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps}
   .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
   /* THE BUTTONS AND THEIR WORDS — THE SETTLED FORM (the Admin,
@@ -130,10 +164,26 @@
 </style>
 </head>
 <body>
+  <button class="fetchbtn" id="fetchBtn" type="button">Fetch my visit from the Hearth</button>
   <div class="mast">
     <h1>The Hearth's Door</h1>
     <p class="sub">Thy book of the visit, kept on this device.</p>
     <p class="sub">Every road out of the Hearth starts at this door.</p>
+  </div>
+
+  <div class="fetchbox" id="fetchBox" hidden>
+    <h2>Fetch thy visit</h2>
+    <p>A visit saved at the Hearth — on thy phone at home, or on any other device — is fetched onto this device with two facts: the day thou arrivest, and thy GOVMNT name, as it stands on the character page. The visit fetched stands in the place of whatever visit stands on this device now.</p>
+    <div>
+      <label for="fetchDate">The day you arrive</label>
+      <input type="date" id="fetchDate">
+    </div>
+    <div>
+      <label for="fetchName">Thy GOVMNT name</label>
+      <input type="text" id="fetchName">
+    </div>
+    <button class="btn primary" id="fetchGo" type="button">Fetch my visit from the Hearth</button>
+    <p class="fetchnote" id="fetchNote"></p>
   </div>
 
   <a class="btn primary" id="charBtn" href="journal-character.html">The Character Page</a>
@@ -291,6 +341,137 @@
   } else {
     pickState.textContent = "No stops picked yet.";
   }
+
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15) ----------
+     The Admin's order: a guest makes their visit on any device,
+     saves it at the Hearth by pressing a button that says so, and
+     fetches it on any other device by the visit key — the arrival
+     date, then the book person's GOVMNT name (the settled design
+     of 2026-12-12, cut to one party at a time). The visit's keeping
+     stands as ONE file in the GitHub repo for Mogollon's Hearth,
+     under visits/<arrival date>/<name>.json, put there through the
+     small program standing between (mogollons-journal-send), which
+     alone holds the repo's key and alone can read a visit back.
+     The fetch below writes the visit whole into this device's
+     keepings — every keeping at once, so no half-mixed visit ever
+     stands — and the page opens again on the visit as fetched.
+     The GOVMNT name is a key on the keeping side only: it names
+     the file, and never stands in the story or the book. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  function rightName(s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function slugName(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  /* One read of one visit file from the repo, through the small
+     program standing between, worked through the routine like its
+     writes: a wait-worthy failure earns a wait and another try,
+     up to 3 tries in all. A 404 stands apart — no visit under that
+     key — and is answered for by the caller in plain words. */
+  function ghReadVisit(pathInRepo) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r.json();
+        return r.text().then(function (bodyText) {
+          var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  var fetchBox = document.getElementById("fetchBox");
+  var fetchNote = document.getElementById("fetchNote");
+  function setFetchNote(text, cls) {
+    fetchNote.textContent = text;
+    fetchNote.className = "fetchnote" + (cls ? " " + cls : "");
+  }
+  document.getElementById("fetchBtn").addEventListener("click", function () {
+    fetchBox.hidden = !fetchBox.hidden;
+    if (!fetchBox.hidden) {
+      var d = document.getElementById("fetchDate");
+      if (d) d.focus();
+    }
+  });
+  var fetchBusy = false;
+  document.getElementById("fetchGo").addEventListener("click", function () {
+    if (fetchBusy) return;
+    var arrival = document.getElementById("fetchDate").value || "";
+    var gov = rightName(document.getElementById("fetchName").value);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(arrival)) {
+      setFetchNote("The day you arrive does not stand — pick it above first.", "bad");
+      return;
+    }
+    if (!gov) {
+      setFetchNote("Thy GOVMNT name does not stand — write it above first, as it stands on the character page.", "bad");
+      return;
+    }
+    var path = "visits/" + arrival + "/" + slugName(gov) + ".json";
+    fetchBusy = true;
+    setFetchNote("Fetching\u2026", "");
+    ghReadVisit(path).then(function (ans) {
+      var visit = null;
+      try { visit = JSON.parse(ans.text); } catch (e) { visit = null; }
+      if (!visit || visit.kind !== "hearths-door-visit" ||
+          !visit.key || visit.key.arrival !== arrival || rightName(visit.key.govname) !== gov) {
+        fetchBusy = false;
+        mhErrLog("fetching the visit", new Error("the file that answered was not the visit under that key"), "the visit was not taken up; this device's keepings stand untouched");
+        setFetchNote("What answered was not the visit under that day and name, so nothing was fetched. Check the two facts and try again.", "bad");
+        return;
+      }
+      try {
+        localStorage.setItem("mhJournalCharacters", JSON.stringify(visit.characters || []));
+        localStorage.setItem("mhJournalPicks", JSON.stringify(visit.picks || []));
+        localStorage.setItem("mhJournalStart", String(visit.start || arrival));
+        localStorage.setItem("mhJournalDayDates", JSON.stringify(visit.dayDates || []));
+        localStorage.setItem("mhJournalQuest", JSON.stringify(visit.quest || {}));
+        localStorage.setItem("mhJournalSavedDays", JSON.stringify(visit.savedDays || {}));
+        if (visit.bookOrder === null || visit.bookOrder === undefined) localStorage.removeItem("mhJournalBookOrder");
+        else localStorage.setItem("mhJournalBookOrder", JSON.stringify(visit.bookOrder));
+        localStorage.setItem("mhJournalDay", String(visit.day || 0));
+      } catch (e) {
+        fetchBusy = false;
+        mhErrLog("writing the fetched visit into this device's keepings", e, "the fetched visit could not be written whole; the page said so plainly and did not open again on a half-written visit");
+        setFetchNote("Thy visit was fetched, but this device could not keep it whole. Nothing stands changed. Tell thy host.", "bad");
+        return;
+      }
+      try { sessionStorage.setItem("mhJustFetched", "1"); } catch (e) {}
+      location.reload();
+    }).catch(function (err) {
+      fetchBusy = false;
+      if (err && err.ghStatus === 404) {
+        setFetchNote("No visit stands at the Hearth under that day and name. Check the two facts and try again — or begin on the Character Page.", "bad");
+        return;
+      }
+      mhErrLog("fetching the visit from the Hearth", err, "the read was worked through the routine and could not be worked past; this device's keepings stand untouched and the page said so plainly");
+      setFetchNote("Thy visit could not be fetched just now. This device's keepings stand as they stood. Try again when the connection is stronger.", "bad");
+    });
+  });
+  /* a fetch that just landed: the page has opened again on the
+     fetched visit — say so where the guest pressed the button */
+  try {
+    if (sessionStorage.getItem("mhJustFetched")) {
+      sessionStorage.removeItem("mhJustFetched");
+      fetchBox.hidden = false;
+      setFetchNote("\u2713 Thy visit stands on this device — its characters and its days stand as thou left them.", "yes");
+    }
+  } catch (e) {}
 
 })();
 </script>
