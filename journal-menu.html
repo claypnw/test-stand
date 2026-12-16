@@ -424,6 +424,14 @@
     fetchNote.textContent = text;
     fetchNote.className = "fetchnote" + (cls ? " " + cls : "");
   }
+  /* THE FETCH BOX (the Admin's settling, 2026-12-16): the box
+     stands on the menu only between the tap on the fetch button
+     and the fetch's end. A finished fetch — Yes, and also No —
+     takes the whole box away; it does not stand on the page
+     after, and nothing opens it again but the button. The button
+     always stands at the top-left, ready for the next PIN: a
+     home can hold two visits, each under its own PIN, fetched
+     one after the other on this one device. */
   document.getElementById("fetchBtn").addEventListener("click", function () {
     fetchBox.hidden = !fetchBox.hidden;
     if (!fetchBox.hidden) {
@@ -531,7 +539,9 @@
   document.getElementById("fetchNo").addEventListener("click", function () {
     fetchedVisit = null; fetchedPin = "";
     fetchAsk.hidden = true;
-    setFetchNote("Nothing was fetched. This device's keepings stand as they stood. Check the PIN and try again.", "");
+    setFetchNote("", "");
+    document.getElementById("fetchPin").value = "";
+    fetchBox.hidden = true;
   });
   document.getElementById("fetchYes").addEventListener("click", function () {
     var visit = fetchedVisit, pin = fetchedPin;
@@ -553,18 +563,12 @@
       return;
     }
     fetchedVisit = null; fetchedPin = "";
-    try { sessionStorage.setItem("mhJustFetched", "1"); } catch (e) {}
+    fetchAsk.hidden = true;
+    setFetchNote("", "");
+    document.getElementById("fetchPin").value = "";
+    fetchBox.hidden = true;
     location.reload();
   });
-  /* a fetch that just landed: the page has opened again on the
-     fetched visit — say so where the guest pressed the button */
-  try {
-    if (sessionStorage.getItem("mhJustFetched")) {
-      sessionStorage.removeItem("mhJustFetched");
-      fetchBox.hidden = false;
-      setFetchNote("\u2713 Thy visit stands on this device — its characters and its days stand as thou left them.", "yes");
-    }
-  } catch (e) {}
 
 })();
 </script>
