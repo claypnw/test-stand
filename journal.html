@@ -70,6 +70,14 @@
   .jcal-blank{display:block}
   .arrive .arrivenote{color:#c9b18a}
   .flavorline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:0 0 12px}
+  /* THE SAVE BOX (the cross-device round, 2026-12-15): the visit's
+     save button, standing at the head of the trip list with the
+     arrival box — the visit's own head carries the visit's save. */
+  .savebox{margin:0 0 12px}
+  .savebox .btn{width:100%}
+  .savenote{margin:6px 0 0;font-size:15px;color:#c9b18a;line-height:1.4}
+  .savenote.yes{color:#e8b34b}
+  .savenote.bad{color:#e5484d}
   .mapline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:6px 0 0}
   .daytabs{margin:14px 0 4px}
   .daytab{
@@ -216,7 +224,9 @@
   </div>
 
   <div class="note" id="listnote">
-    This list lives only on this device, for this visit. It holds only the
+    This list lives on this device, for this visit — and at the Hearth too,
+    when you save it there with the button below, so it can be fetched on
+    any device you open. It holds only the
     places picked — the whole list of places never stands inside it.
     You can move entries around, take an entry out, and set an entry to
     the day it belongs to — move it to another day. To add entries, or
@@ -230,6 +240,11 @@
     <div id="arrivecal"></div>
   </div>
   <p class="flavorline">Every journey in this book starts with this day.</p>
+
+  <div class="savebox">
+    <button class="btn gold" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
+    <p class="savenote" id="saveVisitNote">Thy visit, as it stands — thy characters, thy days in their order — kept with the Hearth, so it can be fetched onto any device with the day you arrive and thy GOVMNT name.</p>
+  </div>
 
   <div id="app">
     <p class="empty">The book is opening — reading the list of places&hellip;</p>
@@ -431,6 +446,93 @@
       note.textContent = "The sending road could not be reached, so the ask stands kept on this device. It will ride out when the trip is loaded to thy story at the Hearth.";
     });
   }
+
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15) ----------
+     The Admin's order: a guest makes their visit on any device,
+     saves it at the Hearth by pressing a button that says so, and
+     fetches it on any other device by the visit key — the arrival
+     date, then the book person's GOVMNT name (the settled design
+     of 2026-12-12, cut to one party at a time). The visit's keeping
+     goes up as ONE file through the small program standing between,
+     under visits/<arrival date>/<name>.json in the GitHub repo for
+     Mogollon's Hearth, and the menu's fetch button reads it back
+     the same road. The local keeping stays the working copy; the
+     repo copy is what crosses devices. The GOVMNT name stands in
+     this file on the keeping side only — it never stands in the
+     story or the book, as settled. Nothing is sent until the guest
+     presses the button: no save is silent or automatic. */
+  function rightName(s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function slugName(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  function visitKey() {
+    var arrival = loadStart();
+    if (!arrival) return { missing: "arrival" };
+    var gov = "";
+    try {
+      var chars = JSON.parse(window.localStorage.getItem(CHAR_KEY) || "[]");
+      for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
+    } catch (e) { mhErrLog("reading the character keeping for the visit key", e, "the damaged keeping was read as not standing and the save went on without a key"); }
+    if (!gov) return { missing: "name" };
+    return { arrival: arrival, govname: gov, path: "visits/" + arrival + "/" + slugName(gov) + ".json" };
+  }
+  function keptJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { mhErrLog("reading the " + key + " keeping for the save", e, "the damaged keeping was read as not standing and the save went on without it"); return fallback; }
+  }
+  /* the visit as it stands, whole, in the keepings' own shapes */
+  function buildVisit(key) {
+    persist();
+    return {
+      kind: "hearths-door-visit",
+      key: { arrival: key.arrival, govname: key.govname },
+      savedAt: new Date().toISOString(),
+      characters: keptJSON(CHAR_KEY, []),
+      picks: keptJSON("mhJournalPicks", []),
+      start: key.arrival,
+      dayDates: keptJSON(DATES_KEY, []),
+      quest: keptJSON(QUEST_KEY, {}),
+      savedDays: keptJSON(SAVED_KEY, {}),
+      bookOrder: keptJSON("mhJournalBookOrder", null),
+      day: curDay
+    };
+  }
+  var saveVisitBusy = false;
+  function saveVisit() {
+    if (saveVisitBusy) return;
+    var note = document.getElementById("saveVisitNote");
+    var key = visitKey();
+    if (key.missing === "arrival") {
+      note.textContent = "Thy visit cannot be saved yet — the day you arrive does not stand. Set it in the arrival box at the top of this page first.";
+      note.className = "savenote bad";
+      return;
+    }
+    if (key.missing === "name") {
+      note.textContent = "Thy visit cannot be saved yet — the GOVMNT name does not stand. It stands on the character page, on the book person\u2019s part, under \u201cThe book is sent to this one.\u201d";
+      note.className = "savenote bad";
+      return;
+    }
+    saveVisitBusy = true;
+    note.textContent = "Saving\u2026";
+    note.className = "savenote";
+    ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2)).then(function () {
+      saveVisitBusy = false;
+      note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with the day you arrive and thy GOVMNT name.";
+      note.className = "savenote yes";
+    }).catch(function (err) {
+      saveVisitBusy = false;
+      mhErrLog("saving the visit at the Hearth", err, "the write was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
+      note.textContent = "Thy visit could not be saved just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.";
+      note.className = "savenote bad";
+    });
+  }
+  document.getElementById("saveVisitBtn").addEventListener("click", saveVisit);
 
   var HEARTH = null, BYID = {};
   var days = [];          /* days[i] = array of pick objects for that day */
