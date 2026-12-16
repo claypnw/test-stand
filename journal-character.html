@@ -98,6 +98,30 @@
   .pickblock>*:last-child{margin-bottom:0}
   .pickq{margin:0;font-size:20px;color:#e8b34b;font-variant:small-caps;letter-spacing:.5px}
   .picknote{margin:0;font-size:15px;color:#c9b18a;line-height:1.4}
+  /* THE ARRIVAL CALENDAR (the cross-device round, 2026-12-15): the
+     calendar in the Journal page's own dress, standing here so the
+     day you arrive can be set on this page too — one keeping
+     (mhJournalStart), two doors, as settled 2026-12-12. */
+  .jcal{
+    background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;
+    margin:8px 0;max-width:302px;color:#efe3c2;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .jcal-title{font-weight:bold;color:#e8b34b;font-size:16px;font-variant:small-caps;letter-spacing:.5px}
+  .jcal-nav{
+    background:#241a0c;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:4px 11px;font-size:15px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-week,.jcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .jcal-week span{color:#c9b18a;font-size:12px;padding:2px 0}
+  .jcal-day{
+    background:transparent;color:#efe3c2;border:1px solid transparent;border-radius:6px;
+    padding:5px 0;font-size:14px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-day.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .jcal-day.past{color:#7d6c4a;background:transparent;font-weight:normal;cursor:default;opacity:.5}
+  .jcal-blank{display:block}
 </style>
 <style>
   /* ---------- THE HELP TAB (the help round, 2026-12-13) ----------
@@ -143,10 +167,25 @@
   <h1>The Character Page</h1>
   <p class="sub">Tell it true — these are the names the story will know you by.</p>
 
-  <div class="note">No lock stands upon this page. You may change it at any hour, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this device only.</div>
+  <div class="note">No lock stands upon this page. You may change it at any hour, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this device — and at the Hearth too, when you save it there with the button below, so it can be fetched on any device you open.</div>
+
+  <div class="pickblock" id="arriveCard">
+    <p class="pickq">The day you arrive</p>
+    <p class="picknote">The first day of thy visit — every other day takes its date from it. It can also be set on the Journal page; the two read one keeping. This day, with the GOVMNT name on the book person&rsquo;s part below, is what fetches thy visit on another device.</p>
+    <button class="btn" id="arriveBtn" type="button">Tap to pick the date</button>
+    <div id="arriveCal"></div>
+    <p class="kept" id="arriveNote"></p>
+  </div>
 
   <div id="cards"></div>
   <div id="picks"></div>
+
+  <div class="pickblock" id="saveBlock">
+    <p class="pickq">Thy visit, kept at the Hearth</p>
+    <p class="picknote">When thy visit stands as thou wouldst keep it, save it at the Hearth. Then it can be fetched onto any device — thy own phone, or the Hearth&rsquo;s tablet — with the day thou arrivest and thy GOVMNT name.</p>
+    <button class="btn gold" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
+    <p class="kept" id="saveVisitNote"></p>
+  </div>
 
   <button class="btn" id="addBtn" type="button">Add Another Person</button>
   <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
@@ -584,6 +623,235 @@
     var kids = cardsEl.children;
     if(kids.length) kids[kids.length - 1].scrollIntoView();
   });
+
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15) ----------
+     The Admin's order: a guest makes their visit on any device,
+     saves it at the Hearth by pressing a button that says so, and
+     fetches it on any other device by the visit key — the arrival
+     date, then the book person's GOVMNT name (the settled design
+     of 2026-12-12, cut to one party at a time). The visit's keeping
+     goes up as ONE file through the small program standing between
+     (mogollons-journal-send), under
+     visits/<arrival date>/<name>.json in the GitHub repo for
+     Mogollon's Hearth, and the menu's fetch button reads it back
+     the same road. The local keeping stays the working copy; the
+     repo copy is what crosses devices. The GOVMNT name stands in
+     this file on the keeping side only — it never stands in the
+     story or the book, as settled. Nothing is sent until the guest
+     presses the button: no save is silent or automatic. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  var START_KEY = "mhJournalStart";
+  var DATES_KEY = "mhJournalDayDates";
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function isoOf(d) {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  }
+  function parseISO(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function loadStart() {
+    var raw = null;
+    try { raw = localStorage.getItem(START_KEY); } catch (e) { raw = null; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(raw || "") || !parseISO(raw)) return null;
+    return raw;
+  }
+  /* the name righted once, the way the design settles: extra
+     spaces taken out, the ends trimmed, the letters as the guest
+     wrote them otherwise left alone */
+  function rightName(s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function slugName(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  /* One write of one file into the repo, through the small program
+     standing between — the Journal page's own form: a wait-worthy
+     failure earns a wait and another try, up to 3 tries in all. */
+  function ghPutFile(pathInRepo, text) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, text: text })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r;
+        return r.text().then(function (bodyText) {
+          var err = new Error("the send road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  /* the visit key, from the keepings as they stand: the arrival
+     day, and the book person's GOVMNT name, righted. A half that
+     does not stand is named, so the page can say what is missing. */
+  function visitKey() {
+    var arrival = loadStart();
+    if (!arrival) return { missing: "arrival" };
+    var gov = "";
+    for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
+    if (!gov) return { missing: "name" };
+    return { arrival: arrival, govname: gov, path: "visits/" + arrival + "/" + slugName(gov) + ".json" };
+  }
+  function keptJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { mhErrLog("reading the " + key + " keeping for the save", e, "the damaged keeping was read as not standing and the save went on without it"); return fallback; }
+  }
+  /* the visit as it stands, whole, in the keepings' own shapes */
+  function buildVisit(key) {
+    save();
+    return {
+      kind: "hearths-door-visit",
+      key: { arrival: key.arrival, govname: key.govname },
+      savedAt: new Date().toISOString(),
+      characters: JSON.parse(JSON.stringify(chars)),
+      picks: keptJSON("mhJournalPicks", []),
+      start: key.arrival,
+      dayDates: keptJSON(DATES_KEY, []),
+      quest: keptJSON("mhJournalQuest", {}),
+      savedDays: keptJSON("mhJournalSavedDays", {}),
+      bookOrder: keptJSON("mhJournalBookOrder", null),
+      day: keptJSON("mhJournalDay", 0)
+    };
+  }
+  var saveBusy = false;
+  function saveVisit() {
+    if (saveBusy) return;
+    var note = document.getElementById("saveVisitNote");
+    var key = visitKey();
+    if (key.missing === "arrival") {
+      note.textContent = "Thy visit cannot be saved yet — the day you arrive does not stand. Set it at the top of this page first.";
+      note.className = "kept bad";
+      return;
+    }
+    if (key.missing === "name") {
+      note.textContent = "Thy visit cannot be saved yet — the GOVMNT name does not stand. It stands on the book person\u2019s part, under \u201cThe book is sent to this one.\u201d";
+      note.className = "kept bad";
+      return;
+    }
+    saveBusy = true;
+    note.textContent = "Saving\u2026";
+    note.className = "kept";
+    ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2)).then(function () {
+      saveBusy = false;
+      note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with the day you arrive and thy GOVMNT name.";
+      note.className = "kept yes";
+    }).catch(function (err) {
+      saveBusy = false;
+      mhErrLog("saving the visit at the Hearth", err, "the write was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
+      note.textContent = "Thy visit could not be saved just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.";
+      note.className = "kept bad";
+    });
+  }
+  document.getElementById("saveVisitBtn").addEventListener("click", saveVisit);
+
+  /* ---------- the arrival day, set on this page ----------
+     One keeping (mhJournalStart), two doors: this field and the
+     Journal page's first day read and write the same keeping, as
+     settled 2026-12-12. Picking the day here also stands it as the
+     first day's date in the days' dates keeping, the way the
+     Journal page's own first-day pick does. The calendar is the
+     Journal's own: one month at a time, its name at its top,
+     arrows at its sides, and no date before today offered. */
+  var arriveBtn = document.getElementById("arriveBtn");
+  var arriveCal = document.getElementById("arriveCal");
+  var arriveNote = document.getElementById("arriveNote");
+  var calOpen = false, calY = 0, calM = 0;
+  function dateWords(iso) {
+    var d = parseISO(iso);
+    if (!d) return "";
+    return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+  }
+  function showArrival() {
+    var iso = loadStart();
+    arriveBtn.textContent = iso ? dateWords(iso) : "Tap to pick the date";
+  }
+  function calendarHTML() {
+    var sel = loadStart();
+    var first = new Date(calY, calM, 1);
+    var lead = first.getDay();
+    var dim = new Date(calY, calM + 1, 0).getDate();
+    var h = '<div class="jcal">';
+    h += '<div class="jcal-head"><button type="button" class="jcal-nav" data-calnav="-1" aria-label="The month before">\u2190</button>';
+    h += '<span class="jcal-title">' + MONTHS[calM] + " " + calY + "</span>";
+    h += '<button type="button" class="jcal-nav" data-calnav="1" aria-label="The month after">\u2192</button></div>';
+    h += '<div class="jcal-week"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>';
+    h += '<div class="jcal-grid">';
+    for (var b = 0; b < lead; b++) h += '<span class="jcal-blank"></span>';
+    var todayISO = isoOf(new Date());
+    for (var dn = 1; dn <= dim; dn++) {
+      var iso = isoOf(new Date(calY, calM, dn));
+      var past = iso < todayISO;
+      h += '<button type="button" class="jcal-day' + (iso === sel ? " on" : "") + (past ? " past" : "") + '" data-caldate="' + iso + '"' + (past ? " disabled" : "") + ">" + dn + "</button>";
+    }
+    h += "</div></div>";
+    return h;
+  }
+  function drawCalendar() { arriveCal.innerHTML = calOpen ? calendarHTML() : ""; }
+  arriveBtn.addEventListener("click", function () {
+    calOpen = !calOpen;
+    if (calOpen) {
+      var iso = loadStart();
+      var d = iso ? parseISO(iso) : new Date();
+      calY = d.getFullYear(); calM = d.getMonth();
+    }
+    drawCalendar();
+  });
+  arriveCal.addEventListener("click", function (ev) {
+    var t = ev.target;
+    while (t && t !== arriveCal && !t.getAttribute("data-caldate") && !t.getAttribute("data-calnav")) t = t.parentNode;
+    if (!t || t === arriveCal) return;
+    var nav = t.getAttribute("data-calnav");
+    if (nav) {
+      calM += parseInt(nav, 10);
+      while (calM < 0) { calM += 12; calY--; }
+      while (calM > 11) { calM -= 12; calY++; }
+      drawCalendar();
+      return;
+    }
+    var iso = t.getAttribute("data-caldate");
+    if (!iso || t.disabled) return;
+    if (iso < isoOf(new Date())) {
+      arriveNote.textContent = "That date has already gone by, so nothing was changed — the day you arrive must be today or a day still to come.";
+      arriveNote.className = "kept bad";
+      return;
+    }
+    try { localStorage.setItem(START_KEY, iso); } catch (e) { mhErrLog("keeping the arrival day", e, "the arrival day could not be kept and the page went on"); }
+    try {
+      var rawD = localStorage.getItem(DATES_KEY);
+      if (rawD) {
+        var dd = JSON.parse(rawD);
+        if (dd && dd.length !== undefined) { dd[0] = iso; localStorage.setItem(DATES_KEY, JSON.stringify(dd)); }
+      }
+    } catch (e) { mhErrLog("standing the arrival day as the first day's date", e, "the days' dates keeping was left as it stood and the page went on"); }
+    arriveNote.textContent = "";
+    calOpen = false;
+    drawCalendar();
+    showArrival();
+  });
+  showArrival();
 
   render();
 })();
