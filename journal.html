@@ -243,7 +243,7 @@
 
   <div class="savebox">
     <button class="btn gold" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
-    <p class="savenote" id="saveVisitNote">Thy visit, as it stands — thy characters, thy days in their order — kept with the Hearth, so it can be fetched onto any device with the day you arrive and thy GOVMNT name.</p>
+    <p class="savenote" id="saveVisitNote">Thy visit, as it stands — thy characters, thy days in their order — kept with the Hearth, so it can be fetched onto any device with thy PIN.</p>
   </div>
 
   <div id="app">
@@ -447,25 +447,91 @@
     });
   }
 
-  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15) ----------
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15;
+     the key changed by the PIN round, 2026-12-16) ----------
      The Admin's order: a guest makes their visit on any device,
      saves it at the Hearth by pressing a button that says so, and
-     fetches it on any other device by the visit key — the arrival
-     date, then the book person's GOVMNT name (the settled design
-     of 2026-12-12, cut to one party at a time). The visit's keeping
-     goes up as ONE file through the small program standing between,
-     under visits/<arrival date>/<name>.json in the GitHub repo for
-     Mogollon's Hearth, and the menu's fetch button reads it back
-     the same road. The local keeping stays the working copy; the
-     repo copy is what crosses devices. The GOVMNT name stands in
-     this file on the keeping side only — it never stands in the
-     story or the book, as settled. Nothing is sent until the guest
-     presses the button: no save is silent or automatic. */
+     fetches it on any other device. The key was the arrival date
+     plus the GOVMNT name; at the Admin's word of 2026-12-16 the
+     key is now a four-digit PIN, set on the character page and
+     used alone. The visit's keeping goes up as ONE file through
+     the small program standing between, under
+     visits/by-pin/<pin>.json in the GitHub repo for Mogollon's
+     Hearth, and the menu's fetch button reads it back the same
+     road. Beside the visits stands the list, visits/pins.json:
+     each PIN in use, naming the visit it belongs to; every save
+     checks the list first and writes this visit's claim into it,
+     so no two visits ever share a PIN. The local keeping stays
+     the working copy; the repo copy is what crosses devices. The
+     GOVMNT name stands in this file on the keeping side only —
+     it never stands in the story or the book, as settled. Nothing
+     is sent until the guest presses the button: no save is silent
+     or automatic. */
   function rightName(s) {
     return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
   }
   function slugName(s) {
     return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  /* One read of one file from the repo, through the small program
+     standing between — ghPutFile's twin: the same tries, the same
+     routine. Resolves with the file's text. A 404 stands apart —
+     no file under that path — and is answered for by the caller. */
+  function ghReadFile(pathInRepo) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r.json().then(function (ans) { return String(ans.text || ""); });
+        return r.text().then(function (bodyText) {
+          var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  /* THE PIN, and the list of the PINs in use — the character
+     page's own form. The PIN stands in this device's keeping
+     under mhJournalPin, set on the character page. The list
+     stands in the repo at visits/pins.json and is the one book
+     of which PIN fetches which visit. A list that does not
+     stand yet reads as an empty list. */
+  var PIN_KEY = "mhJournalPin";
+  var PIN_LIST_PATH = "visits/pins.json";
+  function loadPin() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(PIN_KEY); } catch (e) { raw = null; }
+    return /^\d{4}$/.test(raw || "") ? raw : "";
+  }
+  function readPinList() {
+    return ghReadFile(PIN_LIST_PATH).then(function (text) {
+      var list = null;
+      try { list = JSON.parse(text); } catch (e) { list = null; }
+      if (!list || list.kind !== "hearths-door-pins" || !list.pins || typeof list.pins !== "object") {
+        throw new Error("the file that answered for the PIN list was not the list");
+      }
+      return list;
+    }).catch(function (err) {
+      if (err && err.ghStatus === 404) return { kind: "hearths-door-pins", updatedAt: "", pins: {} };
+      throw err;
+    });
+  }
+  function pinEntryIsMine(entry, arrival, gov) {
+    return !!entry && entry.arrival === arrival && rightName(entry.govname) === rightName(gov);
   }
   function visitKey() {
     var arrival = loadStart();
@@ -476,7 +542,9 @@
       for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
     } catch (e) { mhErrLog("reading the character keeping for the visit key", e, "the damaged keeping was read as not standing and the save went on without a key"); }
     if (!gov) return { missing: "name" };
-    return { arrival: arrival, govname: gov, path: "visits/" + arrival + "/" + slugName(gov) + ".json" };
+    var pin = loadPin();
+    if (!pin) return { missing: "pin" };
+    return { pin: pin, arrival: arrival, govname: gov, path: "visits/by-pin/" + pin + ".json" };
   }
   function keptJSON(key, fallback) {
     try {
@@ -491,7 +559,7 @@
     persist();
     return {
       kind: "hearths-door-visit",
-      key: { arrival: key.arrival, govname: key.govname },
+      key: { pin: key.pin, arrival: key.arrival, govname: key.govname },
       savedAt: new Date().toISOString(),
       characters: keptJSON(CHAR_KEY, []),
       picks: keptJSON("mhJournalPicks", []),
@@ -518,16 +586,40 @@
       note.className = "savenote bad";
       return;
     }
+    if (key.missing === "pin") {
+      note.textContent = "Thy visit cannot be saved yet — thy PIN does not stand. It is set on the character page, under \u201cThy PIN.\u201d";
+      note.className = "savenote bad";
+      return;
+    }
     saveVisitBusy = true;
     note.textContent = "Saving\u2026";
     note.className = "savenote";
-    ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2)).then(function () {
-      saveVisitBusy = false;
-      note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with the day you arrive and thy GOVMNT name.";
-      note.className = "savenote yes";
+    /* the list is checked first, and this visit's claim on the
+       PIN is written into it before the visit itself goes up, so
+       no second visit can take the PIN in between. A PIN the
+       list names for another visit stops the save in plain
+       words; a list that cannot be read stops it too — a PIN is
+       never claimed on an unchecked list. */
+    readPinList().then(function (list) {
+      var entry = list.pins[key.pin];
+      if (entry && !pinEntryIsMine(entry, key.arrival, key.govname)) {
+        saveVisitBusy = false;
+        note.textContent = "Thy visit cannot be saved — that PIN now stands taken by another visit. Set a new PIN on the character page, under \u201cThy PIN.\u201d";
+        note.className = "savenote bad";
+        return null;
+      }
+      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString() };
+      list.updatedAt = new Date().toISOString();
+      return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
+        return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
+      }).then(function () {
+        saveVisitBusy = false;
+        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN.";
+        note.className = "savenote yes";
+      });
     }).catch(function (err) {
       saveVisitBusy = false;
-      mhErrLog("saving the visit at the Hearth", err, "the write was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
+      mhErrLog("saving the visit at the Hearth", err, "the save was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
       note.textContent = "Thy visit could not be saved just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.";
       note.className = "savenote bad";
     });
