@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" type="image/png" sizes="32x32" href="ledger-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="ledger-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="ledger-icon-512.png">
+<link rel="apple-touch-icon" href="ledger-icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Steward's Ledger</title>
+<style>
+
+  :root { --ink:#26221c; --muted:#6b6257; --gold:#8a6a2a; --rule:#c9bda4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Trebuchet MS",sans-serif; color:var(--ink); background: radial-gradient(120% 60% at 50% 0%, #f9f1de 0%, #f3e9cf 45%, #e9d6ab 100%); min-height:100vh; padding:28px 18px 40px; }
+  .page { max-width:680px; margin:0 auto; }
+  .masthead { text-align:center; border-bottom:3px double var(--rule); padding-bottom:14px; margin-bottom:18px; }
+  .masthead h1 { font-family:Georgia,serif; font-size:2rem; margin:0; color:#3a2c18; letter-spacing:1px; }
+  .masthead .tag { color:var(--muted); font-size:.92rem; margin:4px 0 0; }
+  .masthead .dateline { color:var(--gold); font-weight:600; font-size:.9rem; margin:6px 0 0; }
+  .pubdate { text-align:right; font-size:.82rem; color:var(--muted); font-weight:600; margin:-8px 0 12px; letter-spacing:.5px; }
+  .edition-note { background:#fff8e6; border:1px solid var(--gold); border-radius:8px; padding:10px 14px; font-size:.88rem; color:#5a4a28; margin-bottom:20px; }
+  h2.section { font-family:Georgia,serif; font-size:1.25rem; color:#3a2c18; border-bottom:1px solid var(--rule); padding-bottom:4px; margin:26px 0 12px; }
+  .meeting { background:rgba(255,255,255,.45); border:1px solid var(--rule); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .meeting h3 { font-family:Georgia,serif; font-size:1.08rem; margin:0 0 6px; color:#2e2414; }
+  .meeting .meta { font-size:.88rem; color:var(--muted); margin-bottom:8px; }
+  .meeting .secupdate { font-size:.8rem; color:var(--gold); font-weight:600; margin:-4px 0 8px; }
+  .meeting p { margin:6px 0; font-size:.95rem; line-height:1.55; }
+  .meeting .docs { font-size:.88rem; margin:8px 0 0; }
+  .docs .have { color:#2e7d32; font-weight:600; }
+  .docs .missing { color:#b5791f; font-weight:600; }
+  .meeting a { color:#1a5fb4; }
+  .vguide { background:#f7f2e4; border-left:3px solid var(--gold); padding:8px 12px; margin:10px 0 4px; font-size:.9rem; }
+  .vguide b { display:block; margin-bottom:4px; }
+  .gap { font-size:.88rem; color:var(--muted); font-style:italic; }
+  footer { margin-top:28px; border-top:3px double var(--rule); padding-top:12px; color:var(--muted); font-size:.82rem; text-align:center; }
+
+</style>
+<style>
+
+/* The Menu button (Clay, 2026-12-08): top left, the same dress
+   as the Trails and archive buttons; print drops it. */
+.menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+  display: inline-block; padding: 8px 14px; color: #e8b64c;
+  background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+  border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 11pt; text-decoration: none; }
+@media print { .menu-back { display: none; } }
+
+  .day-pick { max-width:680px; margin:0 auto 16px; text-align:center; }
+  .day-pick label { font-weight:600; color:#5a4a28; margin-right:8px; }
+  .day-pick select { font:inherit; font-size:.95rem; padding:8px 10px;
+    border:1px solid #c9bda4; border-radius:8px; background:#fff8e6;
+    color:#26221c; max-width:100%; }
+  @media print { .day-pick { display:none; } }
+
+  /* The wide test copy (Clay's order, 2026-12-16): the text runs the
+     full width of the screen, and a search-term box stands at the
+     left. A tap on a term lights up every place that term stands in
+     the edition on screen; the number after a term is that count. */
+  body { padding:22px 16px 40px; }
+  .layout { display:flex; gap:22px; align-items:flex-start; max-width:none; }
+  .page { flex:1 1 auto; min-width:0; max-width:none; margin:0; }
+  .day-pick { max-width:none; }
+  .termbox { flex:0 0 288px; position:sticky; top:14px;
+    max-height:calc(100vh - 28px); overflow-y:auto;
+    background:rgba(255,255,255,.45); border:1px solid var(--rule);
+    border-radius:10px; padding:14px 14px 10px; }
+  .termbox h2 { font-family:Georgia,serif; font-size:1.1rem; color:#3a2c18;
+    margin:0 0 6px; border-bottom:1px solid var(--rule); padding-bottom:4px; }
+  .termbox .term-note { font-size:.82rem; color:var(--muted); margin:0 0 10px; line-height:1.45; }
+  .termbox button.term { display:block; width:100%; text-align:left;
+    font:inherit; font-size:.92rem; color:var(--ink);
+    background:#fff8e6; border:1px solid var(--rule); border-radius:8px;
+    padding:6px 9px; margin:0 0 6px; cursor:pointer; }
+  .termbox button.term:hover { border-color:var(--gold); }
+  .termbox button.term.on { background:#ffe9a8; border-color:var(--gold); font-weight:700; }
+  .termbox button.term.zero { opacity:.45; }
+  .termbox button.term .n { color:var(--muted); font-weight:600; }
+  .termbox button.term.on .n { color:#5a4a28; }
+  mark.term-hit { background:#ffe066; color:inherit; padding:0 1px; border-radius:2px; }
+  @media (max-width:820px) {
+    .layout { flex-direction:column; }
+    .termbox { flex:none; width:100%; position:static; max-height:330px; }
+  }
+  @media print { .termbox { display:none; } }
+</style>
+</head>
+<body>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<div class="day-pick">
+  <label for="ledger-day">Day:</label>
+  <select id="ledger-day" aria-label="Choose a day of the Ledger"></select>
+</div>
+<div class="layout">
+<aside class="termbox" id="term-box" aria-label="Search terms">
+<h2>Search terms</h2>
+<p class="term-note">Tap a term and every place it stands in this edition lights up. The number after a term is how many places it stands in the edition on screen.</p>
+<div id="term-list"></div>
+</aside>
+<div class="page" id="ledger-content"></div>
+</div>
+<script>
+/* The return road (Clay, 2026-12-08): every page remembers the
+   menu its reader came from and sends them back to that menu.
+   The menu that opened the visit named itself in the address
+   (?from=...); the page stores that name for the whole visit,
+   so the name survives pages whose links do not carry it. The
+   name is also carried onward on links to our own pages. No
+   stored name and no name in the address: the Menu button keeps
+   the Hearth (guest) address printed in the page, so a guest
+   can never be sent to the Admin menu. */
+(function () {
+  var MENUS = {
+    "admin": "https://claypnw.github.io/menu/admin-menu.html",
+    "locals": "https://claypnw.github.io/menu/locals-menu.html",
+    "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+    "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+    "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+    "front": "https://claypnw.github.io/menu/"
+  };
+  var HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
+    "gilded-pages.pages.dev",
+    "my-daily-review.pages.dev", "report-on-muse-ai-communities.pages.dev",
+    "class-c-motorhome-search.pages.dev"];
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && MENUS[from]) {
+    try { sessionStorage.setItem("menuFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("menuFrom"); } catch (e) {}
+  }
+  if (!from || !MENUS[from]) return;
+  var back = document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+  var links = document.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) {
+    var a = links[j];
+    if (a.classList && (a.classList.contains("menu-back") ||
+        a.classList.contains("menu-back-foot"))) continue;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#") continue;
+    if (/\.pdf($|\?)/i.test(h)) continue;
+    if (/[?&]from=/.test(h)) continue;
+    var host = "";
+    var m = h.match(/^https?:\/\/([^\/]+)/i);
+    if (m) host = m[1];
+    if (host && HOSTS.indexOf(host) < 0) continue;
+    if (!/(\.html|\/)([?#]|$)/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
+      "from=" + encodeURIComponent(from));
+  }
+})();
+</script>
+
+<script>
+/* The wide test copy (2026-12-16): the days and the search terms ride
+   in one bundle file beside this page (ledger-bundle.json) — the same
+   blocks in the same order as the standing page reads from
+   ledger-data/. The picker, the chunked render, and the ?date= road
+   stand as they stood. The term box counts each term in the edition
+   on screen and re-counts when the edition changes. */
+(function () {
+  var pickEl = document.getElementById('ledger-day');
+  var contentEl = document.getElementById('ledger-content');
+  var listEl = document.getElementById('term-list');
+  if (!pickEl || !contentEl || !listEl) return;
+  var PAGE_SIZE = 50;
+  var blocks = [];
+  var shown = 0;
+  var chain = 0;
+  var bundle = null;
+  var curDate = '';
+  var curText = '';
+  var activeTerm = '';
+  var now = new Date();
+  var stamp = '' + now.getFullYear() +
+    ('0' + (now.getMonth() + 1)).slice(-2) + ('0' + now.getDate()).slice(-2);
+
+  function showReadError() {
+    contentEl.innerHTML = "<p>The ledger can't be reached just now — a flash flood blocks the road ahead. Try again in a little while.</p>";
+  }
+
+  function esc(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function termRe(term) {
+    return new RegExp('(?<![A-Za-z0-9])' + esc(term) + '(?![A-Za-z0-9])', 'gi');
+  }
+  function countIn(text, term) {
+    var m = text.match(termRe(term));
+    return m ? m.length : 0;
+  }
+  function plainText(htmlStr) {
+    var d = document.createElement('div');
+    d.innerHTML = htmlStr;
+    return (d.textContent || '').replace(/\s+/g, ' ');
+  }
+
+  function clearHits() {
+    var marks = contentEl.querySelectorAll('mark.term-hit');
+    for (var i = 0; i < marks.length; i++) {
+      var p = marks[i].parentNode;
+      if (p) { p.replaceChild(document.createTextNode(marks[i].textContent), marks[i]); p.normalize(); }
+    }
+  }
+  function applyHits() {
+    if (!activeTerm) return;
+    var re = termRe(activeTerm);
+    var walker = document.createTreeWalker(contentEl, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.parentNode) return NodeFilter.FILTER_REJECT;
+        var tag = n.parentNode.nodeName;
+        if (tag === 'MARK' || tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+        re.lastIndex = 0;
+        return re.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    obs.disconnect();
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i], text = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var mk = document.createElement('mark');
+        mk.className = 'term-hit';
+        mk.textContent = m[0];
+        frag.appendChild(mk);
+        last = m.index + m[0].length;
+        if (m[0].length === 0) re.lastIndex++;
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+    watch();
+  }
+  var obs = new MutationObserver(function () {
+    if (activeTerm) applyHits();
+  });
+  function watch() { obs.observe(contentEl, { childList: true, subtree: true }); }
+  watch();
+
+  function renderTermList() {
+    listEl.innerHTML = '';
+    var terms = (bundle && bundle.terms) || [];
+    for (var i = 0; i < terms.length; i++) {
+      (function (t) {
+        var n = countIn(curText, t.term);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'term' + (n === 0 ? ' zero' : '') + (activeTerm === t.term ? ' on' : '');
+        b.innerHTML = '';
+        b.appendChild(document.createTextNode(t.term + ' '));
+        var s = document.createElement('span');
+        s.className = 'n';
+        s.textContent = '(' + n + ')';
+        b.appendChild(s);
+        b.addEventListener('click', function () {
+          if (activeTerm === t.term) { activeTerm = ''; clearHits(); }
+          else { clearHits(); activeTerm = t.term; applyHits(); }
+          renderTermList();
+        });
+        listEl.appendChild(b);
+      })(terms[i]);
+    }
+  }
+
+  function renderMore(myChain) {
+    var stop = Math.min(shown + PAGE_SIZE, blocks.length);
+    while (shown < stop) {
+      contentEl.insertAdjacentHTML('beforeend', blocks[shown]);
+      shown++;
+    }
+    if (shown < blocks.length && myChain === chain) {
+      window.setTimeout(function () { renderMore(myChain); }, 50);
+    }
+  }
+
+  function loadDay(date) {
+    chain++;
+    var my = chain;
+    blocks = [];
+    shown = 0;
+    contentEl.innerHTML = '';
+    activeTerm = '';
+    curDate = date;
+    var ed = bundle.editions[date];
+    if (!ed) { showReadError(); return; }
+    if (ed.title) document.title = ed.title;
+    blocks = ed.blocks || [];
+    curText = plainText(blocks.join(' '));
+    renderTermList();
+    if (!blocks.length) { showReadError(); return; }
+    renderMore(my);
+    var h = (window.location.hash || '').match(/^#term=(.+)$/);
+    if (h) {
+      var want = decodeURIComponent(h[1].replace(/\+/g, ' '));
+      var iv = window.setInterval(function () {
+        if (shown >= blocks.length) {
+          window.clearInterval(iv);
+          activeTerm = want;
+          applyHits();
+          renderTermList();
+        }
+      }, 120);
+    }
+  }
+
+  fetch('ledger-bundle.json?v=' + stamp).then(function (r) {
+    if (!r.ok) throw new Error('read failed');
+    return r.json();
+  }).then(function (data) {
+    bundle = data;
+    var days = data.days || [];
+    if (!days.length) { showReadError(); return; }
+    for (var i = 0; i < days.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = days[i].date;
+      opt.textContent = days[i].label;
+      pickEl.appendChild(opt);
+    }
+    var wanted = new URLSearchParams(window.location.search).get('date');
+    var start = days[0].date;
+    for (var j = 0; j < days.length; j++) {
+      if (days[j].date === wanted) { start = wanted; break; }
+    }
+    pickEl.value = start;
+    pickEl.addEventListener('change', function () {
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+      loadDay(pickEl.value);
+    });
+    loadDay(start);
+  }).catch(showReadError);
+})();
+</script>
+</body>
+</html>
