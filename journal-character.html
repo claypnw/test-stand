@@ -171,10 +171,18 @@
 
   <div class="pickblock" id="arriveCard">
     <p class="pickq">The day you arrive</p>
-    <p class="picknote">The first day of thy visit — every other day takes its date from it. It can also be set on the Journal page; the two read one keeping. This day, with the GOVMNT name on the book person&rsquo;s part below, is what fetches thy visit on another device.</p>
+    <p class="picknote">The first day of thy visit — every other day takes its date from it. It can also be set on the Journal page; the two read one keeping. Thy visit is fetched on another device by thy PIN, set below.</p>
     <button class="btn" id="arriveBtn" type="button">Tap to pick the date</button>
     <div id="arriveCal"></div>
     <p class="kept" id="arriveNote"></p>
+  </div>
+
+  <div class="pickblock" id="pinCard">
+    <p class="pickq">Thy PIN</p>
+    <p class="picknote">Four digits, of thy own choosing. Thy PIN is the key that fetches thy visit on another device — the Hearth&rsquo;s tablet, or any device of thine. No visit can be saved at the Hearth until a PIN stands, and no two visits share a PIN: if the PIN thou typest already stands taken, the page says so, and thou typest another. Keep it in memory. If it slips thy mind, thy host can look it up, or set thy visit under a new PIN of his naming.</p>
+    <input type="text" id="pinField" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Four digits">
+    <button class="btn" id="pinSetBtn" type="button">Set my PIN</button>
+    <p class="kept" id="pinNote"></p>
   </div>
 
   <div id="cards"></div>
@@ -182,7 +190,7 @@
 
   <div class="pickblock" id="saveBlock">
     <p class="pickq">Thy visit, kept at the Hearth</p>
-    <p class="picknote">When thy visit stands as thou wouldst keep it, save it at the Hearth. Then it can be fetched onto any device — thy own phone, or the Hearth&rsquo;s tablet — with the day thou arrivest and thy GOVMNT name.</p>
+    <p class="picknote">When thy visit stands as thou wouldst keep it, save it at the Hearth. Then it can be fetched onto any device — thy own phone, or the Hearth&rsquo;s tablet — with thy PIN alone.</p>
     <button class="btn gold" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
     <p class="kept" id="saveVisitNote"></p>
   </div>
@@ -624,21 +632,27 @@
     if(kids.length) kids[kids.length - 1].scrollIntoView();
   });
 
-  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15) ----------
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15;
+     the key changed by the PIN round, 2026-12-16) ----------
      The Admin's order: a guest makes their visit on any device,
      saves it at the Hearth by pressing a button that says so, and
-     fetches it on any other device by the visit key — the arrival
-     date, then the book person's GOVMNT name (the settled design
-     of 2026-12-12, cut to one party at a time). The visit's keeping
-     goes up as ONE file through the small program standing between
-     (mogollons-journal-send), under
-     visits/<arrival date>/<name>.json in the GitHub repo for
-     Mogollon's Hearth, and the menu's fetch button reads it back
-     the same road. The local keeping stays the working copy; the
-     repo copy is what crosses devices. The GOVMNT name stands in
-     this file on the keeping side only — it never stands in the
-     story or the book, as settled. Nothing is sent until the guest
-     presses the button: no save is silent or automatic. */
+     fetches it on any other device. The key was the arrival date
+     plus the GOVMNT name; at the Admin's word of 2026-12-16 the
+     key is now a four-digit PIN, set on this page and used alone.
+     The visit's keeping goes up as ONE file through the small
+     program standing between (mogollons-journal-send), under
+     visits/by-pin/<pin>.json in the GitHub repo for Mogollon's
+     Hearth, and the menu's fetch button reads it back the same
+     road. Beside the visits stands the list, visits/pins.json:
+     each PIN in use, naming the visit it belongs to (its arrival
+     day and GOVMNT name). The PIN block above checks the list
+     before a PIN stands, and every save checks it again, so no
+     two visits ever share a PIN. The local keeping stays the
+     working copy; the repo copy is what crosses devices. The
+     GOVMNT name stands in this file on the keeping side only —
+     it never stands in the story or the book, as settled. Nothing
+     is sent until the guest presses the button: no save is silent
+     or automatic. */
   var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
   var START_KEY = "mhJournalStart";
   var DATES_KEY = "mhJournalDayDates";
@@ -700,16 +714,91 @@
     }
     return tryOnce(0);
   }
-  /* the visit key, from the keepings as they stand: the arrival
-     day, and the book person's GOVMNT name, righted. A half that
+  /* One read of one file from the repo, through the small program
+     standing between — ghPutFile's twin: the same tries, the same
+     routine. Resolves with the file's text. A 404 stands apart —
+     no file under that path — and is answered for by the caller. */
+  function ghReadFile(pathInRepo) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r.json().then(function (ans) { return String(ans.text || ""); });
+        return r.text().then(function (bodyText) {
+          var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  /* THE PIN, and the list of the PINs in use. The PIN stands in
+     this device's keeping under mhJournalPin, set by the PIN
+     block above. The list stands in the repo at visits/pins.json:
+     {kind, updatedAt, pins: {<pin>: {arrival, govname, savedAt}}}.
+     It is the one book of which PIN fetches which visit: a PIN
+     the list names for another visit is taken; a PIN the list
+     does not name is free. A list that does not stand yet reads
+     as an empty list — no PIN has ever been claimed. */
+  var PIN_KEY = "mhJournalPin";
+  var PIN_LIST_PATH = "visits/pins.json";
+  function loadPin() {
+    var raw = null;
+    try { raw = localStorage.getItem(PIN_KEY); } catch (e) { raw = null; }
+    return /^\d{4}$/.test(raw || "") ? raw : "";
+  }
+  function savePin(pin) {
+    try { localStorage.setItem(PIN_KEY, pin); } catch (e) { mhErrLog("keeping the PIN on this device", e, "the PIN could not be kept on this device; the page went on"); }
+  }
+  function readPinList() {
+    return ghReadFile(PIN_LIST_PATH).then(function (text) {
+      var list = null;
+      try { list = JSON.parse(text); } catch (e) { list = null; }
+      if (!list || list.kind !== "hearths-door-pins" || !list.pins || typeof list.pins !== "object") {
+        throw new Error("the file that answered for the PIN list was not the list");
+      }
+      return list;
+    }).catch(function (err) {
+      if (err && err.ghStatus === 404) return { kind: "hearths-door-pins", updatedAt: "", pins: {} };
+      throw err;
+    });
+  }
+  /* whose visit a list entry names, against this page's facts as
+     they stand: the entry is this visit's own when its arrival
+     day and GOVMNT name match the ones standing here. */
+  function pinEntryIsMine(entry, arrival, gov) {
+    return !!entry && entry.arrival === arrival && rightName(entry.govname) === rightName(gov);
+  }
+  function bookGov() {
+    var gov = "";
+    for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
+    return gov;
+  }
+  /* the visit key, from the keepings as they stand: the PIN,
+     and — for the list entry that names this visit — the arrival
+     day and the book person's GOVMNT name, righted. A half that
      does not stand is named, so the page can say what is missing. */
   function visitKey() {
     var arrival = loadStart();
     if (!arrival) return { missing: "arrival" };
-    var gov = "";
-    for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
+    var gov = bookGov();
     if (!gov) return { missing: "name" };
-    return { arrival: arrival, govname: gov, path: "visits/" + arrival + "/" + slugName(gov) + ".json" };
+    var pin = loadPin();
+    if (!pin) return { missing: "pin" };
+    return { pin: pin, arrival: arrival, govname: gov, path: "visits/by-pin/" + pin + ".json" };
   }
   function keptJSON(key, fallback) {
     try {
@@ -724,7 +813,7 @@
     save();
     return {
       kind: "hearths-door-visit",
-      key: { arrival: key.arrival, govname: key.govname },
+      key: { pin: key.pin, arrival: key.arrival, govname: key.govname },
       savedAt: new Date().toISOString(),
       characters: JSON.parse(JSON.stringify(chars)),
       picks: keptJSON("mhJournalPicks", []),
@@ -751,21 +840,96 @@
       note.className = "kept bad";
       return;
     }
+    if (key.missing === "pin") {
+      note.textContent = "Thy visit cannot be saved yet — thy PIN does not stand. Set it in the PIN block above, under \u201cThy PIN.\u201d";
+      note.className = "kept bad";
+      return;
+    }
     saveBusy = true;
     note.textContent = "Saving\u2026";
     note.className = "kept";
-    ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2)).then(function () {
-      saveBusy = false;
-      note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with the day you arrive and thy GOVMNT name.";
-      note.className = "kept yes";
+    /* the list is checked first, and this visit's claim on the
+       PIN is written into it before the visit itself goes up, so
+       no second visit can take the PIN in between. A PIN the
+       list names for another visit stops the save in plain
+       words; a list that cannot be read stops it too — a PIN is
+       never claimed on an unchecked list. */
+    readPinList().then(function (list) {
+      var entry = list.pins[key.pin];
+      if (entry && !pinEntryIsMine(entry, key.arrival, key.govname)) {
+        saveBusy = false;
+        note.textContent = "Thy visit cannot be saved — that PIN now stands taken by another visit. Set a new PIN in the block above, under \u201cThy PIN.\u201d";
+        note.className = "kept bad";
+        return null;
+      }
+      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString() };
+      list.updatedAt = new Date().toISOString();
+      return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
+        return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
+      }).then(function () {
+        saveBusy = false;
+        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN.";
+        note.className = "kept yes";
+      });
     }).catch(function (err) {
       saveBusy = false;
-      mhErrLog("saving the visit at the Hearth", err, "the write was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
+      mhErrLog("saving the visit at the Hearth", err, "the save was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
       note.textContent = "Thy visit could not be saved just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.";
       note.className = "kept bad";
     });
   }
   document.getElementById("saveVisitBtn").addEventListener("click", saveVisit);
+
+  /* ---------- the PIN block: setting the PIN ----------
+     The guest types four digits and presses the button. The
+     list is read first: a PIN it names for another visit is
+     refused in the Admin's own settled words — "Sorry — that
+     one is taken" — and the guest types another. A free PIN, or
+     this visit's own standing PIN, is kept on this device under
+     mhJournalPin; the claim on it is written into the list at
+     the next save. A list that cannot be read leaves the PIN
+     unset — a PIN is never taken on an unchecked list. */
+  var pinField = document.getElementById("pinField");
+  var pinNote = document.getElementById("pinNote");
+  function showPin() {
+    var pin = loadPin();
+    if (pin) {
+      pinField.value = pin;
+      pinNote.textContent = "Thy PIN stands: " + pin + ". It is the key that fetches thy visit on another device.";
+      pinNote.className = "kept";
+    }
+  }
+  var pinBusy = false;
+  document.getElementById("pinSetBtn").addEventListener("click", function () {
+    if (pinBusy) return;
+    var v = String(pinField.value || "").replace(/\s+/g, "");
+    if (!/^\d{4}$/.test(v)) {
+      pinNote.textContent = "A PIN stands as four digits — no more, no fewer. Type four digits.";
+      pinNote.className = "kept bad";
+      return;
+    }
+    pinBusy = true;
+    pinNote.textContent = "Checking thy PIN\u2026";
+    pinNote.className = "kept";
+    readPinList().then(function (list) {
+      pinBusy = false;
+      var entry = list.pins[v];
+      if (entry && !pinEntryIsMine(entry, loadStart(), bookGov())) {
+        pinNote.textContent = "Sorry \u2014 that one is taken. Type another PIN.";
+        pinNote.className = "kept bad";
+        return;
+      }
+      savePin(v);
+      pinNote.textContent = "\u2713 Thy PIN stands: " + v + ". It is the key that fetches thy visit on another device.";
+      pinNote.className = "kept yes";
+    }).catch(function (err) {
+      pinBusy = false;
+      mhErrLog("checking the PIN against the list", err, "the list could not be read, so the PIN was not taken; the page said so plainly and the guest may try again");
+      pinNote.textContent = "Thy PIN could not be checked just now, so it does not stand yet. Try again when the connection is stronger.";
+      pinNote.className = "kept bad";
+    });
+  });
+  showPin();
 
   /* ---------- the arrival day, set on this page ----------
      One keeping (mhJournalStart), two doors: this field and the
