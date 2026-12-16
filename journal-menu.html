@@ -28,13 +28,12 @@
      free — fixed with the window, gold, so a guest sees it at
      once. The masthead's top room (52px) clears it at rest, so
      no button covers any text. Pressing it opens the fetch panel
-     below the masthead. Print drops it. */
+     below the masthead. */
   .fetchbtn{position:fixed;top:10px;left:10px;z-index:60;
-    display:inline-block;padding:8px 14px;color:#ffe9b0;
+    display:inline-block;padding:8px 14px;color:#ffe9b0;line-height:1.3;
     background:#4a3418;border:2px solid #e8b34b;
     border-radius:10px;font-family:Georgia,'Times New Roman',serif;
     font-weight:700;font-size:11pt;cursor:pointer}
-  @media print{.fetchbtn{display:none}}
   .fetchbox{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
     padding:14px;margin:0 0 10px;box-shadow:3px 4px 0 rgba(0,0,0,.35);
