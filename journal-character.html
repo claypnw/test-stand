@@ -185,6 +185,9 @@
     <p class="kept" id="pinNote"></p>
   </div>
 
+  <!-- THE ONE-CHARACTER ROUND (2026-12-16): this page holds ONE
+       character — the block below stands for that one character
+       alone. There is no second card and no road to add one. -->
   <div id="cards"></div>
   <div id="picks"></div>
 
@@ -195,7 +198,6 @@
     <p class="kept" id="saveVisitNote"></p>
   </div>
 
-  <button class="btn" id="addBtn" type="button">Add Another Person</button>
   <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
 
 <script>
@@ -289,9 +291,15 @@
   }
 
   var KEY = "mhJournalCharacters";
-  var ORD = ["Character the First","Character the Second","Character the Third",
-             "Character the Fourth","Character the Fifth","Character the Sixth",
-             "Character the Seventh","Character the Eighth"];
+  /* THE ONE-CHARACTER ROUND (the Admin's order, 2026-12-16): this
+     page holds ONE character. If several people are coming, each
+     one makes a page of their own, under their own PIN; characters
+     are put together only where the story is made (During the
+     Visit) and when the book is made. A keeping made before this
+     round may still hold more than one character — the page then
+     shows and edits the FIRST character alone, and every other
+     character stands in the keeping exactly as it stood: nothing
+     is dropped, moved, or cleared from this page. */
 
   function blank(){
     return { name:"", byname:"", from:"", going:"", portrait:"",
@@ -341,48 +349,44 @@
     markSaveLines();
   }
 
-  /* The party's two picks — how their stories stand, and who may see
-     the story — are one pick for the whole party, not one per person.
-     They are kept on every card in the keeping, so they stand
-     whichever card is first: the Courier reads them off the first
-     card of the bundle (storyShape, visibility). Values: storyShape
-     "together" | "each" | "single" (one person, one book — the pick
-     does not stand); visibility "guests" | "private" (private until
-     the guest says otherwise). */
+  /* The picks kept with the character: who may see the story is
+     picked on this page, in the singular, for the one character.
+     The story's shape (storyShape: "together" | "each" | "single")
+     is NOT picked here — characters are put together only where
+     the story is made and when the book is made. A one-character
+     keeping reads "single"; a keeping made before this round
+     keeps the shape it already holds, untouched. The picks are
+     stamped on the FIRST character alone — the one this page
+     edits — because the Courier reads them off the first card of
+     the bundle, and because this page changes nothing that stands
+     on any other character. visibility "guests" | "private"
+     (private until the guest says otherwise). */
   var partyShape = "";
   var partyVis = "";
   function stampPicks(){
-    if(!chars) return;
-    for(var i=0;i<chars.length;i++){
-      chars[i].storyShape = partyShape;
-      chars[i].visibility = partyVis;
-    }
+    if(!chars || !chars.length) return;
+    chars[0].storyShape = partyShape;
+    chars[0].visibility = partyVis;
   }
   function settleShape(){
     if(chars.length <= 1){ partyShape = "single"; }
-    else if(partyShape !== "each"){ partyShape = "together"; }
+    else if(partyShape !== "each" && partyShape !== "together"){ partyShape = "together"; }
   }
 
-  /* The book person's mark: exactly one card carries it — the card
-     whose GOVMNT name and email fields stand open. A keeping that
-     already carries the mark keeps it on that card; a keeping with
-     no mark gives it to the first card; when the book person is
-     taken off, the first card standing takes it. No other card
-     keeps a GOVMNT name or an email. (The Admin's word, 2026-12-13:
-     the fields stand open on the book person's card — no button,
-     no expanding — and "The book is sent to this one" stands on
-     that card as a plain label.) */
+  /* The book person's mark: the mark stands where it stands, and
+     this page never moves it and never clears another character's
+     GOVMNT name or email (the one-character round, 2026-12-16:
+     this page drops nothing). A keeping with no mark gives it to
+     the first character — on a one-character page, that character
+     is the book person, and the Government name and email fields
+     stand open on the card. (The Admin's word, 2026-12-13: the
+     fields stand open on the book person's card — no button, no
+     expanding — and "The book is sent to this one" stands on that
+     card as a plain label.) */
   function settleBook(){
-    var idx = -1, changed = false, i, j, want;
+    var idx = -1, changed = false, i;
     for(i=0;i<chars.length;i++){ if(chars[i].book){ idx = i; break; } }
-    if(idx === -1 && chars.length) idx = 0;
-    for(j=0;j<chars.length;j++){
-      want = (j === idx);
-      if(!!chars[j].book !== want){ chars[j].book = want; changed = true; }
-      if(!want && (chars[j].govname || chars[j].email)){
-        chars[j].govname = ""; chars[j].email = ""; changed = true;
-      }
-    }
+    if(idx === -1 && chars.length){ chars[0].book = true; changed = true; }
     return changed;
   }
 
@@ -393,12 +397,13 @@
     for(var k in b){ if(c[k] === undefined) c[k] = b[k]; }
   }
 
-  /* the party's picks, as they stand in the keeping, settled for this
-     opening: visibility is private until the guest says otherwise;
-     the story shape follows the party's size (see settleShape) */
-  for(var pi=0; pi<chars.length; pi++){
-    if(!partyShape && chars[pi].storyShape) partyShape = chars[pi].storyShape;
-    if(!partyVis && chars[pi].visibility) partyVis = chars[pi].visibility;
+  /* the picks, as they stand on the FIRST character — the one this
+     page edits — settled for this opening: visibility is private
+     until the guest says otherwise; the story shape stands as the
+     keeping holds it (see settleShape) */
+  if(chars.length){
+    if(chars[0].storyShape) partyShape = chars[0].storyShape;
+    if(chars[0].visibility) partyVis = chars[0].visibility;
   }
   if(partyVis !== "guests") partyVis = "private";
   settleShape();
@@ -434,9 +439,11 @@
     if(settleBook()) save();
     saveLines = [];
     cardsEl.innerHTML = "";
-    for(var i=0;i<chars.length;i++){
-      cardsEl.appendChild(buildCard(i));
-    }
+    /* one card stands: the page's one character (the first
+       character of the keeping). Any character standing after
+       the first — a keeping made before this round — is not
+       shown here and is not touched here. */
+    if(chars.length) cardsEl.appendChild(buildCard(0));
     renderPicks();
   }
 
@@ -451,33 +458,21 @@
   function renderPicks(){
     picksEl.innerHTML = "";
 
-    /* the story shape: one pick for the whole party. It stands only
-       when two or more people stand — one person gets one book, and
-       needs no ask. */
-    if(chars.length >= 2){
-      var sb = el("div", "pickblock");
-      sb.id = "shapeBlock";
-      sb.appendChild(el("p", "pickq", "How do your stories stand?"));
-      sb.appendChild(el("p", "picknote",
-        "At your visit's end, your stories are bound into a book. " +
-        "Together, the whole party shares one story. Each their own, " +
-        "every person gets a story of their own."));
-      sb.appendChild(pickBtn("Together \u2014 one story for us all",
-        partyShape === "together",
-        function(){ partyShape = "together"; save(); renderPicks(); }));
-      sb.appendChild(pickBtn("Each our own \u2014 a story for each person",
-        partyShape === "each",
-        function(){ partyShape = "each"; save(); renderPicks(); }));
-      picksEl.appendChild(sb);
-    }
+    /* The story-shape pick does NOT stand on this page (the
+       one-character round, 2026-12-16): characters are put
+       together only where the story is made and when the book
+       is made. A one-character keeping's shape reads "single"
+       on its own (see settleShape), and an older keeping's
+       stored shape stands untouched. */
 
-    /* who may see the story: the party's pick, made here at the start */
+    /* who may see thy story: the one character's pick, made here
+       at the start, in the singular */
     var vb = el("div", "pickblock");
     vb.id = "visBlock";
-    vb.appendChild(el("p", "pickq", "Who may see your story?"));
+    vb.appendChild(el("p", "pickq", "Who may see thy story?"));
     vb.appendChild(el("p", "picknote",
-      "Other guests: those who stay at the Hearth may read your story. " +
-      "Private: no other guest sees it \u2014 the story goes to you alone."));
+      "Other guests: those who stay at the Hearth may read thy story. " +
+      "Private: no other guest sees it \u2014 the story goes to thee alone."));
     vb.appendChild(pickBtn("Other guests may see it",
       partyVis === "guests",
       function(){ partyVis = "guests"; save(); renderPicks(); }));
@@ -491,7 +486,7 @@
     var c = chars[idx];
     var card = el("div", "card");
 
-    var h = el("h2", null, ORD[idx] || ("Character " + (idx + 1)));
+    var h = el("h2", null, "Thy Character");
     card.appendChild(h);
 
     /* the portrait — plain, as taken or picked; the dressing is not
@@ -546,24 +541,29 @@
     words.appendChild(field("By-name", c.byname, function(v){
       c.byname = v; save();
     }));
-    words.appendChild(field("Where they came from", c.from, function(v){
+    /* the single-person fields, in the singular (the Admin's
+       order, 2026-12-16): one person stands on this page, so the
+       words speak to one — thou, not they. */
+    words.appendChild(field("Where thou camest from", c.from, function(v){
       c.from = v; save();
     }));
-    words.appendChild(field("Where they are going", c.going, function(v){
+    words.appendChild(field("Where thou art going", c.going, function(v){
       c.going = v; save();
     }));
 
     /* the book person: "The book is sent to this one" stands on this
-       card as a plain label — not a button — and the GOVMNT name and
-       email fields stand open under it at all times, filled in like
-       every other field on the page (the Admin's word, 2026-12-13:
-       no button, no tap-to-expand, no hidden step; the only ones who
-       see this page are the party themselves). Every other card
-       carries no GOVMNT name and no email, exactly as settled. */
+       card as a plain label — not a button — and the Government name
+       and email fields stand open under it at all times, filled in
+       like every other field on the page (the Admin's word,
+       2026-12-13: no button, no tap-to-expand, no hidden step).
+       On a one-character page this card is the book person's card.
+       The name field carries the word whole, with its sound
+       written beside it (the Admin's word, 2026-12-16):
+       "Government name (GUH-ver-ment)". */
     if(c.book){
       words.appendChild(el("p", "booklabel", "The book is sent to this one"));
       var bookFields = el("div", "bookfields");
-      bookFields.appendChild(field("GOVMNT name", c.govname, function(v){
+      bookFields.appendChild(field("Government name (GUH-ver-ment)", c.govname, function(v){
         c.govname = v; save();
       }));
       bookFields.appendChild(field("Email", c.email, function(v){
@@ -576,15 +576,11 @@
     markOneSaveLine(kept);
     card.appendChild(kept);
 
-    var rmBtn = el("button", "btn quiet", "Take This Person Off");
-    rmBtn.type = "button";
-    rmBtn.addEventListener("click", function(){
-      chars.splice(idx, 1);
-      if(chars.length === 0) chars.push(blank());
-      save();
-      render();
-    });
-    card.appendChild(rmBtn);
+    /* No "take this person off" stands on the page (the
+       one-character round, 2026-12-16): the page holds the one
+       character, and nothing on it takes a character away — so a
+       character standing after the first in an older keeping can
+       never be dropped from here. */
 
     return card;
   }
@@ -624,13 +620,9 @@
     reader.readAsDataURL(file);
   }
 
-  document.getElementById("addBtn").addEventListener("click", function(){
-    chars.push(blank());
-    save();
-    render();
-    var kids = cardsEl.children;
-    if(kids.length) kids[kids.length - 1].scrollIntoView();
-  });
+  /* No "add another person" road stands on this page (the
+     one-character round, 2026-12-16): each person makes a page
+     of their own, under their own PIN. */
 
   /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15;
      the key changed by the PIN round, 2026-12-16) ----------
@@ -836,7 +828,7 @@
       return;
     }
     if (key.missing === "name") {
-      note.textContent = "Thy visit cannot be saved yet — the GOVMNT name does not stand. It stands on the book person\u2019s part, under \u201cThe book is sent to this one.\u201d";
+      note.textContent = "Thy visit cannot be saved yet — the Government name does not stand. It stands on this page, under \u201cThe book is sent to this one.\u201d";
       note.className = "kept bad";
       return;
     }
