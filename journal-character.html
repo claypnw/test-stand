@@ -559,11 +559,11 @@
        On a one-character page this card is the book person's card.
        The name field carries the word whole, with its sound
        written beside it (the Admin's word, 2026-12-16):
-       "Government name (GUH-ver-ment)". */
+       "Government name (GUH-V-MENT)". */
     if(c.book){
       words.appendChild(el("p", "booklabel", "The book is sent to this one"));
       var bookFields = el("div", "bookfields");
-      bookFields.appendChild(field("Government name (GUH-ver-ment)", c.govname, function(v){
+      bookFields.appendChild(field("Government name (GUH-V-MENT)", c.govname, function(v){
         c.govname = v; save();
       }));
       bookFields.appendChild(field("Email", c.email, function(v){
