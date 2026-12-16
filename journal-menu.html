@@ -50,6 +50,15 @@
     box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
   }
   .fetchbox .btn{font-size:20px;min-height:58px;margin:0}
+  /* the "is this you?" ask (the PIN round, 2026-12-16): the
+     fetched character's face and name, standing over the Yes
+     and No buttons, before anything is taken up */
+  #fetchAsk{text-align:center}
+  #fetchAsk>*{margin:0 0 10px}
+  #fetchAsk>*:last-child{margin-bottom:0}
+  #fetchFace{max-width:132px;max-height:168px;border:2px solid #6b5320;border-radius:8px;background:#171008}
+  #fetchWho{font-size:19px;color:#ffe9b0}
+  #fetchAsk .btn{margin:0 6px 6px}
   .fetchnote{margin:0;font-size:15px;color:#8a744e}
   .fetchnote.yes{color:#e8b34b}
   .fetchnote.bad{color:#e5484d}
@@ -172,16 +181,19 @@
 
   <div class="fetchbox" id="fetchBox" hidden>
     <h2>Fetch thy visit</h2>
-    <p>A visit saved at the Hearth — on thy phone at home, or on any other device — is fetched onto this device with two facts: the day thou arrivest, and thy GOVMNT name, as it stands on the character page. The visit fetched stands in the place of whatever visit stands on this device now.</p>
+    <p>A visit saved at the Hearth — on thy phone at home, or on any other device — is fetched onto this device with one thing: thy PIN, the four digits set on the character page. The page then shows thee thy character and asks if it is thou, and nothing is fetched down until thou sayest Yes. The visit fetched stands in the place of whatever visit stands on this device now.</p>
     <div>
-      <label for="fetchDate">The day you arrive</label>
-      <input type="date" id="fetchDate">
-    </div>
-    <div>
-      <label for="fetchName">Thy GOVMNT name</label>
-      <input type="text" id="fetchName">
+      <label for="fetchPin">Thy PIN</label>
+      <input type="text" id="fetchPin" inputmode="numeric" autocomplete="off" maxlength="4">
     </div>
     <button class="btn primary" id="fetchGo" type="button">Fetch my visit from the Hearth</button>
+    <div id="fetchAsk" hidden>
+      <img id="fetchFace" alt="Thy character&rsquo;s portrait">
+      <p id="fetchWho"></p>
+      <p>Is this you?</p>
+      <button class="btn primary" id="fetchYes" type="button">Yes, this is me</button>
+      <button class="btn" id="fetchNo" type="button">No</button>
+    </div>
     <p class="fetchnote" id="fetchNote"></p>
   </div>
 
@@ -341,21 +353,31 @@
     pickState.textContent = "No stops picked yet.";
   }
 
-  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15) ----------
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15;
+     the key changed by the PIN round, 2026-12-16) ----------
      The Admin's order: a guest makes their visit on any device,
      saves it at the Hearth by pressing a button that says so, and
-     fetches it on any other device by the visit key — the arrival
-     date, then the book person's GOVMNT name (the settled design
-     of 2026-12-12, cut to one party at a time). The visit's keeping
-     stands as ONE file in the GitHub repo for Mogollon's Hearth,
-     under visits/<arrival date>/<name>.json, put there through the
-     small program standing between (mogollons-journal-send), which
-     alone holds the repo's key and alone can read a visit back.
-     The fetch below writes the visit whole into this device's
-     keepings — every keeping at once, so no half-mixed visit ever
-     stands — and the page opens again on the visit as fetched.
-     The GOVMNT name is a key on the keeping side only: it names
-     the file, and never stands in the story or the book. */
+     fetches it on any other device. The key was the arrival date
+     plus the GOVMNT name; at the Admin's word of 2026-12-16 the
+     key is now a four-digit PIN, set on the character page and
+     used alone. The visit's keeping stands as ONE file in the
+     GitHub repo for Mogollon's Hearth, under
+     visits/by-pin/<pin>.json, put there through the small program
+     standing between (mogollons-journal-send), which alone holds
+     the repo's key and alone can read a visit back. Beside the
+     visits stands the list, visits/pins.json — each PIN in use,
+     naming the visit it belongs to. The fetch below reads the
+     visit AND the list: a PIN the list no longer names for that
+     visit fetches nothing, so a visit the host has re-keyed to a
+     new PIN cannot be fetched by its old one. Before anything is
+     taken up, the page shows the guest their character — the
+     name and the face — and asks "Is this you?"; only a Yes
+     writes the visit into this device's keepings, every keeping
+     at once, so no half-mixed visit ever stands, and the page
+     opens again on the visit as fetched. A No loads nothing.
+     The GOVMNT name stands in the visit's key on the keeping
+     side only — it names whose visit the list entry is, and
+     never stands in the story or the book. */
   var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
   function rightName(s) {
     return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
@@ -397,6 +419,7 @@
   }
   var fetchBox = document.getElementById("fetchBox");
   var fetchNote = document.getElementById("fetchNote");
+  var fetchAsk = document.getElementById("fetchAsk");
   function setFetchNote(text, cls) {
     fetchNote.textContent = text;
     fetchNote.className = "fetchnote" + (cls ? " " + cls : "");
@@ -404,63 +427,134 @@
   document.getElementById("fetchBtn").addEventListener("click", function () {
     fetchBox.hidden = !fetchBox.hidden;
     if (!fetchBox.hidden) {
-      var d = document.getElementById("fetchDate");
+      var d = document.getElementById("fetchPin");
       if (d) d.focus();
     }
   });
+  /* THE LIST, read on every fetch: the one book of which PIN
+     fetches which visit. A list that does not stand yet reads as
+     an empty list — no PIN has ever been claimed, so no PIN can
+     fetch. A list that cannot be read stops the fetch: a visit
+     is never taken up on an unchecked list. */
+  var PIN_LIST_PATH = "visits/pins.json";
+  function readPinList() {
+    return ghReadVisit(PIN_LIST_PATH).then(function (ans) {
+      var list = null;
+      try { list = JSON.parse(ans.text); } catch (e) { list = null; }
+      if (!list || list.kind !== "hearths-door-pins" || !list.pins || typeof list.pins !== "object") {
+        throw new Error("the file that answered for the PIN list was not the list");
+      }
+      return list;
+    }).catch(function (err) {
+      if (err && err.ghStatus === 404) return { kind: "hearths-door-pins", updatedAt: "", pins: {} };
+      throw err;
+    });
+  }
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function dateWords(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return "";
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d.getTime())) return "";
+    return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  /* the character the guest is shown: the book person's, else
+     the first character with a name standing */
+  function shownCharacter(visit) {
+    var chars = (visit && visit.characters) || [];
+    var named = null;
+    for (var i = 0; i < chars.length; i++) {
+      if (!chars[i]) continue;
+      if (chars[i].book && chars[i].name) return chars[i];
+      if (!named && chars[i].name) named = chars[i];
+    }
+    return named;
+  }
   var fetchBusy = false;
+  var fetchedVisit = null, fetchedPin = "";
   document.getElementById("fetchGo").addEventListener("click", function () {
     if (fetchBusy) return;
-    var arrival = document.getElementById("fetchDate").value || "";
-    var gov = rightName(document.getElementById("fetchName").value);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(arrival)) {
-      setFetchNote("The day you arrive does not stand — pick it above first.", "bad");
+    var pin = String(document.getElementById("fetchPin").value || "").replace(/\s+/g, "");
+    fetchAsk.hidden = true;
+    fetchedVisit = null; fetchedPin = "";
+    if (!/^\d{4}$/.test(pin)) {
+      setFetchNote("A PIN stands as four digits — no more, no fewer. Type the four digits set on the character page.", "bad");
       return;
     }
-    if (!gov) {
-      setFetchNote("Thy GOVMNT name does not stand — write it above first, as it stands on the character page.", "bad");
-      return;
-    }
-    var path = "visits/" + arrival + "/" + slugName(gov) + ".json";
+    var path = "visits/by-pin/" + pin + ".json";
     fetchBusy = true;
     setFetchNote("Fetching\u2026", "");
-    ghReadVisit(path).then(function (ans) {
+    Promise.all([ghReadVisit(path), readPinList()]).then(function (answers) {
+      fetchBusy = false;
       var visit = null;
-      try { visit = JSON.parse(ans.text); } catch (e) { visit = null; }
+      try { visit = JSON.parse(answers[0].text); } catch (e) { visit = null; }
       if (!visit || visit.kind !== "hearths-door-visit" ||
-          !visit.key || visit.key.arrival !== arrival || rightName(visit.key.govname) !== gov) {
-        fetchBusy = false;
-        mhErrLog("fetching the visit", new Error("the file that answered was not the visit under that key"), "the visit was not taken up; this device's keepings stand untouched");
-        setFetchNote("What answered was not the visit under that day and name, so nothing was fetched. Check the two facts and try again.", "bad");
+          !visit.key || String(visit.key.pin || "") !== pin) {
+        mhErrLog("fetching the visit", new Error("the file that answered was not the visit under that PIN"), "the visit was not taken up; this device's keepings stand untouched");
+        setFetchNote("What answered was not the visit under that PIN, so nothing was fetched. Check the PIN and try again.", "bad");
         return;
       }
-      try {
-        localStorage.setItem("mhJournalCharacters", JSON.stringify(visit.characters || []));
-        localStorage.setItem("mhJournalPicks", JSON.stringify(visit.picks || []));
-        localStorage.setItem("mhJournalStart", String(visit.start || arrival));
-        localStorage.setItem("mhJournalDayDates", JSON.stringify(visit.dayDates || []));
-        localStorage.setItem("mhJournalQuest", JSON.stringify(visit.quest || {}));
-        localStorage.setItem("mhJournalSavedDays", JSON.stringify(visit.savedDays || {}));
-        if (visit.bookOrder === null || visit.bookOrder === undefined) localStorage.removeItem("mhJournalBookOrder");
-        else localStorage.setItem("mhJournalBookOrder", JSON.stringify(visit.bookOrder));
-        localStorage.setItem("mhJournalDay", String(visit.day || 0));
-      } catch (e) {
-        fetchBusy = false;
-        mhErrLog("writing the fetched visit into this device's keepings", e, "the fetched visit could not be written whole; the page said so plainly and did not open again on a half-written visit");
-        setFetchNote("Thy visit was fetched, but this device could not keep it whole. Nothing stands changed. Tell thy host.", "bad");
+      var entry = answers[1].pins[pin];
+      if (!entry || entry.arrival !== visit.key.arrival || rightName(entry.govname) !== rightName(visit.key.govname)) {
+        setFetchNote("No visit stands at the Hearth under that PIN. Check the PIN and try again — or begin on the Character Page.", "bad");
         return;
       }
-      try { sessionStorage.setItem("mhJustFetched", "1"); } catch (e) {}
-      location.reload();
+      var c = shownCharacter(visit);
+      if (!c) {
+        mhErrLog("fetching the visit", new Error("the visit under that PIN carries no named character to show"), "the visit was not taken up; this device's keepings stand untouched");
+        setFetchNote("The visit under that PIN carries no character to show thee, so nothing was fetched. Tell thy host.", "bad");
+        return;
+      }
+      fetchedVisit = visit; fetchedPin = pin;
+      var face = document.getElementById("fetchFace");
+      if (c.portrait) { face.src = c.portrait; face.hidden = false; }
+      else { face.removeAttribute("src"); face.hidden = true; }
+      var who = String(c.name || "");
+      if (c.byname && String(c.byname) !== who) who += " \u2014 " + String(c.byname);
+      var arrives = dateWords(visit.start || visit.key.arrival);
+      if (arrives) who += " \u00b7 arrives " + arrives;
+      document.getElementById("fetchWho").textContent = who;
+      fetchAsk.hidden = false;
+      setFetchNote("", "");
     }).catch(function (err) {
       fetchBusy = false;
       if (err && err.ghStatus === 404) {
-        setFetchNote("No visit stands at the Hearth under that day and name. Check the two facts and try again — or begin on the Character Page.", "bad");
+        setFetchNote("No visit stands at the Hearth under that PIN. Check the PIN and try again — or begin on the Character Page.", "bad");
         return;
       }
       mhErrLog("fetching the visit from the Hearth", err, "the read was worked through the routine and could not be worked past; this device's keepings stand untouched and the page said so plainly");
       setFetchNote("Thy visit could not be fetched just now. This device's keepings stand as they stood. Try again when the connection is stronger.", "bad");
     });
+  });
+  document.getElementById("fetchNo").addEventListener("click", function () {
+    fetchedVisit = null; fetchedPin = "";
+    fetchAsk.hidden = true;
+    setFetchNote("Nothing was fetched. This device's keepings stand as they stood. Check the PIN and try again.", "");
+  });
+  document.getElementById("fetchYes").addEventListener("click", function () {
+    var visit = fetchedVisit, pin = fetchedPin;
+    if (!visit) return;
+    try {
+      localStorage.setItem("mhJournalCharacters", JSON.stringify(visit.characters || []));
+      localStorage.setItem("mhJournalPicks", JSON.stringify(visit.picks || []));
+      localStorage.setItem("mhJournalStart", String(visit.start || visit.key.arrival));
+      localStorage.setItem("mhJournalDayDates", JSON.stringify(visit.dayDates || []));
+      localStorage.setItem("mhJournalQuest", JSON.stringify(visit.quest || {}));
+      localStorage.setItem("mhJournalSavedDays", JSON.stringify(visit.savedDays || {}));
+      if (visit.bookOrder === null || visit.bookOrder === undefined) localStorage.removeItem("mhJournalBookOrder");
+      else localStorage.setItem("mhJournalBookOrder", JSON.stringify(visit.bookOrder));
+      localStorage.setItem("mhJournalDay", String(visit.day || 0));
+      localStorage.setItem("mhJournalPin", pin);
+    } catch (e) {
+      mhErrLog("writing the fetched visit into this device's keepings", e, "the fetched visit could not be written whole; the page said so plainly and did not open again on a half-written visit");
+      setFetchNote("Thy visit was fetched, but this device could not keep it whole. Nothing stands changed. Tell thy host.", "bad");
+      return;
+    }
+    fetchedVisit = null; fetchedPin = "";
+    try { sessionStorage.setItem("mhJustFetched", "1"); } catch (e) {}
+    location.reload();
   });
   /* a fetch that just landed: the page has opened again on the
      fetched visit — say so where the guest pressed the button */
