@@ -422,6 +422,131 @@
     refreshChrome();
   }
 
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15) ----------
+     The Admin's order: a guest makes their visit on any device,
+     saves it at the Hearth by pressing a button that says so, and
+     fetches it on any other device by the visit key — the arrival
+     date, then the book person's GOVMNT name (the settled design
+     of 2026-12-12, cut to one party at a time). The visit's keeping
+     goes up as ONE file through the small program standing between
+     (mogollons-journal-send), under
+     visits/<arrival date>/<name>.json in the GitHub repo for
+     Mogollon's Hearth, and the menu's fetch button reads it back
+     the same road. The local keeping stays the working copy; the
+     repo copy is what crosses devices. The GOVMNT name stands in
+     this file on the keeping side only — it never stands in the
+     story or the book, as settled. Nothing is sent until the guest
+     taps the bar's save tap: no save is silent or automatic. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  var CHAR_KEEP_KEY = "mhJournalCharacters";
+  var QUEST_KEEP_KEY = "mhJournalQuest";
+  var BOOK_ORDER_KEEP_KEY = "mhJournalBookOrder";
+  var saveNote = "", saveNoteBad = false, saveBusy = false;
+  function rightName(s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function slugName(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  /* One write of one file into the repo, through the small program
+     standing between — the Journal page's own form: a wait-worthy
+     failure earns a wait and another try, up to 3 tries in all. */
+  function ghPutFile(pathInRepo, text) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, text: text })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r;
+        return r.text().then(function (bodyText) {
+          var err = new Error("the send road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  function keptJSON(key, fallback) {
+    var raw = lsGet(key);
+    if (!raw) return fallback;
+    try {
+      var v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { mhErrLog("reading the " + key + " keeping for the save", e, "the damaged keeping was read as not standing and the save went on without it"); return fallback; }
+  }
+  /* the visit key, from the keepings as they stand: the arrival
+     day, and the book person's GOVMNT name, righted. A half that
+     does not stand is named, so the page can say what is missing. */
+  function visitKey() {
+    var arrival = lsGet(START_KEY);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(arrival || "") || !parseISO(arrival)) return { missing: "arrival" };
+    var chars = keptJSON(CHAR_KEEP_KEY, []), gov = "";
+    for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
+    if (!gov) return { missing: "name" };
+    return { arrival: arrival, govname: gov, path: "visits/" + arrival + "/" + slugName(gov) + ".json" };
+  }
+  /* the visit as it stands, whole, in the keepings' own shapes */
+  function buildVisit(key) {
+    savePicks();
+    return {
+      kind: "hearths-door-visit",
+      key: { arrival: key.arrival, govname: key.govname },
+      savedAt: new Date().toISOString(),
+      characters: keptJSON(CHAR_KEEP_KEY, []),
+      picks: loadPicks(),
+      start: key.arrival,
+      dayDates: dayDates,
+      quest: keptJSON(QUEST_KEEP_KEY, {}),
+      savedDays: loadSavedDays(),
+      bookOrder: keptJSON(BOOK_ORDER_KEEP_KEY, null),
+      day: getDay()
+    };
+  }
+  function saveVisit() {
+    if (saveBusy) return;
+    var key = visitKey();
+    if (key.missing === "arrival") {
+      saveNote = "Thy visit cannot be saved yet — the day you arrive does not stand. Set a day\u2019s date first, here or on the Journal page.";
+      saveNoteBad = true;
+      renderDayline();
+      return;
+    }
+    if (key.missing === "name") {
+      saveNote = "Thy visit cannot be saved yet — the GOVMNT name does not stand. It stands on the character page, on the book person\u2019s part, under \u201cThe book is sent to this one.\u201d";
+      saveNoteBad = true;
+      renderDayline();
+      return;
+    }
+    saveBusy = true;
+    saveNote = "Saving\u2026";
+    saveNoteBad = false;
+    renderDayline();
+    ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2)).then(function () {
+      saveBusy = false;
+      saveNote = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with the day you arrive and thy GOVMNT name.";
+      saveNoteBad = false;
+      renderDayline();
+    }).catch(function (err) {
+      saveBusy = false;
+      mhErrLog("saving the visit at the Hearth", err, "the write was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
+      saveNote = "Thy visit could not be saved just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.";
+      saveNoteBad = true;
+      renderDayline();
+    });
+  }
+
   /* ---------- the saved marks and the changed days (the exit save-ask) ----------
      A saved mark stands on a day when the guest answered Yes to the
      exit ask: the day's date and its destinations as they stood at
@@ -737,9 +862,18 @@
        Its road stands in onDocClick; the emptying itself stands
        in clearAllPicks below. */
     h += '<button type="button" class="mh-daytab mh-clearall" data-mh-clearall="1">Clear all</button>';
+    /* SAVE MY VISIT AT THE HEARTH (the cross-device round,
+       2026-12-15): at the bar's right end stands the visit's save.
+       One tap sends the visit's keeping up as one file, under its
+       key, so it can be fetched onto any device. Nothing is sent
+       until the guest taps it: no save is silent or automatic. Its
+       road stands in onDocClick; the save itself in saveVisit
+       below, and its answer stands in the note beside the tap. */
+    h += '<button type="button" class="mh-daytab mh-savevisit" data-mh-savevisit="1">Save my visit at the Hearth</button>';
     h += "</span>";
     if (calOpen) h += calendarHTML();
     if (dayNote) h += ' <span class="mh-daynote">' + dayNote + "</span>";
+    if (saveNote) h += ' <span class="mh-savenote' + (saveNoteBad ? " bad" : "") + '">' + saveNote + "</span>";
     barEl.innerHTML = h;
   }
   /* The calendar opens from the date's own door (the date standing
@@ -815,7 +949,9 @@
         ".mh-discard-yes{background:#e8b34b;color:#171008;border:2px solid #fff2cf;border-radius:6px;padding:10px 26px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}" +
         ".mh-discard-no{background:#33240d;color:#f3e2b3;border:1px solid #6b5320;border-radius:6px;padding:10px 26px;font-size:16px;cursor:pointer;font-family:inherit}" +
         ".mh-dayfull{color:#c9b18a;font-style:italic;margin:3px}" +
-        ".mh-daynote{color:#ff8a80;font-style:italic}";
+        ".mh-daynote{color:#ff8a80;font-style:italic}" +
+        ".mh-savenote{color:#e8b34b;font-style:italic}" +
+        ".mh-savenote.bad{color:#ff8a80}";
       (document.head || document.documentElement).appendChild(st);
     }
     if (!barEl) {
@@ -1208,6 +1344,16 @@
              ask — every pick on every day comes off, and the guest
              starts all over. The days and their dates stand. */
           clearAllPicks();
+          e.preventDefault();
+          return;
+        }
+        var savevisit = t.getAttribute("data-mh-savevisit");
+        if (savevisit !== null && savevisit !== undefined) {
+          /* The save tap (2026-12-15): the visit's keeping goes up
+             to the Hearth under its key, at the guest's own press —
+             never on its own. The page does not leave; the exit
+             save-ask is not this tap's road and does not stand. */
+          saveVisit();
           e.preventDefault();
           return;
         }
