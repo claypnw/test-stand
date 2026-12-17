@@ -937,8 +937,8 @@
   }
   var linkBoxEl = document.getElementById("linkBox");
   var linkNoteEl = document.getElementById("linkNote");
-  function settleLinkBox() {
-    var parsed = parseLinks(linkBoxEl.value);
+  function settleLinkBox(parsed) {
+    parsed = parsed || parseLinks(linkBoxEl.value);
     saveLinks(parsed.codes);
     linkNoteEl.textContent = linkNoteText(parsed);
     linkNoteEl.className = "kept" + (parsed.bad.length ? " bad" : (parsed.codes.length ? " yes" : ""));
@@ -949,9 +949,13 @@
     if (loadLinks().length) linkNoteEl.className = "kept yes";
     linkBoxEl.addEventListener("input", settleLinkBox);
     linkBoxEl.addEventListener("change", function () {
+      /* the box is rewritten to the standing codes alone, and
+         the note is settled from the words as typed — so what
+         was taken out (a word that does not stand, the own
+         code) is still named after the box is cleaned */
       var parsed = parseLinks(linkBoxEl.value);
       linkBoxEl.value = parsed.codes.join(", ");
-      settleLinkBox();
+      settleLinkBox(parsed);
     });
   }
   /* the chip at the window's top-right: the code stands there
