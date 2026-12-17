@@ -630,6 +630,17 @@
         saveVisitBusy = false;
         note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN.";
         note.className = "savenote yes";
+        /* the landing after a save that stands (the Admin's word,
+           2026-12-17, from his own try on the tablet): the page
+           refreshes itself and stands at the top, so the reader
+           lands at the page's head, not at its foot where the
+           button stands. The refresh stands in its own try: a
+           refresh that cannot be worked never dresses a landed
+           save as failed. */
+        try {
+          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          location.reload();
+        } catch (e) { mhErrLog("refreshing the page after the save", e, "the save stands whole at the Hearth; the page could not refresh itself, so it stands as it stands with the saved line showing"); }
       });
     }).catch(function (err) {
       saveVisitBusy = false;
