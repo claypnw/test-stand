@@ -23,14 +23,6 @@
    "projects": [
     {
      "lines": [
-      "What it is: the new app that lets Muggy work on your PC.",
-      "Where it stands: the setting that lets Muggy work without asking each time stands on, and the look at your windows went through with no ask.",
-      "What waits: nothing."
-     ],
-     "name": "The Muse app on your PC"
-    },
-    {
-     "lines": [
       "What it is: two written notes — one about answer quality, one about speed and the missing working sign.",
       "Where it stands: both stand written. Neither one is sent.",
       "What waits: your word — send them, or drop them."
@@ -91,15 +83,6 @@
     },
     {
      "items": [
-      {
-       "lines": [
-        "The new app that lets Muggy work on your PC.",
-        "The setting to work without asking each time stands on. The look at your windows went through with no ask.",
-        "Waits: nothing."
-       ],
-       "link": "https://agent.meta.ai/?settings_tab=computer-use",
-       "name": "The Muse app on your PC"
-      },
       {
        "lines": [
         "Two written notes: one on answer quality, one on speed and the missing working sign.",
@@ -182,15 +165,6 @@
     },
     {
      "lines": [
-      "What it is: the daily paper.",
-      "Where it stands: today's page stands live and checked.",
-      "Tonight's round sends one part at a time — the way you set today.",
-      "What waits: nothing."
-     ],
-     "name": "The Morning Scroll"
-    },
-    {
-     "lines": [
       "What it is: the Gilded Pages web page — the list of shops and care places.",
       "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place.",
       "What waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
@@ -204,30 +178,6 @@
       "What waits: your word to move the page to the live place."
      ],
      "name": "Trails and Finds"
-    },
-    {
-     "lines": [
-      "What it is: the wide page that tracks the town's meeting words.",
-      "Where it stands: Edition 67 was built and checked today.",
-      "What waits: nothing."
-     ],
-     "name": "The Steward's Ledger"
-    },
-    {
-     "lines": [
-      "What it is: the page of yard, garage, estate, and moving sales.",
-      "Where it stands: live. The two retired papers are down for good.",
-      "What waits: nothing."
-     ],
-     "name": "Yard & Estate Sales"
-    },
-    {
-     "lines": [
-      "What it is: the page of Hearth build pieces, and the master list behind it.",
-      "Where it stands: the page was read in today's all-pages check and its pale-words fault was fixed. Pieces 105 and 106 stand on the list and on the page.",
-      "What waits: nothing."
-     ],
-     "name": "The build page and the prop list"
     }
    ],
    "sections": [
@@ -282,15 +232,6 @@
       },
       {
        "lines": [
-        "The daily paper.",
-        "Today's page stands live and checked.",
-        "Tonight's round sends one part at a time — the way you set today.",
-        "Waits: nothing."
-       ],
-       "name": "The Morning Scroll"
-      },
-      {
-       "lines": [
         "The Gilded Pages web page — the list of shops and care places.",
         "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place.",
         "Waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
@@ -304,30 +245,6 @@
         "Waits: your word to move the page to the live place."
        ],
        "name": "Trails and Finds"
-      },
-      {
-       "lines": [
-        "The wide page that tracks the town's meeting words.",
-        "Edition 67 was built and checked today.",
-        "Waits: nothing."
-       ],
-       "name": "The Steward's Ledger"
-      },
-      {
-       "lines": [
-        "The page of yard, garage, estate, and moving sales.",
-        "Live. The two retired papers are down for good.",
-        "Waits: nothing."
-       ],
-       "name": "Yard & Estate Sales"
-      },
-      {
-       "lines": [
-        "The page of Hearth build pieces, and the master list behind it.",
-        "The page was read in today's all-pages check and its pale-words fault was fixed. Pieces 105 and 106 stand on the list and on the page.",
-        "Waits: nothing."
-       ],
-       "name": "The build page and the prop list"
       }
      ],
      "title": "Projects"
@@ -368,16 +285,7 @@
    ],
    "name": "WhatsApp chat",
    "open": [],
-   "projects": [
-    {
-     "lines": [
-      "What it is: pictures of new Hearth pieces that you send in this chat.",
-      "Where it stands: pieces 105 and 106, sent on December 16, stand on the master list and on the build page.",
-      "What waits: nothing."
-     ],
-     "name": "New Hearth pieces sent as pictures"
-    }
-   ],
+   "projects": [],
    "sections": [
     {
      "items": [],
@@ -392,16 +300,7 @@
      "title": "Concerns"
     },
     {
-     "items": [
-      {
-       "lines": [
-        "Pictures of new Hearth pieces that you send in this chat.",
-        "Pieces 105 and 106, sent on December 16, stand on the master list and on the build page.",
-        "Waits: nothing."
-       ],
-       "name": "New Hearth pieces sent as pictures"
-      }
-     ],
+     "items": [],
      "title": "Projects"
     },
     {
@@ -525,7 +424,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 12:25 PM Arizona time",
+ "updated": "Thursday, December 17, 2026, 1:25 PM Arizona time",
  "waiting": [
   {
    "lines": [
