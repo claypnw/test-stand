@@ -43,6 +43,30 @@
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
   .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  /* THE STEP GREEN (the Admin's word, 2026-12-16): the button
+     that carries a screen's one important step stands in a muted
+     forest green, so the eye finds the thing to do. One shade
+     across the whole guest set: ground #2f5130, edge #7ca982,
+     words #f8f3e2. On this page it stands on "Save my visit at
+     the Hearth" — the save at the page's foot — and on the leave
+     ask's own road back to save. */
+  .btn.step{background:#2f5130;border-color:#7ca982;color:#f8f3e2}
+  /* THE LEAVE ASK (the Admin's word, 2026-12-16): the pop-up
+     that stops the road back to the menu when the character
+     stands made or changed and not yet saved at the Hearth.
+     A dim ground over the page, the ask in the page's own panel
+     dress at its center. */
+  #leaveAsk{position:fixed;inset:0;z-index:80;background:rgba(10,6,3,.72);
+    display:flex;align-items:center;justify-content:center;padding:16px}
+  #leaveAsk[hidden]{display:none}
+  .leavebox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:16px;width:100%;max-width:520px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .leavebox>*{margin:0 0 12px}
+  .leavebox>*:last-child{margin-bottom:0}
+  .leavewords{margin:0;font-size:18px;line-height:1.45;color:#f3e5c3}
   .btn.quiet{font-size:17px;min-height:48px;color:#c9b18a}
   .btn.back{font-size:18px;min-height:50px}
   .note{
@@ -124,10 +148,14 @@
   .jcal-blank{display:block}
 </style>
 <style>
-/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
-     help — tan plaster, brown edge, dotted, turned -20 degrees,
-     with the word help written on the bandage itself. The whole
-     bandage is the button: a tap anywhere on it opens help. */
+  /* ---------- THE HELP TAB (the help round, 2026-12-13) ----------
+     A small band-aid button that travels with the window, standing
+     off to the right side, clear of the page's own words at every
+     scroll point, so no button covers any text (the Admin's
+     standing rule). This page reserves a 52px right gutter (the body rule below), so its content always stands clear of the tab's band.
+     At 560px and under, the tab hides and the in-flow foot
+     link below is the door instead. */
+  body{padding-right:52px}
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -140,16 +168,26 @@
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-onband{
-    display:block;position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-52%);
-    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
-    color:#4a2a0e;white-space:nowrap;
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:560px){
+    body{padding-right:12px}
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
   }
 </style>
 </head>
 <body>
-  <a class="menu-back" href="journal-menu.html">&larr; Back</a>
+  <a class="menu-back" id="backBtn" href="journal-menu.html">&larr; Back</a>
   <h1>The Character Page</h1>
   <p class="sub">Tell it true — these are the names the story will know you by.</p>
 
@@ -180,11 +218,27 @@
   <div class="pickblock" id="saveBlock">
     <p class="pickq">Thy visit, kept at the Hearth</p>
     <p class="picknote">When thy visit stands as thou wouldst keep it, save it at the Hearth. Then it can be fetched onto any device — thy own phone, or the Hearth&rsquo;s tablet — with thy PIN alone.</p>
-    <button class="btn gold" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
+    <button class="btn step" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
     <p class="kept" id="saveVisitNote"></p>
   </div>
 
   <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+  <!-- THE LEAVE ASK (the Admin's word, 2026-12-16): stands hidden
+       until the Back road is tapped with the character made or
+       changed and not yet saved at the Hearth. Its words are the
+       Admin's own ask, in the Skyrim voice; its two buttons are
+       the way back to the page to save, and the way to leave
+       without saving — the guest's own choice, plainly worded.
+       It stands before the script because the script takes hold
+       of it as the page opens. -->
+  <div id="leaveAsk" hidden>
+    <div class="leavebox">
+      <p class="leavewords">Thy character is not saved. Scroll to the bottom of the page and tap &ldquo;Save my visit at the Hearth&rdquo; to save it.</p>
+      <button class="btn step" id="leaveStay" type="button">Go back and save it</button>
+      <button class="btn" id="leaveGo" type="button">Leave without saving</button>
+    </div>
+  </div>
 
 <script>
 (function(){
@@ -803,6 +857,11 @@
       day: keptJSON("mhJournalDay", 0)
     };
   }
+  /* the leave ask's measure (the Admin's word, 2026-12-16):
+     the visit as this page holds it, taken when the page has
+     settled and renewed at every save that stands — declared
+     here, worked at the foot of this script. */
+  var basePrint = null;
   var saveBusy = false;
   function saveVisit() {
     if (saveBusy) return;
@@ -846,6 +905,7 @@
         return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
       }).then(function () {
         saveBusy = false;
+        basePrint = visitPrint();
         note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN.";
         note.className = "kept yes";
       });
@@ -996,10 +1056,47 @@
   showArrival();
 
   render();
+
+  /* ---------- THE LEAVE ASK (the Admin's word, 2026-12-16) ----------
+     If the guest has made or changed the character and taps Back
+     toward the menu without having saved at the Hearth, a pop-up
+     stops the road and says so: the character is not saved, and
+     to scroll to the bottom of the page and tap the save button
+     to save it. Its buttons are the way back to the page to save
+     (which also brings the save block into view) and the way to
+     leave without saving — the guest's own choice, plainly
+     worded. A page with nothing changed brings no pop-up: the
+     measure is the visit as this page holds it — the character,
+     the arrival day, and the PIN — read against the measure
+     taken when the page settled (below, after the first render)
+     and renewed at every save that stands (in saveVisit above).
+     The road watched is this page's own Back button, the road
+     the guest is told to take; the browser's own arrow stands
+     outside it, as it stands outside the books' save ask. */
+  function visitPrint(){
+    return JSON.stringify({ chars: chars, start: loadStart() || "", pin: loadPin() });
+  }
+  basePrint = visitPrint();
+  var leaveAsk = document.getElementById("leaveAsk");
+  document.getElementById("backBtn").addEventListener("click", function(ev){
+    if(visitPrint() !== basePrint){
+      ev.preventDefault();
+      leaveAsk.hidden = false;
+    }
+  });
+  document.getElementById("leaveStay").addEventListener("click", function(){
+    leaveAsk.hidden = true;
+    var block = document.getElementById("saveBlock");
+    if(block && block.scrollIntoView) block.scrollIntoView();
+  });
+  document.getElementById("leaveGo").addEventListener("click", function(){
+    location.href = "journal-menu.html";
+  });
 })();
 </script>
   <!-- THE HELP TAB: the band-aid door to the help page, opening
        it at this page's own part (the help round, 2026-12-13). -->
-  <a class="mh-help-tab" href="help.html?from=character#character" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+  <a class="mh-help-tab" href="help.html?from=character#character" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
+  <a class="mh-help-footlink" href="help.html?from=character#character">help</a>
 </body>
 </html>
