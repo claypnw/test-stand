@@ -607,6 +607,14 @@
          keeping, so another visit's code is never shown for it */
       if (visit.code) localStorage.setItem("mhJournalCode", String(visit.code));
       else localStorage.removeItem("mhJournalCode");
+      /* the links ride with the visit too (the link round,
+         2026-12-17): a fetched visit's fellow travelers stand in
+         this device's keeping, so the character page shows them
+         in its link box and During the Visit can ask after them;
+         a visit carrying no links clears the keeping, so another
+         visit's fellows are never shown for it */
+      if (visit.links && visit.links.length !== undefined) localStorage.setItem("mhJournalLinks", JSON.stringify(visit.links));
+      else localStorage.removeItem("mhJournalLinks");
     } catch (e) {
       mhErrLog("writing the fetched visit into this device's keepings", e, "the fetched visit could not be written whole; the page said so plainly and did not open again on a half-written visit");
       setFetchNote("Thy visit was fetched, but this device could not keep it whole. Nothing stands changed. Tell thy host.", "bad");
