@@ -49,8 +49,7 @@
       {
        "name": "Two notes to the Muse team — send them, or drop them",
        "lines": [
-        "Note one, answer quality: slow answers; answers stated before the record was checked; instructions that did not match your screen; ask boxes with no reason first.",
-        "Note two, speed: no sign of work during a long wait, so a second tap undoes the first."
+        "One on answer quality. One on speed and the missing working sign."
        ]
       }
      ]
@@ -160,8 +159,7 @@
    "waiting": [
     {
      "lines": [
-      "Note one, about answer quality: slow answers, answers stated before the record was checked, instructions that did not match your screen, and ask boxes that came with no reason first.",
-      "Note two, about speed: no sign that Muggy is working during a long wait, so a second tap undoes the first."
+      "One on answer quality. One on speed and the missing working sign."
      ],
      "title": "Two notes to the Muse team — send them, or drop them"
     }
@@ -178,7 +176,7 @@
      "lines": [
       "What it is: the guest book pages for the guest house.",
       "Where it stands: built and checked in the test place.",
-      "Last pieces finished today: the box that links one guest to another; the marks at a stop that show who was there; the book reading those marks; the save that keeps the guest's code.",
+      "The last build pieces were finished today.",
       "46 checks passed.",
       "The book sends by mail from Muggy's own address, with you copied.",
       "What waits: your word to go live. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
@@ -294,7 +292,7 @@
  "done": [
   {
    "date": "December 17, 2026",
-   "text": "The Hearth's Door build pieces finished and checked: the box that links one guest to another, the marks at a stop that show who was there, the book reading those marks, and the save that keeps the guest's code. 46 checks passed."
+   "text": "The Hearth's Door build pieces were finished and checked. 46 checks passed."
   },
   {
    "date": "December 17, 2026",
@@ -372,12 +370,11 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 12:20 PM Arizona time",
+ "updated": "Thursday, December 17, 2026, 12:25 PM Arizona time",
  "waiting": [
   {
    "lines": [
-    "Note one, about answer quality: slow answers, answers stated before the record was checked, instructions that did not match your screen, and ask boxes that came with no reason first.",
-    "Note two, about speed: no sign that Muggy is working during a long wait, so a second tap undoes the first."
+    "One on answer quality. One on speed and the missing working sign."
    ],
    "title": "Two notes to the Muse team — send them, or drop them"
   },
