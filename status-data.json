@@ -13,16 +13,7 @@
      "title": "This status page"
     }
    ],
-   "projects": [
-    {
-     "lines": [
-      "What it is: a page that shows what Muggy is working on and where each thing stands.",
-      "Where it stands: live. Its form has been changed and published in several rounds today.",
-      "What waits: nothing. You will grow it from here."
-     ],
-     "name": "This status page"
-    }
-   ],
+   "projects": [],
    "sections": [
     {
      "items": [],
@@ -33,47 +24,8 @@
      "title": "Questions"
     },
     {
-     "items": [
-      {
-       "lines": [
-        "Answers take minutes. Nothing on your screen shows Muggy is working.",
-        "With no sign of work, a second tap can undo the first."
-       ],
-       "name": "Slow answers, with no sign of work while you wait"
-      },
-      {
-       "lines": [
-        "An ask takes the place of the window you were looking at."
-       ],
-       "name": "The app's ask boxes change the window you are looking at"
-      }
-     ],
-     "title": "Concerns"
-    },
-    {
-     "items": [
-      {
-       "lines": [
-        "Shows what Muggy is working on, and where each thing stands.",
-        "The page stands live. Its form has been changed and published in several rounds today.",
-        "Waits: nothing."
-       ],
-       "link": "https://claypnw.github.io/test-stand/status.html",
-       "name": "This status page"
-      }
-     ],
+     "items": [],
      "title": "Projects"
-    },
-    {
-     "items": [
-      {
-       "lines": [
-        "Muggy keeps this page up to date."
-       ],
-       "name": "How this page gets its facts"
-      }
-     ],
-     "title": "General information"
     }
    ],
    "waiting": []
@@ -100,9 +52,10 @@
     },
     {
      "lines": [
-      "The letter itself sends and lands. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
+      "The guest book letter is one letter. It goes to the guest, with a copy to you.",
+      "The test letter used your address in both places. A letter to a real guest has not been tested."
      ],
-     "title": "The Hearth's Door — one part of the guest book letter not checked"
+     "title": "The Hearth's Door — one part of the guest book letter has not been tested"
     }
    ],
    "projects": [
@@ -113,7 +66,7 @@
       "The last build pieces were finished today.",
       "46 checks passed.",
       "The book sends by mail from Muggy's own address, with you copied.",
-      "What waits: your word to go live. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
+      "What waits: nothing. Work still stands on it. One part has not been tested: a letter to a real guest."
      ],
      "name": "The Hearth's Door"
     },
@@ -139,10 +92,10 @@
      "items": [
       {
        "lines": [
-        "The letter itself sends and lands.",
-        "One part stands not checked: you copied on the letter when the guest's mail address is not yours."
+        "The guest book letter is one letter. It goes to the guest, with a copy to you.",
+        "The test letter used your address in both places. A letter to a real guest has not been tested."
        ],
-       "name": "The Hearth's Door — one part of the guest book letter not checked"
+       "name": "The Hearth's Door — one part of the guest book letter has not been tested"
       }
      ],
      "title": "Problems"
@@ -152,16 +105,12 @@
       {
        "lines": [
         "The guest pages stand built and checked in the test place.",
-        "They move to the live place only when you say so."
+        "They are not ready to go live. Work still stands on them. They do not wait on you."
        ],
-       "name": "The Hearth's Door — the guest pages go live at your word"
+       "name": "The Hearth's Door — the guest pages are not ready to go live"
       }
      ],
      "title": "Questions"
-    },
-    {
-     "items": [],
-     "title": "Concerns"
     },
     {
      "items": [
@@ -172,7 +121,7 @@
         "The last build pieces were finished today.",
         "46 checks passed.",
         "The book sends by mail from Muggy's own address, with you copied.",
-        "Waits: your word to go live."
+        "Waits: nothing. Work still stands on it. One part has not been tested: a letter to a real guest."
        ],
        "name": "The Hearth's Door"
       },
@@ -194,28 +143,9 @@
       }
      ],
      "title": "Projects"
-    },
-    {
-     "items": [
-      {
-       "lines": [
-        "The Hearth's Door guest pages: the last build pieces were finished and checked today.",
-        "The guest book now sends from Muggy's own mail address, one letter, with you copied on it.",
-        "The guest pages stand in the test place only. They go live when you say so."
-       ],
-       "name": "In short"
-      }
-     ],
-     "title": "General information"
     }
    ],
    "waiting": [
-    {
-     "lines": [
-      "The guest pages stand built and checked in the test place. They move to the live place only when you say so."
-     ],
-     "title": "The Hearth's Door — the guest pages go live at your word"
-    },
     {
      "lines": [
       "81 questions stand written: phone numbers, hours, addresses, and whether a place is open or closed.",
@@ -243,23 +173,7 @@
     },
     {
      "items": [],
-     "title": "Concerns"
-    },
-    {
-     "items": [],
      "title": "Projects"
-    },
-    {
-     "items": [
-      {
-       "lines": [
-        "No new work stands open from this chat today.",
-        "The last work from it was the two new Hearth pieces you sent on December 16. Both stand on the master list and on the build page."
-       ],
-       "name": "In short"
-      }
-     ],
-     "title": "General information"
     }
    ],
    "waiting": []
@@ -276,7 +190,7 @@
    "lines": [
     "The Hearth's Door guest pages: the last build pieces were finished and checked today.",
     "The guest book now sends from Muggy's own mail address, one letter, with you copied on it.",
-    "The guest pages stand in the test place only. They go live when you say so."
+    "The guest pages stand in the test place only. They are not ready to go live. Work still stands on them."
    ],
    "name": "Mogollon's Hearth chat"
   },
@@ -359,9 +273,10 @@
   },
   {
    "lines": [
-    "The letter itself sends and lands. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
+    "The guest book letter is one letter. It goes to the guest, with a copy to you.",
+    "The test letter used your address in both places. A letter to a real guest has not been tested."
    ],
-   "title": "The Hearth's Door — one part of the guest book letter not checked"
+   "title": "The Hearth's Door — one part of the guest book letter has not been tested"
   },
   {
    "lines": [
@@ -372,12 +287,6 @@
  ],
  "updated": "Thursday, December 17, 2026, 3:53 PM Arizona time",
  "waiting": [
-  {
-   "lines": [
-    "The guest pages stand built and checked in the test place. They move to the live place only when you say so."
-   ],
-   "title": "The Hearth's Door — the guest pages go live at your word"
-  },
   {
    "lines": [
     "81 questions stand written: phone numbers, hours, addresses, and whether a place is open or closed.",
