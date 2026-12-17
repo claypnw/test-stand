@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Muggy Is Working On</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f3ea; color: #221d15; margin: 0; padding: 24px 16px 48px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .updated { font-size: 16px; color: #5a5142; margin: 0 0 28px; }
+  h2 { font-size: 23px; margin: 32px 0 12px; border-bottom: 3px solid #8a6d3b; padding-bottom: 6px; }
+  .card { background: #ffffff; border: 1px solid #d8cfba; border-radius: 8px; padding: 14px 18px; margin: 0 0 12px; }
+  .card h3 { font-size: 19px; margin: 0 0 6px; }
+  .card p { font-size: 17px; line-height: 1.45; margin: 0 0 6px; }
+  .card p:last-child { margin-bottom: 0; }
+  .wait { border-left: 8px solid #b3541e; }
+  .proj { background: #fbf8f1; border: 1px solid #e0d6bf; border-radius: 6px; padding: 10px 14px; margin: 10px 0 4px; }
+  .proj h4 { font-size: 17px; margin: 0 0 4px; }
+  .proj p { font-size: 16px; }
+  .donebox { background: #ffffff; border: 1px solid #d8cfba; border-radius: 8px; padding: 6px 18px; max-height: 380px; overflow-y: auto; }
+  .doneitem { padding: 10px 0; border-bottom: 1px solid #e6dfcd; }
+  .doneitem:last-child { border-bottom: none; }
+  .donedate { font-size: 14px; color: #5a5142; margin: 0 0 2px; }
+  .donetext { font-size: 17px; line-height: 1.45; margin: 0; }
+  .fail { background: #fbeae4; border: 1px solid #b3541e; border-radius: 8px; padding: 14px 18px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>What Muggy Is Working On</h1>
+  <p class="updated" id="updated">Reading the newest standing record…</p>
+
+  <h2>Each chat — what is going on now</h2>
+  <div id="chats"></div>
+
+  <h2>Each chat and its projects — each one on its own</h2>
+  <div id="chatprojects"></div>
+
+  <h2>Standing open — not yet completed</h2>
+  <div id="open"></div>
+
+  <h2>Waiting for Clay</h2>
+  <div id="waiting"></div>
+
+  <h2>Done</h2>
+  <div class="donebox" id="done"></div>
+
+  <div id="fail"></div>
+</div>
+<script>
+function addCard(box, item, cls) {
+  var card = document.createElement('div');
+  card.className = 'card' + (cls ? ' ' + cls : '');
+  var h = document.createElement('h3');
+  h.textContent = item.name || item.title;
+  card.appendChild(h);
+  (item.lines || []).forEach(function (line) {
+    var p = document.createElement('p');
+    p.textContent = line;
+    card.appendChild(p);
+  });
+  box.appendChild(card);
+}
+fetch('status-data.json', { cache: 'no-store' })
+  .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
+  .then(function (d) {
+    document.getElementById('updated').textContent = 'Last updated: ' + d.updated;
+    var chats = document.getElementById('chats');
+    d.chats.forEach(function (c) { addCard(chats, c, ''); });
+    var cp = document.getElementById('chatprojects');
+    (d.chatProjects || []).forEach(function (c) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      var h = document.createElement('h3');
+      h.textContent = c.name;
+      card.appendChild(h);
+      (c.lines || []).forEach(function (line) {
+        var p = document.createElement('p');
+        p.textContent = line;
+        card.appendChild(p);
+      });
+      (c.projects || []).forEach(function (pr) {
+        var sub = document.createElement('div');
+        sub.className = 'proj';
+        var ph = document.createElement('h4');
+        ph.textContent = pr.name;
+        sub.appendChild(ph);
+        (pr.lines || []).forEach(function (line) {
+          var p = document.createElement('p');
+          p.textContent = line;
+          sub.appendChild(p);
+        });
+        card.appendChild(sub);
+      });
+      cp.appendChild(card);
+    });
+    var open = document.getElementById('open');
+    d.open.forEach(function (c) { addCard(open, c, ''); });
+    var waiting = document.getElementById('waiting');
+    d.waiting.forEach(function (c) { addCard(waiting, c, 'wait'); });
+    var done = document.getElementById('done');
+    d.done.forEach(function (it) {
+      var div = document.createElement('div');
+      div.className = 'doneitem';
+      var dt = document.createElement('p');
+      dt.className = 'donedate';
+      dt.textContent = it.date;
+      var tx = document.createElement('p');
+      tx.className = 'donetext';
+      tx.textContent = it.text;
+      div.appendChild(dt);
+      div.appendChild(tx);
+      done.appendChild(div);
+    });
+  })
+  .catch(function () {
+    document.getElementById('updated').textContent = '';
+    document.getElementById('fail').innerHTML =
+      '<div class="fail">The newest standing record could not be read. The parts above may be empty. Muggy has to fix the record road.</div>';
+  });
+</script>
+</body>
+</html>
