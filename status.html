@@ -5,102 +5,223 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Muggy Is Working On</title>
 <style>
-  body { font-family: Arial, Helvetica, sans-serif; background: #f7f3ea; color: #221d15; margin: 0; padding: 24px 16px 48px; }
-  .wrap { max-width: 860px; margin: 0 auto; }
-  h1 { font-size: 30px; margin: 0 0 6px; }
-  .updated { font-size: 16px; color: #5a5142; margin: 0 0 28px; }
-  h2 { font-size: 23px; margin: 32px 0 12px; border-bottom: 3px solid #8a6d3b; padding-bottom: 6px; }
-  .card { background: #ffffff; border: 1px solid #d8cfba; border-radius: 8px; padding: 14px 18px; margin: 0 0 12px; }
-  .card h3 { font-size: 19px; margin: 0 0 6px; }
-  .card p { font-size: 17px; line-height: 1.45; margin: 0 0 6px; }
-  .card p:last-child { margin-bottom: 0; }
-  .wait { border-left: 8px solid #b3541e; }
-  .proj { background: #fbf8f1; border: 1px solid #e0d6bf; border-radius: 6px; padding: 10px 14px; margin: 10px 0 4px; }
-  .proj h4 { font-size: 17px; margin: 0 0 4px; }
-  .proj p { font-size: 16px; }
-  .donebox { background: #ffffff; border: 1px solid #d8cfba; border-radius: 8px; padding: 6px 18px; max-height: 380px; overflow-y: auto; }
-  .doneitem { padding: 10px 0; border-bottom: 1px solid #e6dfcd; }
+  :root { color-scheme: light; }
+  html, body { height: 100%; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f3ea; color: #221d15; margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .topbar { padding: 12px 16px 8px; }
+  .topbar h1 { font-size: 26px; margin: 0 0 4px; }
+  .toprow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .updated { font-size: 15px; color: #5a5142; margin: 0; }
+  .hint { font-size: 15px; color: #5a5142; margin: 0; }
+  .resetbtn { font-family: Arial, Helvetica, sans-serif; font-size: 15px; background: #ffffff; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  .resetbtn:hover { background: #f1e9d6; }
+  .board { position: relative; flex: 1; overflow: hidden; }
+  .box { position: absolute; background: #ffffff; border: 2px solid #8a6d3b; border-radius: 8px; display: flex; flex-direction: column; min-width: 200px; min-height: 150px; box-shadow: 0 2px 6px rgba(60, 48, 25, 0.18); }
+  .boxhead { background: #efe6cf; border-bottom: 1px solid #d8cfba; border-radius: 6px 6px 0 0; padding: 8px 12px; font-size: 18px; font-weight: bold; cursor: move; touch-action: none; user-select: none; flex: none; }
+  .boxwait .boxhead { background: #f6ddc9; }
+  .boxbody { padding: 10px 14px; overflow-y: auto; flex: 1; }
+  .boxbody p { font-size: 16px; line-height: 1.45; margin: 0 0 6px; }
+  .seclabel { font-size: 14px; font-weight: bold; color: #8a6d3b; text-transform: uppercase; margin: 14px 0 6px; }
+  .seclabel:first-child { margin-top: 0; }
+  .proj { background: #fbf8f1; border: 1px solid #e0d6bf; border-radius: 6px; padding: 8px 12px; margin: 0 0 8px; }
+  .proj h4 { font-size: 16px; margin: 0 0 4px; }
+  .proj p { font-size: 15px; }
+  .item { margin: 0 0 10px; }
+  .item h4 { font-size: 16px; margin: 0 0 4px; }
+  .item p { font-size: 15px; }
+  .doneitem { padding: 8px 0; border-bottom: 1px solid #e6dfcd; }
   .doneitem:last-child { border-bottom: none; }
-  .donedate { font-size: 14px; color: #5a5142; margin: 0 0 2px; }
-  .donetext { font-size: 17px; line-height: 1.45; margin: 0; }
-  .fail { background: #fbeae4; border: 1px solid #b3541e; border-radius: 8px; padding: 14px 18px; font-size: 17px; }
+  .donedate { font-size: 13px; color: #5a5142; margin: 0 0 2px; }
+  .donetext { font-size: 16px; line-height: 1.45; margin: 0; }
+  .edge-r { position: absolute; top: 0; right: -4px; width: 10px; height: 100%; cursor: ew-resize; touch-action: none; }
+  .edge-b { position: absolute; left: 0; bottom: -4px; width: 100%; height: 10px; cursor: ns-resize; touch-action: none; }
+  .grip { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; background: repeating-linear-gradient(135deg, transparent 0 4px, #b3a582 4px 6px); border-radius: 0 0 6px 0; }
+  .failwrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .fail { background: #fbeae4; border: 1px solid #b3541e; border-radius: 8px; padding: 14px 18px; font-size: 17px; max-width: 640px; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="topbar">
   <h1>What Muggy Is Working On</h1>
-  <p class="updated" id="updated">Reading the newest standing record…</p>
-
-  <h2>Each chat — what is going on now</h2>
-  <div id="chats"></div>
-
-  <h2>Each chat and its projects — each one on its own</h2>
-  <div id="chatprojects"></div>
-
-  <h2>Standing open — not yet completed</h2>
-  <div id="open"></div>
-
-  <h2>Waiting for Clay</h2>
-  <div id="waiting"></div>
-
-  <h2>Done</h2>
-  <div class="donebox" id="done"></div>
-
-  <div id="fail"></div>
+  <div class="toprow">
+    <p class="updated" id="updated">Reading the newest standing record…</p>
+    <p class="hint">Drag a box by its top bar to move it. Drag the edge or the corner of a box to change its size.</p>
+    <button class="resetbtn" id="resetbtn" type="button">Put the boxes back</button>
+  </div>
 </div>
+<div class="board" id="board"></div>
 <script>
-function addCard(box, item, cls) {
-  var card = document.createElement('div');
-  card.className = 'card' + (cls ? ' ' + cls : '');
-  var h = document.createElement('h3');
-  h.textContent = item.name || item.title;
-  card.appendChild(h);
-  (item.lines || []).forEach(function (line) {
+var LS_KEY = 'muggy-status-board-v1';
+var board = document.getElementById('board');
+var zTop = 10;
+var layout = loadLayout();
+
+function loadLayout() {
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) { return {}; }
+}
+function saveLayout() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(layout)); } catch (e) {}
+}
+function defaultRect(i) {
+  var gap = 10;
+  var bw = board.clientWidth, bh = board.clientHeight;
+  var cols = 3, rows = 2;
+  var w = Math.floor((bw - gap * (cols + 1)) / cols);
+  var h = Math.floor((bh - gap * (rows + 1)) / rows);
+  var col = i % cols, row = Math.floor(i / cols);
+  return { x: gap + col * (w + gap), y: gap + row * (h + gap), w: w, h: h };
+}
+function applyRect(el, r) {
+  el.style.left = r.x + 'px';
+  el.style.top = r.y + 'px';
+  el.style.width = r.w + 'px';
+  el.style.height = r.h + 'px';
+}
+function clampRect(r) {
+  var bw = board.clientWidth, bh = board.clientHeight;
+  r.w = Math.max(200, Math.min(r.w, bw));
+  r.h = Math.max(150, Math.min(r.h, bh));
+  r.x = Math.max(0, Math.min(r.x, bw - 80));
+  r.y = Math.max(0, Math.min(r.y, bh - 40));
+  return r;
+}
+function makeBox(id, title, index, extraCls) {
+  var el = document.createElement('div');
+  el.className = 'box' + (extraCls ? ' ' + extraCls : '');
+  var head = document.createElement('div');
+  head.className = 'boxhead';
+  head.textContent = title;
+  var bodyEl = document.createElement('div');
+  bodyEl.className = 'boxbody';
+  var er = document.createElement('div'); er.className = 'edge-r';
+  var eb = document.createElement('div'); eb.className = 'edge-b';
+  var gr = document.createElement('div'); gr.className = 'grip';
+  el.appendChild(head); el.appendChild(bodyEl);
+  el.appendChild(er); el.appendChild(eb); el.appendChild(gr);
+  board.appendChild(el);
+  var rect = layout[id] || defaultRect(index);
+  applyRect(el, clampRect(rect));
+  el.addEventListener('pointerdown', function () { el.style.zIndex = ++zTop; });
+  wireDrag(head, el, id);
+  wireResize(er, el, id, 'r');
+  wireResize(eb, el, id, 'b');
+  wireResize(gr, el, id, 'br');
+  return bodyEl;
+}
+function currentRect(el) {
+  return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+}
+function wireDrag(handle, el, id) {
+  handle.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    handle.setPointerCapture(ev.pointerId);
+    var startX = ev.clientX, startY = ev.clientY;
+    var r0 = currentRect(el);
+    function move(e2) {
+      var r = { x: r0.x + (e2.clientX - startX), y: r0.y + (e2.clientY - startY), w: r0.w, h: r0.h };
+      applyRect(el, clampRect(r));
+    }
+    function up() {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      layout[id] = currentRect(el);
+      saveLayout();
+    }
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+  });
+}
+function wireResize(handle, el, id, mode) {
+  handle.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    handle.setPointerCapture(ev.pointerId);
+    var startX = ev.clientX, startY = ev.clientY;
+    var r0 = currentRect(el);
+    function move(e2) {
+      var r = { x: r0.x, y: r0.y, w: r0.w, h: r0.h };
+      if (mode.indexOf('r') >= 0) { r.w = r0.w + (e2.clientX - startX); }
+      if (mode.indexOf('b') >= 0) { r.h = r0.h + (e2.clientY - startY); }
+      applyRect(el, clampRect(r));
+    }
+    function up() {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      layout[id] = currentRect(el);
+      saveLayout();
+    }
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+  });
+}
+document.getElementById('resetbtn').addEventListener('click', function () {
+  layout = {};
+  saveLayout();
+  var boxes = board.querySelectorAll('.box');
+  boxes.forEach(function (el, i) { applyRect(el, defaultRect(i)); });
+});
+function addLines(parent, lines) {
+  (lines || []).forEach(function (line) {
     var p = document.createElement('p');
     p.textContent = line;
-    card.appendChild(p);
+    parent.appendChild(p);
   });
-  box.appendChild(card);
+}
+function addLabel(parent, text) {
+  var d = document.createElement('div');
+  d.className = 'seclabel';
+  d.textContent = text;
+  parent.appendChild(d);
+}
+function addProject(parent, pr) {
+  var sub = document.createElement('div');
+  sub.className = 'proj';
+  var h = document.createElement('h4');
+  h.textContent = pr.name;
+  sub.appendChild(h);
+  addLines(sub, pr.lines);
+  parent.appendChild(sub);
+}
+function addItem(parent, it) {
+  var div = document.createElement('div');
+  div.className = 'item';
+  var h = document.createElement('h4');
+  h.textContent = it.title;
+  div.appendChild(h);
+  addLines(div, it.lines);
+  parent.appendChild(div);
 }
 fetch('status-data.json', { cache: 'no-store' })
   .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
   .then(function (d) {
     document.getElementById('updated').textContent = 'Last updated: ' + d.updated;
-    var chats = document.getElementById('chats');
-    d.chats.forEach(function (c) { addCard(chats, c, ''); });
-    var cp = document.getElementById('chatprojects');
+    var summaryByName = {};
+    (d.chats || []).forEach(function (c) { summaryByName[c.name] = c.lines || []; });
+    var idx = 0;
     (d.chatProjects || []).forEach(function (c) {
-      var card = document.createElement('div');
-      card.className = 'card';
-      var h = document.createElement('h3');
-      h.textContent = c.name;
-      card.appendChild(h);
-      (c.lines || []).forEach(function (line) {
-        var p = document.createElement('p');
-        p.textContent = line;
-        card.appendChild(p);
-      });
-      (c.projects || []).forEach(function (pr) {
-        var sub = document.createElement('div');
-        sub.className = 'proj';
-        var ph = document.createElement('h4');
-        ph.textContent = pr.name;
-        sub.appendChild(ph);
-        (pr.lines || []).forEach(function (line) {
-          var p = document.createElement('p');
-          p.textContent = line;
-          sub.appendChild(p);
-        });
-        card.appendChild(sub);
-      });
-      cp.appendChild(card);
+      var bodyEl = makeBox('chat-' + idx, c.name, idx, '');
+      idx++;
+      addLines(bodyEl, summaryByName[c.name]);
+      addLabel(bodyEl, 'Projects');
+      (c.projects || []).forEach(function (pr) { addProject(bodyEl, pr); });
+      if ((c.open || []).length) {
+        addLabel(bodyEl, 'Standing open in this chat');
+        c.open.forEach(function (it) { addItem(bodyEl, it); });
+      }
+      if ((c.waiting || []).length) {
+        addLabel(bodyEl, 'Waiting for Clay in this chat');
+        c.waiting.forEach(function (it) { addItem(bodyEl, it); });
+      }
     });
-    var open = document.getElementById('open');
-    d.open.forEach(function (c) { addCard(open, c, ''); });
-    var waiting = document.getElementById('waiting');
-    d.waiting.forEach(function (c) { addCard(waiting, c, 'wait'); });
-    var done = document.getElementById('done');
-    d.done.forEach(function (it) {
+    var waitBody = makeBox('waiting', 'Waiting for Clay', idx++, 'boxwait');
+    (d.waiting || []).forEach(function (it) { addItem(waitBody, it); });
+    var openBody = makeBox('open', 'Standing open', idx++, '');
+    (d.open || []).forEach(function (it) { addItem(openBody, it); });
+    var doneBody = makeBox('done', 'Done', idx++, '');
+    (d.done || []).forEach(function (it) {
       var div = document.createElement('div');
       div.className = 'doneitem';
       var dt = document.createElement('p');
@@ -111,13 +232,15 @@ fetch('status-data.json', { cache: 'no-store' })
       tx.textContent = it.text;
       div.appendChild(dt);
       div.appendChild(tx);
-      done.appendChild(div);
+      doneBody.appendChild(div);
     });
   })
   .catch(function () {
     document.getElementById('updated').textContent = '';
-    document.getElementById('fail').innerHTML =
-      '<div class="fail">The newest standing record could not be read. The parts above may be empty. Muggy has to fix the record road.</div>';
+    var wrap = document.createElement('div');
+    wrap.className = 'failwrap';
+    wrap.innerHTML = '<div class="fail">The newest standing record could not be read. The board may be empty. Muggy has to fix the record road.</div>';
+    board.appendChild(wrap);
   });
 </script>
 </body>
