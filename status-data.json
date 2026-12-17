@@ -1,146 +1,10 @@
 {
- "chats": [
-  {
-   "lines": [
-    "The new Muse app on your PC: the setting that lets Muggy work on your PC without asking each time now stands on, and the look at your windows went through with no ask.",
-    "Two notes to the Muse team stand written and unsent in this chat, waiting for your word. They stand in the Waiting for Clay part below."
-   ],
-   "name": "Main chat"
-  },
-  {
-   "lines": [
-    "The Hearth's Door guest pages: the last build pieces were finished and checked today.",
-    "The guest book now sends from Muggy's own mail address, one letter, with you copied on it.",
-    "The guest pages stand in the test place only. They go live when you say so."
-   ],
-   "name": "Mogollon's Hearth chat"
-  },
-  {
-   "lines": [
-    "No new work stands open from this chat today.",
-    "The last work from it was the two new Hearth pieces you sent on December 16. Both stand on the master list and on the build page."
-   ],
-   "name": "WhatsApp chat"
-  }
- ],
  "chatProjects": [
   {
-   "name": "Main chat",
    "lines": [
     "What is going on in this chat, project by project."
    ],
-   "sections": [
-    {
-     "title": "Problems",
-     "items": [
-      {
-       "name": "Drive readings fail at times",
-       "lines": [
-        "Runs stop when a reading fails.",
-        "3 runs stopped since December 16.",
-        "Fix made and held on Muggy's side. Not waiting on you."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Questions",
-     "items": [
-      {
-       "name": "Two notes to the Muse team — send them, or drop them",
-       "lines": [
-        "One on answer quality. One on speed and the missing working sign."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Concerns",
-     "items": [
-      {
-       "name": "Slow answers, with no sign of work while you wait",
-       "lines": [
-        "Answers take minutes. Nothing on your screen shows Muggy is working.",
-        "With no sign of work, a second tap can undo the first."
-       ]
-      },
-      {
-       "name": "The app's ask boxes change the window you are looking at",
-       "lines": [
-        "An ask takes the place of the window you were looking at."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Projects",
-     "items": [
-      {
-       "name": "The Muse app on your PC",
-       "link": "https://agent.meta.ai/?settings_tab=computer-use",
-       "lines": [
-        "The new app that lets Muggy work on your PC.",
-        "The setting to work without asking each time stands on. The look at your windows went through with no ask.",
-        "Waits: nothing."
-       ]
-      },
-      {
-       "name": "Notes to the Muse team",
-       "lines": [
-        "Two written notes: one on answer quality, one on speed and the missing working sign.",
-        "Both written. Neither sent.",
-        "Waits: your word. The question stands at 2A."
-       ]
-      },
-      {
-       "name": "This status page",
-       "link": "https://claypnw.github.io/test-stand/status.html",
-       "lines": [
-        "Shows what Muggy is working on, and where each thing stands.",
-        "First draft. This box stands in the new form; the other boxes stand in the first form.",
-        "Waits: your word on the new form. If it fits, it goes to the other boxes."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "General information",
-     "items": [
-      {
-       "name": "How this page gets its facts",
-       "lines": [
-        "Muggy keeps this page up to date."
-       ]
-      }
-     ]
-    }
-   ],
-   "projects": [
-    {
-     "name": "The Muse app on your PC",
-     "lines": [
-      "What it is: the new app that lets Muggy work on your PC.",
-      "Where it stands: the setting that lets Muggy work without asking each time stands on, and the look at your windows went through with no ask.",
-      "What waits: nothing."
-     ]
-    },
-    {
-     "name": "Notes to the Muse team",
-     "lines": [
-      "What it is: two written notes — one about answer quality, one about speed and the missing working sign.",
-      "Where it stands: both stand written. Neither one is sent.",
-      "What waits: your word — send them, or drop them."
-     ]
-    },
-    {
-     "name": "This status page",
-     "lines": [
-      "What it is: a page that shows what Muggy is working on and where each thing stands.",
-      "Where it stands: this first draft.",
-      "What waits: nothing. You will grow it from here."
-     ]
-    }
-   ],
+   "name": "Main chat",
    "open": [
     {
      "lines": [
@@ -156,6 +20,118 @@
      "title": "This status page"
     }
    ],
+   "projects": [
+    {
+     "lines": [
+      "What it is: the new app that lets Muggy work on your PC.",
+      "Where it stands: the setting that lets Muggy work without asking each time stands on, and the look at your windows went through with no ask.",
+      "What waits: nothing."
+     ],
+     "name": "The Muse app on your PC"
+    },
+    {
+     "lines": [
+      "What it is: two written notes — one about answer quality, one about speed and the missing working sign.",
+      "Where it stands: both stand written. Neither one is sent.",
+      "What waits: your word — send them, or drop them."
+     ],
+     "name": "Notes to the Muse team"
+    },
+    {
+     "lines": [
+      "What it is: a page that shows what Muggy is working on and where each thing stands.",
+      "Where it stands: this first draft.",
+      "What waits: nothing. You will grow it from here."
+     ],
+     "name": "This status page"
+    }
+   ],
+   "sections": [
+    {
+     "items": [
+      {
+       "lines": [
+        "Runs stop when a reading fails.",
+        "3 runs stopped since December 16.",
+        "Fix made and held on Muggy's side. Not waiting on you."
+       ],
+       "name": "Drive readings fail at times"
+      }
+     ],
+     "title": "Problems"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "One on answer quality. One on speed and the missing working sign."
+       ],
+       "name": "Two notes to the Muse team — send them, or drop them"
+      }
+     ],
+     "title": "Questions"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "Answers take minutes. Nothing on your screen shows Muggy is working.",
+        "With no sign of work, a second tap can undo the first."
+       ],
+       "name": "Slow answers, with no sign of work while you wait"
+      },
+      {
+       "lines": [
+        "An ask takes the place of the window you were looking at."
+       ],
+       "name": "The app's ask boxes change the window you are looking at"
+      }
+     ],
+     "title": "Concerns"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "The new app that lets Muggy work on your PC.",
+        "The setting to work without asking each time stands on. The look at your windows went through with no ask.",
+        "Waits: nothing."
+       ],
+       "link": "https://agent.meta.ai/?settings_tab=computer-use",
+       "name": "The Muse app on your PC"
+      },
+      {
+       "lines": [
+        "Two written notes: one on answer quality, one on speed and the missing working sign.",
+        "Both written. Neither sent.",
+        "Waits: your word. The question stands at 2A."
+       ],
+       "name": "Notes to the Muse team"
+      },
+      {
+       "lines": [
+        "Shows what Muggy is working on, and where each thing stands.",
+        "First draft. The new form stands in every chat box.",
+        "Waits: nothing."
+       ],
+       "link": "https://claypnw.github.io/test-stand/status.html",
+       "name": "This status page"
+      }
+     ],
+     "title": "Projects"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "Muggy keeps this page up to date."
+       ],
+       "name": "How this page gets its facts"
+      }
+     ],
+     "title": "General information"
+    }
+   ],
    "waiting": [
     {
      "lines": [
@@ -166,72 +142,10 @@
    ]
   },
   {
-   "name": "Mogollon's Hearth chat",
    "lines": [
     "What is going on in this chat, project by project."
    ],
-   "projects": [
-    {
-     "name": "The Hearth's Door",
-     "lines": [
-      "What it is: the guest book pages for the guest house.",
-      "Where it stands: built and checked in the test place.",
-      "The last build pieces were finished today.",
-      "46 checks passed.",
-      "The book sends by mail from Muggy's own address, with you copied.",
-      "What waits: your word to go live. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
-     ]
-    },
-    {
-     "name": "The Morning Scroll",
-     "lines": [
-      "What it is: the daily paper.",
-      "Where it stands: today's page stands live and checked.",
-      "Tonight's round sends one part at a time — the way you set today.",
-      "What waits: nothing."
-     ]
-    },
-    {
-     "name": "The Gilded Pages",
-     "lines": [
-      "What it is: the Gilded Pages web page — the list of shops and care places.",
-      "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place.",
-      "What waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
-     ]
-    },
-    {
-     "name": "Trails and Finds",
-     "lines": [
-      "What it is: the page of odd finds near Payson, for guests.",
-      "Where it stands: the page stands in the test place only. 11 new finds were written down today and are not on the page yet. A hunt for new finds runs every evening, starting tonight.",
-      "What waits: your word to move the page to the live place."
-     ]
-    },
-    {
-     "name": "The Steward's Ledger",
-     "lines": [
-      "What it is: the wide page that tracks the town's meeting words.",
-      "Where it stands: Edition 67 was built and checked today.",
-      "What waits: nothing."
-     ]
-    },
-    {
-     "name": "Yard & Estate Sales",
-     "lines": [
-      "What it is: the page of yard, garage, estate, and moving sales.",
-      "Where it stands: live. The two retired papers are down for good.",
-      "What waits: nothing."
-     ]
-    },
-    {
-     "name": "The build page and the prop list",
-     "lines": [
-      "What it is: the page of Hearth build pieces, and the master list behind it.",
-      "Where it stands: the page was read in today's all-pages check and its pale-words fault was fixed. Pieces 105 and 106 stand on the list and on the page.",
-      "What waits: nothing."
-     ]
-    }
-   ],
+   "name": "Mogollon's Hearth chat",
    "open": [
     {
      "lines": [
@@ -254,6 +168,184 @@
      "title": "The Hearth's Door — one part of the guest book letter not checked"
     }
    ],
+   "projects": [
+    {
+     "lines": [
+      "What it is: the guest book pages for the guest house.",
+      "Where it stands: built and checked in the test place.",
+      "The last build pieces were finished today.",
+      "46 checks passed.",
+      "The book sends by mail from Muggy's own address, with you copied.",
+      "What waits: your word to go live. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
+     ],
+     "name": "The Hearth's Door"
+    },
+    {
+     "lines": [
+      "What it is: the daily paper.",
+      "Where it stands: today's page stands live and checked.",
+      "Tonight's round sends one part at a time — the way you set today.",
+      "What waits: nothing."
+     ],
+     "name": "The Morning Scroll"
+    },
+    {
+     "lines": [
+      "What it is: the Gilded Pages web page — the list of shops and care places.",
+      "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place.",
+      "What waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
+     ],
+     "name": "The Gilded Pages"
+    },
+    {
+     "lines": [
+      "What it is: the page of odd finds near Payson, for guests.",
+      "Where it stands: the page stands in the test place only. 11 new finds were written down today and are not on the page yet. A hunt for new finds runs every evening, starting tonight.",
+      "What waits: your word to move the page to the live place."
+     ],
+     "name": "Trails and Finds"
+    },
+    {
+     "lines": [
+      "What it is: the wide page that tracks the town's meeting words.",
+      "Where it stands: Edition 67 was built and checked today.",
+      "What waits: nothing."
+     ],
+     "name": "The Steward's Ledger"
+    },
+    {
+     "lines": [
+      "What it is: the page of yard, garage, estate, and moving sales.",
+      "Where it stands: live. The two retired papers are down for good.",
+      "What waits: nothing."
+     ],
+     "name": "Yard & Estate Sales"
+    },
+    {
+     "lines": [
+      "What it is: the page of Hearth build pieces, and the master list behind it.",
+      "Where it stands: the page was read in today's all-pages check and its pale-words fault was fixed. Pieces 105 and 106 stand on the list and on the page.",
+      "What waits: nothing."
+     ],
+     "name": "The build page and the prop list"
+    }
+   ],
+   "sections": [
+    {
+     "items": [
+      {
+       "lines": [
+        "The letter itself sends and lands.",
+        "One part stands not checked: you copied on the letter when the guest's mail address is not yours."
+       ],
+       "name": "The Hearth's Door — one part of the guest book letter not checked"
+      }
+     ],
+     "title": "Problems"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "The guest pages stand built and checked in the test place.",
+        "They move to the live place only when you say so."
+       ],
+       "name": "The Hearth's Door — the guest pages go live at your word"
+      },
+      {
+       "lines": [
+        "A save from the Journal page writes the record without the character code.",
+        "The character page's next save puts it back.",
+        "Waits: your word."
+       ],
+       "name": "The Journal save limit"
+      }
+     ],
+     "title": "Questions"
+    },
+    {
+     "items": [],
+     "title": "Concerns"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "The guest book pages for the guest house.",
+        "Built and checked in the test place.",
+        "The last build pieces were finished today.",
+        "46 checks passed.",
+        "The book sends by mail from Muggy's own address, with you copied.",
+        "Waits: your word to go live."
+       ],
+       "name": "The Hearth's Door"
+      },
+      {
+       "lines": [
+        "The daily paper.",
+        "Today's page stands live and checked.",
+        "Tonight's round sends one part at a time — the way you set today.",
+        "Waits: nothing."
+       ],
+       "name": "The Morning Scroll"
+      },
+      {
+       "lines": [
+        "The Gilded Pages web page — the list of shops and care places.",
+        "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place.",
+        "Waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
+       ],
+       "name": "The Gilded Pages"
+      },
+      {
+       "lines": [
+        "The page of odd finds near Payson, for guests.",
+        "The page stands in the test place only. 11 new finds were written down today and are not on the page yet. A hunt for new finds runs every evening, starting tonight.",
+        "Waits: your word to move the page to the live place."
+       ],
+       "name": "Trails and Finds"
+      },
+      {
+       "lines": [
+        "The wide page that tracks the town's meeting words.",
+        "Edition 67 was built and checked today.",
+        "Waits: nothing."
+       ],
+       "name": "The Steward's Ledger"
+      },
+      {
+       "lines": [
+        "The page of yard, garage, estate, and moving sales.",
+        "Live. The two retired papers are down for good.",
+        "Waits: nothing."
+       ],
+       "name": "Yard & Estate Sales"
+      },
+      {
+       "lines": [
+        "The page of Hearth build pieces, and the master list behind it.",
+        "The page was read in today's all-pages check and its pale-words fault was fixed. Pieces 105 and 106 stand on the list and on the page.",
+        "Waits: nothing."
+       ],
+       "name": "The build page and the prop list"
+      }
+     ],
+     "title": "Projects"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "The Hearth's Door guest pages: the last build pieces were finished and checked today.",
+        "The guest book now sends from Muggy's own mail address, one letter, with you copied on it.",
+        "The guest pages stand in the test place only. They go live when you say so."
+       ],
+       "name": "In short"
+      }
+     ],
+     "title": "General information"
+    }
+   ],
    "waiting": [
     {
      "lines": [
@@ -271,22 +363,85 @@
    ]
   },
   {
-   "name": "WhatsApp chat",
    "lines": [
     "What is going on in this chat, project by project."
    ],
+   "name": "WhatsApp chat",
+   "open": [],
    "projects": [
     {
-     "name": "New Hearth pieces sent as pictures",
      "lines": [
       "What it is: pictures of new Hearth pieces that you send in this chat.",
       "Where it stands: pieces 105 and 106, sent on December 16, stand on the master list and on the build page.",
       "What waits: nothing."
-     ]
+     ],
+     "name": "New Hearth pieces sent as pictures"
     }
    ],
-   "open": [],
+   "sections": [
+    {
+     "items": [],
+     "title": "Problems"
+    },
+    {
+     "items": [],
+     "title": "Questions"
+    },
+    {
+     "items": [],
+     "title": "Concerns"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "Pictures of new Hearth pieces that you send in this chat.",
+        "Pieces 105 and 106, sent on December 16, stand on the master list and on the build page.",
+        "Waits: nothing."
+       ],
+       "name": "New Hearth pieces sent as pictures"
+      }
+     ],
+     "title": "Projects"
+    },
+    {
+     "items": [
+      {
+       "lines": [
+        "No new work stands open from this chat today.",
+        "The last work from it was the two new Hearth pieces you sent on December 16. Both stand on the master list and on the build page."
+       ],
+       "name": "In short"
+      }
+     ],
+     "title": "General information"
+    }
+   ],
    "waiting": []
+  }
+ ],
+ "chats": [
+  {
+   "lines": [
+    "The new Muse app on your PC: the setting that lets Muggy work on your PC without asking each time now stands on, and the look at your windows went through with no ask.",
+    "Two notes to the Muse team stand written and unsent in this chat, waiting for your word. They stand in the Waiting for Clay part below."
+   ],
+   "name": "Main chat"
+  },
+  {
+   "lines": [
+    "The Hearth's Door guest pages: the last build pieces were finished and checked today.",
+    "The guest book now sends from Muggy's own mail address, one letter, with you copied on it.",
+    "The guest pages stand in the test place only. They go live when you say so."
+   ],
+   "name": "Mogollon's Hearth chat"
+  },
+  {
+   "lines": [
+    "No new work stands open from this chat today.",
+    "The last work from it was the two new Hearth pieces you sent on December 16. Both stand on the master list and on the build page."
+   ],
+   "name": "WhatsApp chat"
   }
  ],
  "done": [
