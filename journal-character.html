@@ -41,6 +41,18 @@
     border-radius:10px;font-family:Georgia,'Times New Roman',serif;
     font-weight:700;font-size:11pt;text-decoration:none}
   @media print{.menu-back{display:none}}
+  /* THE CODE CHIP (the code round, 2026-12-17): the character's
+     code stands at the window's top-right, in the Back chip's own
+     dress, traveling with the window as the page scrolls, every
+     time the page opens with that character standing in it.
+     Print drops it, as it drops the Back chip. */
+  #codeChip{position:fixed;top:10px;right:10px;z-index:60;
+    padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt}
+  #codeChip[hidden]{display:none}
+  @media print{#codeChip{display:none}}
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
   h1{margin:0;text-align:center;font-size:32px;color:#241a12;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
@@ -195,6 +207,12 @@
 </head>
 <body>
   <a class="menu-back" id="backBtn" href="journal-menu.html">&larr; Back</a>
+  <!-- THE CODE CHIP (the code round, 2026-12-17): the character's
+       code, standing at the window's top-right whenever one stands
+       for the character in this device's keeping; the script below
+       fills it and hides it. It stands before the script because
+       the script takes hold of it as the page opens. -->
+  <div id="codeChip" hidden></div>
   <h1>The Character Page</h1>
   <p class="sub">Tell it true — these are the names the story will know you by.</p>
 
@@ -815,6 +833,71 @@
       throw err;
     });
   }
+  /* ---------- THE CODE (the code round, 2026-12-17) ----------
+     The Admin's design, in his first draft of 2026-12-16: every
+     character gets a code — four letters, a word of the dragon
+     tongue — made by this page at the character's save, handed
+     out in order from the standing list below, never the same
+     one twice. The code is NOT the PIN and does not replace it:
+     the PIN fetches the visit; the code names the character —
+     for the linking that comes later in the draft, and for the
+     host's hand, which finds a character by its code in the list.
+     The code is kept three ways, all naming the same word: on
+     this device under mhJournalCode, in the list entry beside
+     the PIN, and in the visit file itself, so a fetch brings it
+     back with the visit. It stands at the window's top-right, in
+     the chip above, every time this page opens with that
+     character standing in it. */
+  var CODE_KEY = "mhJournalCode";
+  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "HUN", "ZIN", "VUR", "YOL", "LOK", "MIR", "FUS",
+    "DREM", "SUUM", "LAAS", "LEIN", "SHUL", "TIID", "WULD", "OFAN", "PAAZ", "STIN",
+    "SIIV", "WAHL", "AHRK", "FENT", "HAAL", "KIIN", "KRIL", "LAAT", "NAAL", "VOTH",
+    "AAL", "KRAH", "ALOK", "BRON", "GRAH"];
+  function loadCode() {
+    var raw = null;
+    try { raw = localStorage.getItem(CODE_KEY); } catch (e) { raw = null; }
+    return /^[A-Z]{4}$/.test(raw || "") ? raw : "";
+  }
+  function saveCode(code) {
+    try { localStorage.setItem(CODE_KEY, code); } catch (e) { mhErrLog("keeping the code on this device", e, "the code could not be kept on this device; the page went on"); }
+  }
+  /* the chip at the window's top-right: the code stands there
+     whenever one stands for the character in this keeping, and
+     the chip hides when none does */
+  function showCode() {
+    var chip = document.getElementById("codeChip");
+    if (!chip) return;
+    var code = loadCode();
+    if (code) { chip.textContent = "Thy code: " + code; chip.hidden = false; }
+    else { chip.textContent = ""; chip.hidden = true; }
+  }
+  /* a code the list names for another visit is that visit's own
+     and is never handed out again */
+  function codeTaken(list, code, notPin) {
+    for (var p in list.pins) {
+      if (p !== notPin && list.pins[p] && list.pins[p].code === code) return true;
+    }
+    return false;
+  }
+  /* the next code in the line: the first word of the standing
+     list that no entry in the PIN list carries. An empty answer
+     means the line stands full — no code is invented past it. */
+  function nextCode(list) {
+    for (var i = 0; i < CODE_WORDS.length; i++) {
+      if (!codeTaken(list, CODE_WORDS[i], "")) return CODE_WORDS[i];
+    }
+    return "";
+  }
+  /* the code this visit stands under, settled against the list
+     at the save: the one its own list entry already carries;
+     else the one this device keeps, when no other visit carries
+     it; else the next in the line */
+  function settleCode(list, key, entry) {
+    if (entry && entry.code) return String(entry.code);
+    var kept = loadCode();
+    if (kept && !codeTaken(list, kept, key.pin)) return kept;
+    return nextCode(list);
+  }
   /* whose visit a list entry names, against this page's facts as
      they stand: the entry is this visit's own when its arrival
      day and GOVMNT name match the ones standing here. */
@@ -853,6 +936,7 @@
     return {
       kind: "hearths-door-visit",
       key: { pin: key.pin, arrival: key.arrival, govname: key.govname },
+      code: loadCode(),
       savedAt: new Date().toISOString(),
       characters: JSON.parse(JSON.stringify(chars)),
       picks: keptJSON("mhJournalPicks", []),
@@ -906,14 +990,32 @@
         note.className = "kept bad";
         return null;
       }
-      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString() };
+      /* THE CODE, settled at the save (the code round,
+         2026-12-17): the visit's code is settled against the
+         list before the claim is written — the one its entry
+         already carries, the one this device keeps, or the next
+         in the line. A line standing full stops the save in
+         plain words: no code is invented past it. The code is
+         written into the list entry with the claim, and into
+         the visit file below, and kept on this device, so all
+         three name the same word. */
+      var code = settleCode(list, key, entry);
+      if (!code) {
+        saveBusy = false;
+        note.textContent = "Thy visit cannot be saved yet \u2014 no code stands free for a new character. Tell thy host.";
+        note.className = "kept bad";
+        return null;
+      }
+      if (code !== loadCode()) saveCode(code);
+      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString(), code: code };
       list.updatedAt = new Date().toISOString();
       return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
         return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
       }).then(function () {
         saveBusy = false;
         basePrint = visitPrint();
-        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN.";
+        showCode();
+        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN. Thy code is " + code + " \u2014 it stands at the top of this page.";
         note.className = "kept yes";
         /* the landing after a save that stands (the Admin's word,
            2026-12-17, from his own try on the tablet): the page
@@ -989,6 +1091,7 @@
     });
   });
   showPin();
+  showCode();
 
   /* ---------- the arrival day, set on this page ----------
      One keeping (mhJournalStart), two doors: this field and the
