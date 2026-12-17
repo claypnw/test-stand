@@ -52,8 +52,8 @@
 <body>
 <div class="board" id="board"></div>
 <div class="cornerbtns" id="cornerbtns">
-  <button class="resetbtn" id="updatebtn" type="button">Update the box positions here</button>
-  <button class="resetbtn" id="resetbtn" type="button">Put the boxes back</button>
+  <button class="resetbtn" id="updatebtn" type="button">Update boxes</button>
+  <button class="resetbtn" id="resetbtn" type="button">Restore boxes</button>
 </div>
 <script>
 var LS_KEY = 'muggy-status-board-v1';
@@ -355,14 +355,32 @@ function addSection(parent, sec, num) {
   });
   parent.appendChild(box);
 }
+// Clay's rule (2026-12-17): a box stands only when something stands in
+// it. A chat box stands only when that chat holds a problem, a question,
+// a concern, or a project; General information alone does not hold a box
+// up, and a chat with nothing standing gets no box. The Waiting for Clay
+// box stands only when it holds an item, and the Standing open box only
+// when it holds an item. Boxes come and go at a refresh: the page reads
+// the record when it opens and builds only the boxes that stand. A gone
+// box's saved place stays in the layout record (the box may come back);
+// it just draws nothing.
+function chatStands(c) {
+  if (c.sections && c.sections.length) {
+    return c.sections.some(function (sec) {
+      return sec.title !== 'General information' && (sec.items || []).length > 0;
+    }) || (c.projects || []).length > 0;
+  }
+  return (c.projects || []).length > 0;
+}
 fetch('status-data.json', { cache: 'no-store' })
   .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
   .then(function (d) {
     var summaryByName = {};
     (d.chats || []).forEach(function (c) { summaryByName[c.name] = c.lines || []; });
     var idx = 0;
-    (d.chatProjects || []).forEach(function (c) {
-      var bodyEl = makeBox('chat-' + idx, c.name, idx, '');
+    (d.chatProjects || []).forEach(function (c, ci) {
+      if (!chatStands(c)) { return; }
+      var bodyEl = makeBox('chat-' + ci, c.name, idx, '');
       idx++;
       if (c.sections && c.sections.length) {
         bodyEl.parentNode.classList.add('mainbox');
@@ -381,10 +399,14 @@ fetch('status-data.json', { cache: 'no-store' })
         c.waiting.forEach(function (it) { addItem(bodyEl, it); });
       }
     });
-    var waitBody = makeBox('waiting', 'Waiting for Clay', idx++, '');
-    (d.waiting || []).forEach(function (it) { addItem(waitBody, it); });
-    var openBody = makeBox('open', 'Standing open', idx++, '');
-    (d.open || []).forEach(function (it) { addItem(openBody, it); });
+    if ((d.waiting || []).length) {
+      var waitBody = makeBox('waiting', 'Waiting for Clay', idx++, '');
+      (d.waiting || []).forEach(function (it) { addItem(waitBody, it); });
+    }
+    if ((d.open || []).length) {
+      var openBody = makeBox('open', 'Standing open', idx++, '');
+      (d.open || []).forEach(function (it) { addItem(openBody, it); });
+    }
   })
   .catch(function () {
     var wrap = document.createElement('div');
