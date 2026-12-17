@@ -41,21 +41,29 @@
           --quote-bg: #2a241d;
           --shadow: rgba(0, 0, 0, 0.55);
         }
+        /* The sheet is the Scroll's parchment in every light: inside
+           the sheet the light dress stands, dark scheme or no. */
+        .wrap {
+          --paper: #f3eee3; --paper-deep: #e9dfc9; --paper-edge: #d9c9a8;
+          --card: #f7f1e4; --card-line: #8f8068; --ink: #211e19;
+          --ink-soft: #6b6257; --accent: #b54f24; --accent-deep: #542d1b;
+          --gold: #b54f24; --quote-bg: #efe6d0;
+          --shadow: rgba(33, 30, 25, 0.25);
+        }
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
         color: var(--ink);
-        font-family: "Trebuchet MS", sans-serif;
+        font-family: Arial, sans-serif;
         font-size: 17px;
         line-height: 1.55;
-        background:
-          radial-gradient(ellipse 60% 40% at 12% 8%, rgba(181, 79, 36, 0.14), transparent 70%),
-          radial-gradient(ellipse 50% 35% at 88% 22%, rgba(143, 128, 104, 0.14), transparent 70%),
-          radial-gradient(ellipse 70% 50% at 50% 95%, rgba(84, 45, 27, 0.10), transparent 70%),
-          linear-gradient(160deg, var(--paper) 0%, var(--paper-deep) 55%, var(--paper) 100%);
-        background-color: var(--paper);
+        /* The dark ground around the sheet (the Admin's word,
+           2026-12-16): the page stands as one sheet of the Scroll's
+           own parchment on this ground — see .wrap below. */
+        background: #171008;
+        padding: 18px;
         min-height: 100vh;
       }
       .fell { font-family: Georgia, serif; }
@@ -63,7 +71,14 @@
       a { color: var(--accent); }
       a:hover { color: var(--accent-deep); }
 
-      .wrap { max-width: none; margin: 0; padding: 0 20px 56px; }
+      /* The sheet itself: the Scroll's own parchment (scroll-parchment.jpg,
+         composed as the Scroll's builder composes its sheet), stretched
+         to the sheet's full size; the words keep their measures, set in
+         from the scorched rim. */
+      .wrap {
+        max-width: none; width: 100%; margin: 0; padding: 26px 38px 64px;
+        background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% 100% no-repeat;
+      }
 
       /* ---------- page header band ---------- */
       .masthead {
@@ -144,16 +159,18 @@
 
       .tabs .tab-btn {
         display: inline-block;
-        font-family: Georgia, serif;
+        font-family: Georgia, "Times New Roman", serif;
         font-size: 15px;
-        color: var(--ink);
-        background: var(--card);
-        border: 1px solid var(--card-line);
-        border-bottom: 3px solid var(--accent);
-        padding: 6px 12px 5px;
+        font-weight: 700;
+        color: #fff;
+        background: #542d1b;
+        border: 2px solid #2f1a12;
+        border-radius: 9px;
+        padding: 11px 18px;
+        min-height: 50px;
         cursor: pointer;
       }
-      .tabs .tab-btn:hover { background: var(--quote-bg); color: var(--accent-deep); }
+      .tabs .tab-btn:hover { background: #6a3d24; color: #fff; }
 
       /* ---------- the search (added 2026-12-06, Clay's design) ---------- */
       .gp-search-panel {
@@ -202,29 +219,33 @@
       }
       .gp-search-clear {
         margin-top: 10px;
-        font-family: Georgia, serif;
+        font-family: Georgia, "Times New Roman", serif;
         font-size: 15px;
-        color: var(--ink);
-        background: var(--paper);
-        border: 1px solid var(--card-line);
-        border-bottom: 3px solid var(--accent);
-        padding: 6px 12px 5px;
+        font-weight: 700;
+        color: #fff;
+        background: #542d1b;
+        border: 2px solid #2f1a12;
+        border-radius: 9px;
+        padding: 11px 18px;
+        min-height: 50px;
         cursor: pointer;
       }
-      .gp-search-clear:hover { background: var(--quote-bg); color: var(--accent-deep); }
+      .gp-search-clear:hover { background: #6a3d24; color: #fff; }
       .gp-search-allrow { margin-top: 12px; }
       .gp-search-all {
-        font-family: Georgia, serif;
+        font-family: Georgia, "Times New Roman", serif;
         font-size: 15px;
-        color: var(--ink);
-        background: var(--paper);
-        border: 1px solid var(--card-line);
-        border-bottom: 3px solid var(--accent);
-        padding: 6px 12px 5px;
+        font-weight: 700;
+        color: #fff;
+        background: #542d1b;
+        border: 2px solid #2f1a12;
+        border-radius: 9px;
+        padding: 11px 18px;
+        min-height: 50px;
         cursor: pointer;
         margin-right: 8px;
       }
-      .gp-search-all:hover { background: var(--quote-bg); color: var(--accent-deep); }
+      .gp-search-all:hover { background: #6a3d24; color: #fff; }
 
       /* ---------- category sections ---------- */
       .cat-section { margin-top: 42px; scroll-margin-top: 18px; }
@@ -289,8 +310,8 @@
          tiny "Top" button at the very bottom, middle, that takes the reader
          back to the top of the page. */
       .card-top-wrap { text-align: center; margin-top: auto; padding-top: 8px; }
-      .gp-top-btn { font-family: inherit; font-size: 11px; letter-spacing: 0.08em; background: none; border: 1px solid var(--card-line); color: var(--ink-soft); border-radius: 999px; padding: 2px 12px; cursor: pointer; }
-      .gp-top-btn:hover, .gp-top-btn:focus { color: var(--ink); border-color: var(--ink); }
+      .gp-top-btn { font-family: inherit; font-size: 11px; letter-spacing: 0.08em; background: #542d1b; border: 2px solid #2f1a12; color: #fff; border-radius: 9px; padding: 11px 18px; min-height: 50px; font-weight: 700; cursor: pointer; }
+      .gp-top-btn:hover, .gp-top-btn:focus { color: #fff; background: #6a3d24; border-color: #2f1a12; }
       .card img.thumb.gp-img { filter: sepia(0.25) saturate(0.85) blur(6px); transition: filter 0.6s ease; }
       .card img.thumb.gp-img.gp-done { filter: sepia(0.25) saturate(0.85); }
       figure.engraving img.gp-img { filter: sepia(0.22) saturate(0.85) blur(6px); transition: filter 0.6s ease; }
@@ -305,6 +326,8 @@
       }
       .card h3 a { color: var(--ink); text-decoration: none; }
       .card h3 a:hover { color: var(--accent-deep); text-decoration: underline; }
+      .gp-code { font-size: .6em; font-weight: 400; color: var(--ink-soft); white-space: nowrap; letter-spacing: .02em; }
+      h1 .gp-code { font-size: .42em; }
       .card .meta {
         font-family: Georgia, serif;
         font-size: 14.5px;
@@ -1017,6 +1040,13 @@ function mhFetchRetry(url, opts) {
       return '<div class="mh-cardhead"><div class="mh-cardhead-main">' + metaHtml + titleHtml +
         '</div>' + (tapsHtml ? '<div class="mh-addstack">' + tapsHtml + "</div>" : "") + "</div>";
     }
+    /* The place's number, in small letters right after its name
+       (the Admin's form, 2026-12-16). The code stands in the
+       entry's own data, from the registry; an entry with no code
+       in the record shows its name alone. */
+    function gpCode(v) {
+      return v.code ? ' <span class="gp-code">(' + esc(v.code) + ')</span>' : '';
+    }
     function gpThumb(img, alt) {
       return '<img class="thumb gp-img" src="' + gpSmall(img) + '" data-full="' + gpUrl(img) + '" alt="' + esc(alt) + '" loading="lazy" />';
     }
@@ -1068,7 +1098,7 @@ function mhFetchRetry(url, opts) {
       }
       h += gpJournalHead(
         '<p class="meta">' + esc(c.name) + " \u00B7 Directory entry \u00B7 " + v.locations.length + (v.locations.length === 1 ? " location" : " locations") + "</p>",
-        '<h3><a href="#/big/' + v.slug + '">' + esc(v.name) + "</a></h3>",
+        '<h3><a href="#/big/' + v.slug + '">' + esc(v.name) + "</a>" + gpCode(v) + "</h3>",
         bigTaps);
       h += '<p class="teaser">' + esc(v.intro) + "</p>";
       var holdsSeen = [];
@@ -1103,9 +1133,9 @@ function mhFetchRetry(url, opts) {
       h += '<a href="#cat-' + v.category + '">' + esc(cat) + '</a><span class="sep">\u203A</span>';
       h += '<span aria-current="page">' + esc(v.name) + "</span></nav>";
       h += '<p class="dir-small">The Gilded Pages of the Holds \u00B7 A Directory for the Guests of Mogollon\u2019s Hearth</p>';
-      if (webUrl(v.website)) h += '<h1 class="fell"><a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.name) + "</a></h1>";
+      if (webUrl(v.website)) h += '<h1 class="fell"><a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.name) + "</a>" + gpCode(v) + "</h1>";
       else {
-        h += '<h1 class="fell">' + esc(v.name) + "</h1>";
+        h += '<h1 class="fell">' + esc(v.name) + gpCode(v) + "</h1>";
         h += '<p class="no-web">This house keeps no webpage to visit — but the directory remembers the way. <a href="#cat-' + v.category + '">\u2190 Back to the summary</a></p>';
       }
       h += '<p class="meta-line">' + esc(cat) + " \u00B7 Directory entry \u00B7 " + v.locations.length + (v.locations.length === 1 ? " location" : " locations") + "</p>";
@@ -1238,7 +1268,7 @@ function mhFetchRetry(url, opts) {
       h += '<div class="card-body">';
       h += gpJournalHead(
         '<p class="meta">' + esc(c.name) + ' \u00B7 ' + esc(v.town) + '</p>',
-        '<h3><a href="#/vendor/' + v.slug + '">' + esc(v.name) + '</a></h3>',
+        '<h3><a href="#/vendor/' + v.slug + '">' + esc(v.name) + '</a>' + gpCode(v) + '</h3>',
         (v.access !== "come-to-you" && v.access !== "call-only") ? gpJournalAdd("gilded-" + v.slug + "-0", "Add to my Journal") : "");
       h += '<p class="teaser">' + esc(v.teaser) + '</p>';
       if (v.sweetroll) h += '<p class="sw-line"><span class="sw-label">Sweetroll Watch \u2014 </span>' + esc(v.sweetroll) + '</p>';
@@ -1419,9 +1449,9 @@ function mhFetchRetry(url, opts) {
       h += '<a href="#cat-' + v.category + '">' + esc(cat) + '</a><span class="sep">\u203A</span>';
       h += '<span aria-current="page">' + esc(v.name) + '</span></nav>';
       h += '<p class="dir-small">The Gilded Pages of the Holds \u00B7 A Merchant Directory for the Guests of Mogollon\u2019s Hearth</p>';
-      if (webUrl(v.website)) h += '<h1 class="fell"><a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.name) + '</a></h1>';
+      if (webUrl(v.website)) h += '<h1 class="fell"><a href="' + webUrl(v.website) + '" target="_blank" rel="noopener">' + esc(v.name) + '</a>' + gpCode(v) + '</h1>';
       else {
-        h += '<h1 class="fell">' + esc(v.name) + '</h1>';
+        h += '<h1 class="fell">' + esc(v.name) + gpCode(v) + '</h1>';
         h += '<p class="no-web">This house keeps no webpage to visit — but the directory remembers the way. <a href="#cat-' + v.category + '">\u2190 Back to the summary</a></p>';
       }
       h += '<p class="meta-line">' + esc(cat) + ' \u00B7 ' + esc(v.town) + ' \u00B7 <a href="' + editionURL(v) + '">' + esc(scrollCite(v)) + '</a></p>';
