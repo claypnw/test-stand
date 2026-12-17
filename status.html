@@ -7,7 +7,7 @@
 <style>
   :root { color-scheme: light; }
   html, body { height: 100%; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f7f3ea; color: #221d15; margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #54402a; color: #221d15; margin: 0; overflow: hidden; display: flex; flex-direction: column; }
   .cornerbtns { position: fixed; right: 10px; bottom: 10px; z-index: 9999; display: flex; gap: 8px; cursor: move; touch-action: none; user-select: none; }
   .resetbtn { font-family: Arial, Helvetica, sans-serif; font-size: 15px; background: #ffffff; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 5px 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(60, 48, 25, 0.25); }
   .resetbtn:hover { background: #f1e9d6; }
@@ -48,7 +48,12 @@
   .item p { font-size: 15px; }
   .edge-r { position: absolute; top: 0; right: -4px; width: 10px; height: 100%; cursor: ew-resize; touch-action: none; }
   .edge-b { position: absolute; left: 0; bottom: -4px; width: 100%; height: 10px; cursor: ns-resize; touch-action: none; }
+  .edge-l { position: absolute; top: 0; left: -4px; width: 10px; height: 100%; cursor: ew-resize; touch-action: none; }
+  .edge-t { position: absolute; left: 0; top: -4px; width: 100%; height: 10px; cursor: ns-resize; touch-action: none; }
   .grip { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; background: repeating-linear-gradient(135deg, transparent 0 4px, #b3a582 4px 6px); border-radius: 0 0 6px 0; }
+  .corner-tl { position: absolute; left: 0; top: 0; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; }
+  .corner-tr { position: absolute; right: 0; top: 0; width: 20px; height: 20px; cursor: nesw-resize; touch-action: none; }
+  .corner-bl { position: absolute; left: 0; bottom: 0; width: 20px; height: 20px; cursor: nesw-resize; touch-action: none; }
   .failwrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .fail { background: #fbeae4; border: 1px solid #b3541e; border-radius: 8px; padding: 14px 18px; font-size: 17px; max-width: 640px; }
   .choicebtns { margin: 4px 0 2px; display: flex; gap: 6px; flex-wrap: wrap; }
@@ -186,17 +191,30 @@ function makeBox(id, title, index, extraCls) {
   bodyEl.className = 'boxbody';
   var er = document.createElement('div'); er.className = 'edge-r';
   var eb = document.createElement('div'); eb.className = 'edge-b';
+  var elft = document.createElement('div'); elft.className = 'edge-l';
+  var et = document.createElement('div'); et.className = 'edge-t';
   var gr = document.createElement('div'); gr.className = 'grip';
+  var ctl = document.createElement('div'); ctl.className = 'corner-tl';
+  var ctr = document.createElement('div'); ctr.className = 'corner-tr';
+  var cbl = document.createElement('div'); cbl.className = 'corner-bl';
   el.appendChild(head); el.appendChild(bodyEl);
-  el.appendChild(er); el.appendChild(eb); el.appendChild(gr);
+  el.appendChild(er); el.appendChild(eb); el.appendChild(elft); el.appendChild(et);
+  el.appendChild(gr); el.appendChild(ctl); el.appendChild(ctr); el.appendChild(cbl);
   board.appendChild(el);
   var rect = layout[id] || defaultRect(id, index);
   applyRect(el, clampRect(rect));
   el.addEventListener('pointerdown', function () { el.style.zIndex = ++zTop; });
   wireDrag(head, el, id);
+  // Every box resizes like a regular window (Clay's word, 2026-12-17):
+  // from any edge — left, right, top, bottom — and from any corner.
   wireResize(er, el, id, 'r');
   wireResize(eb, el, id, 'b');
+  wireResize(elft, el, id, 'l');
+  wireResize(et, el, id, 't');
   wireResize(gr, el, id, 'br');
+  wireResize(ctl, el, id, 'tl');
+  wireResize(ctr, el, id, 'tr');
+  wireResize(cbl, el, id, 'bl');
   return bodyEl;
 }
 function currentRect(el) {
@@ -229,10 +247,20 @@ function wireResize(handle, el, id, mode) {
     handle.setPointerCapture(ev.pointerId);
     var startX = ev.clientX, startY = ev.clientY;
     var r0 = currentRect(el);
+    var right0 = r0.x + r0.w, bottom0 = r0.y + r0.h;
     function move(e2) {
+      var dx = e2.clientX - startX, dy = e2.clientY - startY;
       var r = { x: r0.x, y: r0.y, w: r0.w, h: r0.h };
-      if (mode.indexOf('r') >= 0) { r.w = r0.w + (e2.clientX - startX); }
-      if (mode.indexOf('b') >= 0) { r.h = r0.h + (e2.clientY - startY); }
+      if (mode.indexOf('r') >= 0) { r.w = r0.w + dx; }
+      if (mode.indexOf('l') >= 0) { r.x = r0.x + dx; r.w = r0.w - dx; }
+      if (mode.indexOf('b') >= 0) { r.h = r0.h + dy; }
+      if (mode.indexOf('t') >= 0) { r.y = r0.y + dy; r.h = r0.h - dy; }
+      // The smallest size stands (200 by 150, the same floor clampRect
+      // keeps): a left or top drag stops at it with the far edge held.
+      if (r.w < 200) { if (mode.indexOf('l') >= 0) { r.x = right0 - 200; } r.w = 200; }
+      if (r.h < 150) { if (mode.indexOf('t') >= 0) { r.y = bottom0 - 150; } r.h = 150; }
+      if (r.x < 0) { r.w = right0; r.x = 0; }
+      if (r.y < 0) { r.h = bottom0; r.y = 0; }
       applyRect(el, clampRect(r));
     }
     function up() {
