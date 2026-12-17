@@ -115,6 +115,22 @@
   .frame.approve img{max-height:340px}
   .frame .none{color:#8a744e;font-style:italic;font-size:16px;padding:18px 12px;text-align:center}
   .wholine{margin:0;font-size:16px;color:#5a4632;line-height:1.4}
+  /* the with-marks (the link round, 2026-12-17): each linked
+     traveler's code stands with its own checkbox; the name box
+     is the small box that names the traveler behind a code */
+  .withrow{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+  .withrow input[type=checkbox]{width:30px;height:30px;flex:none;accent-color:#542d1b}
+  .withcode{
+    font-size:19px;font-weight:bold;letter-spacing:1px;color:#e8b34b;
+    background:#241a12;border:2px solid #6b5320;border-radius:8px;
+    padding:8px 14px;cursor:pointer;user-select:none;-webkit-user-select:none;
+    touch-action:manipulation;
+  }
+  #nameTip{
+    position:fixed;z-index:60;pointer-events:none;
+    background:#241a12;color:#ffe9b0;border:2px solid #e8b34b;border-radius:8px;
+    padding:8px 12px;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.5);
+  }
   .storyline{margin:0;font-size:16px;color:#5a4632}
   .storylist{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
@@ -221,6 +237,18 @@
     <div class="note">Whose story is this? Tap the characters whose story this piece belongs to — one name, or every name that fits. The piece stands in the book of each name you tap, and in no other.</div>
     <div id="whoBox"></div>
     <p class="answer" id="whoNote"></p>
+    <!-- THE WITH-MARKS (the link round, 2026-12-17): the Admin's
+         first draft of 2026-12-16 — at a stop, the linked
+         travelers' codes stand here, each with a checkbox.
+         Checked means "I am with this traveler at this stop";
+         all unchecked means the story at this stop is the
+         traveler's own alone. Resting a mouse on a code, or a
+         press and hold on the touch screen, brings up the name
+         of the traveler behind the code. -->
+    <div class="note" id="withHead" style="display:none">Who stood with thee at this stop? Mark the fellow travelers who stood here with thee. No marks: thou stood alone at this stop. Rest on a code &mdash; or press and hold it &mdash; to see the traveler&rsquo;s name.</div>
+    <div id="withBox"></div>
+    <p class="answer" id="withNote"></p>
+    <div id="nameTip" hidden></div>
     <p class="answer" id="whoGate"></p>
     <button class="btn gold" id="toApproveBtn" type="button">Go On</button>
     <button class="btn quiet" id="whoseBackBtn" type="button">Back to Thy Tale</button>
@@ -232,6 +260,7 @@
     <div class="wordsbox" id="apprWords" style="max-height:170px"></div>
     <p class="wholine" id="apprWho"></p>
     <div id="apprWhoBox"></div>
+    <p class="wholine" id="apprWith"></p>
     <p class="answer" id="apprGate"></p>
     <p class="wholine" id="apprPlace"></p>
     <p class="wholine" id="apprDate"></p>
@@ -408,6 +437,28 @@
     return tryOnce(0);
   }
 
+  /* One read of one file from the repo, through the small program
+     standing between — ghPutFile's twin, in the shape the menu's
+     fetch reads by. The link round (2026-12-17) brought it here
+     so the names behind the linked codes can be read: the list
+     names which PIN carries a code, and that visit's file names
+     the character. Resolves with the file's text. */
+  function ghReadFile(pathInRepo){
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    return mhFetchRetry(JOURNAL_SEND_ROAD, opts).then(function(r){
+      if(r.ok) return r.json().then(function(ans){ return String(ans.text || ""); });
+      return r.text().then(function(bodyText){
+        var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+        err.ghStatus = r.status;
+        throw err;
+      });
+    });
+  }
+
   /* ---------- keeping: the visit store, on this device only ---------- */
   function blankVisit(){ return { guestPlaces: [], pieces: [], draft: null }; }
   function readVisit(){
@@ -460,13 +511,16 @@
      who[]} — who carries the names checked on the piece, and those names
      alone say which books the piece stands in (Clay, 2026-12-12) */
   var draft = visit.draft || null;
+  /* a draft made before the link round carries no marks yet */
+  if(draft && !draft.with) draft.with = [];
+  if(draft && !draft.withNames) draft.withNames = {};
   function keepDraft(){
     visit.draft = draft;
     saveVisit();
   }
   function newDraft(place){
     draft = { placeName: place.name, placeCode: place.code || "",
-              placeKind: place.kind, img: "", words: "", who: [] };
+              placeKind: place.kind, img: "", words: "", who: [], with: [], withNames: {} };
     keepDraft();
   }
 
@@ -802,6 +856,146 @@
     show("stepPicture");
   });
 
+  /* ---------- THE WITH-MARKS (the link round, 2026-12-17) ----------
+     The Admin's first draft of 2026-12-16: at a stop, the linked
+     travelers' codes stand with checkboxes — checked, "I am with
+     this traveler at this stop"; all unchecked, the story at
+     that stop is the traveler's own alone. The marks ride on the
+     piece (with / withNames), up in the trip bundle, and into
+     the book, which tells who stood with the traveler at each
+     stop and where they stood alone. The codes stand in this
+     device's keeping (mhJournalLinks), set on the character
+     page and brought here by a fetch. The name behind a code is
+     read from the Hearth's own record — the PIN list names the
+     PIN that carries the code; that visit's file names the
+     character — and is kept on this device (mhJournalLinkNames)
+     once read, so the name box stands even with no road. A name
+     that cannot be read leaves the code standing alone, with
+     plain words in the box. */
+  var LINKS_KEY = "mhJournalLinks";
+  var LINKNAMES_KEY = "mhJournalLinkNames";
+  function loadLinks(){
+    try{
+      var v = JSON.parse(localStorage.getItem(LINKS_KEY) || "[]");
+      if(!v || v.length === undefined) return [];
+      return v.map(function(c){ return String(c || "").toUpperCase(); })
+              .filter(function(c){ return /^[A-Z]{4}$/.test(c); });
+    }catch(e){ return []; }
+  }
+  function loadLinkNames(){
+    try{
+      var v = JSON.parse(localStorage.getItem(LINKNAMES_KEY) || "{}");
+      return (v && typeof v === "object") ? v : {};
+    }catch(e){ return {}; }
+  }
+  function saveLinkNames(map){
+    try{ localStorage.setItem(LINKNAMES_KEY, JSON.stringify(map)); }catch(e){ mhErrLog("keeping the link names on this device", e, "the names could not be kept; the codes stand and the names are read again next time"); }
+  }
+  var linkNames = loadLinkNames();
+  var linkNamesTried = false;
+  function resolveLinkNames(){
+    var links = loadLinks();
+    var missing = links.filter(function(c){ return !linkNames[c]; });
+    if(!missing.length || linkNamesTried) return;
+    linkNamesTried = true;
+    ghReadFile("visits/pins.json").then(function(text){
+      var list = JSON.parse(text);
+      var pinByCode = {};
+      for(var pin in (list.pins || {})){
+        var e = list.pins[pin];
+        if(e && e.code) pinByCode[String(e.code).toUpperCase()] = pin;
+      }
+      return Promise.all(missing.map(function(code){
+        var pin = pinByCode[code];
+        if(!pin) return null;
+        return ghReadFile("visits/by-pin/" + pin + ".json").then(function(vtext){
+          var v = JSON.parse(vtext);
+          var chars = (v && v.characters) || [];
+          for(var i = 0; i < chars.length; i++){
+            if(chars[i] && chars[i].name){ linkNames[code] = String(chars[i].name); return null; }
+          }
+          return null;
+        }).catch(function(){ return null; });
+      }));
+    }).then(function(){
+      saveLinkNames(linkNames);
+      renderWith();
+    }).catch(function(err){
+      mhErrLog("reading the names behind the linked codes", err, "the names could not be read; the codes stand in the with-marks and the name box says the name could not be read");
+    });
+  }
+  /* the name box: it stands while a mouse rests on a code, and
+     while a press-and-hold stands on the touch screen */
+  var nameTip = document.getElementById("nameTip");
+  var tipTimer = null;
+  function showNameTip(code, x, y){
+    var name = linkNames[code];
+    nameTip.textContent = name ? (name + " \u2014 " + code) : ("The name behind " + code + " could not be read.");
+    nameTip.hidden = false;
+    var w = nameTip.offsetWidth || 160, h = nameTip.offsetHeight || 40;
+    nameTip.style.left = Math.max(4, Math.min(x - w / 2, (window.innerWidth || 360) - w - 4)) + "px";
+    nameTip.style.top = Math.max(4, y - h - 14) + "px";
+  }
+  function hideNameTip(){ nameTip.hidden = true; if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; } }
+  function withLine(){
+    var w = (draft && draft.with) || [];
+    if(!w.length) return "Thou stood alone at this stop.";
+    var bits = w.map(function(c){
+      var n = (draft.withNames && draft.withNames[c]) || linkNames[c] || "";
+      return n ? (n + " (" + c + ")") : c;
+    });
+    return "With thee at this stop: " + bits.join(", ") + ".";
+  }
+  function renderWith(){
+    var links = loadLinks();
+    var head = document.getElementById("withHead");
+    var box = document.getElementById("withBox");
+    var note = document.getElementById("withNote");
+    if(!box) return;
+    if(!links.length){
+      head.style.display = "none";
+      box.innerHTML = "";
+      note.textContent = "";
+      return;
+    }
+    head.style.display = "";
+    box.innerHTML = "";
+    if(draft && !draft.with) draft.with = [];
+    links.forEach(function(code){
+      var row = el("div", "withrow");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!draft && draft.with.indexOf(code) >= 0;
+      cb.setAttribute("aria-label", "I am with this traveler at this stop: " + code);
+      cb.addEventListener("change", function(){
+        if(!draft) return;
+        var i = draft.with.indexOf(code);
+        if(cb.checked && i === -1) draft.with.push(code);
+        if(!cb.checked && i >= 0) draft.with.splice(i, 1);
+        if(cb.checked && linkNames[code]) draft.withNames[code] = linkNames[code];
+        keepDraft();
+        note.textContent = withLine();
+      });
+      var span = el("span", "withcode", code);
+      span.title = linkNames[code] || "";
+      span.addEventListener("mouseenter", function(ev){ showNameTip(code, ev.clientX, ev.clientY); });
+      span.addEventListener("mousemove", function(ev){ if(!nameTip.hidden) showNameTip(code, ev.clientX, ev.clientY); });
+      span.addEventListener("mouseleave", hideNameTip);
+      span.addEventListener("touchstart", function(ev){
+        var t = ev.touches && ev.touches[0];
+        if(!t) return;
+        tipTimer = setTimeout(function(){ showNameTip(code, t.clientX, t.clientY); }, 450);
+      }, { passive: true });
+      span.addEventListener("touchend", function(){ setTimeout(hideNameTip, 900); });
+      span.addEventListener("touchcancel", hideNameTip);
+      row.appendChild(cb);
+      row.appendChild(span);
+      box.appendChild(row);
+    });
+    note.textContent = draft ? withLine() : "";
+    resolveLinkNames();
+  }
+
   /* ---------- step 5: whose is this ---------- */
   function renderWhoseStep(){
     var box = document.getElementById("whoBox");
@@ -810,6 +1004,7 @@
     document.getElementById("whoNote").textContent = chars.length === 0
       ? "No characters yet stand on the character page. This piece can still be kept; it will carry no name."
       : "";
+    renderWith();
     chars.forEach(function(c){
       var name = String(c.name);
       var b = el("button", "btn" + (draft.who.indexOf(name) >= 0 ? " on" : ""), name);
@@ -873,6 +1068,7 @@
     document.getElementById("apprWords").textContent = (draft && draft.words) ? draft.words : "(No words stand on this piece.)";
     document.getElementById("apprGate").textContent = "";
     renderApproveWho();
+    document.getElementById("apprWith").textContent = loadLinks().length ? withLine() : "";
     document.getElementById("apprPlace").textContent = "The place: " + (draft ? draft.placeName : "") +
       (draft && draft.placeCode ? " (" + draft.placeCode + ")" : "");
     if(draft){ draft.date = todayDate(); keepDraft(); }
@@ -899,6 +1095,8 @@
       img: draft.img || "",
       words: draft.words || "",
       who: (draft.who || []).slice(),
+      with: (draft.with || []).slice(),
+      withNames: JSON.parse(JSON.stringify(draft.withNames || {})),
       date: draft.date || todayDate(),
       when: new Date().toISOString()
     });
@@ -961,6 +1159,8 @@
       uploadedAt: new Date().toISOString(),
       storyShape: (chars[0] && chars[0].storyShape) || "",
       visibility: (chars[0] && chars[0].visibility) || "",
+      code: (function(){ try{ return window.localStorage.getItem("mhJournalCode") || ""; }catch(e){ return ""; } })(),
+      links: loadLinks(),
       characters: chars,
       guestPlaces: visit.guestPlaces,
       pieces: visit.pieces,
