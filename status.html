@@ -8,9 +8,6 @@
   :root { color-scheme: light; }
   html, body { height: 100%; }
   body { font-family: Arial, Helvetica, sans-serif; background: #54402a; color: #221d15; margin: 0; overflow: hidden; display: flex; flex-direction: column; }
-  .cornerbtns { position: fixed; right: 10px; bottom: 10px; z-index: 9999; display: flex; gap: 8px; cursor: move; touch-action: none; user-select: none; }
-  .resetbtn { font-family: Arial, Helvetica, sans-serif; font-size: 15px; background: #ffffff; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 5px 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(60, 48, 25, 0.25); }
-  .resetbtn:hover { background: #f1e9d6; }
   .board { position: relative; flex: 1; overflow: hidden; }
   .box { position: absolute; background: #ffffff; border: 2px solid #8a6d3b; border-radius: 8px; display: flex; flex-direction: column; min-width: 200px; min-height: 150px; box-shadow: 0 2px 6px rgba(60, 48, 25, 0.18); }
   .boxhead { background: #efe6cf; border-bottom: 1px solid #d8cfba; border-radius: 6px 6px 0 0; padding: 8px 12px; font-size: 18px; font-weight: bold; cursor: move; touch-action: none; user-select: none; flex: none; }
@@ -65,10 +62,6 @@
 </head>
 <body>
 <div class="board" id="board"></div>
-<div class="cornerbtns" id="cornerbtns">
-  <button class="resetbtn" id="updatebtn" type="button">Update boxes</button>
-  <button class="resetbtn" id="resetbtn" type="button">Restore boxes</button>
-</div>
 <script>
 var LS_KEY = 'muggy-status-board-v1';
 // Every marked item on the page links here: the Muse app, at the
@@ -273,94 +266,11 @@ function wireResize(handle, el, id, mode) {
     handle.addEventListener('pointerup', up);
   });
 }
-document.getElementById('updatebtn').addEventListener('click', function () {
-  // Write the boxes' places and sizes as they stand at this tap to the
-  // saved layout at once, so the state Clay set is kept.
-  board.querySelectorAll('.box').forEach(function (el) { layout[el.dataset.bid] = currentRect(el); });
-  saveLayout();
-});
-document.getElementById('resetbtn').addEventListener('click', function () {
-  // The boxes go back to the first layout. The corner buttons' own place
-  // is Clay's and stands apart from the boxes — it is kept, not reset.
-  var keepBtns = layout['cornerbtns'];
-  layout = {};
-  if (keepBtns) { layout['cornerbtns'] = keepBtns; }
-  saveLayout();
-  var boxes = board.querySelectorAll('.box');
-  boxes.forEach(function (el, i) { applyRect(el, clampRect(defaultRect(el.dataset.bid, i))); });
-});
-// The corner buttons can be moved: press and hold on their holder, drag,
-// and let go — they stay where they were let go. The place is saved with
-// the page's saved layout and read back on open. Until Clay moves them,
-// they stand at the bottom right corner. A drag ends with no tap on
-// either button; a plain tap still works each button.
-var btnsHolder = document.getElementById('cornerbtns');
-function applyBtnsPos() {
-  var p = layout['cornerbtns'];
-  if (!p) { return; }
-  var w = btnsHolder.offsetWidth, h = btnsHolder.offsetHeight;
-  var x = Math.max(0, Math.min(p.x, window.innerWidth - w));
-  var y = Math.max(0, Math.min(p.y, window.innerHeight - h));
-  btnsHolder.style.left = x + 'px';
-  btnsHolder.style.top = y + 'px';
-  btnsHolder.style.right = 'auto';
-  btnsHolder.style.bottom = 'auto';
-}
-applyBtnsPos();
-window.addEventListener('resize', applyBtnsPos);
-var btnsDrag = null;
-var suppressBtnClick = false;
-btnsHolder.addEventListener('pointerdown', function (ev) {
-  var r = btnsHolder.getBoundingClientRect();
-  btnsDrag = { startX: ev.clientX, startY: ev.clientY, x0: r.left, y0: r.top, moved: false };
-});
-window.addEventListener('pointermove', function (ev) {
-  if (!btnsDrag) { return; }
-  if (ev.buttons === 0) { endBtnsDrag(); return; }
-  var dx = ev.clientX - btnsDrag.startX, dy = ev.clientY - btnsDrag.startY;
-  if (!btnsDrag.moved && Math.abs(dx) + Math.abs(dy) < 6) { return; }
-  btnsDrag.moved = true;
-  var w = btnsHolder.offsetWidth, h = btnsHolder.offsetHeight;
-  var x = Math.max(0, Math.min(btnsDrag.x0 + dx, window.innerWidth - w));
-  var y = Math.max(0, Math.min(btnsDrag.y0 + dy, window.innerHeight - h));
-  btnsHolder.style.left = x + 'px';
-  btnsHolder.style.top = y + 'px';
-  btnsHolder.style.right = 'auto';
-  btnsHolder.style.bottom = 'auto';
-});
-function endBtnsDrag() {
-  if (!btnsDrag) { return; }
-  if (btnsDrag.moved) {
-    var r = btnsHolder.getBoundingClientRect();
-    layout['cornerbtns'] = { x: Math.round(r.left), y: Math.round(r.top) };
-    if (saveLayout()) { hideBtnsSaveNote(); } else { showBtnsSaveNote(); }
-    suppressBtnClick = true;
-    setTimeout(function () { suppressBtnClick = false; }, 400);
-  }
-  btnsDrag = null;
-}
-window.addEventListener('pointerup', endBtnsDrag);
-window.addEventListener('pointercancel', endBtnsDrag);
-var btnsSaveNote = null;
-function showBtnsSaveNote() {
-  if (!btnsSaveNote) {
-    btnsSaveNote = document.createElement('div');
-    btnsSaveNote.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10000;background:#fbeae4;border:1px solid #b3541e;border-radius:8px;padding:10px 16px;font-size:15px;font-family:Arial,Helvetica,sans-serif;color:#221d15;';
-    btnsSaveNote.textContent = "The buttons' new place could not be saved. It will not stand the next time this page opens.";
-    document.body.appendChild(btnsSaveNote);
-  }
-  btnsSaveNote.style.display = 'block';
-}
-function hideBtnsSaveNote() {
-  if (btnsSaveNote) { btnsSaveNote.style.display = 'none'; }
-}
-btnsHolder.addEventListener('click', function (ev) {
-  if (suppressBtnClick) {
-    suppressBtnClick = false;
-    ev.stopPropagation();
-    ev.preventDefault();
-  }
-}, true);
+// No corner buttons stand on the page (Clay's word, 2026-12-17): first
+// "Restore boxes" came off, then "Update boxes" came off too — he will
+// not use them. A move or a resize already saves itself when he lets
+// go, and the saved layout reads back when the page opens, so the
+// buttons did nothing the page does not already do on its own.
 function addLines(parent, lines) {
   (lines || []).forEach(function (line) {
     var p = document.createElement('p');
