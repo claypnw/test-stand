@@ -8,14 +8,7 @@
    "open": [
     {
      "lines": [
-      "The fix for the Drive readings is made and held.",
-      "It is not waiting on you. It stands held on Muggy's side."
-     ],
-     "title": "One change held on Muggy's side"
-    },
-    {
-     "lines": [
-      "This is the first draft. You will grow it from here."
+      "The page stands live, in a form changed and published in several rounds today. You will grow it from here."
      ],
      "title": "This status page"
     }
@@ -32,7 +25,7 @@
     {
      "lines": [
       "What it is: a page that shows what Muggy is working on and where each thing stands.",
-      "Where it stands: this first draft.",
+      "Where it stands: live. Its form has been changed and published in several rounds today.",
       "What waits: nothing. You will grow it from here."
      ],
      "name": "This status page"
@@ -44,8 +37,8 @@
       {
        "lines": [
         "Runs stop when a reading fails.",
-        "3 runs stopped since December 16.",
-        "Fix made and held on Muggy's side. Not waiting on you."
+        "4 runs stopped since December 16.",
+        "A fix is made and tested. It waits on your word to go in."
        ],
        "name": "Drive readings fail at times"
       }
@@ -94,7 +87,7 @@
       {
        "lines": [
         "Shows what Muggy is working on, and where each thing stands.",
-        "First draft. The new form stands in every chat box.",
+        "The page stands live. Its form has been changed and published in several rounds today.",
         "Waits: nothing."
        ],
        "link": "https://claypnw.github.io/test-stand/status.html",
@@ -121,6 +114,13 @@
       "One on answer quality. One on speed and the missing working sign."
      ],
      "title": "Two notes to the Muse team — send them, or drop them"
+    },
+    {
+     "lines": [
+      "The fix is made and tested.",
+      "It waits on your word to go in."
+     ],
+     "title": "The Drive readings fix"
     }
    ]
   },
@@ -133,7 +133,7 @@
     {
      "lines": [
       "719 names in all. 443 are done. 276 are not yet on the page.",
-      "49 names stand ready and go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place."
+      "49 names stand ready and go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold."
      ],
      "title": "The Gilded Pages — health care entries"
     },
@@ -166,7 +166,7 @@
     {
      "lines": [
       "What it is: the Gilded Pages web page — the list of shops and care places.",
-      "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place.",
+      "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
       "What waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
      ],
      "name": "The Gilded Pages"
@@ -201,14 +201,6 @@
         "They move to the live place only when you say so."
        ],
        "name": "The Hearth's Door — the guest pages go live at your word"
-      },
-      {
-       "lines": [
-        "A save from the Journal page writes the record without the character code.",
-        "The character page's next save puts it back.",
-        "Waits: your word."
-       ],
-       "name": "The Journal save limit"
       }
      ],
      "title": "Questions"
@@ -233,7 +225,7 @@
       {
        "lines": [
         "The Gilded Pages web page — the list of shops and care places.",
-        "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place.",
+        "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
         "Waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
        ],
        "name": "The Gilded Pages"
@@ -393,7 +385,7 @@
   {
    "lines": [
     "719 names in all. 443 are done. 276 are not yet on the page.",
-    "49 names stand ready and go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place."
+    "49 names stand ready and go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold."
    ],
    "title": "The Gilded Pages — health care entries"
   },
@@ -412,19 +404,12 @@
   },
   {
    "lines": [
-    "The fix for the Drive readings is made and held.",
-    "It is not waiting on you. It stands held on Muggy's side."
-   ],
-   "title": "One change held on Muggy's side"
-  },
-  {
-   "lines": [
-    "This is the first draft. You will grow it from here."
+    "The page stands live, in a form changed and published in several rounds today. You will grow it from here."
    ],
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 1:25 PM Arizona time",
+ "updated": "Thursday, December 17, 2026, 2:26 PM Arizona time",
  "waiting": [
   {
    "lines": [
@@ -444,6 +429,13 @@
     "The entries go up without them. The questions are yours to judge when you choose."
    ],
    "title": "The Gilded Pages — 81 questions about missing pieces"
+  },
+  {
+   "lines": [
+    "The fix is made and tested.",
+    "It waits on your word to go in."
+   ],
+   "title": "The Drive readings fix"
   }
  ]
 }
