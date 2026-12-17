@@ -8,10 +8,8 @@
   :root { color-scheme: light; }
   html, body { height: 100%; }
   body { font-family: Arial, Helvetica, sans-serif; background: #f7f3ea; color: #221d15; margin: 0; overflow: hidden; display: flex; flex-direction: column; }
-  .topbar { padding: 12px 16px 8px; }
-  .topbar h1 { font-size: 26px; margin: 0 0 4px; }
+  .topbar { padding: 6px 8px; }
   .toprow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
-  .updated { font-size: 15px; color: #5a5142; margin: 0; }
   .hint { font-size: 15px; color: #5a5142; margin: 0; }
   .resetbtn { font-family: Arial, Helvetica, sans-serif; font-size: 15px; background: #ffffff; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
   .resetbtn:hover { background: #f1e9d6; }
@@ -60,9 +58,7 @@
 </head>
 <body>
 <div class="topbar">
-  <h1>What Muggy Is Working On</h1>
   <div class="toprow">
-    <p class="updated" id="updated">Reading the newest standing record…</p>
     <p class="hint">Drag a box by its top bar to move it. Drag the edge or the corner of a box to change its size.</p>
     <button class="resetbtn" id="resetbtn" type="button">Put the boxes back</button>
   </div>
@@ -95,7 +91,7 @@ function saveLayout() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(layout)); } catch (e) {}
 }
 function defaultRect(id, i) {
-  var gap = 10;
+  var gap = 4;
   var bw = board.clientWidth, bh = board.clientHeight;
   // First layout only (a layout Clay saved in his browser stands over this):
   // the Main chat box stands tall on the left, wide enough to hold its
@@ -273,7 +269,6 @@ function addSection(parent, sec, num) {
 fetch('status-data.json', { cache: 'no-store' })
   .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
   .then(function (d) {
-    document.getElementById('updated').textContent = 'Last updated: ' + d.updated;
     var summaryByName = {};
     (d.chats || []).forEach(function (c) { summaryByName[c.name] = c.lines || []; });
     var idx = 0;
@@ -317,7 +312,6 @@ fetch('status-data.json', { cache: 'no-store' })
     });
   })
   .catch(function () {
-    document.getElementById('updated').textContent = '';
     var wrap = document.createElement('div');
     wrap.className = 'failwrap';
     wrap.innerHTML = '<div class="fail">The newest standing record could not be read. The board may be empty. Muggy has to fix the record road.</div>';
