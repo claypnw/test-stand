@@ -13,21 +13,32 @@
      Paint only — no layout, no wording changed. */
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{background:#171008}
   body{
-    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
-    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% 100% no-repeat;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:64px 12px 12px;
     min-height:100vh;min-height:100dvh;
   }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .note,.stuck,.indexbox,.flowbox{color:#f3e5c3}
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
-  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
-  .sub{margin:0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h1{margin:0;text-align:center;font-size:32px;color:#241a12;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{margin:0;text-align:center;font-size:16px;color:#5a4632;font-style:italic}
   h2{
-    margin:22px 0 10px;font-size:23px;color:#e8b34b;font-weight:normal;
+    margin:22px 0 10px;font-size:23px;color:#241a12;font-weight:normal;
     border-bottom:3px double #6b5320;padding-bottom:4px;
     font-variant:small-caps;letter-spacing:1px;
   }
-  h3{margin:16px 0 6px;font-size:19px;color:#ffe9b0;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
+  h3{margin:16px 0 6px;font-size:19px;color:#241a12;font-weight:normal;font-variant:small-caps;letter-spacing:.5px}
   p,li{font-size:17px;line-height:1.5}
   p{margin:0 0 10px}
   ul,ol{margin:0 0 10px;padding-left:24px}
@@ -37,7 +48,7 @@
     background:#2e2013;color:#f3e5c3;text-decoration:none;
     border:2px solid #6b5320;border-radius:10px;
     padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
-    font-family:inherit;cursor:pointer;
+    font-family:Georgia,'Times New Roman',serif;cursor:pointer;
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
   /* The Back button (the Admin, 2026-12-13): the standing floating
@@ -75,8 +86,8 @@
   }
   .flowbox .fname{font-size:20px;color:#ffe9b0}
   .flowbox .fwhat{font-size:15px;color:#c9b18a;margin-top:2px}
-  .flowarrow{text-align:center;font-size:20px;color:#e8b34b;line-height:1.1;margin:2px 0}
-  .flowback{text-align:center;font-size:14px;color:#c9b18a;margin:2px 0 6px}
+  .flowarrow{text-align:center;font-size:20px;color:#241a12;line-height:1.1;margin:2px 0}
+  .flowback{text-align:center;font-size:14px;color:#5a4632;margin:2px 0 6px}
   .indexbox{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:12px 14px;
     box-shadow:3px 4px 0 rgba(0,0,0,.35);
@@ -84,7 +95,7 @@
   .indexbox p{margin:0 0 6px}
   .indexbox p:last-child{margin-bottom:0}
   .indexbox a{color:#ffe9b0}
-  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .foot{margin:0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
   /* The screen pictures (the Admin, 2026-12-13): one small picture
      of the true screen inside a part, so a guest can match what
      they see. HIS CONDITION stands as a rule from this round on:
@@ -95,10 +106,36 @@
      with a stale picture fails the set. */
   .helpic{margin:10px 0 14px;text-align:center}
   .helpic img{width:560px;max-width:100%;height:auto;border:2px solid #6b5320;border-radius:10px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
-  .helpic p{font-size:14px;color:#c9b18a;font-style:italic;margin:4px 0 0}
+  .helpic p{font-size:14px;color:#5a4632;font-style:italic;margin:4px 0 0}
+</style>
+<style>
+  /* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
 </style>
 </head>
 <body>
+  <a class="mh-help-tab" href="help.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+
   <a class="menu-back" href="https://claypnw.github.io/test-stand/journal-menu.html">&larr; Back</a>
 
   <h1>Help</h1>
