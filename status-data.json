@@ -54,6 +54,30 @@
       "What waits: nothing. You will grow it from here."
      ]
     }
+   ],
+   "open": [
+    {
+     "lines": [
+      "A change to the shared road that reads your Drive files is made and held. It would try a short break a second time, and a third time, instead of stopping the whole run.",
+      "It is not waiting on you. It stands held on Muggy's side."
+     ],
+     "title": "One change held on Muggy's side"
+    },
+    {
+     "lines": [
+      "This is the first draft. You will grow it from here."
+     ],
+     "title": "This status page"
+    }
+   ],
+   "waiting": [
+    {
+     "lines": [
+      "Note one, about answer quality: slow answers, answers stated before the record was checked, instructions that did not match your screen, and ask boxes that came with no reason first.",
+      "Note two, about speed: no sign that Muggy is working during a long wait, so a second tap undoes the first."
+     ],
+     "title": "Two notes to the Muse team — send them, or drop them"
+    }
    ]
   },
   {
@@ -118,6 +142,43 @@
       "What waits: nothing."
      ]
     }
+   ],
+   "open": [
+    {
+     "lines": [
+      "719 names in all. 443 are done. 276 are not yet on the page.",
+      "49 names stand ready and go up in tonight's run. 60 names are held because too little stands in public view to settle the name and the place."
+     ],
+     "title": "The Gilded Pages — health care entries"
+    },
+    {
+     "lines": [
+      "11 new finds were found today. They stand written down and are not on the page yet.",
+      "The page stands in the test place only. A hunt for new finds now runs every evening; the first one runs tonight at about 8:33 PM Arizona time."
+     ],
+     "title": "Trails and Finds"
+    },
+    {
+     "lines": [
+      "The letter itself sends and lands. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
+     ],
+     "title": "The Hearth's Door — one part of the guest book letter not checked"
+    }
+   ],
+   "waiting": [
+    {
+     "lines": [
+      "The guest pages stand built and checked in the test place. They move to the live place only when you say so."
+     ],
+     "title": "The Hearth's Door — the guest pages go live at your word"
+    },
+    {
+     "lines": [
+      "81 questions stand written: phone numbers, hours, addresses, and whether a place is open or closed.",
+      "The entries go up without them. The questions are yours to judge when you choose."
+     ],
+     "title": "The Gilded Pages — 81 questions about missing pieces"
+    }
    ]
   },
   {
@@ -134,7 +195,9 @@
       "What waits: nothing."
      ]
     }
-   ]
+   ],
+   "open": [],
+   "waiting": []
   }
  ],
  "done": [
@@ -218,7 +281,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 10:18 AM Arizona time",
+ "updated": "Thursday, December 17, 2026, 10:26 AM Arizona time",
  "waiting": [
   {
    "lines": [
