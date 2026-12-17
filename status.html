@@ -35,15 +35,15 @@
   .numitem .itemname { font-weight: bold; }
   .numitem p { font-size: 15px; }
   .numitem a.itemname { color: #6b4e12; }
-  .mainbox .boxhead { font-size: 16px; padding: 6px 12px; }
-  .mainbox .boxbody { padding: 7px 10px; }
-  .mainbox .boxbody p { font-size: 14px; line-height: 1.3; margin: 0 0 4px; }
-  .mainbox .secbox { padding: 5px 9px; margin: 0 0 7px; }
-  .mainbox .secbox h3 { font-size: 14px; margin: 0 0 4px; }
-  .mainbox .numitem { margin: 0 0 5px; }
-  .mainbox .numitem:last-child { margin-bottom: 1px; }
-  .mainbox .numitem .itemhead { font-size: 14px; margin: 0 0 1px; }
-  .mainbox .numitem p { font-size: 14px; line-height: 1.3; }
+  .mainbox .boxhead { font-size: 16px; padding: 5px 10px; }
+  .mainbox .boxbody { padding: 5px 8px; }
+  .mainbox .boxbody p { font-size: 14px; line-height: 1.15; margin: 0 0 2px; }
+  .mainbox .secbox { padding: 4px 7px; margin: 0 0 5px; }
+  .mainbox .secbox h3 { font-size: 14px; margin: 0 0 2px; }
+  .mainbox .numitem { margin: 0 0 3px; }
+  .mainbox .numitem:last-child { margin-bottom: 0; }
+  .mainbox .numitem .itemhead { font-size: 14px; margin: 0; }
+  .mainbox .numitem p { font-size: 14px; line-height: 1.15; }
   .item { margin: 0 0 10px; }
   .item h4 { font-size: 16px; margin: 0 0 4px; }
   .item p { font-size: 15px; }
@@ -80,7 +80,7 @@ function loadLayout() {
     var raw = localStorage.getItem(LS_KEY);
     var l = raw ? JSON.parse(raw) : {};
     if (!localStorage.getItem(LAYOUT_FIX_KEY)) {
-      // One time only: the Main chat box grew to hold its four sections, so
+      // One time only: the Main chat box grew to hold its sections, so
       // its saved place is set aside and the new first layout stands for
       // that box alone. Every other saved place stands as Clay left it.
       // After this, a place Clay saves for the Main chat box stands as his.
@@ -98,7 +98,7 @@ function defaultRect(id, i) {
   var gap = 10;
   var bw = board.clientWidth, bh = board.clientHeight;
   // First layout only (a layout Clay saved in his browser stands over this):
-  // the Main chat box stands tall on the left, wide enough to hold its four
+  // the Main chat box stands tall on the left, wide enough to hold its
   // sections; the other five boxes fill the right side in two columns.
   var mainW = Math.floor(bw * 0.40);
   if (id === 'chat-0') {
