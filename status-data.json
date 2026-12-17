@@ -33,16 +33,7 @@
    ],
    "sections": [
     {
-     "items": [
-      {
-       "lines": [
-        "Runs stop when a reading fails.",
-        "4 runs stopped since December 16.",
-        "A fix is made and tested. It waits on your word to go in."
-       ],
-       "name": "Drive readings fail at times"
-      }
-     ],
+     "items": [],
      "title": "Problems"
     },
     {
@@ -114,13 +105,6 @@
       "One on answer quality. One on speed and the missing working sign."
      ],
      "title": "Two notes to the Muse team — send them, or drop them"
-    },
-    {
-     "lines": [
-      "The fix is made and tested.",
-      "It waits on your word to go in."
-     ],
-     "title": "The Drive readings fix"
     }
    ]
   },
@@ -338,6 +322,10 @@
  "done": [
   {
    "date": "December 17, 2026",
+   "text": "The Drive readings fix went in at Clay's word: a reading that fails in a short-lived way now waits and tries again. It was tested on the live road."
+  },
+  {
+   "date": "December 17, 2026",
    "text": "The Hearth's Door build pieces were finished and checked. 46 checks passed."
   },
   {
@@ -409,7 +397,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 2:26 PM Arizona time",
+ "updated": "Thursday, December 17, 2026, 2:42 PM Arizona time",
  "waiting": [
   {
    "lines": [
@@ -429,13 +417,6 @@
     "The entries go up without them. The questions are yours to judge when you choose."
    ],
    "title": "The Gilded Pages — 81 questions about missing pieces"
-  },
-  {
-   "lines": [
-    "The fix is made and tested.",
-    "It waits on your word to go in."
-   ],
-   "title": "The Drive readings fix"
   }
  ]
 }
