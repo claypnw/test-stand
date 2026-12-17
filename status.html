@@ -27,6 +27,10 @@
   .numitem:last-child { margin-bottom: 2px; }
   .numitem .itemhead { font-size: 16px; margin: 0 0 2px; }
   .numitem .mark { font-weight: bold; color: #8a6d3b; }
+  .numitem a.mark { text-decoration: none; cursor: pointer; }
+  .numitem a.mark:hover { text-decoration: underline; }
+  .numitem a.itemname { text-decoration: none; cursor: pointer; }
+  .numitem a.itemname:hover { text-decoration: underline; }
   .numitem .itemname { font-weight: bold; }
   .numitem p { font-size: 15px; }
   .numitem a.itemname { color: #6b4e12; }
@@ -57,6 +61,13 @@
 </div>
 <script>
 var LS_KEY = 'muggy-status-board-v1';
+// Every marked item on the page links here: the Muse app, at the
+// address the Muse docs give (~/docs/muse.md: web app https://muse.ai).
+// The docs name no link form that carries a message into the chat
+// (checked 2026-12-17 in ~/docs/muse.md and ~/docs/client-surfaces.md;
+// the only deep link named is hatch://search, Android chat search), so
+// a tap opens the app plain and Clay names the item's mark there.
+var MUSE_LINK = 'https://muse.ai';
 var board = document.getElementById('board');
 var zTop = 10;
 var layout = loadLayout();
@@ -323,6 +334,30 @@ function addItem(parent, it) {
   addLines(div, it.lines);
   parent.appendChild(div);
 }
+// The two loose boxes (Waiting for Clay, Standing open) carry numbered
+// marks on their items, 1, 2, 3... in order, in the same packed form as
+// the chat boxes, so Clay can name an item by its box and its number
+// ("Waiting 2"). The mark and the name link to the Muse app, like
+// every marked item on the page.
+function addLooseItem(parent, it, num) {
+  var div = document.createElement('div');
+  div.className = 'numitem';
+  var head = document.createElement('p');
+  head.className = 'itemhead';
+  var mark = document.createElement('a');
+  mark.className = 'mark';
+  mark.href = MUSE_LINK;
+  mark.textContent = num;
+  head.appendChild(mark);
+  var nm = document.createElement('a');
+  nm.className = 'itemname';
+  nm.href = MUSE_LINK;
+  nm.textContent = ' — ' + it.title;
+  head.appendChild(nm);
+  div.appendChild(head);
+  addLines(div, it.lines);
+  parent.appendChild(div);
+}
 function addSection(parent, sec, num) {
   var box = document.createElement('div');
   box.className = 'secbox';
@@ -340,13 +375,14 @@ function addSection(parent, sec, num) {
     div.className = 'numitem';
     var head = document.createElement('p');
     head.className = 'itemhead';
-    var mark = document.createElement('span');
+    var mark = document.createElement('a');
     mark.className = 'mark';
+    mark.href = MUSE_LINK;
     mark.textContent = num + letter;
     head.appendChild(mark);
-    var nm = document.createElement(it.link ? 'a' : 'span');
+    var nm = document.createElement('a');
     nm.className = 'itemname';
-    if (it.link) { nm.href = it.link; }
+    nm.href = it.link ? it.link : MUSE_LINK;
     nm.textContent = ' — ' + it.name;
     head.appendChild(nm);
     div.appendChild(head);
@@ -401,11 +437,13 @@ fetch('status-data.json', { cache: 'no-store' })
     });
     if ((d.waiting || []).length) {
       var waitBody = makeBox('waiting', 'Waiting for Clay', idx++, '');
-      (d.waiting || []).forEach(function (it) { addItem(waitBody, it); });
+      waitBody.parentNode.classList.add('mainbox');
+      (d.waiting || []).forEach(function (it, ii) { addLooseItem(waitBody, it, ii + 1); });
     }
     if ((d.open || []).length) {
       var openBody = makeBox('open', 'Standing open', idx++, '');
-      (d.open || []).forEach(function (it) { addItem(openBody, it); });
+      openBody.parentNode.classList.add('mainbox');
+      (d.open || []).forEach(function (it, ii) { addLooseItem(openBody, it, ii + 1); });
     }
   })
   .catch(function () {
