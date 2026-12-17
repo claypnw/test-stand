@@ -43,14 +43,24 @@
   p{margin:0 0 10px}
   ul,ol{margin:0 0 10px;padding-left:24px}
   li{margin:0 0 6px}
+  /* WORD-FIT BOXES (the Admin's word, 2026-12-16, after the menu
+     page's try stood good on his own screens): every box sizes to
+     its own words -- as wide as its words need, and no wider --
+     with 10px of space around the words, and each box centered on
+     the paper, so no box floats off the sheet at any screen width.
+     The dress stands as it stood; only the sizing changed. The
+     centering stands in its own rule after this one, so the
+     pages' own child-margin rules keep the up-and-down gaps
+     without pushing the boxes back to the left edge. */
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
     border:2px solid #6b5320;border-radius:10px;
-    padding:12px;font-size:18px;line-height:1.2;min-height:50px;width:100%;
+    padding:12px 10px;font-size:18px;line-height:1.2;min-height:50px;width:fit-content;max-width:100%;
     font-family:Georgia,'Times New Roman',serif;cursor:pointer;
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
+  body .btn{margin-left:auto;margin-right:auto}
   /* The Back button (the Admin, 2026-12-13): the standing floating
      form — fixed at the window's top-left, traveling with the
      window as the page scrolls, so a guest can always go back from
