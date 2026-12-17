@@ -26,6 +26,14 @@
   .proj { background: #fbf8f1; border: 1px solid #e0d6bf; border-radius: 6px; padding: 8px 12px; margin: 0 0 8px; }
   .proj h4 { font-size: 16px; margin: 0 0 4px; }
   .proj p { font-size: 15px; }
+  .secbox { background: #fbf8f1; border: 1px solid #e0d6bf; border-radius: 6px; padding: 8px 12px; margin: 0 0 10px; }
+  .secbox h3 { font-size: 16px; margin: 0 0 6px; color: #5a4632; }
+  .numitem { margin: 0 0 8px; }
+  .numitem:last-child { margin-bottom: 2px; }
+  .numitem .itemhead { font-size: 16px; margin: 0 0 2px; }
+  .numitem .mark { font-weight: bold; color: #8a6d3b; }
+  .numitem .itemname { font-weight: bold; }
+  .numitem p { font-size: 15px; }
   .item { margin: 0 0 10px; }
   .item h4 { font-size: 16px; margin: 0 0 4px; }
   .item p { font-size: 15px; }
@@ -56,18 +64,48 @@ var board = document.getElementById('board');
 var zTop = 10;
 var layout = loadLayout();
 
+var LAYOUT_FIX_KEY = 'muggy-status-board-mainchat-v2';
 function loadLayout() {
   try {
     var raw = localStorage.getItem(LS_KEY);
-    return raw ? JSON.parse(raw) : {};
+    var l = raw ? JSON.parse(raw) : {};
+    if (!localStorage.getItem(LAYOUT_FIX_KEY)) {
+      // One time only: the Main chat box grew to hold its four sections, so
+      // its saved place is set aside and the new first layout stands for
+      // that box alone. Every other saved place stands as Clay left it.
+      // After this, a place Clay saves for the Main chat box stands as his.
+      delete l['chat-0'];
+      localStorage.setItem(LAYOUT_FIX_KEY, '1');
+      localStorage.setItem(LS_KEY, JSON.stringify(l));
+    }
+    return l;
   } catch (e) { return {}; }
 }
 function saveLayout() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(layout)); } catch (e) {}
 }
-function defaultRect(i) {
+function defaultRect(id, i) {
   var gap = 10;
   var bw = board.clientWidth, bh = board.clientHeight;
+  // First layout only (a layout Clay saved in his browser stands over this):
+  // the Main chat box stands tall on the left, wide enough to hold its four
+  // sections; the other five boxes fill the right side in two columns.
+  var mainW = Math.floor(bw * 0.40);
+  if (id === 'chat-0') {
+    return { x: gap, y: gap, w: mainW - gap * 2, h: bh - gap * 2 };
+  }
+  var rx = mainW + gap;
+  var rw = bw - rx - gap;
+  var colW = Math.floor((rw - gap) / 2);
+  var rowH = Math.floor((bh - gap * 4) / 3);
+  var slots = {
+    'chat-1': { x: rx, y: gap, w: colW, h: rowH },
+    'chat-2': { x: rx + colW + gap, y: gap, w: colW, h: rowH },
+    'waiting': { x: rx, y: gap + (rowH + gap), w: colW, h: rowH },
+    'open': { x: rx + colW + gap, y: gap + (rowH + gap), w: colW, h: rowH },
+    'done': { x: rx, y: gap + (rowH + gap) * 2, w: rw, h: rowH }
+  };
+  if (slots[id]) { return slots[id]; }
   var cols = 3, rows = 2;
   var w = Math.floor((bw - gap * (cols + 1)) / cols);
   var h = Math.floor((bh - gap * (rows + 1)) / rows);
@@ -91,6 +129,7 @@ function clampRect(r) {
 function makeBox(id, title, index, extraCls) {
   var el = document.createElement('div');
   el.className = 'box' + (extraCls ? ' ' + extraCls : '');
+  el.dataset.bid = id;
   var head = document.createElement('div');
   head.className = 'boxhead';
   head.textContent = title;
@@ -102,7 +141,7 @@ function makeBox(id, title, index, extraCls) {
   el.appendChild(head); el.appendChild(bodyEl);
   el.appendChild(er); el.appendChild(eb); el.appendChild(gr);
   board.appendChild(el);
-  var rect = layout[id] || defaultRect(index);
+  var rect = layout[id] || defaultRect(id, index);
   applyRect(el, clampRect(rect));
   el.addEventListener('pointerdown', function () { el.style.zIndex = ++zTop; });
   wireDrag(head, el, id);
@@ -161,7 +200,7 @@ document.getElementById('resetbtn').addEventListener('click', function () {
   layout = {};
   saveLayout();
   var boxes = board.querySelectorAll('.box');
-  boxes.forEach(function (el, i) { applyRect(el, defaultRect(i)); });
+  boxes.forEach(function (el, i) { applyRect(el, clampRect(defaultRect(el.dataset.bid, i))); });
 });
 function addLines(parent, lines) {
   (lines || []).forEach(function (line) {
@@ -194,6 +233,32 @@ function addItem(parent, it) {
   addLines(div, it.lines);
   parent.appendChild(div);
 }
+function addSection(parent, sec, num) {
+  var box = document.createElement('div');
+  box.className = 'secbox';
+  var h = document.createElement('h3');
+  h.textContent = num + '. ' + sec.title;
+  box.appendChild(h);
+  (sec.items || []).forEach(function (it, ii) {
+    var letter = String.fromCharCode(65 + ii);
+    var div = document.createElement('div');
+    div.className = 'numitem';
+    var head = document.createElement('p');
+    head.className = 'itemhead';
+    var mark = document.createElement('span');
+    mark.className = 'mark';
+    mark.textContent = num + letter;
+    head.appendChild(mark);
+    var nm = document.createElement('span');
+    nm.className = 'itemname';
+    nm.textContent = ' — ' + it.name;
+    head.appendChild(nm);
+    div.appendChild(head);
+    addLines(div, it.lines);
+    box.appendChild(div);
+  });
+  parent.appendChild(box);
+}
 fetch('status-data.json', { cache: 'no-store' })
   .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
   .then(function (d) {
@@ -204,6 +269,10 @@ fetch('status-data.json', { cache: 'no-store' })
     (d.chatProjects || []).forEach(function (c) {
       var bodyEl = makeBox('chat-' + idx, c.name, idx, '');
       idx++;
+      if (c.sections && c.sections.length) {
+        c.sections.forEach(function (sec, si) { addSection(bodyEl, sec, si + 1); });
+        return;
+      }
       addLines(bodyEl, summaryByName[c.name]);
       addLabel(bodyEl, 'Projects');
       (c.projects || []).forEach(function (pr) { addProject(bodyEl, pr); });
