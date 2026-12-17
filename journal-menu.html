@@ -116,6 +116,14 @@
     margin:0 0 10px;
   }
   .btn.primary{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  /* THE STEP GREEN (the Admin's word, 2026-12-16): the button
+     that carries a screen's one important step stands in a muted
+     forest green, so the eye finds the thing to do. One shade
+     across the whole guest set: ground #2f5130, edge #7ca982,
+     words #f8f3e2. On this page it stands on the fetch box's
+     "Yes, this is me" alone — the menu's own buttons are doors,
+     and doors keep their dress. */
+  .btn.step{background:#2f5130;border-color:#7ca982;color:#f8f3e2}
   .btn.done{border-color:#e8b34b;box-shadow:0 0 0 1px #e8b34b inset,2px 3px 0 rgba(0,0,0,.35)}
   .btn.tall{min-height:68px}
   .state{margin:0 0 10px;text-align:center;font-size:16px;color:#c9b18a}
@@ -133,10 +141,14 @@
   .foot{margin:2px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
 </style>
 <style>
-/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
-     help — tan plaster, brown edge, dotted, turned -20 degrees,
-     with the word help written on the bandage itself. The whole
-     bandage is the button: a tap anywhere on it opens help. */
+  /* ---------- THE HELP TAB (the help round, 2026-12-13) ----------
+     A small band-aid button that travels with the window, standing
+     off to the right side, clear of the page's own words at every
+     scroll point, so no button covers any text (the Admin's
+     standing rule). This page reserves no gutter — its settled words leave no ground to give — so the tab stands in the window's own margin, clear of every word at the tablet's size and up.
+     At 784px and under, the tab hides and the in-flow foot
+     link below is the door instead. */
+
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -149,11 +161,21 @@
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-onband{
-    display:block;position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-52%);
-    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
-    color:#4a2a0e;white-space:nowrap;
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
   }
 </style>
 </head>
@@ -177,7 +199,7 @@
       <img id="fetchFace" alt="Thy character&rsquo;s portrait">
       <p id="fetchWho"></p>
       <p>Is this you?</p>
-      <button class="btn primary" id="fetchYes" type="button">Yes, this is me</button>
+      <button class="btn step" id="fetchYes" type="button">Yes, this is me</button>
       <button class="btn" id="fetchNo" type="button">No</button>
     </div>
     <p class="fetchnote" id="fetchNote"></p>
@@ -359,8 +381,12 @@
      taken up, the page shows the guest their character — the
      name and the face — and asks "Is this you?"; only a Yes
      writes the visit into this device's keepings, every keeping
-     at once, so no half-mixed visit ever stands, and the page
-     opens again on the visit as fetched. A No loads nothing.
+     at once, so no half-mixed visit ever stands, and the guest
+     is taken straight to the Character Page, where the fetched
+     character stands in the page (the Admin's word, 2026-12-16:
+     the guest fetched the character to work on that character,
+     so the road lands there, not back at the menu). A No loads
+     nothing.
      The GOVMNT name stands in the visit's key on the keeping
      side only — it names whose visit the list entry is, and
      never stands in the story or the book. */
@@ -412,12 +438,14 @@
   }
   /* THE FETCH BOX (the Admin's settling, 2026-12-16): the box
      stands on the menu only between the tap on the fetch button
-     and the fetch's end. A finished fetch — Yes, and also No —
-     takes the whole box away; it does not stand on the page
-     after, and nothing opens it again but the button. The button
-     always stands at the top-left, ready for the next PIN: a
-     home can hold two visits, each under its own PIN, fetched
-     one after the other on this one device. */
+     and the fetch's end. A finished fetch takes the whole box
+     away — a No clears it and the menu stands as it stood; a Yes
+     clears it and takes the guest to the Character Page (the
+     landing, the Admin's word, 2026-12-16) — and nothing opens
+     the box again but the button. The button always stands at
+     the top-left, ready for the next PIN: a home can hold two
+     visits, each under its own PIN, fetched one after the other
+     on this one device. */
   document.getElementById("fetchBtn").addEventListener("click", function () {
     fetchBox.hidden = !fetchBox.hidden;
     if (!fetchBox.hidden) {
@@ -553,13 +581,18 @@
     setFetchNote("", "");
     document.getElementById("fetchPin").value = "";
     fetchBox.hidden = true;
-    location.reload();
+    /* the landing (the Admin's word, 2026-12-16): a Yes takes
+       the guest to the Character Page, with the fetched visit
+       standing in this device's keepings for the page to read —
+       not back to the menu. */
+    location.href = "journal-character.html";
   });
 
 })();
 </script>
   <!-- THE HELP TAB: the band-aid door to the help page, opening
        it at this page's own part (the help round, 2026-12-13). -->
-  <a class="mh-help-tab" href="help.html?from=menu#menu" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+  <a class="mh-help-tab" href="help.html?from=menu#menu" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
+  <a class="mh-help-footlink" href="help.html?from=menu#menu">help</a>
 </body>
 </html>
