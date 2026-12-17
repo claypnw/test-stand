@@ -560,6 +560,24 @@
     if (!pin) return { missing: "pin" };
     return { pin: pin, arrival: arrival, govname: gov, path: "visits/by-pin/" + pin + ".json" };
   }
+  /* THE CODE AND THE LINKS, as the character page left them in
+     this device's keeping (the link round, 2026-12-17): a save
+     made from this page writes the record WITH the character's
+     code, the same as a character-page save — the code and the
+     links stand in the record whole from either page. Where
+     this device's keeping names neither, the list entry's own
+     standing words are kept, so a save from this page never
+     takes a code or a link out of the record. */
+  function keptCode() {
+    try {
+      var c = window.localStorage.getItem("mhJournalCode") || "";
+      return /^[A-Z]{4}$/.test(c) ? c : "";
+    } catch (e) { return ""; }
+  }
+  function keptLinks() {
+    var v = keptJSON("mhJournalLinks", null);
+    return (v && v.length !== undefined) ? v : null;
+  }
   function keptJSON(key, fallback) {
     try {
       var raw = window.localStorage.getItem(key);
@@ -574,6 +592,8 @@
     return {
       kind: "hearths-door-visit",
       key: { pin: key.pin, arrival: key.arrival, govname: key.govname },
+      code: key.code || "",
+      links: key.links || [],
       savedAt: new Date().toISOString(),
       characters: keptJSON(CHAR_KEY, []),
       picks: keptJSON("mhJournalPicks", []),
@@ -622,7 +642,10 @@
         note.className = "savenote bad";
         return null;
       }
-      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString() };
+      key.code = (entry && entry.code) ? String(entry.code) : keptCode();
+      var kl = keptLinks();
+      key.links = kl !== null ? kl : ((entry && entry.links) || []);
+      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString(), code: key.code, links: key.links };
       list.updatedAt = new Date().toISOString();
       return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
         return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
