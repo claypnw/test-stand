@@ -155,6 +155,13 @@
   .pickblock>*:last-child{margin-bottom:0}
   .pickq{margin:0;font-size:20px;color:#e8b34b;font-variant:small-caps;letter-spacing:.5px}
   .picknote{margin:0;font-size:15px;color:#c9b18a;line-height:1.4}
+  /* the link box's field: it grows with the codes typed in it */
+  #linkBox{
+    width:100%;box-sizing:border-box;resize:vertical;min-height:52px;
+    background:#241a12;color:#f3e5c3;border:2px solid #6b5320;border-radius:10px;
+    padding:10px 12px;font-size:17px;line-height:1.4;
+    font-family:Georgia,'Times New Roman',serif;
+  }
   /* THE ARRIVAL CALENDAR (the cross-device round, 2026-12-15): the
      calendar in the Journal page's own dress, standing here so the
      day you arrive can be set on this page too — one keeping
@@ -239,6 +246,21 @@
        alone. There is no second card and no road to add one. -->
   <div id="cards"></div>
   <div id="picks"></div>
+
+  <!-- THE LINK BOX (the link round, 2026-12-17): the Admin's
+       first draft of 2026-12-16 — at the bottom of the character
+       page, a box that can grow holds the codes of the travelers
+       this character is linked to, typed in one after the other
+       with a comma between them. Two, three, four — however
+       many. The codes are the four-letter codes that stand at
+       the top of each traveler's own character page; the PIN
+       road stands untouched. -->
+  <div class="pickblock" id="linkBlock">
+    <p class="pickq">Thy fellow travelers</p>
+    <p class="picknote">Traveling with others? Each fellow traveler has a code of their own &mdash; it stands at the top of their character page. Type their codes here, one after the other with a comma between them, like this: THUM, KAAL. However many thou hast &mdash; two, three, four. Out on the road, During the Visit will ask who stood with thee at each stop, and thy story will tell it.</p>
+    <textarea id="linkBox" rows="2" autocomplete="off" placeholder="THUM, KAAL"></textarea>
+    <p class="kept" id="linkNote"></p>
+  </div>
 
   <div class="pickblock" id="saveBlock">
     <p class="pickq">Thy visit, kept at the Hearth</p>
@@ -861,6 +883,77 @@
   function saveCode(code) {
     try { localStorage.setItem(CODE_KEY, code); } catch (e) { mhErrLog("keeping the code on this device", e, "the code could not be kept on this device; the page went on"); }
   }
+  /* ---------- THE LINKS (the link round, 2026-12-17) ----------
+     The Admin's first draft of 2026-12-16: at the bottom of this
+     page, a box that can grow holds the codes of the travelers
+     this character is linked to, typed in one after the other
+     with a comma between them — two, three, four, however many.
+     The links are kept on this device under mhJournalLinks,
+     ride in the visit file at the save beside the code, and
+     stand in the list entry too, so a fetch brings them to any
+     device and During the Visit can ask, at each stop, who
+     stood with this traveler there. A word that is not four
+     letters does not stand as a code, and the page says so;
+     this character's own code typed in the box is taken out —
+     a traveler is not their own fellow. */
+  var LINKS_KEY = "mhJournalLinks";
+  function loadLinks() {
+    var v = keptJSON(LINKS_KEY, []);
+    if (!v || v.length === undefined) return [];
+    var out = [];
+    for (var i = 0; i < v.length; i++) {
+      var c = String(v[i] || "").toUpperCase();
+      if (/^[A-Z]{4}$/.test(c) && out.indexOf(c) === -1) out.push(c);
+    }
+    return out;
+  }
+  function saveLinks(codes) {
+    try { localStorage.setItem(LINKS_KEY, JSON.stringify(codes)); } catch (e) { mhErrLog("keeping the links on this device", e, "the links could not be kept on this device; the page went on"); }
+  }
+  /* the box's words, read as codes: split on the commas, each
+     word righted to its four letters; the words that cannot
+     stand are named back, and the character's own code is
+     named as standing apart */
+  function parseLinks(text) {
+    var parts = String(text || "").split(",");
+    var codes = [], bad = [], own = false;
+    var mine = loadCode();
+    for (var i = 0; i < parts.length; i++) {
+      var w = parts[i].replace(/\s+/g, "").toUpperCase();
+      if (!w) continue;
+      if (!/^[A-Z]{4}$/.test(w)) { bad.push(parts[i].replace(/^\s+|\s+$/g, "")); continue; }
+      if (mine && w === mine) { own = true; continue; }
+      if (codes.indexOf(w) === -1) codes.push(w);
+    }
+    return { codes: codes, bad: bad, own: own };
+  }
+  function linkNoteText(parsed) {
+    var bits = [];
+    if (parsed.codes.length) bits.push("Linked to: " + parsed.codes.join(", ") + ".");
+    else bits.push("No fellow travelers stand linked yet.");
+    if (parsed.own) bits.push("Thy own code stands apart \u2014 it is not typed here.");
+    if (parsed.bad.length) bits.push("These do not stand as codes: " + parsed.bad.join(", ") + " \u2014 a code is four letters, as stands at the top of a character page.");
+    return bits.join(" ");
+  }
+  var linkBoxEl = document.getElementById("linkBox");
+  var linkNoteEl = document.getElementById("linkNote");
+  function settleLinkBox() {
+    var parsed = parseLinks(linkBoxEl.value);
+    saveLinks(parsed.codes);
+    linkNoteEl.textContent = linkNoteText(parsed);
+    linkNoteEl.className = "kept" + (parsed.bad.length ? " bad" : (parsed.codes.length ? " yes" : ""));
+  }
+  if (linkBoxEl) {
+    linkBoxEl.value = loadLinks().join(", ");
+    linkNoteEl.textContent = linkNoteText({ codes: loadLinks(), bad: [], own: false });
+    if (loadLinks().length) linkNoteEl.className = "kept yes";
+    linkBoxEl.addEventListener("input", settleLinkBox);
+    linkBoxEl.addEventListener("change", function () {
+      var parsed = parseLinks(linkBoxEl.value);
+      linkBoxEl.value = parsed.codes.join(", ");
+      settleLinkBox();
+    });
+  }
   /* the chip at the window's top-right: the code stands there
      whenever one stands for the character in this keeping, and
      the chip hides when none does */
@@ -937,6 +1030,7 @@
       kind: "hearths-door-visit",
       key: { pin: key.pin, arrival: key.arrival, govname: key.govname },
       code: loadCode(),
+      links: loadLinks(),
       savedAt: new Date().toISOString(),
       characters: JSON.parse(JSON.stringify(chars)),
       picks: keptJSON("mhJournalPicks", []),
@@ -1007,7 +1101,7 @@
         return null;
       }
       if (code !== loadCode()) saveCode(code);
-      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString(), code: code };
+      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString(), code: code, links: loadLinks() };
       list.updatedAt = new Date().toISOString();
       return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
         return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
@@ -1198,7 +1292,7 @@
      the guest is told to take; the browser's own arrow stands
      outside it, as it stands outside the books' save ask. */
   function visitPrint(){
-    return JSON.stringify({ chars: chars, start: loadStart() || "", pin: loadPin() });
+    return JSON.stringify({ chars: chars, start: loadStart() || "", pin: loadPin(), links: loadLinks() });
   }
   basePrint = visitPrint();
   var leaveAsk = document.getElementById("leaveAsk");
