@@ -39,6 +39,10 @@
     {
      "items": [
       {
+       "choices": [
+        "Send the notes",
+        "Drop the notes"
+       ],
        "lines": [
         "One on answer quality. One on speed and the missing working sign."
        ],
@@ -397,7 +401,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 2:42 PM Arizona time",
+ "updated": "Thursday, December 17, 2026, 3:47 PM Arizona time",
  "waiting": [
   {
    "lines": [
