@@ -31,32 +31,15 @@
    ],
    "sections": [
     {
-     "title": "Projects",
+     "title": "Problems",
      "items": [
       {
-       "name": "The Muse app on your PC",
-       "link": "https://agent.meta.ai/?settings_tab=computer-use",
+       "name": "Drive readings fail for short times",
        "lines": [
-        "The new app that lets Muggy work on your PC.",
-        "The setting to work without asking each time stands on. The look at your windows went through with no ask.",
-        "Waits: nothing."
-       ]
-      },
-      {
-       "name": "Notes to the Muse team",
-       "lines": [
-        "Two written notes: one on answer quality, one on speed and the missing working sign.",
-        "Both written. Neither sent.",
-        "Waits: your word. The question stands at 2A."
-       ]
-      },
-      {
-       "name": "This status page",
-       "link": "https://claypnw.github.io/test-stand/status.html",
-       "lines": [
-        "Shows what Muggy is working on, and where each thing stands.",
-        "First draft. This box stands in the new form; the other boxes stand in the first form.",
-        "Waits: your word on the new form. If it fits, it goes to the other boxes."
+        "One part of Muggy's work reads your files in Google Drive. When a reading fails for a short time, the run that needs it stops.",
+        "Since December 16, short failures have stopped 3 runs: 2 runs that work the picks you tap, and 1 run that works your product searches.",
+        "The fix: wait, then try the reading a second time, and a third, before the run stops.",
+        "The fix is made and held on Muggy's side. Not waiting on you. Nothing you do ends the hold."
        ]
       }
      ]
@@ -92,16 +75,39 @@
      ]
     },
     {
-     "title": "General information",
+     "title": "Projects",
      "items": [
       {
-       "name": "One change held on Muggy's side",
+       "name": "The Muse app on your PC",
+       "link": "https://agent.meta.ai/?settings_tab=computer-use",
        "lines": [
-        "One part of Muggy's work reads your files in Google Drive. When a reading fails for a short time, the run that needs it stops.",
-        "The change: wait, then try the reading a second time, and a third, before the run stops.",
-        "Made and held on Muggy's side. Not waiting on you. Nothing you do ends the hold."
+        "The new app that lets Muggy work on your PC.",
+        "The setting to work without asking each time stands on. The look at your windows went through with no ask.",
+        "Waits: nothing."
        ]
       },
+      {
+       "name": "Notes to the Muse team",
+       "lines": [
+        "Two written notes: one on answer quality, one on speed and the missing working sign.",
+        "Both written. Neither sent.",
+        "Waits: your word. The question stands at 2A."
+       ]
+      },
+      {
+       "name": "This status page",
+       "link": "https://claypnw.github.io/test-stand/status.html",
+       "lines": [
+        "Shows what Muggy is working on, and where each thing stands.",
+        "First draft. This box stands in the new form; the other boxes stand in the first form.",
+        "Waits: your word on the new form. If it fits, it goes to the other boxes."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "General information",
+     "items": [
       {
        "name": "How this page gets its facts",
        "lines": [
@@ -364,7 +370,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 10:51 AM Arizona time",
+ "updated": "Thursday, December 17, 2026, 10:56 AM Arizona time",
  "waiting": [
   {
    "lines": [
