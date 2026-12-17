@@ -7,10 +7,21 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{background:#171008}
   body{
-    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
-    max-width:720px;margin:0 auto;padding:12px;min-height:100vh;min-height:100dvh;
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% 100% no-repeat;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:12px;min-height:100vh;min-height:100dvh;
   }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .fetchbox{color:#f3e5c3}
   /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
      dress's worn glows, the nameplate takes the Scroll's
      small-caps and letterspacing over a double gold rule, the
@@ -62,8 +73,8 @@
   .fetchnote{margin:0;font-size:15px;color:#8a744e}
   .fetchnote.yes{color:#e8b34b}
   .fetchnote.bad{color:#e5484d}
-  .mast h1{margin:0;font-size:34px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps}
-  .mast .sub{margin:4px 0 0;font-size:16px;color:#c9b18a;font-style:italic}
+  .mast h1{margin:0;font-size:34px;color:#241a12;letter-spacing:2px;font-variant:small-caps}
+  .mast .sub{margin:4px 0 0;font-size:16px;color:#5a4632;font-style:italic}
   /* THE BUTTONS AND THEIR WORDS — THE SETTLED FORM (the Admin,
      2026-12-13, ~18:36 MST): every button stands at one height,
      68px — the Journal's height after the heights were cut to a
@@ -126,29 +137,25 @@
   .btn.step{background:#2f5130;border-color:#7ca982;color:#f8f3e2}
   .btn.done{border-color:#e8b34b;box-shadow:0 0 0 1px #e8b34b inset,2px 3px 0 rgba(0,0,0,.35)}
   .btn.tall{min-height:68px}
-  .state{margin:0 0 10px;text-align:center;font-size:16px;color:#c9b18a}
-  .state.done{color:#e8b34b}
+  .state{margin:0 0 10px;text-align:center;font-size:16px;color:#5a4632}
+  .state.done{color:#241a12}
   .pickhead{
-    margin:4px 0 10px;text-align:center;font-size:22px;color:#e8b34b;font-weight:normal;
+    margin:4px 0 10px;text-align:center;font-size:22px;color:#241a12;font-weight:normal;
     font-variant:small-caps;letter-spacing:1px;
   }
-  .picksub{margin:-4px 0 10px;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  .picksub{margin:-4px 0 10px;text-align:center;font-size:16px;color:#5a4632;font-style:italic}
   .rowtab{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0 0 10px}
   .rowtab td{padding:0;vertical-align:top}
   .rowtab td:first-child{padding-right:5px}
   .rowtab td:last-child{padding-left:5px}
   .rowtab .btn{margin:0;min-height:68px;font-size:35px}
-  .foot{margin:2px 0 0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .foot{margin:2px 0 0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
 </style>
 <style>
-  /* ---------- THE HELP TAB (the help round, 2026-12-13) ----------
-     A small band-aid button that travels with the window, standing
-     off to the right side, clear of the page's own words at every
-     scroll point, so no button covers any text (the Admin's
-     standing rule). This page reserves no gutter — its settled words leave no ground to give — so the tab stands in the window's own margin, clear of every word at the tablet's size and up.
-     At 784px and under, the tab hides and the in-flow foot
-     link below is the door instead. */
-
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -161,21 +168,11 @@
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-pad{
-    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
-    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
-  }
-  .mh-help-words{
-    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
-    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
-  }
-  .mh-help-footlink{display:none}
-  @media (max-width:784px){
-
-    .mh-help-tab{display:none}
-    .mh-help-footlink{
-      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
-    }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
   }
 </style>
 </head>
@@ -592,7 +589,6 @@
 </script>
   <!-- THE HELP TAB: the band-aid door to the help page, opening
        it at this page's own part (the help round, 2026-12-13). -->
-  <a class="mh-help-tab" href="help.html?from=menu#menu" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
-  <a class="mh-help-footlink" href="help.html?from=menu#menu">help</a>
+  <a class="mh-help-tab" href="help.html?from=menu#menu" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 </body>
 </html>
