@@ -85,7 +85,7 @@
      save button, standing at the head of the trip list with the
      arrival box — the visit's own head carries the visit's save. */
   .savebox{margin:0 0 12px}
-  .savebox .btn{width:100%}
+  .savebox .btn{width:fit-content}
   .savenote{margin:6px 0 0;font-size:15px;color:#c9b18a;line-height:1.4}
   .savenote.yes{color:#e8b34b}
   .savenote.bad{color:#e5484d}
@@ -101,13 +101,23 @@
   .daydatenote{color:#ff8a80;font-style:italic}
   .daysaved{font-size:16px;color:#c9b18a;font-style:italic;margin:2px 0 8px}
   .daysaved.saved{color:#e8b34b;font-style:normal}
+  /* WORD-FIT BOXES (the Admin's word, 2026-12-16, after the menu
+     page's try stood good on his own screens): every box sizes to
+     its own words -- as wide as its words need, and no wider --
+     with 10px of space around the words, and each box centered on
+     the paper, so no box floats off the sheet at any screen width.
+     The dress stands as it stood; only the sizing changed. The
+     centering stands in its own rule after this one, so the
+     pages' own child-margin rules keep the up-and-down gaps
+     without pushing the boxes back to the left edge. */
   .btn{
     display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
     border:2px solid #e8b34b;border-radius:10px;
-    padding:12px;font-size:21px;line-height:1.2;min-height:56px;width:100%;
+    padding:12px 10px;font-size:21px;line-height:1.2;min-height:56px;width:fit-content;max-width:100%;
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
-    margin:0 0 10px;cursor:pointer;font-family:Georgia,serif;
+    margin:0 auto 10px;cursor:pointer;font-family:Georgia,serif;
   }
+  body .btn{margin-left:auto;margin-right:auto}
   .btn.gold{background:#e8b34b;color:#171008;font-weight:bold}
   /* THE STEP GREEN (the Admin's word, 2026-12-16): the button
      that carries a screen's one important step stands in a muted
