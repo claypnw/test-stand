@@ -474,17 +474,25 @@ function addSection(parent, sec, num, chatName) {
 }
 // Clay's rule (2026-12-17): a box stands only when something stands in
 // it. A chat box stands only when that chat holds a problem, a question,
-// a concern, or a project; General information alone does not hold a box
-// up, and a chat with nothing standing gets no box. The Waiting for Clay
-// box stands only when it holds an item, and the Standing open box only
-// when it holds an item. Boxes come and go at a refresh: the page reads
-// the record when it opens and builds only the boxes that stand. A gone
+// or a project; General information alone does not hold a box up, and a
+// chat with nothing standing gets no box. The Waiting for Clay box
+// stands only when it holds an item, and the Standing open box only when
+// it holds an item. Boxes come and go at a refresh: the page reads the
+// record when it opens and builds only the boxes that stand. A gone
 // box's saved place stays in the layout record (the box may come back);
 // it just draws nothing.
+// Clay's word (2026-12-17, later the same day): "Don't track 'em" —
+// concerns are not tracked, and no Concerns section stands on the page.
+// The same day he took the General information section off too: "This
+// is a status page. I want statuses." The chat sections now stand in
+// this order: 1 Problems, 2 Questions, 3 Projects. A Concerns or a
+// General information section, if one ever stood in a record, draws
+// nothing and does not hold a box up.
 function chatStands(c) {
   if (c.sections && c.sections.length) {
     return c.sections.some(function (sec) {
-      return sec.title !== 'General information' && (sec.items || []).length > 0;
+      return (sec.title === 'Problems' || sec.title === 'Questions' || sec.title === 'Projects')
+        && (sec.items || []).length > 0;
     }) || (c.projects || []).length > 0;
   }
   return (c.projects || []).length > 0;
@@ -504,7 +512,12 @@ fetch('status-data.json', { cache: 'no-store' })
       idx++;
       if (c.sections && c.sections.length) {
         bodyEl.parentNode.classList.add('mainbox');
-        c.sections.forEach(function (sec, si) { addSection(bodyEl, sec, si + 1, c.name); });
+        // Concerns are not tracked, and the General information section
+        // is off the page (Clay's words, 2026-12-17): neither section
+        // ever draws. The sections that stand are numbered in the order
+        // they draw: 1 Problems, 2 Questions, 3 Projects.
+        var secs = c.sections.filter(function (sec) { return sec.title !== 'Concerns' && sec.title !== 'General information'; });
+        secs.forEach(function (sec, si) { addSection(bodyEl, sec, si + 1, c.name); });
         return;
       }
       addLines(bodyEl, summaryByName[c.name]);
