@@ -516,6 +516,11 @@ function addSection(parent, sec, num, chatName) {
 // this order: 1 Problems, 2 Questions, 3 Projects. A Concerns or a
 // General information section, if one ever stood in a record, draws
 // nothing and does not hold a box up.
+// One exception to the box rule, Clay's word (2026-12-17, later the
+// same day): the Main chat box always stands, because that is the
+// main chat. When the Main chat holds no problem, no question, and
+// no project, its box draws with its head and nothing under it.
+// Every other chat keeps the standing rule above.
 function chatStands(c) {
   if (c.sections && c.sections.length) {
     return c.sections.some(function (sec) {
@@ -535,9 +540,16 @@ fetch('status-data.json', { cache: 'no-store' })
     (d.chats || []).forEach(function (c) { summaryByName[c.name] = c.lines || []; });
     var idx = 0;
     (d.chatProjects || []).forEach(function (c, ci) {
-      if (!chatStands(c)) { return; }
+      if (c.name !== 'Main chat' && !chatStands(c)) { return; }
       var bodyEl = makeBox('chat-' + ci, c.name, idx, '');
       idx++;
+      if (!chatStands(c)) {
+        // Only the Main chat reaches this line (every other chat with
+        // nothing standing was set aside above): its box stands with
+        // its head and nothing under it.
+        bodyEl.parentNode.classList.add('mainbox');
+        return;
+      }
       if (c.sections && c.sections.length) {
         bodyEl.parentNode.classList.add('mainbox');
         // Concerns are not tracked, and the General information section
