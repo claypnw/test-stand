@@ -13,11 +13,22 @@
      Paint only — no layout, no wording changed. */
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{background:#171008}
   body{
-    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
-    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% 100% no-repeat;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:64px 12px 12px;
     min-height:100vh;min-height:100dvh;
   }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .note,.wordsbox,.storylist{color:#f3e5c3}
   /* The Back button (the Admin, 2026-12-13; made to float,
      the Admin, 2026-12-14): the standing floating form, the
      same as the help page's — fixed at the window's top-left,
@@ -32,16 +43,16 @@
   @media print{.menu-back{display:none}}
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
-  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
-  .stepword{margin:0;text-align:center;font-size:15px;color:#8a744e;font-style:italic}
-  .flavorline{margin:6px 0 0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
-  .loadline{margin:6px 0 0;text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h1{margin:0;text-align:center;font-size:32px;color:#241a12;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .stepword{margin:0;text-align:center;font-size:15px;color:#5a4632;font-style:italic}
+  .flavorline{margin:6px 0 0;text-align:center;font-size:16px;color:#5a4632;font-style:italic}
+  .loadline{margin:6px 0 0;text-align:center;font-size:16px;color:#5a4632;font-style:italic}
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
     border:2px solid #6b5320;border-radius:10px;
     padding:12px;font-size:20px;line-height:1.2;min-height:58px;width:100%;
-    font-family:inherit;cursor:pointer;
+    font-family:Georgia,'Times New Roman',serif;cursor:pointer;
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
   .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
@@ -64,7 +75,7 @@
   .panel.on{display:block}
   .panel>*{margin:0 0 12px}
   .panel>*:last-child{margin-bottom:0}
-  label{display:block;font-size:16px;color:#c9b18a;margin:0 0 4px}
+  label{display:block;font-size:16px;color:#5a4632;margin:0 0 4px}
   input[type="text"],textarea{
     width:100%;background:#171008;color:#f3e5c3;
     border:2px solid #6b5320;border-radius:8px;
@@ -73,10 +84,10 @@
   }
   textarea{line-height:1.4;resize:vertical}
   .codein{font-size:24px;text-align:center;letter-spacing:2px;text-transform:uppercase}
-  .answer{margin:0;font-size:17px;line-height:1.4;color:#f3e5c3}
-  .answer.bad{color:#e8a34b}
-  .placename{margin:0;font-size:26px;color:#e8b34b;font-weight:normal;font-variant:small-caps;letter-spacing:1px}
-  .codeline{margin:0;font-size:15px;color:#8a744e}
+  .answer{margin:0;font-size:17px;line-height:1.4;color:#241a12}
+  .answer.bad{color:#b54f24}
+  .placename{margin:0;font-size:26px;color:#241a12;font-weight:normal;font-variant:small-caps;letter-spacing:1px}
+  .codeline{margin:0;font-size:15px;color:#5a4632}
   .wordsbox{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
     padding:12px 14px;font-size:17px;line-height:1.45;
@@ -93,25 +104,21 @@
   .frame.small img{max-height:280px}
   .frame.approve img{max-height:340px}
   .frame .none{color:#8a744e;font-style:italic;font-size:16px;padding:18px 12px;text-align:center}
-  .wholine{margin:0;font-size:16px;color:#c9b18a;line-height:1.4}
-  .storyline{margin:0;font-size:16px;color:#c9b18a}
+  .wholine{margin:0;font-size:16px;color:#5a4632;line-height:1.4}
+  .storyline{margin:0;font-size:16px;color:#5a4632}
   .storylist{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
     padding:10px 14px;font-size:16px;line-height:1.5;max-height:170px;overflow:auto;
     box-shadow:3px 4px 0 rgba(0,0,0,.35);
   }
   .storylist p{margin:0}
-  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .foot{margin:0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
 </style>
 <style>
-  /* ---------- THE HELP TAB (the help round, 2026-12-13) ----------
-     A small band-aid button that travels with the window, standing
-     off to the right side, clear of the page's own words at every
-     scroll point, so no button covers any text (the Admin's
-     standing rule). This page reserves a 52px right gutter (the body rule below), so its content always stands clear of the tab's band.
-     At 560px and under, the tab hides and the in-flow foot
-     link below is the door instead. */
-  body{padding-right:52px}
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -124,21 +131,11 @@
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-pad{
-    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
-    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
-  }
-  .mh-help-words{
-    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
-    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
-  }
-  .mh-help-footlink{display:none}
-  @media (max-width:560px){
-    body{padding-right:12px}
-    .mh-help-tab{display:none}
-    .mh-help-footlink{
-      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
-    }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
   }
 </style>
 </head>
@@ -1012,7 +1009,6 @@
 </script>
   <!-- THE HELP TAB: the band-aid door to the help page, opening
        it at this page's own part (the help round, 2026-12-13). -->
-  <a class="mh-help-tab" href="help.html?from=visit#visit" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
-  <a class="mh-help-footlink" href="help.html?from=visit#visit">help</a>
+  <a class="mh-help-tab" href="help.html?from=visit#visit" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 </body>
 </html>
