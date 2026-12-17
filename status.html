@@ -51,6 +51,11 @@
   .grip { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; background: repeating-linear-gradient(135deg, transparent 0 4px, #b3a582 4px 6px); border-radius: 0 0 6px 0; }
   .failwrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .fail { background: #fbeae4; border: 1px solid #b3541e; border-radius: 8px; padding: 14px 18px; font-size: 17px; max-width: 640px; }
+  .choicebtns { margin: 4px 0 2px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .choicebtn { font-family: Arial, Helvetica, sans-serif; font-size: 14px; background: #ffffff; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .choicebtn:hover { background: #f1e9d6; }
+  .choicebtn:disabled { opacity: 0.55; cursor: default; }
+  .pressnote { font-size: 14px; color: #5a4632; margin: 2px 0 0; }
 </style>
 </head>
 <body>
@@ -80,6 +85,19 @@ function setMuseLink(a) {
   a.rel = 'noopener';
   return a;
 }
+// The press road (Clay's order, built 2026-12-17): an item whose
+// record carries choices gets buttons under its lines. A tap sends
+// the press to the "Status page presses" form in Clay's Google
+// Drive — two answers: the item (chat name and mark) and the
+// choice tapped. The form takes an answer with no sign-in and
+// collects no email address. The send is a plain post from this
+// page: no tab opens and this page stays as it was. A watcher on
+// Muggy's machine reads the form's answers into the sheet of the
+// same name every 30 seconds, and a new line wakes Muggy in the
+// main chat to do what the line says.
+var PRESS_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd7DtPPGcpRT_ef2_zlqpGkpqSLUg2njREab_fAaSozfcnQyA/formResponse';
+var PRESS_ENTRY_ITEM = 'entry.1111983895';
+var PRESS_ENTRY_CHOICE = 'entry.2028876236';
 var board = document.getElementById('board');
 var zTop = 10;
 var layout = loadLayout();
@@ -370,7 +388,55 @@ function addLooseItem(parent, it, num) {
   addLines(div, it.lines);
   parent.appendChild(div);
 }
-function addSection(parent, sec, num) {
+function sendPress(itemText, choice, note, btns) {
+  var body = new URLSearchParams();
+  body.append(PRESS_ENTRY_ITEM, itemText);
+  body.append(PRESS_ENTRY_CHOICE, choice);
+  var settled = false;
+  function fail(text) {
+    if (settled) { return; }
+    settled = true;
+    clearTimeout(timer);
+    btns.forEach(function (x) { x.disabled = false; });
+    note.textContent = text;
+  }
+  var timer = setTimeout(function () {
+    fail('The tap is taking too long, so this page cannot say it went out. You can try the tap again.');
+  }, 15000);
+  fetch(PRESS_FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
+    .then(function () {
+      if (settled) { return; }
+      settled = true;
+      clearTimeout(timer);
+      note.textContent = 'Tap sent out: ' + choice + '. Muggy checks for it and reports in the main chat.';
+    })
+    .catch(function () {
+      fail('The tap did not go out. Nothing was sent. You can try the tap again.');
+    });
+}
+function addChoices(parent, itemText, choices) {
+  var row = document.createElement('div');
+  row.className = 'choicebtns';
+  var note = document.createElement('p');
+  note.className = 'pressnote';
+  var btns = [];
+  choices.forEach(function (choice) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choicebtn';
+    b.textContent = choice;
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.disabled = true; });
+      note.textContent = 'Sending…';
+      sendPress(itemText, choice, note, btns);
+    });
+    btns.push(b);
+    row.appendChild(b);
+  });
+  parent.appendChild(row);
+  parent.appendChild(note);
+}
+function addSection(parent, sec, num, chatName) {
   var box = document.createElement('div');
   box.className = 'secbox';
   var h = document.createElement('h3');
@@ -399,6 +465,9 @@ function addSection(parent, sec, num) {
     head.appendChild(nm);
     div.appendChild(head);
     addLines(div, it.lines);
+    if (it.choices && it.choices.length) {
+      addChoices(div, chatName + ' ' + num + letter, it.choices);
+    }
     box.appendChild(div);
   });
   parent.appendChild(box);
@@ -435,7 +504,7 @@ fetch('status-data.json', { cache: 'no-store' })
       idx++;
       if (c.sections && c.sections.length) {
         bodyEl.parentNode.classList.add('mainbox');
-        c.sections.forEach(function (sec, si) { addSection(bodyEl, sec, si + 1); });
+        c.sections.forEach(function (sec, si) { addSection(bodyEl, sec, si + 1, c.name); });
         return;
       }
       addLines(bodyEl, summaryByName[c.name]);
