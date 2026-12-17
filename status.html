@@ -420,6 +420,9 @@ function chatStands(c) {
   }
   return (c.projects || []).length > 0;
 }
+// Clay's direction (2026-12-17): the record is read with no stored copy
+// (cache: 'no-store'), so a refresh always gets the newest file, never
+// one the browser kept from an earlier open.
 fetch('status-data.json', { cache: 'no-store' })
   .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
   .then(function (d) {
