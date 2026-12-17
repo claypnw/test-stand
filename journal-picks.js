@@ -1518,7 +1518,7 @@
       var h3 = card.querySelector("h3");
       var body = card.querySelector(".cardbody");
       if (!h3 || !body) continue;
-      var title = (h3.textContent || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+      var title = (h3.textContent || "").replace(/\s+/g, " ").replace(/\s*\([A-Z][0-9]+\)\s*$/, "").replace(/^\s+|\s+$/g, "");
       var tale = body.querySelector(".talebtn");
       /* Clay's placement (2026-12-12): the tap stands at the top right
          of the card, on the same row as the place name. The name and
