@@ -600,6 +600,13 @@
       else localStorage.setItem("mhJournalBookOrder", JSON.stringify(visit.bookOrder));
       localStorage.setItem("mhJournalDay", String(visit.day || 0));
       localStorage.setItem("mhJournalPin", pin);
+      /* the code rides with the visit (the code round,
+         2026-12-17): a fetched visit's code stands in this
+         device's keeping, so the Character Page can show it at
+         its top; a visit carrying no code yet clears the
+         keeping, so another visit's code is never shown for it */
+      if (visit.code) localStorage.setItem("mhJournalCode", String(visit.code));
+      else localStorage.removeItem("mhJournalCode");
     } catch (e) {
       mhErrLog("writing the fetched visit into this device's keepings", e, "the fetched visit could not be written whole; the page said so plainly and did not open again on a half-written visit");
       setFetchNote("Thy visit was fetched, but this device could not keep it whole. Nothing stands changed. Tell thy host.", "bad");
