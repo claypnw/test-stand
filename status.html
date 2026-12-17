@@ -67,7 +67,19 @@ var LS_KEY = 'muggy-status-board-v1';
 // (checked 2026-12-17 in ~/docs/muse.md and ~/docs/client-surfaces.md;
 // the only deep link named is hatch://search, Android chat search), so
 // a tap opens the app plain and Clay names the item's mark there.
+// Native Windows app: checked 2026-12-17 in ~/docs/devices/windows_app.md,
+// ~/docs/muse.md, and ~/docs/client-surfaces.md — no app protocol scheme
+// or app link that opens the native Windows app is named in any of them,
+// so no such form is built; the muse.ai address stands for now.
+// Every Muse link opens in a new tab (target _blank, rel noopener) so
+// a tap never replaces this page (Clay's report, 2026-12-17).
 var MUSE_LINK = 'https://muse.ai';
+function setMuseLink(a) {
+  a.href = MUSE_LINK;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  return a;
+}
 var board = document.getElementById('board');
 var zTop = 10;
 var layout = loadLayout();
@@ -346,12 +358,12 @@ function addLooseItem(parent, it, num) {
   head.className = 'itemhead';
   var mark = document.createElement('a');
   mark.className = 'mark';
-  mark.href = MUSE_LINK;
+  setMuseLink(mark);
   mark.textContent = num;
   head.appendChild(mark);
   var nm = document.createElement('a');
   nm.className = 'itemname';
-  nm.href = MUSE_LINK;
+  setMuseLink(nm);
   nm.textContent = ' — ' + it.title;
   head.appendChild(nm);
   div.appendChild(head);
@@ -377,12 +389,12 @@ function addSection(parent, sec, num) {
     head.className = 'itemhead';
     var mark = document.createElement('a');
     mark.className = 'mark';
-    mark.href = MUSE_LINK;
+    setMuseLink(mark);
     mark.textContent = num + letter;
     head.appendChild(mark);
     var nm = document.createElement('a');
     nm.className = 'itemname';
-    nm.href = it.link ? it.link : MUSE_LINK;
+    if (it.link) { nm.href = it.link; } else { setMuseLink(nm); }
     nm.textContent = ' — ' + it.name;
     head.appendChild(nm);
     div.appendChild(head);
