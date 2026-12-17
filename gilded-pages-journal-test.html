@@ -72,12 +72,16 @@
       a:hover { color: var(--accent-deep); }
 
       /* The sheet itself: the Scroll's own parchment (scroll-parchment.jpg,
-         composed as the Scroll's builder composes its sheet), stretched
-         to the sheet's full size; the words keep their measures, set in
-         from the scorched rim. */
+         composed as the Scroll's builder composes its sheet), laid in
+         whole sheets down the page's full length, one sheet after
+         another - never one sheet stretched over the whole page: a
+         sheet stretched over a page this long grows past what a
+         browser can paint, and the ground below goes dark (the
+         Admin's find, 2026-12-16). The words keep their measures,
+         set in from the scorched rim. */
       .wrap {
         max-width: none; width: 100%; margin: 0; padding: 26px 38px 64px;
-        background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% 100% no-repeat;
+        background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% auto repeat-y;
       }
 
       /* ---------- page header band ---------- */
