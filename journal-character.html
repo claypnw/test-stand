@@ -938,7 +938,10 @@
   var linkBoxEl = document.getElementById("linkBox");
   var linkNoteEl = document.getElementById("linkNote");
   function settleLinkBox(parsed) {
-    parsed = parsed || parseLinks(linkBoxEl.value);
+    /* the input road calls this with its event standing in the
+       place of the parse — anything that is not a parse is read
+       again from the box's own words */
+    if (!parsed || !parsed.codes) parsed = parseLinks(linkBoxEl.value);
     saveLinks(parsed.codes);
     linkNoteEl.textContent = linkNoteText(parsed);
     linkNoteEl.className = "kept" + (parsed.bad.length ? " bad" : (parsed.codes.length ? " yes" : ""));
