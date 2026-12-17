@@ -13,11 +13,22 @@
      Paint only — no layout, no wording changed. */
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{background:#171008}
   body{
-    background-color:#1d130a;background-image:radial-gradient(ellipse 65% 42% at 12% 6%,rgba(232,179,75,.07),rgba(0,0,0,0) 70%),radial-gradient(ellipse 55% 38% at 88% 20%,rgba(143,128,104,.08),rgba(0,0,0,0) 70%),radial-gradient(ellipse 75% 52% at 50% 98%,rgba(84,45,27,.10),rgba(0,0,0,0) 70%);color:#f3e5c3;font-family:Georgia,'Times New Roman',serif;
-    max-width:720px;margin:0 auto;padding:64px 12px 12px;
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% 100% no-repeat;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:64px 12px 12px;
     min-height:100vh;min-height:100dvh;
   }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .note,.card,.pickblock{color:#f3e5c3}
   /* The Back button (the Admin, 2026-12-13; made to float,
      the Admin, 2026-12-14): the standing floating form, the
      same as the help page's — fixed at the window's top-left,
@@ -32,14 +43,14 @@
   @media print{.menu-back{display:none}}
   body>*{margin:0 0 12px}
   body>*:last-child{margin-bottom:0}
-  h1{margin:0;text-align:center;font-size:32px;color:#e8b34b;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
-  .sub{text-align:center;font-size:16px;color:#c9b18a;font-style:italic}
+  h1{margin:0;text-align:center;font-size:32px;color:#241a12;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{text-align:center;font-size:16px;color:#5a4632;font-style:italic}
   .btn{
     display:flex;align-items:center;justify-content:center;text-align:center;
     background:#2e2013;color:#f3e5c3;text-decoration:none;
     border:2px solid #6b5320;border-radius:10px;
     padding:12px;font-size:20px;line-height:1.2;min-height:58px;width:100%;
-    font-family:inherit;cursor:pointer;
+    font-family:Georgia,'Times New Roman',serif;cursor:pointer;
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
   .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
@@ -88,7 +99,7 @@
   .kept{margin:0;font-size:15px;color:#8a744e}
   .kept.yes{color:#e8b34b}
   .kept.bad{color:#e5484d}
-  .foot{margin:0;text-align:center;font-size:14px;color:#8a744e;font-style:italic}
+  .foot{margin:0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
   .pickblock{
     background:#241a12;border:2px solid #6b5320;border-radius:10px;
     padding:14px;width:100%;max-width:100%;margin:0 0 12px;
