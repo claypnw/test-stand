@@ -8,15 +8,12 @@
   :root { color-scheme: light; }
   html, body { height: 100%; }
   body { font-family: Arial, Helvetica, sans-serif; background: #f7f3ea; color: #221d15; margin: 0; overflow: hidden; display: flex; flex-direction: column; }
-  .topbar { padding: 6px 8px; }
-  .toprow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
-  .hint { font-size: 15px; color: #5a5142; margin: 0; }
-  .resetbtn { font-family: Arial, Helvetica, sans-serif; font-size: 15px; background: #ffffff; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  .cornerbtns { position: fixed; right: 10px; bottom: 10px; z-index: 9999; display: flex; gap: 8px; }
+  .resetbtn { font-family: Arial, Helvetica, sans-serif; font-size: 15px; background: #ffffff; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 5px 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(60, 48, 25, 0.25); }
   .resetbtn:hover { background: #f1e9d6; }
   .board { position: relative; flex: 1; overflow: hidden; }
   .box { position: absolute; background: #ffffff; border: 2px solid #8a6d3b; border-radius: 8px; display: flex; flex-direction: column; min-width: 200px; min-height: 150px; box-shadow: 0 2px 6px rgba(60, 48, 25, 0.18); }
   .boxhead { background: #efe6cf; border-bottom: 1px solid #d8cfba; border-radius: 6px 6px 0 0; padding: 8px 12px; font-size: 18px; font-weight: bold; cursor: move; touch-action: none; user-select: none; flex: none; }
-  .boxwait .boxhead { background: #f6ddc9; }
   .boxbody { padding: 10px 14px; overflow-y: auto; flex: 1; }
   .boxbody p { font-size: 16px; line-height: 1.45; margin: 0 0 6px; }
   .seclabel { font-size: 14px; font-weight: bold; color: #8a6d3b; text-transform: uppercase; margin: 14px 0 6px; }
@@ -45,10 +42,6 @@
   .item { margin: 0 0 10px; }
   .item h4 { font-size: 16px; margin: 0 0 4px; }
   .item p { font-size: 15px; }
-  .doneitem { padding: 8px 0; border-bottom: 1px solid #e6dfcd; }
-  .doneitem:last-child { border-bottom: none; }
-  .donedate { font-size: 13px; color: #5a5142; margin: 0 0 2px; }
-  .donetext { font-size: 16px; line-height: 1.45; margin: 0; }
   .edge-r { position: absolute; top: 0; right: -4px; width: 10px; height: 100%; cursor: ew-resize; touch-action: none; }
   .edge-b { position: absolute; left: 0; bottom: -4px; width: 100%; height: 10px; cursor: ns-resize; touch-action: none; }
   .grip { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; background: repeating-linear-gradient(135deg, transparent 0 4px, #b3a582 4px 6px); border-radius: 0 0 6px 0; }
@@ -57,13 +50,11 @@
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="toprow">
-    <p class="hint">Drag a box by its top bar to move it. Drag the edge or the corner of a box to change its size.</p>
-    <button class="resetbtn" id="resetbtn" type="button">Put the boxes back</button>
-  </div>
-</div>
 <div class="board" id="board"></div>
+<div class="cornerbtns">
+  <button class="resetbtn" id="updatebtn" type="button">Update boxes</button>
+  <button class="resetbtn" id="resetbtn" type="button">Put the boxes back</button>
+</div>
 <script>
 var LS_KEY = 'muggy-status-board-v1';
 var board = document.getElementById('board');
@@ -71,10 +62,12 @@ var zTop = 10;
 var layout = loadLayout();
 
 var LAYOUT_FIX_KEY = 'muggy-status-board-mainchat-v2';
+var LAYOUT_FIX_KEY_2 = 'muggy-status-board-nodone-v3';
 function loadLayout() {
   try {
     var raw = localStorage.getItem(LS_KEY);
     var l = raw ? JSON.parse(raw) : {};
+    var changed = false;
     if (!localStorage.getItem(LAYOUT_FIX_KEY)) {
       // One time only: the Main chat box grew to hold its sections, so
       // its saved place is set aside and the new first layout stands for
@@ -82,8 +75,17 @@ function loadLayout() {
       // After this, a place Clay saves for the Main chat box stands as his.
       delete l['chat-0'];
       localStorage.setItem(LAYOUT_FIX_KEY, '1');
-      localStorage.setItem(LS_KEY, JSON.stringify(l));
+      changed = true;
     }
+    if (!localStorage.getItem(LAYOUT_FIX_KEY_2)) {
+      // One time only: the Done box is gone from the page, so a saved
+      // place for it is set aside — it names a box that no longer stands.
+      // Every other saved place stands as Clay left it.
+      delete l['done'];
+      localStorage.setItem(LAYOUT_FIX_KEY_2, '1');
+      changed = true;
+    }
+    if (changed) { localStorage.setItem(LS_KEY, JSON.stringify(l)); }
     return l;
   } catch (e) { return {}; }
 }
@@ -95,7 +97,8 @@ function defaultRect(id, i) {
   var bw = board.clientWidth, bh = board.clientHeight;
   // First layout only (a layout Clay saved in his browser stands over this):
   // the Main chat box stands tall on the left, wide enough to hold its
-  // sections; the other five boxes fill the right side in two columns.
+  // sections; the other four boxes fill the right side in two columns
+  // and two rows, edge to edge, no dead space.
   var mainW = Math.floor(bw * 0.40);
   if (id === 'chat-0') {
     return { x: gap, y: gap, w: mainW - gap * 2, h: bh - gap * 2 };
@@ -103,13 +106,12 @@ function defaultRect(id, i) {
   var rx = mainW + gap;
   var rw = bw - rx - gap;
   var colW = Math.floor((rw - gap) / 2);
-  var rowH = Math.floor((bh - gap * 4) / 3);
+  var rowH = Math.floor((bh - gap * 3) / 2);
   var slots = {
     'chat-1': { x: rx, y: gap, w: colW, h: rowH },
     'chat-2': { x: rx + colW + gap, y: gap, w: colW, h: rowH },
     'waiting': { x: rx, y: gap + (rowH + gap), w: colW, h: rowH },
-    'open': { x: rx + colW + gap, y: gap + (rowH + gap), w: colW, h: rowH },
-    'done': { x: rx, y: gap + (rowH + gap) * 2, w: rw, h: rowH }
+    'open': { x: rx + colW + gap, y: gap + (rowH + gap), w: colW, h: rowH }
   };
   if (slots[id]) { return slots[id]; }
   var cols = 3, rows = 2;
@@ -202,6 +204,12 @@ function wireResize(handle, el, id, mode) {
     handle.addEventListener('pointerup', up);
   });
 }
+document.getElementById('updatebtn').addEventListener('click', function () {
+  // Write the boxes' places and sizes as they stand at this tap to the
+  // saved layout at once, so the state Clay set is kept.
+  board.querySelectorAll('.box').forEach(function (el) { layout[el.dataset.bid] = currentRect(el); });
+  saveLayout();
+});
 document.getElementById('resetbtn').addEventListener('click', function () {
   layout = {};
   saveLayout();
@@ -245,6 +253,11 @@ function addSection(parent, sec, num) {
   var h = document.createElement('h3');
   h.textContent = num + '. ' + sec.title;
   box.appendChild(h);
+  if (!(sec.items || []).length) {
+    var none = document.createElement('p');
+    none.textContent = 'None.';
+    box.appendChild(none);
+  }
   (sec.items || []).forEach(function (it, ii) {
     var letter = String.fromCharCode(65 + ii);
     var div = document.createElement('div');
@@ -292,24 +305,10 @@ fetch('status-data.json', { cache: 'no-store' })
         c.waiting.forEach(function (it) { addItem(bodyEl, it); });
       }
     });
-    var waitBody = makeBox('waiting', 'Waiting for Clay', idx++, 'boxwait');
+    var waitBody = makeBox('waiting', 'Waiting for Clay', idx++, '');
     (d.waiting || []).forEach(function (it) { addItem(waitBody, it); });
     var openBody = makeBox('open', 'Standing open', idx++, '');
     (d.open || []).forEach(function (it) { addItem(openBody, it); });
-    var doneBody = makeBox('done', 'Done', idx++, '');
-    (d.done || []).forEach(function (it) {
-      var div = document.createElement('div');
-      div.className = 'doneitem';
-      var dt = document.createElement('p');
-      dt.className = 'donedate';
-      dt.textContent = it.date;
-      var tx = document.createElement('p');
-      tx.className = 'donetext';
-      tx.textContent = it.text;
-      div.appendChild(dt);
-      div.appendChild(tx);
-      doneBody.appendChild(div);
-    });
   })
   .catch(function () {
     var wrap = document.createElement('div');
