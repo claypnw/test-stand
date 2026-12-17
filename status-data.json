@@ -35,26 +35,28 @@
      "items": [
       {
        "name": "The Muse app on your PC",
+       "link": "https://agent.meta.ai/?settings_tab=computer-use",
        "lines": [
-        "What it is: the new app that lets Muggy work on your PC.",
-        "Where it stands: the setting that lets Muggy work without asking each time stands on, and the look at your windows went through with no ask.",
-        "What waits: nothing."
+        "The new app that lets Muggy work on your PC.",
+        "The setting to work without asking each time stands on. The look at your windows went through with no ask.",
+        "Waits: nothing."
        ]
       },
       {
        "name": "Notes to the Muse team",
        "lines": [
-        "What it is: two written notes — one about answer quality, one about speed and the missing working sign.",
-        "Where it stands: both stand written. Neither one is sent.",
-        "What waits: your word. The question on these notes stands at 2A in this box."
+        "Two written notes: one on answer quality, one on speed and the missing working sign.",
+        "Both written. Neither sent.",
+        "Waits: your word. The question stands at 2A."
        ]
       },
       {
        "name": "This status page",
+       "link": "https://claypnw.github.io/test-stand/status.html",
        "lines": [
-        "What it is: a page that shows what Muggy is working on and where each thing stands.",
-        "Where it stands: a first draft. The Main chat box stands in the new form you set today; the other boxes stand in the first form.",
-        "What waits: your word on the new form. If it fits, the same form goes to the other boxes."
+        "Shows what Muggy is working on, and where each thing stands.",
+        "First draft. This box stands in the new form; the other boxes stand in the first form.",
+        "Waits: your word on the new form. If it fits, it goes to the other boxes."
        ]
       }
      ]
@@ -65,8 +67,8 @@
       {
        "name": "Two notes to the Muse team — send them, or drop them",
        "lines": [
-        "Note one, about answer quality: slow answers, answers stated before the record was checked, instructions that did not match your screen, and ask boxes that came with no reason first.",
-        "Note two, about speed: no sign that Muggy is working during a long wait, so a second tap undoes the first."
+        "Note one, answer quality: slow answers; answers stated before the record was checked; instructions that did not match your screen; ask boxes with no reason first.",
+        "Note two, speed: no sign of work during a long wait, so a second tap undoes the first."
        ]
       }
      ]
@@ -77,15 +79,14 @@
       {
        "name": "Slow answers, with no sign of work while you wait",
        "lines": [
-        "Muggy's answers take minutes. While you wait, nothing on your screen shows that Muggy is working.",
+        "Answers take minutes. Nothing on your screen shows Muggy is working.",
         "With no sign of work, a second tap can undo the first."
        ]
       },
       {
        "name": "The app's ask boxes change the window you are looking at",
        "lines": [
-        "When the app asks for a yes, the ask comes to the front of your screen and takes the place of the window you were looking at.",
-        "You then no longer see what you were looking at."
+        "An ask comes to the front, takes the place of the window you were looking at, and you no longer see it."
        ]
       }
      ]
@@ -96,16 +97,16 @@
       {
        "name": "One change held on Muggy's side",
        "lines": [
-        "One part of Muggy's work reads your files in Google Drive. When that reading fails for a short time, the run that needs the reading stops.",
-        "The change would wait, then try the reading a second time, and a third time, before the run stops.",
-        "The change is made and held on Muggy's side. It is not waiting on you, and nothing you do ends the hold."
+        "One part of Muggy's work reads your files in Google Drive. When a reading fails for a short time, the run that needs it stops.",
+        "The change: wait, then try the reading a second time, and a third, before the run stops.",
+        "Made and held on Muggy's side. Not waiting on you. Nothing you do ends the hold."
        ]
       },
       {
        "name": "How this page gets its facts",
        "lines": [
-        "This page reads its facts from a record that Muggy updates.",
-        "When a fact changes, Muggy changes the record, and the page shows the new fact the next time it opens."
+        "The page reads its facts from a record Muggy updates.",
+        "When a fact changes, the page shows the new fact the next time it opens."
        ]
       }
      ]
@@ -363,7 +364,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 10:43 AM Arizona time",
+ "updated": "Thursday, December 17, 2026, 10:51 AM Arizona time",
  "waiting": [
   {
    "lines": [
