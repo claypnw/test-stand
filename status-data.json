@@ -16,14 +16,6 @@
    "projects": [
     {
      "lines": [
-      "What it is: two written notes — one about answer quality, one about speed and the missing working sign.",
-      "Where it stands: both stand written. Neither one is sent.",
-      "What waits: your word — send them, or drop them."
-     ],
-     "name": "Notes to the Muse team"
-    },
-    {
-     "lines": [
       "What it is: a page that shows what Muggy is working on and where each thing stands.",
       "Where it stands: live. Its form has been changed and published in several rounds today.",
       "What waits: nothing. You will grow it from here."
@@ -37,18 +29,7 @@
      "title": "Problems"
     },
     {
-     "items": [
-      {
-       "choices": [
-        "Send the notes",
-        "Drop the notes"
-       ],
-       "lines": [
-        "One on answer quality. One on speed and the missing working sign."
-       ],
-       "name": "Two notes to the Muse team — send them, or drop them"
-      }
-     ],
+     "items": [],
      "title": "Questions"
     },
     {
@@ -73,14 +54,6 @@
      "items": [
       {
        "lines": [
-        "Two written notes: one on answer quality, one on speed and the missing working sign.",
-        "Both written. Neither sent.",
-        "Waits: your word. The question stands at 2A."
-       ],
-       "name": "Notes to the Muse team"
-      },
-      {
-       "lines": [
         "Shows what Muggy is working on, and where each thing stands.",
         "The page stands live. Its form has been changed and published in several rounds today.",
         "Waits: nothing."
@@ -103,14 +76,7 @@
      "title": "General information"
     }
    ],
-   "waiting": [
-    {
-     "lines": [
-      "One on answer quality. One on speed and the missing working sign."
-     ],
-     "title": "Two notes to the Muse team — send them, or drop them"
-    }
-   ]
+   "waiting": []
   },
   {
    "lines": [
@@ -302,8 +268,7 @@
  "chats": [
   {
    "lines": [
-    "The new Muse app on your PC: the setting that lets Muggy work on your PC without asking each time now stands on, and the look at your windows went through with no ask.",
-    "Two notes to the Muse team stand written and unsent in this chat, waiting for your word. They stand in the Waiting for Clay part below."
+    "The new Muse app on your PC: the setting that lets Muggy work on your PC without asking each time now stands on, and the look at your windows went through with no ask."
    ],
    "name": "Main chat"
   },
@@ -324,6 +289,10 @@
   }
  ],
  "done": [
+  {
+   "date": "December 17, 2026",
+   "text": "The two notes to the Muse team: the speed note was sent on December 17, 2026. The answer-quality subject already stood with the team, so nothing new went out on that one."
+  },
   {
    "date": "December 17, 2026",
    "text": "The Drive readings fix went in at Clay's word: a reading that fails in a short-lived way now waits and tries again. It was tested on the live road."
@@ -401,14 +370,8 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 3:47 PM Arizona time",
+ "updated": "Thursday, December 17, 2026, 3:53 PM Arizona time",
  "waiting": [
-  {
-   "lines": [
-    "One on answer quality. One on speed and the missing working sign."
-   ],
-   "title": "Two notes to the Muse team — send them, or drop them"
-  },
   {
    "lines": [
     "The guest pages stand built and checked in the test place. They move to the live place only when you say so."
