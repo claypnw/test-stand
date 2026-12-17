@@ -34,12 +34,11 @@
      "title": "Problems",
      "items": [
       {
-       "name": "Drive readings fail for short times",
+       "name": "Drive readings fail at times",
        "lines": [
-        "One part of Muggy's work reads your files in Google Drive. When a reading fails for a short time, the run that needs it stops.",
-        "Since December 16, short failures have stopped 3 runs: 2 runs that work the picks you tap, and 1 run that works your product searches.",
-        "The fix: wait, then try the reading a second time, and a third, before the run stops.",
-        "The fix is made and held on Muggy's side. Not waiting on you. Nothing you do ends the hold."
+        "Runs stop when a reading fails.",
+        "3 runs stopped since December 16.",
+        "Fix made and held on Muggy's side. Not waiting on you."
        ]
       }
      ]
@@ -69,7 +68,7 @@
       {
        "name": "The app's ask boxes change the window you are looking at",
        "lines": [
-        "An ask comes to the front, takes the place of the window you were looking at, and you no longer see it."
+        "An ask takes the place of the window you were looking at."
        ]
       }
      ]
@@ -111,8 +110,7 @@
       {
        "name": "How this page gets its facts",
        "lines": [
-        "The page reads its facts from a record Muggy updates.",
-        "When a fact changes, the page shows the new fact the next time it opens."
+        "Muggy keeps this page up to date."
        ]
       }
      ]
@@ -147,7 +145,7 @@
    "open": [
     {
      "lines": [
-      "A change to the shared road that reads your Drive files is made and held. It would try a short break a second time, and a third time, instead of stopping the whole run.",
+      "The fix for the Drive readings is made and held.",
       "It is not waiting on you. It stands held on Muggy's side."
      ],
      "title": "One change held on Muggy's side"
@@ -179,7 +177,10 @@
      "name": "The Hearth's Door",
      "lines": [
       "What it is: the guest book pages for the guest house.",
-      "Where it stands: built and checked in the test place. The last pieces were finished today — the box that links one guest to another, the marks at a stop that show who was there, the book reading those marks, and the save that keeps the guest's code. 46 checks passed. The book sends by mail from Muggy's own address, with you copied.",
+      "Where it stands: built and checked in the test place.",
+      "Last pieces finished today: the box that links one guest to another; the marks at a stop that show who was there; the book reading those marks; the save that keeps the guest's code.",
+      "46 checks passed.",
+      "The book sends by mail from Muggy's own address, with you copied.",
       "What waits: your word to go live. One part stands not checked: you copied on the letter when the guest's mail address is not yours."
      ]
     },
@@ -187,7 +188,8 @@
      "name": "The Morning Scroll",
      "lines": [
       "What it is: the daily paper.",
-      "Where it stands: today's page stands live and checked. Tonight's round sends each part on its own send, the new way you set today.",
+      "Where it stands: today's page stands live and checked.",
+      "Tonight's round sends one part at a time — the way you set today.",
       "What waits: nothing."
      ]
     },
@@ -219,7 +221,7 @@
      "name": "Yard & Estate Sales",
      "lines": [
       "What it is: the page of yard, garage, estate, and moving sales.",
-      "Where it stands: live, and it reads its data file. The two retired papers are down for good.",
+      "Where it stands: live. The two retired papers are down for good.",
       "What waits: nothing."
      ]
     },
@@ -242,7 +244,7 @@
     },
     {
      "lines": [
-      "11 new finds were found today. They stand written down and are not on the page yet.",
+      "11 new finds were written down today. They are not on the page yet.",
       "The page stands in the test place only. A hunt for new finds now runs every evening; the first one runs tonight at about 8:33 PM Arizona time."
      ],
      "title": "Trails and Finds"
@@ -304,7 +306,7 @@
   },
   {
    "date": "December 17, 2026",
-   "text": "The two retired yard sale papers that stood live again by mistake are down. The yard page reads its data file, as settled on December 9."
+   "text": "The two retired yard sale papers that stood live again by mistake are down for good."
   },
   {
    "date": "December 17, 2026",
@@ -316,7 +318,7 @@
   },
   {
    "date": "December 17, 2026",
-   "text": "11 new Trails and Finds finds were found and written down."
+   "text": "11 new Trails and Finds finds were written down."
   },
   {
    "date": "December 17, 2026",
@@ -345,7 +347,7 @@
   },
   {
    "lines": [
-    "11 new finds were found today. They stand written down and are not on the page yet.",
+    "11 new finds were written down today. They are not on the page yet.",
     "The page stands in the test place only. A hunt for new finds now runs every evening; the first one runs tonight at about 8:33 PM Arizona time."
    ],
    "title": "Trails and Finds"
@@ -358,7 +360,7 @@
   },
   {
    "lines": [
-    "A change to the shared road that reads your Drive files is made and held. It would try a short break a second time, and a third time, instead of stopping the whole run.",
+    "The fix for the Drive readings is made and held.",
     "It is not waiting on you. It stands held on Muggy's side."
    ],
    "title": "One change held on Muggy's side"
@@ -370,7 +372,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 10:56 AM Arizona time",
+ "updated": "Thursday, December 17, 2026, 12:20 PM Arizona time",
  "waiting": [
   {
    "lines": [
