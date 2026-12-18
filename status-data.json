@@ -152,6 +152,14 @@
       "The entries go up without them. The questions are yours to judge when you choose."
      ],
      "title": "The Gilded Pages — 81 questions about missing pieces"
+    },
+    {
+     "lines": [
+      "The check reads GitHub with no name on the read. GitHub stops unnamed reads at 60 an hour. It has stopped 6 times, the last on December 18, 2026.",
+      "The fix: the check uses the same GitHub key the publish program already uses. The limit goes to 5,000 reads an hour. The key is never printed or written down.",
+      "Tested on a copy on December 16, 2026: it passed. It waits on your word to go in."
+     ],
+     "title": "The Hearth prop inventory publish check fix"
     }
    ]
   },
@@ -285,7 +293,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Thursday, December 17, 2026, 3:53 PM Arizona time",
+ "updated": "Friday, December 18, 2026, 3:33 AM Arizona time",
  "waiting": [
   {
    "lines": [
@@ -293,6 +301,14 @@
     "The entries go up without them. The questions are yours to judge when you choose."
    ],
    "title": "The Gilded Pages — 81 questions about missing pieces"
+  },
+  {
+   "lines": [
+    "The check reads GitHub with no name on the read. GitHub stops unnamed reads at 60 an hour. It has stopped 6 times, the last on December 18, 2026.",
+    "The fix: the check uses the same GitHub key the publish program already uses. The limit goes to 5,000 reads an hour. The key is never printed or written down.",
+    "Tested on a copy on December 16, 2026: it passed. It waits on your word to go in."
+   ],
+   "title": "The Hearth prop inventory publish check fix"
   }
  ]
 }
