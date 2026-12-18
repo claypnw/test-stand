@@ -909,16 +909,37 @@
      places stand true four-letter words of the dragon tongue,
      of the same kind as the rest of the list: JOOR, KRII,
      GAAN, HAAS, SLEN, IISS, FRUL, and FAAL. No code already
-     handed out changed. */
+     handed out changed.
+     THE TWO-FORM CODE (the Admin's design, 2026-12-17, stated
+     as how it is): every code has two forms. THE KEY, back end
+     only: the word, and when the word has three letters a dash
+     at the end makes it four — the word JUS has the key
+     "JUS-". A word of four letters has no dash; its key is the
+     word itself. THE SEEN CODE: the word alone — the only form
+     a guest ever sees, in the blue box, the checkoff list,
+     During the Visit, and the book. The eight short words
+     stand back in their places (HUN, ZIN, VUR, YOL, LOK, MIR,
+     FUS, AAL) and the eight replacement words are out. Every
+     place that keeps or matches a code uses the key; every
+     place that shows a code shows the word alone. The dash was
+     tested through every road before this build (the dash-key
+     round, 2026-12-17): no road cuts, trims, or changes it. */
   var CODE_KEY = "mhJournalCode";
-  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "JOOR", "KRII", "GAAN", "HAAS", "SLEN", "IISS", "FRUL",
+  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "HUN", "ZIN", "VUR", "YOL", "LOK", "MIR", "FUS",
     "DREM", "SUUM", "LAAS", "LEIN", "SHUL", "TIID", "WULD", "OFAN", "PAAZ", "STIN",
     "SIIV", "WAHL", "AHRK", "FENT", "HAAL", "KIIN", "KRIL", "LAAT", "NAAL", "VOTH",
-    "FAAL", "KRAH", "ALOK", "BRON", "GRAH"];
+    "AAL", "KRAH", "ALOK", "BRON", "GRAH"];
+  /* the two forms of a code: keyOf makes the key from a word;
+     seenOf makes the seen code from a key or a word; isKey
+     tests a kept value as a key — four letters, or three
+     letters and the dash. */
+  function keyOf(word) { return word.length === 3 ? word + "-" : word; }
+  function seenOf(code) { return String(code || "").replace(/-$/, ""); }
+  function isKey(c) { return /^[A-Z]{4}$/.test(c || "") || /^[A-Z]{3}-$/.test(c || ""); }
   function loadCode() {
     var raw = null;
     try { raw = localStorage.getItem(CODE_KEY); } catch (e) { raw = null; }
-    return /^[A-Z]{4}$/.test(raw || "") ? raw : "";
+    return isKey(raw || "") ? raw : "";
   }
   function saveCode(code) {
     try { localStorage.setItem(CODE_KEY, code); } catch (e) { mhErrLog("keeping the code on this device", e, "the code could not be kept on this device; the page went on"); }
@@ -942,7 +963,7 @@
     var out = [];
     for (var i = 0; i < v.length; i++) {
       var c = String(v[i] || "").toUpperCase();
-      if (/^[A-Z]{4}$/.test(c) && out.indexOf(c) === -1) out.push(c);
+      if (isKey(c) && out.indexOf(c) === -1) out.push(c);
     }
     return out;
   }
@@ -1001,7 +1022,7 @@
           var e = list.pins[pin];
           if (!e || pin === myPin || e.ended) continue;
           var code = String(e.code || "").toUpperCase();
-          if (!/^[A-Z]{4}$/.test(code) || code === mine) continue;
+          if (!isKey(code) || code === mine) continue;
           people.push({ pin: pin, code: code });
         }
       }
@@ -1021,7 +1042,7 @@
         cb.checked = kept.indexOf(p.code) !== -1;
         var span = document.createElement("span");
         span.className = "linkwho";
-        span.textContent = p.code;
+        span.textContent = seenOf(p.code);
         row.appendChild(cb);
         row.appendChild(span);
         linkListEl.appendChild(row);
@@ -1031,11 +1052,11 @@
         ghReadFile("visits/by-pin/" + p.pin + ".json").then(function (text) {
           var v = JSON.parse(text);
           var nm = (v.characters && v.characters[0] && v.characters[0].name) || "";
-          rec.who = (nm ? nm : p.code) + " (" + p.code + ")";
+          rec.who = (nm ? nm : seenOf(p.code)) + " (" + seenOf(p.code) + ")";
           span.textContent = rec.who;
           linkNoteFromRows(rows);
         }).catch(function () {
-          rec.who = p.code + " \u2014 the name could not be read";
+          rec.who = seenOf(p.code) + " \u2014 the name could not be read";
           span.textContent = rec.who;
         });
       });
@@ -1054,7 +1075,7 @@
     var chip = document.getElementById("codeChip");
     if (!chip) return;
     var code = loadCode();
-    if (code) { chip.textContent = "Thy code: " + code; chip.hidden = false; }
+    if (code) { chip.textContent = "Thy code: " + seenOf(code); chip.hidden = false; }
     else { chip.textContent = ""; chip.hidden = true; }
   }
   /* ---------- THE FIVE TAPS (the pick-list round, 2026-12-17) ----------
@@ -1140,13 +1161,13 @@
         repickBusy = false;
         if (note) {
           if (unbrought) {
-            note.textContent = "\u2713 Thy code is changed: it is now " + fresh + ", and it stands at the top of this page and in the Hearth's book. " + unbrought + (unbrought === 1 ? " visit file could" : " visit files could") + " not be brought to the new code just now \u2014 tell thy host, and he can set them right.";
+            note.textContent = "\u2713 Thy code is changed: it is now " + seenOf(fresh) + ", and it stands at the top of this page and in the Hearth's book. " + unbrought + (unbrought === 1 ? " visit file could" : " visit files could") + " not be brought to the new code just now \u2014 tell thy host, and he can set them right.";
             note.className = "kept yes";
           } else if (fresh === old) {
-            note.textContent = "\u2713 The bucket gave thee the same code again: " + fresh + ". It stands as it stood.";
+            note.textContent = "\u2713 The bucket gave thee the same code again: " + seenOf(fresh) + ". It stands as it stood.";
             note.className = "kept yes";
           } else {
-            note.textContent = "\u2713 Thy code is changed: it is now " + fresh + ", and it stands at the top of this page. The Hearth's book and thy fellows' links were brought to the new code.";
+            note.textContent = "\u2713 Thy code is changed: it is now " + seenOf(fresh) + ", and it stands at the top of this page. The Hearth's book and thy fellows' links were brought to the new code.";
             note.className = "kept yes";
           }
         }
@@ -1184,7 +1205,7 @@
   function bucketWords(list, notPin) {
     var free = [];
     for (var i = 0; i < CODE_WORDS.length; i++) {
-      if (!codeTaken(list, CODE_WORDS[i], notPin)) free.push(CODE_WORDS[i]);
+      if (!codeTaken(list, keyOf(CODE_WORDS[i]), notPin)) free.push(keyOf(CODE_WORDS[i]));
     }
     return free;
   }
@@ -1329,7 +1350,7 @@
         saveBusy = false;
         basePrint = visitPrint();
         showCode();
-        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN. Thy code is " + code + " \u2014 it stands at the top of this page.";
+        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN. Thy code is " + seenOf(code) + " \u2014 it stands at the top of this page.";
         note.className = "kept yes";
         /* the landing after a save that stands (the Admin's word,
            2026-12-17, from his own try on the tablet): the page
