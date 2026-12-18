@@ -16,8 +16,8 @@ img{max-width:100%}
 a{color:#1a1a1a;text-underline-offset:2px}
 h1,h2,h3,.kicker,.headline,.wtitle,.wmhead,.wxlabel,.mname,.taletitle,
 .fadhead,.dateline,.masthead{font-family:Georgia,'Times New Roman',serif}
-nav{position:sticky;top:0;z-index:4;background:#251c13;color:#ffefd1;display:flex;justify-content:center;align-items:center;gap:5px;padding:5px 2px;font:600 14px Arial,Helvetica,sans-serif;flex-wrap:wrap}
-nav button{cursor:pointer;background:transparent;font:inherit;color:inherit;border:1px solid #998971;border-radius:4px;min-width:38px;min-height:35px;padding:4px 9px;touch-action:manipulation}
+nav{position:sticky;top:0;z-index:4;background:#251c13;color:#ffefd1;display:flex;justify-content:center;align-items:center;gap:5px;padding:1px 2px;font:600 14px Arial,Helvetica,sans-serif;flex-wrap:wrap}
+nav button{cursor:pointer;background:transparent;font:inherit;color:inherit;border:1px solid #998971;border-radius:4px;min-width:38px;min-height:18px;padding:1px 9px;touch-action:manipulation}
 nav button:hover,nav button[aria-pressed=true]{background:#f5db9a;color:#251c13}
 #print{margin-left:10px;background:#faf5e6;color:#251c13}
 nav button:focus-visible{outline:3px solid #dd942e;outline-offset:1px}
@@ -57,8 +57,8 @@ h3,.byline{border-top:2px solid #1a1a1a;padding:2px 0;line-height:1.05;font-weig
 ul{list-style:none}.dat{display:block;border-top:1px solid var(--rule);padding:2px 0;break-after:avoid;text-align:left}.subev{display:block}
 .mvisit,.msrc{font-size:.91em}.mquote{font-style:italic}
 .clear{clear:both}
-.fillerad{border:3px double #1a1a1a;padding:4px 7px;margin:5px 0 3px;display:flow-root;text-align:center;break-inside:avoid;font-size:.94em}
-.fadart{float:left;width:16%;max-width:170px;margin-right:9px}.fadhead,.fadsub,.fadtag{display:inline;margin-right:6px;font-weight:bold}.fadhead{font-size:1.23em}.fadfoot,.fadtag{font-size:.88em;font-style:italic}
+.fillerad{border:3px double #7c2d1a;background:#f5e0d3;padding:4px 7px;margin:5px 0 3px;display:flow-root;text-align:center;break-inside:avoid;font-size:.94em}
+.fadart{float:left;width:16%;max-width:170px;margin-right:9px}.fadhead,.fadsub,.fadtag{display:inline;margin-right:6px;font-weight:bold}.fadhead{font-size:1.23em;color:#7c2d1a}.fadfoot,.fadtag{font-size:.88em;font-style:italic}
 footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0 4px}
 .colophon{margin-top:4px;border-top:4px double #1a1a1a;padding-top:4px;font-size:8.5pt;font-style:italic;text-align:center;color:#444}
 .contact-btn{display:inline-block;margin-top:6px;padding:4px 18px;border:1.5px solid #7a5c2e;border-radius:6px;background:#e7d3a3;color:#3a2a12;text-decoration:none;font-style:normal;font-size:9.5pt}
@@ -72,40 +72,57 @@ footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0
 @media print{nav,footer .more{display:none!important}body,main,[data-n] main{background:white;color:black;padding:0;max-width:none;box-shadow:none}body{font-size:10pt;--gap:10pt}.flow{font-size:10pt;line-height:1.12}h1{font-size:29pt}.headline{font-size:20pt}.dateline,.weather,.wcap,.wmcap,.wmtrend,.wxbox,footer{font-size:8pt}.wtitle{font-size:10pt}.wxrow2{width:36%}.listen{font-size:8pt}.flow figure{width:39%}[data-n="4"] .flow,[data-n="3"] .flow{text-align:left;font-size:9.5pt}[data-n="4"] .flow figure,[data-n="3"] .flow figure{float:none;width:82%;margin:2px auto 4px}a{color:black}.fillerad{font-size:9pt}}
 
 /* Truth or Troll — today's card in the weather strip, yesterday's at the foot */
-.tot{border:2px solid #1a1a1a;position:relative;overflow:hidden;background:#f2e6c2;text-align:center}
+.tot{border:2px solid #33502a;position:relative;overflow:hidden;background:#e7efdb;text-align:center}
 .totbg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .totin{position:relative;display:flex;flex-direction:column;height:100%}
-.totdate{background:#251c13;color:#ffefd1;font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:bold;letter-spacing:1px;font-size:13px;line-height:1.2;padding:4px 6px}
+.totdate{background:#243618;color:#ffefd1;font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:bold;letter-spacing:1px;font-size:13px;line-height:1.2;padding:4px 6px}
 .totdate .totreg{display:block;font-size:11.5px;letter-spacing:.3px}
-.totname{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-variant:small-caps;letter-spacing:1.5px;font-size:21px;line-height:1.05;margin:5px 4px 0}
-.totsub{font-variant:small-caps;letter-spacing:1.2px;font-size:10.5px;color:#3a2c14;margin:1px 6px 0}
-.totclaim{background:rgba(250,245,230,.94);border:1px solid #1a1a1a;margin:5px 8px 0;padding:5px 8px;font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.2}
-.totask{font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:19px;line-height:1.1;margin:auto 4px 0;padding:6px 0 7px}
-.totpanel{background:rgba(250,245,230,.94);margin:5px 8px 0;padding:3px 6px}
+.totname{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-variant:small-caps;letter-spacing:1.5px;font-size:22px;line-height:1.05;margin:5px 4px 0;color:#20331a}
+.totsub{font-variant:small-caps;font-weight:700;letter-spacing:1.2px;font-size:10.5px;color:#2c3a1c;margin:1px 6px 0}
+.totclaim{background:rgba(240,247,231,.95);border:1px solid #33502a;margin:5px 8px 0;padding:5px 8px;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:15.5px;line-height:1.2}
+.totask{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:20px;line-height:1.1;margin:auto 4px 0;padding:6px 0 7px;color:#20331a}
+.totpanel{background:rgba(240,247,231,.95);margin:5px 8px 0;padding:3px 6px}
 .tothead .totname{margin:0}.tothead .totsub{margin:0}
-.totverdict{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:29px;letter-spacing:1px;line-height:1.05}
-.totby{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:14px}
-.totfun{font-size:13.5px;line-height:1.2;margin:5px 8px 7px;background:rgba(250,245,230,.94);padding:4px 7px}
+.totverdict{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:29px;letter-spacing:1px;line-height:1.05;color:#20331a}
+.totby{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:14px}
+.totfun{font-size:13.5px;font-weight:700;line-height:1.2;margin:5px 8px 7px;background:rgba(240,247,231,.95);padding:4px 7px}
 .tottoday{flex:0 0 23.5%;margin-left:8px;align-self:stretch}
-footer.pagefoot{display:flex;gap:10px;align-items:stretch}
-.footmain{flex:1;min-width:0}
-.totyday{flex:0 0 332px}
+.bottomband{display:flex;gap:10px;align-items:stretch;margin:5px 0 3px}
+.bottomband .fillerad{flex:1;min-width:0;margin:0}
+.bottomband .totyday{flex:0 0 332px}
 [data-n="1"] .weather{flex-wrap:wrap}
 [data-n="1"] .tottoday{flex:1 1 100%;margin:6px 0 2px}
 @media screen and (max-width:1040px){.tottoday{margin:6px 0 2px}}
-@media screen and (max-width:700px){footer.pagefoot{flex-direction:column}.totyday{flex:none}}
+@media screen and (max-width:700px){.bottomband{flex-direction:column}.bottomband .totyday{flex:none}}
 @media print{.totbg{display:none}}
+
+/* Ask the Hearth — the note box at the foot and its small window */
+.notebox{border:2px solid #7a5c2e;background:#efe0bc;padding:8px 12px;margin:2px 0 6px;text-align:center}
+.notehead{font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:bold;font-size:15pt;margin:0 0 2px}
+.notebox .notetext{font-size:10.5pt;margin:0 0 6px}
+.notebtn{display:inline-block;padding:5px 18px;border:1.5px solid #7a5c2e;border-radius:6px;background:#e7d3a3;color:#3a2a12;font-family:Georgia,'Times New Roman',serif;font-size:10.5pt;cursor:pointer}
+.notebtn2{background:transparent}
+.notewin{position:fixed;inset:0;background:rgba(20,14,6,.55);display:none;align-items:center;justify-content:center;z-index:9600;padding:14px}
+.notewin.open{display:flex}
+.notecard{background:#f2e6c2;border:2px solid #7a5c2e;box-shadow:0 6px 30px rgba(0,0,0,.6);max-width:540px;width:100%;max-height:92vh;overflow:auto;padding:14px 18px;text-align:left;color:#1a1a1a}
+.notecard .notetext{font-size:10.5pt;margin:0 0 8px}
+.notelabel{display:block;font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:bold;font-size:11pt;margin:8px 0 3px}
+.notecard textarea,.notecard input[type="email"]{width:100%;box-sizing:border-box;font:11pt Arial,Helvetica,sans-serif;padding:6px;border:1px solid #7a5c2e;background:#fdf8ea;color:#1a1a1a}
+.notetrap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.notestatus{font-style:italic;font-size:10.5pt;min-height:1.2em;margin:8px 0 0}
+.noterow{display:flex;gap:10px;margin-top:8px}
+@media print{.notebox,.notewin{display:none!important}}
 </style>
 <style>
 /* The reading controls' sheet (2026-11-28): the zoom bar's look —
    the story player's own black rounded bar, white shapes and
    words — and the full-screen picture view's. Layout only. */
-#read-controls { position: fixed; top: 8px; left: 50%;
-  transform: translateX(-50%); z-index: 9000;
-  display: flex; align-items: center; gap: 10px; width: fit-content;
+#read-controls { position: static;
+  z-index: auto;
+  display: flex; align-items: center; gap: 6px; width: fit-content;
   max-width: calc(100vw - 24px); margin: 0;
-  background: #111; border-radius: 60px; padding: 7px 14px;
-  box-shadow: 0 4px 18px rgba(0,0,0,.45);
+  background: transparent; border-radius: 0; padding: 0 2px;
+  box-shadow: none;
   font-family: Arial, Helvetica, sans-serif; color: #fff; }
 /* Room for the fixed bar (2026-12-10): on screen the sheet's top
    padding grows past the bar's height, so when the page first
@@ -113,18 +130,18 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
    the nameplate under it; the paper scrolls under the bar from
    there. Print drops the bar, as it drops the Menu button, and
    keeps the paper's own measure. */
-@media screen { html body { padding-top: 72px; } }
+
 @media print { #read-controls { display: none; } }
-#read-controls .rc-word { font-size: 13px; font-weight: 700;
+#read-controls .rc-word { font-size: 12px; font-weight: 700;
   letter-spacing: .4px; }
 #read-controls button { background: transparent; border: none;
-  color: #fff; font-size: 22px; font-weight: 700; line-height: 1;
-  padding: 4px 9px; border-radius: 12px; cursor: pointer;
+  color: #fff; font-size: 15px; font-weight: 700; line-height: 1;
+  padding: 0 6px; border-radius: 8px; cursor: pointer;
   font-family: Arial, Helvetica, sans-serif; }
 #read-controls button:active { background: #333; }
-#read-controls input[type="range"] { width: 118px;
+#read-controls input[type="range"] { width: 84px;
   accent-color: #fff; cursor: pointer; }
-#read-controls #zoom-level { font-size: 13px; min-width: 3.4em;
+#read-controls #zoom-level { font-size: 12px; min-width: 3.4em;
   text-align: right; font-variant-numeric: tabular-nums; }
 #paper-wrap img { cursor: zoom-in; }
 #pic-view { display: none; }
@@ -225,34 +242,42 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
 @media print { .menu-back { display: none; } }
 </style>
 <style>
-  /* THE HELP TAB (the standing drawing): the one Band-Aid mark of
-     help — tan plaster, brown edge, dotted, turned -20 degrees,
-     with the word help written on the bandage itself. The whole
-     bandage is the button: a tap anywhere on it opens help. */
+  /* THE HELP TAB (the standing drawing), redrawn on this test page
+     at the Admin's word, 2026-12-18: a bandage with its cloth pad
+     in the middle — the pad's edges and inset shading show — the
+     dotted sticky ends at either side, and the word help written
+     on the pad. The whole bandage is the button. */
   .mh-help-tab{
-    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    position:fixed;right:0;top:36%;width:60px;z-index:45;
     text-align:center;text-decoration:none;
     font-family:Georgia,'Times New Roman',serif;
   }
   .mh-help-band{
-    display:block;position:relative;width:38px;height:18px;margin:0 auto;
-    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
-    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
-    background-size:8px 8px;background-position:center;
+    display:flex;align-items:stretch;width:54px;height:21px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:10px;background-color:#d9a05f;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+    overflow:hidden;
   }
-  .mh-help-onband{
-    display:block;position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-52%);
-    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+  .mh-help-end{
+    flex:1 1 auto;
+    background-image:radial-gradient(circle,#b57e3e 1.2px,rgba(0,0,0,0) 1.4px);
+    background-size:6px 6px;background-position:center;
+  }
+  .mh-help-pad{
+    flex:0 0 23px;background-color:#f2e3ba;
+    border-left:2px solid #8a5a28;border-right:2px solid #8a5a28;
+    box-shadow:inset 0 2px 3px rgba(90,55,15,.6),inset 0 -1px 2px rgba(90,55,15,.4);
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:bold;letter-spacing:.2px;line-height:1;
     color:#4a2a0e;white-space:nowrap;
   }
   @media print { .mh-help-tab { display: none; } }
 </style>
 </head>
 <body>
-<a class="mh-help-tab" href="help-scroll.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<a class="mh-help-tab" href="help-scroll.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-end"></span><span class="mh-help-pad">help</span><span class="mh-help-end"></span></span></a>
 <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<nav aria-label="Newspaper layout"><span>Columns</span><button data-mode="1" aria-pressed="false" aria-label="1 column layout">1</button><button data-mode="2" aria-pressed="true" aria-label="2 column layout">2</button><button data-mode="3" aria-pressed="false" aria-label="3 column layout">3</button><button data-mode="4" aria-pressed="false" aria-label="4 column layout">4</button><button data-mode="Auto" aria-pressed="false" aria-label="Auto column layout">Auto</button><button id="print">Print / Save PDF</button>
 <div id="read-controls" role="group" aria-label="Paper size controls">
   <span class="rc-word">Zoom</span>
   <button id="zoom-out" type="button" aria-label="Make the paper smaller">&minus;</button>
@@ -260,7 +285,7 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
   <button id="zoom-in" type="button" aria-label="Make the paper bigger">+</button>
   <span id="zoom-level">100%</span>
 </div>
-<nav aria-label="Newspaper layout"><span>Columns</span><button data-mode="1" aria-pressed="false" aria-label="1 column layout">1</button><button data-mode="2" aria-pressed="true" aria-label="2 column layout">2</button><button data-mode="3" aria-pressed="false" aria-label="3 column layout">3</button><button data-mode="4" aria-pressed="false" aria-label="4 column layout">4</button><button data-mode="Auto" aria-pressed="false" aria-label="Auto column layout">Auto</button><button id="print">Print / Save PDF</button></nav>
+</nav>
 <main>
 <div class="masthead">
   <p class="nameplate">The Morning Scroll</p>
@@ -271,7 +296,7 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
   <p class="motto">&ldquo;All the news worth knowing before the mead hall opens.&rdquo;</p>
   <p class="publisher">The Greybeards of High Hrothgar &mdash; Publisher &amp; Proprietor</p>
 </div>
-<div class="dateline"><span class="sec">Payson, Arizona</span> &middot; <span class="sec">Fredas, the 18th of Evening Star (Friday, December 18, 2026)</span> &middot; <span class="sec">Morning Edition &mdash; Vol. 2612, No. 18</span> &middot; <span class="sec">Price: One Septim</span></div>
+<div class="dateline"><span class="sec">Payson, Arizona</span> &middot; <span class="sec">Morning Edition &mdash; Vol. 2612, No. 18</span> &middot; <span class="sec">Price: One Septim</span></div>
 <div class="listen whole-player" id="scroll-player">
     <div class="wp-bar">
     <button class="wp-btn" id="btn-begin" type="button"><span class="sym"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="11" width="5" height="26" fill="#fff"/><polygon points="25,11 10,24 25,37" fill="#fff"/><polygon points="41,11 26,24 41,37" fill="#fff"/></svg></span><span class="word">Start of story or story before</span></button>
@@ -450,7 +475,6 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
 <div class="totin">
 <div class="totdate">Fredas, the 18th of Evening Star<span class="totreg">(Friday, December 18, 2026)</span></div>
 <div class="totname">Truth or Troll</div>
-<div class="totsub">One claim, laid before the Hold each morning</div>
 <p class="totclaim">Honey never spoils. Pots of honey found in Egyptian tombs, more than 3,000 years old, were still good to eat.</p>
 <div class="totask">What dost thou think?</div>
 </div>
@@ -474,7 +498,8 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
 <p class="listen top"><a href="https://morning-scroll-53x.pages.dev/audio/morning-scroll-2026-12-18-merchant.mp3" target="_blank" rel="noopener">Listen to this story</a></p><p class="mname">Sweetpeas Infusions Cafe <span class="mtown">· Lakeside</span></p><figure><img src="images/scroll-img-07b730ade6.jpg" alt="Engraving of a cozy timber-and-stone mountain cafe, with guests at wooden tables drinking fruit smoothies and coffee while the keeper blends bright fruit"><figcaption>Sweetpeas Infusions Cafe in Lakeside, as our court engraver imagines its bright welcome.</figcaption></figure><p>A White Mountain smoothie and coffee house pouring real-fruit blends like Berries A’more and Mango Tango alongside 100% Kona coffee — a little hearth-magic in the blender lets each cup carry a guest’s chosen add-in, so every drink lands just as ordered. Try a blended vanilla chai or a bright fruit smoothie first, and ask the keeper what suits you best.
         </p><p class="mquote">“Guests praise the kind, knowing help and the delicious smoothies, and say they will be back — the balm and the infused sodas get warm words too.” <span class="msrc">— <a href="http://www.sweetpeasinfusions.com/">Online reviews, paraphrased</a></span></p><p class="mvisit">43 W. White Mountain Blvd., Lakeside, AZ. Open Friday 10:00 AM–4:30 PM, Saturday 10:00 AM–3:30 PM, Monday 10:00 AM–4:00 PM, Tuesday–Wednesday 10:00 AM–4:30 PM, Thursday 10:00 AM–12:30 PM. Phone (928) 933-2609. Inexpensive. Good to know: hours run short on Thursdays, so plan a morning stop. · <a href="http://www.sweetpeasinfusions.com/">their scrying-mirror page (other travelers call it a ‘website’)</a></p><p class="mwhy"><b>Why the Hearth sends you:</b> A bright, friendly smoothie stop on the Show Low road — just the thing to send guests toward after a morning among the White Mountain pines.</p><h3>Stories Around the Rim</h3>
 <p class="listen top"><a href="https://morning-scroll-53x.pages.dev/audio/morning-scroll-2026-12-18-rim.mp3" target="_blank" rel="noopener">Listen to this story</a></p><p class="taletitle">He Was HERE Ten Minutes Ago</p><figure><img src="images/scroll-img-4130423f3b.jpg" alt="Engraving of an empty ferry raft returning at dawn with wet boot prints ending mid-plank, amazed onlookers on the bank, and a tiny distant hooded figure on a far ridge"><figcaption>The dawn boat came back empty again — but for the prints, and the warm bench.</figcaption></figure><p>A miller down the river road swears it, and the ferryman swears it louder: the horn errand has moved west again. At dawn the ferry boat went out empty toward the far bank, and it came back the same way — empty but for wet boot prints ending mid-plank and a bench still warm, though no soul stood on either bank to board it.</p><p>On the ridge above the crossing, a horn sounded once, low and far, from a place where no horn hangs. The miller dropped his sack and ran — ten minutes, no more — and found the stone waymarker’s bench warm and the horn’s wrapping cloth gone west with the wind.</p><p>Mabel doesn’t believe a word of it. The Hold, as ever, arrived ten minutes late, and saw nothing but the prints, the bench, and each other’s wondering faces.</p><h3>Tales from the Treeline</h3>
-<p class="listen top"><a href="https://morning-scroll-53x.pages.dev/audio/morning-scroll-2026-12-18-tale.mp3" target="_blank" rel="noopener">Listen to this story</a></p><p class="taletitle">The Paper Chain That Chained Earl</p><figure><img src="images/scroll-img-7f110f40f2.jpg" alt="Engraving of Jethro and Henny hanging a sagging paper chain between pines, with Flurry on a bench and Earl the elk wearing the chain over his antlers while Mabel holds a ladder"><figcaption>Earl wears the clearing’s finest paper chain, and wears it like a lord.</figcaption></figure><p>Jethro (the Mogollon Monster) woke with a grand plan: a paper chain, link by link, strung clear across the Hearth clearing to cheer the library parties. Henny (the Hearth’s plump chicken) inspected every link by standing on it, which slowed the work and improved it not at all.</p><p>Flurry (a young ice-breathing dragon) offered to carry the far end across. He zigzagged true to form, landed in Mabel’s herb garden, and came back with the chain, three links of rosemary, and no apology. Mabel (a wood elf) sighed the sigh of a woman who has seen this exact morning before.</p><p>Then Earl (an elk) walked under the sagging middle at the worst possible moment. The chain settled over his enormous antlers link by link, grand as a mayor’s necklace, and Earl — dignified as ever — simply stood there wearing it. Jethro declared him the best-decorated elk in the Hold. Earl has not taken it off yet. He says it is growing on him, which, given the rosemary, it may be.</p></section><div class="fillerad"><img class="fadart" src="images/scroll-img-1c6f3e7e05.jpg" alt="A sweetroll, drawn by our staff artist"><p class="fadtag">— Advertisement —</p><p class="fadhead">STOLEN SWEETROLL?</p><p class="fadsub">We can help.</p><p class="fadcopy">Let me guess — somebody stole your sweetroll. Again. It is the oldest crime in the Holds, and the guards are no closer to solving it.</p><p class="fadcopy">The Hungry Horker bakes two hundred fresh sweetrolls every morning. Replacement rolls are half price to any victim who swears a statement before a guard. No questions asked. Some questions asked.</p><p class="fadfoot">The Hungry Horker Bakery · Market Row, Payson Hold · Open at first light</p></div><footer class="pagefoot">
+<p class="listen top"><a href="https://morning-scroll-53x.pages.dev/audio/morning-scroll-2026-12-18-tale.mp3" target="_blank" rel="noopener">Listen to this story</a></p><p class="taletitle">The Paper Chain That Chained Earl</p><figure><img src="images/scroll-img-7f110f40f2.jpg" alt="Engraving of Jethro and Henny hanging a sagging paper chain between pines, with Flurry on a bench and Earl the elk wearing the chain over his antlers while Mabel holds a ladder"><figcaption>Earl wears the clearing’s finest paper chain, and wears it like a lord.</figcaption></figure><p>Jethro (the Mogollon Monster) woke with a grand plan: a paper chain, link by link, strung clear across the Hearth clearing to cheer the library parties. Henny (the Hearth’s plump chicken) inspected every link by standing on it, which slowed the work and improved it not at all.</p><p>Flurry (a young ice-breathing dragon) offered to carry the far end across. He zigzagged true to form, landed in Mabel’s herb garden, and came back with the chain, three links of rosemary, and no apology. Mabel (a wood elf) sighed the sigh of a woman who has seen this exact morning before.</p><p>Then Earl (an elk) walked under the sagging middle at the worst possible moment. The chain settled over his enormous antlers link by link, grand as a mayor’s necklace, and Earl — dignified as ever — simply stood there wearing it. Jethro declared him the best-decorated elk in the Hold. Earl has not taken it off yet. He says it is growing on him, which, given the rosemary, it may be.</p></section><div class="bottomband">
+<div class="fillerad"><img class="fadart" src="images/scroll-img-1c6f3e7e05.jpg" alt="A sweetroll, drawn by our staff artist"><p class="fadtag">— Advertisement —</p><p class="fadhead">STOLEN SWEETROLL?</p><p class="fadsub">We can help.</p><p class="fadcopy">Let me guess — somebody stole your sweetroll. Again. It is the oldest crime in the Holds, and the guards are no closer to solving it.</p><p class="fadcopy">The Hungry Horker bakes two hundred fresh sweetrolls every morning. Replacement rolls are half price to any victim who swears a statement before a guard. No questions asked. Some questions asked.</p><p class="fadfoot">The Hungry Horker Bakery · Market Row, Payson Hold · Open at first light</p></div>
 <div class="tot totyday">
 <img class="totbg" src="images/truth-troll-yesterday.jpg" alt="">
 <div class="totin">
@@ -486,15 +511,35 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
 <p class="totfun">Most live only a few weeks as grown fliers — the long years are spent as young ones in the water.</p>
 </div>
 </div>
-<div class="footmain"><div class="colophon">
+</div>
+<footer><div class="notebox">
+<p class="notehead">Ask the Hearth</p>
+<p class="notetext">Wouldst thou send a note to the publisher? Write it here on the page — no mail program need stand open. Muggy reads every note, answers it, or carries it to the Admin.</p>
+<button type="button" class="notebtn" id="note-open">Write a note to the Hearth</button>
+</div>
+<div class="colophon">
   Printed with pride in Payson, in the shadow of the Rim · Set in hot metal by Muggy, Bard of the Morning Scroll · May your Fredas be free of dragons, the admin.
-  <br><a class="contact-btn" href="mailto:mogollonshearth@gmail.com?subject=The%20Morning%20Scroll%20-%20December%2018%2C%202026">Ask the Hearth ✉</a>
-  <br><span class="contact-addr">…or write to us straight: mogollonshearth@gmail.com</span>
-</div><div class="more"><div class="pastscrolls"><a href="https://morning-scroll-53x.pages.dev/">Past Morning Scrolls</a></div><div class="mapscorner"><a href="https://claypnw.github.io/mogollon-s-hearth-build-page/maps/">World of Nirn — the maps</a></div></div></div></footer></main>
+  <br><a class="contact-btn" href="mailto:muggy@muse.ai?cc=claypnw@gmail.com&subject=The%20Morning%20Scroll%20-%20December%2018%2C%202026">Ask the Hearth ✉</a>
+  <br><span class="contact-addr">…or write to us straight: muggy@muse.ai</span>
+</div><div class="more"><div class="pastscrolls"><a href="https://morning-scroll-53x.pages.dev/">Past Morning Scrolls</a></div><div class="mapscorner"><a href="https://claypnw.github.io/mogollon-s-hearth-build-page/maps/">World of Nirn — the maps</a></div></div></footer></main>
 <div id="pic-view" aria-hidden="true">
   <img id="pic-view-img" alt="">
   <p class="pv-cap" id="pic-view-cap"></p>
   <p class="pv-back">Tap anywhere to go back to the paper</p>
+</div>
+<div class="notewin" id="note-win" aria-hidden="true">
+<div class="notecard" role="dialog" aria-modal="true" aria-labelledby="note-title">
+<p class="notehead" id="note-title">A Note to the Hearth</p>
+<p class="notetext">Thy note does not travel as email. It is written straight into the Hearth's keeping, where Muggy reads it. Muggy answers it, or carries it to the Admin. Leave thine email address with it, so the answer can find its way back to thee.</p>
+<label class="notelabel" for="note-words">Thy words</label>
+<textarea id="note-words" rows="6" maxlength="4000"></textarea>
+<label class="notelabel" for="note-from">Thine email address — so we know who to send the answer back to</label>
+<input id="note-from" type="email" maxlength="254" autocomplete="email">
+<p class="notetrap" aria-hidden="true"><label>Leave this field empty<input id="note-trap" type="text" tabindex="-1" autocomplete="off"></label></p>
+<p class="notestatus" id="note-status"></p>
+<div class="noterow"><button type="button" class="notebtn" id="note-send">Send the note</button>
+<button type="button" class="notebtn notebtn2" id="note-close">Close</button></div>
+</div>
 </div>
 <script>
 (function () {
@@ -663,6 +708,58 @@ footer.pagefoot{display:flex;gap:10px;align-items:stretch}
     a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
       "from=" + encodeURIComponent(from));
   }
+})();
+</script>
+<script>
+(function () {
+  var ROAD = "https://morning-scroll-notes.claypnw.workers.dev/";
+  var win = document.getElementById('note-win');
+  var openB = document.getElementById('note-open');
+  var closeB = document.getElementById('note-close');
+  var sendB = document.getElementById('note-send');
+  var status = document.getElementById('note-status');
+  if (!win || !openB || !sendB) return;
+  function open() { win.classList.add('open'); win.setAttribute('aria-hidden', 'false'); }
+  function close() { win.classList.remove('open'); win.setAttribute('aria-hidden', 'true'); }
+  openB.addEventListener('click', open);
+  closeB.addEventListener('click', close);
+  win.addEventListener('click', function (ev) { if (ev.target === win) close(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && win.classList.contains('open')) close();
+  });
+  sendB.addEventListener('click', function () {
+    var words = document.getElementById('note-words').value.replace(/^\s+|\s+$/g, '');
+    var from = document.getElementById('note-from').value.replace(/^\s+|\s+$/g, '');
+    var trap = document.getElementById('note-trap').value;
+    if (!words) { status.textContent = 'Write thy words first, wayfarer.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)) {
+      status.textContent = 'That email address does not read sound — check it and try again.';
+      return;
+    }
+    sendB.disabled = true;
+    status.textContent = 'Sending thy note\u2026';
+    fetch(ROAD, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: from, words: words, trap: trap }) })
+    .then(function (r) {
+      return r.json().then(function (a) { return { ok: r.ok && a.ok, a: a }; });
+    })
+    .then(function (res) {
+      sendB.disabled = false;
+      if (res.ok) {
+        status.textContent = 'Thy note is sent, and stands in the Hearth\u2019s keeping. Muggy will read it, answer it, or carry it to the Admin.';
+        document.getElementById('note-words').value = '';
+      } else {
+        status.textContent = 'The note did not go through' +
+          (res.a && res.a.error ? ': ' + res.a.error : '') +
+          ' — the mail road stands under this box, if thou wouldst rather write that way.';
+      }
+    })
+    .catch(function (err) {
+      sendB.disabled = false;
+      status.textContent = 'The note did not go through: ' + err.message +
+        ' — the mail road stands under this box, if thou wouldst rather write that way.';
+    });
+  });
 })();
 </script>
 <script>
