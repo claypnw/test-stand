@@ -1607,6 +1607,45 @@ function mhFetchRetry(url, opts) {
       gpWatch();
     }
 
+
+    /* Jump to a section and keep the jump true. renderIndex() rebuilds
+       the page and the rest of the page loads in after it, so the page
+       grows for a second or more and the section moves down the page.
+       One scrollIntoView at the rebuild aims at the section's place in
+       the half-built page and lands far above the section (found
+       2026-12-17: the Healthcare jump stopped with the section 50,315px
+       below the top of the screen). So: jump at once, then re-aim every
+       200ms until the section's place on the page has stopped moving
+       and the section sits at the top; stop at once if the reader
+       takes the page in hand (a wheel turn or a touch). */
+    var jumpTimer = null;
+    function jumpToSection(el) {
+      if (jumpTimer) { clearInterval(jumpTimer); jumpTimer = null; }
+      if (!el) { window.scrollTo(0, 0); return; }
+      el.scrollIntoView();
+      var tries = 0;
+      var lastY = -1;
+      var still = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (!document.contains(el)) { clearInterval(timer); if (jumpTimer === timer) jumpTimer = null; return; }
+        var rect = el.getBoundingClientRect();
+        var y = Math.round(rect.top + window.scrollY);
+        if (y === lastY) { still++; } else { still = 0; lastY = y; }
+        if (Math.abs(rect.top - 18) <= 2 && still >= 3) { clearInterval(timer); if (jumpTimer === timer) jumpTimer = null; return; }
+        window.scrollTo({ top: Math.max(0, y - 18), behavior: 'auto' });
+        if (tries >= 60) { clearInterval(timer); if (jumpTimer === timer) jumpTimer = null; }
+      }, 200);
+      jumpTimer = timer;
+      ['wheel', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, function h() {
+          clearInterval(timer);
+          if (jumpTimer === timer) jumpTimer = null;
+          window.removeEventListener(ev, h);
+        }, { passive: true });
+      });
+    }
+
     function route() {
       var hash = window.location.hash || "#/";
       var fm = hash.match(/^#\/fiction\/([a-z0-9-]+)/);
@@ -1617,7 +1656,7 @@ function mhFetchRetry(url, opts) {
       if (hash === "#mail-order-skyrim") {
         renderIndex();
         var fel = document.getElementById("mail-order-skyrim");
-        if (fel) { fel.scrollIntoView(); return; }
+        if (fel) { jumpToSection(fel); return; }
         window.scrollTo(0, 0);
         return;
       }
@@ -1634,7 +1673,7 @@ function mhFetchRetry(url, opts) {
       if (hash.indexOf("#cat-") === 0) {
         renderIndex();
         var el = document.getElementById(hash.slice(1));
-        if (el) { el.scrollIntoView(); return; }
+        if (el) { jumpToSection(el); return; }
         window.scrollTo(0, 0);
         return;
       }
