@@ -80,6 +80,23 @@
   .note>*:last-child{margin-bottom:0}
   .partyline{margin:0 0 12px;text-align:center;font-size:17px;color:#5a4632}
   .partyline b{color:#241a12;font-weight:normal}
+  /* THE MORE-THAN-ONE-ENDING LIST (the Admin's design,
+     2026-12-17): when the stay holds two or more travelers,
+     the ending page names them all and asks who is ending
+     this day — one row per traveler, a box to mark, the
+     name in the note panel's light words and the code in a
+     gold chip, in the During the Visit with-rows' dress as
+     this page's dark panel takes it. */
+  .endhead{font-family:Georgia,'Times New Roman',serif;font-size:19px;color:#ffe9b0;margin:0 0 10px}
+  .endrow{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+  .endrow:last-child{margin-bottom:0}
+  .endrow input[type=checkbox]{width:30px;height:30px;flex:none;accent-color:#e8b34b}
+  .endwho{font-size:17px;color:#f3e5c3}
+  .endcode{
+    font-size:15px;font-weight:bold;letter-spacing:1px;color:#e8b34b;
+    border:2px solid #6b5320;border-radius:8px;padding:4px 10px;white-space:nowrap;
+  }
+  .endmark{margin:10px 0 0;font-size:15px;color:#e8b34b}
   .foot{margin:0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
 </style>
 <style>
@@ -119,6 +136,21 @@
 (function(){
   var CHARS_KEY = "mhJournalCharacters";
   var DONE_KEY = "mhJournalVisitDone";
+  /* THE MORE-THAN-ONE ENDING (the Admin's design, 2026-12-17):
+     a stay can end more than once. The stay's people are the
+     character(s) in this device's keeping and the fellow
+     travelers linked to them — their codes kept under
+     mhJournalLinks, their names read from the Hearth's own
+     record and kept under mhJournalLinkNames, as During the
+     Visit reads them. An ending record that does not name
+     everyone leaves the rest unended: the page offers them
+     their own ending, and the record it displaces is first
+     kept whole under mhJournalEndingsPast, so no ending is
+     lost on this device either. */
+  var CODE_KEY = "mhJournalCode";
+  var LINKS_KEY = "mhJournalLinks";
+  var LINKNAMES_KEY = "mhJournalLinkNames";
+  var PAST_KEY = "mhJournalEndingsPast";
 
   /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
      This routine stands in this program from the start, in the shape of
@@ -261,6 +293,183 @@
     return parts.join(" \u00B7 ");
   }
 
+  /* ---------- the stay's people, and who has ended ----------
+     The people of the stay: the character(s) this device
+     keeps, first, then the fellow travelers linked to them,
+     by code. A person's name behind a linked code is read
+     from the Hearth's own record — the PIN list names the
+     PIN that carries the code; that visit's file names the
+     character — through the same small program the other
+     pages read by, and kept on this device once read, in
+     During the Visit's own shape. A name that cannot be
+     read leaves the code standing, with plain words. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  function ghReadFile(pathInRepo){
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    return mhFetchRetry(JOURNAL_SEND_ROAD, opts).then(function(r){
+      if(r.ok) return r.json().then(function(ans){ return String(ans.text || ""); });
+      return r.text().then(function(bodyText){
+        var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+        err.ghStatus = r.status;
+        throw err;
+      });
+    });
+  }
+  function readOwnCode(){
+    try{
+      var c = String(localStorage.getItem(CODE_KEY) || "").toUpperCase();
+      return /^[A-Z]{4}$/.test(c) ? c : "";
+    }catch(e){ return ""; }
+  }
+  function loadLinks(){
+    try{
+      var v = JSON.parse(localStorage.getItem(LINKS_KEY) || "[]");
+      if(!v || v.length === undefined) return [];
+      return v.map(function(c){ return String(c || "").toUpperCase(); })
+              .filter(function(c){ return /^[A-Z]{4}$/.test(c); });
+    }catch(e){ return []; }
+  }
+  function loadLinkNames(){
+    try{
+      var v = JSON.parse(localStorage.getItem(LINKNAMES_KEY) || "{}");
+      return (v && typeof v === "object") ? v : {};
+    }catch(e){ return {}; }
+  }
+  function saveLinkNames(map){
+    try{ localStorage.setItem(LINKNAMES_KEY, JSON.stringify(map)); }catch(e){ mhErrLog("keeping the link names on this device", e, "the names could not be kept; the codes stand and the names are read again next time"); }
+  }
+  var linkNames = loadLinkNames();
+  var linkNamesTried = false;
+  function resolveLinkNames(){
+    var links = loadLinks();
+    var missing = links.filter(function(c){ return !linkNames[c]; });
+    if(!missing.length || linkNamesTried) return;
+    linkNamesTried = true;
+    ghReadFile("visits/pins.json").then(function(text){
+      var list = JSON.parse(text);
+      var pinByCode = {};
+      for(var pin in (list.pins || {})){
+        var e = list.pins[pin];
+        if(e && e.code) pinByCode[String(e.code).toUpperCase()] = pin;
+      }
+      return Promise.all(missing.map(function(code){
+        var pin = pinByCode[code];
+        if(!pin) return null;
+        return ghReadFile("visits/by-pin/" + pin + ".json").then(function(vtext){
+          var v = JSON.parse(vtext);
+          var chars = (v && v.characters) || [];
+          for(var i = 0; i < chars.length; i++){
+            if(chars[i] && chars[i].name){ linkNames[code] = String(chars[i].name); return null; }
+          }
+          return null;
+        }).catch(function(){ return null; });
+      }));
+    }).then(function(){
+      saveLinkNames(linkNames);
+      /* The names stand read: any list row still waiting on a
+         name takes it now, in place — the marks a guest has
+         already made are not disturbed. */
+      var rows = document.querySelectorAll("#endList .endrow");
+      for(var i = 0; i < rows.length; i++){
+        var p = rows[i]._person;
+        if(p && p.code && !p.name && linkNames[p.code]){
+          p.name = linkNames[p.code];
+          var who = rows[i].querySelector(".endwho");
+          if(who) who.textContent = personLabel(p);
+        }
+      }
+    }).catch(function(err){
+      mhErrLog("reading the names behind the linked codes", err, "the names could not be read; the codes stand in the ending list and the rows say the name could not be read");
+    });
+  }
+  /* One person of the stay: {name, byname, code, own} — own
+     marks the character(s) this device keeps; a linked
+     traveler carries a code and, once read, a name. */
+  function stayPeople(party){
+    var people = [];
+    var ownCode = readOwnCode();
+    for(var i=0;i<party.length;i++){
+      people.push({
+        name: String(party[i].name),
+        byname: party[i].byname || "",
+        code: (i === 0 ? ownCode : ""),
+        own: true
+      });
+    }
+    var links = loadLinks();
+    for(var j=0;j<links.length;j++){
+      var code = links[j];
+      if(ownCode && code === ownCode) continue;
+      var dup = false;
+      for(var k=0;k<people.length;k++){ if(people[k].code && people[k].code === code) dup = true; }
+      if(dup) continue;
+      people.push({ name: linkNames[code] || "", byname: "", code: code, own: false });
+    }
+    return people;
+  }
+  function personKey(p){
+    return p.code ? ("code:" + p.code) : ("name:" + p.name);
+  }
+  function personLabel(p){
+    if(p.name) return p.name;
+    return p.code + " — the name could not be read";
+  }
+  function peopleWords(people){
+    var parts = [];
+    for(var i=0;i<people.length;i++){
+      var p = people[i];
+      if(p.code && p.name) parts.push(p.name + " (" + p.code + ")");
+      else if(p.code) parts.push(p.code);
+      else if(p.byname) parts.push(p.name + " (" + p.byname + ")");
+      else parts.push(p.name);
+    }
+    return parts.join(" \u00B7 ");
+  }
+  /* The keys of the people an ending record names as ending.
+     A record carrying no endingPeople names the whole party,
+     as every record before this design did — it covers
+     everyone, and null is the mark of that. */
+  function endedKeySet(done){
+    if(!done || !done.endingPeople || !done.endingPeople.length) return null;
+    var set = {};
+    for(var i=0;i<done.endingPeople.length;i++){
+      var ep = done.endingPeople[i] || {};
+      if(ep.code) set["code:" + String(ep.code).toUpperCase()] = true;
+      if(ep.name) set["name:" + String(ep.name)] = true;
+    }
+    return set;
+  }
+  function remainingPeople(done, people){
+    var set = endedKeySet(done);
+    if(!set) return [];
+    var out = [];
+    for(var i=0;i<people.length;i++){
+      if(!set[personKey(people[i])] && !(people[i].name && set["name:" + people[i].name])) out.push(people[i]);
+    }
+    return out;
+  }
+  /* An ending record this page displaces is first kept
+     whole in the past-endings keeping, so it rides the next
+     trip load beside the new record and no ending is lost. */
+  function pushPast(rec){
+    try{
+      var raw = localStorage.getItem(PAST_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if(!list || list.length === undefined) list = [];
+      list.push(rec);
+      localStorage.setItem(PAST_KEY, JSON.stringify(list));
+    }catch(e){ mhErrLog("keeping the displaced ending record", e, "the earlier ending could not be kept in the past-endings keeping; the error was written in full and the page goes on"); }
+  }
+  /* The marks on the check-off list, kept across the list's
+     own re-drawings (the names read arriving redraws no mark:
+     the marks stand in this keeping of the page's, keyed by
+     the person's key). */
+  var checkedKeys = {};
+
   var main = document.getElementById("main");
 
   function el(tag, cls, text){
@@ -275,11 +484,36 @@
     return n;
   }
 
+  /* The names of the people one ending record names as
+     ending, in the list's own form. */
+  function endingNamesWords(done){
+    var parts = [];
+    var eps = done.endingPeople || [];
+    for(var i=0;i<eps.length;i++){
+      var ep = eps[i] || {};
+      if(ep.name && ep.code) parts.push(ep.name + " (" + ep.code + ")");
+      else if(ep.name) parts.push(ep.name);
+      else if(ep.code) parts.push(ep.code);
+    }
+    return parts.join(" \u00B7 ");
+  }
+
   /* The visit already ended: say so, with the record's own facts,
      and write nothing new. */
   function showEnded(done, justNow){
     main.innerHTML = "";
     if(justNow){
+      var set = endedKeySet(done);
+      var remaining = set ? remainingPeople(done, stayPeople(named(readChars()))) : [];
+      if(set && remaining.length){
+        main.appendChild(noteWith([
+          "The ending is written. \u2713",
+          endingNamesWords(done) + " have ended their visit. The Hearth will gather their story, and their book will be sent to " + done.email + ".",
+          "Those who stay keep their story going \u2014 nothing of it is lost. They can end their own visit when they are ready.",
+          "Farewell, traveler \u2014 and thank you for coming."
+        ]));
+        return;
+      }
       main.appendChild(noteWith([
         "Your visit is ended. \u2713",
         "The Hearth will gather your visit, and your story will be sent to " + done.email + ".",
@@ -287,12 +521,31 @@
         "The road ends where it began \u2014 at the Hearth."
       ]));
     } else {
-      main.appendChild(noteWith([
+      var lines = [
         "This visit has already been ended.",
-        "It was ended " + whenWords(done.endedAt) + ", by " + (done.endedBy === "clay" ? "Clay" : "the guest") + ".",
-        "The story will be sent to " + done.email + "."
-      ]));
+        "It was ended " + whenWords(done.endedAt) + ", by " + (done.endedBy === "clay" ? "Clay" : "the guest") + "."
+      ];
+      if(done.endingPeople && done.endingPeople.length){
+        lines.push("In that ending, " + endingNamesWords(done) + " ended their visit.");
+      }
+      lines.push("The story will be sent to " + done.email + ".");
+      main.appendChild(noteWith(lines));
     }
+  }
+
+  /* The facts of an ending that already stands, shown above
+     the ending form when some of the stay have not ended:
+     those who remain are offered their own ending below. */
+  function factsNote(done){
+    var lines = [
+      "An ending already stands for this stay.",
+      "It was ended " + whenWords(done.endedAt) + ", by " + (done.endedBy === "clay" ? "Clay" : "the guest") + "."
+    ];
+    if(done.endingPeople && done.endingPeople.length){
+      lines.push("In that ending, " + endingNamesWords(done) + " ended their visit. Their book is being made.");
+    }
+    lines.push("Those who stayed can end their own visit below, when they are ready.");
+    return noteWith(lines);
   }
 
   function showNeeds(lines){
@@ -305,11 +558,19 @@
 
   function render(justNow){
     var done = readDone();
-    if(done){ showEnded(done, !!justNow); return; }
+    if(done && justNow){ showEnded(done, true); return; }
 
     var chars = readChars();
     var party = named(chars);
+    var people = stayPeople(party);
+    /* Who has not ended: everyone, when no record stands;
+       the record's own unended rest, when one stands. A
+       record naming no one in particular (every record
+       before this design) covers everyone. */
+    var remaining = done ? remainingPeople(done, people) : people.slice();
+    if(done && remaining.length === 0){ showEnded(done, false); return; }
     if(party.length === 0){
+      if(done){ showEnded(done, false); return; }
       showNeeds([
         "No character yet stands.",
         "The ending needs the character page first: it tells the Hearth who the party is, and whose email the story is sent to. Fill in the character page, then come back here."
@@ -326,31 +587,113 @@
       return;
     }
 
+    /* The form's people: everyone on the stay, when no
+       ending stands; those who remain, when one stands. */
+    var formPeople = done ? remaining : people;
+
     main.innerHTML = "";
+    if(done) main.appendChild(factsNote(done));
     var pl = el("p", "partyline");
-    pl.appendChild(document.createTextNode("The party as it stands: "));
-    var b = el("b", null, partyWords(party));
-    pl.appendChild(b);
+    if(people.length >= 2){
+      pl.appendChild(document.createTextNode(done ? "Those who have not yet ended: " : "The travelers on this stay: "));
+      pl.appendChild(el("b", null, peopleWords(formPeople)));
+    } else {
+      pl.appendChild(document.createTextNode("The party as it stands: "));
+      pl.appendChild(el("b", null, partyWords(party)));
+    }
     main.appendChild(pl);
-    main.appendChild(noteWith([
-      "Thank you for coming to Mogollon's Hearth, and for walking its roads with us.",
-      "When you tap the button below, your visit is ended. The Hearth will gather your visit \u2014 the places you picked, and the pictures and tales you made \u2014 and your story will be made into a book and sent to " + email + ".",
-      "That is all that is asked of you. The book will come to that email when it stands ready.",
-      "\u2014 and may it be read by firelight."
-    ]));
+    if(people.length < 2){
+      main.appendChild(noteWith([
+        "Thank you for coming to Mogollon's Hearth, and for walking its roads with us.",
+        "When you tap the button below, your visit is ended. The Hearth will gather your visit \u2014 the places you picked, and the pictures and tales you made \u2014 and your story will be made into a book and sent to " + email + ".",
+        "That is all that is asked of you. The book will come to that email when it stands ready.",
+        "\u2014 and may it be read by firelight."
+      ]));
+    } else if(done){
+      main.appendChild(noteWith([
+        "The visit can be ended again, for those who remain. Mark each traveler who is ending their visit this day. When you tap the button below, the visit ends for those who are marked \u2014 and for no one else \u2014 and their story will be made into a book and sent to " + email + ".",
+        "Anyone not marked keeps their story going, and nothing of it is lost."
+      ]));
+    } else {
+      main.appendChild(noteWith([
+        "Thank you for coming to Mogollon's Hearth, and for walking its roads with us.",
+        "A stay can end more than once. Mark below each traveler who is ending their visit this day. When you tap the button below, the visit ends for those who are marked \u2014 and for no one else. The Hearth will gather their story \u2014 the places they picked, the pictures and tales they made, and the stops they shared with those who stay \u2014 and their story will be made into a book and sent to " + email + ".",
+        "Those who are not marked do not end. Their story keeps going, and nothing of it is lost. They can end their own visit when they are ready, and the shared stops will stand in their book too."
+      ]));
+    }
+
+    /* The check-off list (the Admin's design, 2026-12-17):
+       it stands when the form's people number two or more.
+       The one who is ending it \u2014 this device's own
+       character, when they stand among the form's people \u2014
+       stands marked, and their mark cannot be taken off. */
+    var markNote = null;
+    if(formPeople.length >= 2){
+      var listBox = el("div", "note");
+      listBox.id = "endList";
+      listBox.appendChild(el("p", "endhead", "Who ends their tale this day?"));
+      var runner = null;
+      for(var ri=0; ri<formPeople.length; ri++){ if(formPeople[ri].own){ runner = formPeople[ri]; break; } }
+      if(runner && checkedKeys[personKey(runner)] === undefined) checkedKeys[personKey(runner)] = true;
+      formPeople.forEach(function(p){
+        var isRunner = !!runner && personKey(p) === personKey(runner);
+        var row = el("div", "endrow");
+        row._person = p;
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = isRunner ? true : !!checkedKeys[personKey(p)];
+        cb.disabled = isRunner;
+        cb.setAttribute("aria-label", "Ending their visit this day: " + (p.name || p.code));
+        cb.addEventListener("change", function(){ checkedKeys[personKey(p)] = cb.checked; });
+        row.appendChild(cb);
+        row.appendChild(el("span", "endwho", personLabel(p) + (isRunner ? " \u2014 thou, who art ending" : "")));
+        if(p.code) row.appendChild(el("span", "endcode", p.code));
+        listBox.appendChild(row);
+      });
+      markNote = el("p", "endmark", "");
+      markNote.style.display = "none";
+      listBox.appendChild(markNote);
+      main.appendChild(listBox);
+      resolveLinkNames();
+    }
+
     var btn = el("button", "btn step", "Yes \u2014 End Our Visit");
     btn.type = "button";
     btn.addEventListener("click", function(){
-      /* One ending only: if a record has come to stand since this
-         page opened, it stands, and nothing new is written. */
+      /* A record that has come to stand since this page
+         opened, covering everyone, stands \u2014 nothing new
+         is written. One covering only some of the stay
+         leaves those who remain to this ending. */
       var standing = readDone();
-      if(standing){ showEnded(standing, false); return; }
+      var people2 = stayPeople(named(readChars()));
+      var form2 = standing ? remainingPeople(standing, people2) : people2;
+      if(standing && form2.length === 0){ showEnded(standing, false); return; }
+      var ending = [];
+      if(form2.length >= 2){
+        for(var i=0;i<form2.length;i++){ if(checkedKeys[personKey(form2[i])]) ending.push(form2[i]); }
+      } else {
+        ending = form2.slice();
+      }
+      if(people2.length >= 2 && ending.length === 0){
+        if(markNote){ markNote.textContent = "No one is marked as ending. Mark who is ending this day \u2014 or go back, and nothing is written."; markNote.style.display = ""; }
+        return;
+      }
+      /* The record this ending displaces is kept whole
+         first, in the past-endings keeping. */
+      if(standing) pushPast(standing);
       var rec = {
         party: JSON.parse(JSON.stringify(readChars())),
         email: email,
         endedAt: new Date().toISOString(),
         endedBy: "guest"
       };
+      /* The record names the people ending this time,
+         whenever the stay holds more than one traveler
+         (the Admin's design, 2026-12-17). A one-traveler
+         stay's record stands exactly as it always has. */
+      if(people2.length >= 2){
+        rec.endingPeople = ending.map(function(p){ return { code: p.code || "", name: p.name || "" }; });
+      }
       try{ localStorage.setItem(DONE_KEY, JSON.stringify(rec)); }catch(e){ mhErrLog("saving the visit-done record", e, "the ending save could not be kept; the error was written in full and the page goes on"); }
       render(true);
     });
