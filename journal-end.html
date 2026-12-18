@@ -320,11 +320,79 @@
       });
     });
   }
+  /* the send road's write twin (the pick-list round,
+     2026-12-17): the ending's mark in the PIN list is written
+     through the same Worker road the character page writes
+     through — one road, both directions */
+  function ghPutFile(pathInRepo, text){
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, text: String(text) })
+    };
+    return mhFetchRetry(JOURNAL_SEND_ROAD, opts).then(function(r){
+      if(r.ok) return r.json().catch(function(){ return { ok: true }; });
+      return r.text().then(function(bodyText){
+        var err = new Error("the writing road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+        err.ghStatus = r.status;
+        throw err;
+      });
+    });
+  }
   function readOwnCode(){
     try{
       var c = String(localStorage.getItem(CODE_KEY) || "").toUpperCase();
       return /^[A-Z]{4}$/.test(c) ? c : "";
     }catch(e){ return ""; }
+  }
+  /* ---------- THE ENDING'S MARK IN THE PIN LIST (the pick-list
+     round, 2026-12-17) ----------
+     THE BUCKET IS PER VISIT (the Admin's word, 2026-12-17):
+     when a person's story has ended, their code goes back into
+     the bucket for the next visit. The bucket is read off the
+     PIN list, so this page writes the mark there: each person
+     ending in this ending has `ended` set on their list entry
+     (the ending's own time), and the character page's bucket
+     and its pick list both read that mark. The ending record
+     above is the truth and stands whether or not the mark
+     lands; a mark that fails is written down in full through
+     mhErrLog and the ending goes on. The people ending are
+     named by the record itself (endingPeople); a record that
+     names none ends this device's own visit, and its own code
+     alone is marked. If an ending is ever lifted by the host's
+     hand, the marks must be lifted by the same hand — no page
+     lifts them. */
+  var PIN_LIST_PATH = "visits/pins.json";
+  function markEndedInList(rec){
+    var codes = [];
+    if(rec && rec.endingPeople && rec.endingPeople.length){
+      rec.endingPeople.forEach(function(p){
+        var c = String((p && p.code) || "").toUpperCase();
+        if(/^[A-Z]{4}$/.test(c) && codes.indexOf(c) === -1) codes.push(c);
+      });
+    }
+    if(!codes.length){
+      var own = readOwnCode();
+      if(own) codes = [own];
+    }
+    if(!codes.length) return;
+    ghReadFile(PIN_LIST_PATH).then(function(text){
+      var list = JSON.parse(text);
+      if(!list || !list.pins) return;
+      var changed = false;
+      for(var pin in list.pins){
+        var e = list.pins[pin];
+        if(e && codes.indexOf(String(e.code || "").toUpperCase()) !== -1 && !e.ended){
+          e.ended = rec.endedAt || new Date().toISOString();
+          changed = true;
+        }
+      }
+      if(!changed) return;
+      list.updatedAt = new Date().toISOString();
+      return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2));
+    }).catch(function(err){
+      mhErrLog("marking the ending in the PIN list", err, "the ending stands; the mark in the list could not be written, so the ended codes stand held until the host's hand frees them");
+    });
   }
   function loadLinks(){
     try{
@@ -696,6 +764,7 @@
         rec.endingPeople = ending.map(function(p){ return { code: p.code || "", name: p.name || "" }; });
       }
       try{ localStorage.setItem(DONE_KEY, JSON.stringify(rec)); }catch(e){ mhErrLog("saving the visit-done record", e, "the ending save could not be kept; the error was written in full and the page goes on"); }
+      markEndedInList(rec);
       render(true);
     });
     main.appendChild(btn);
