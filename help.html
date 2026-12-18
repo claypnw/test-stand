@@ -68,6 +68,19 @@
     box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
   }
   body .btn{margin-left:auto;margin-right:auto}
+  /* THE SHOUT WORDS' HEAR-IT TAP (the Admin's word, 2026-12-17):
+     in the shout words list, each word's sound carries a small
+     Hear it button in the dark-wood dress. The buttons stand
+     hidden until the page's script finds the screen's own speech
+     road standing; where that road does not stand, no button
+     shows, and the written sound stands alone. */
+  .hearbtn{
+    display:none;background:#542d1b;color:#fff;font-weight:700;
+    border:2px solid #2f1a12;border-radius:9px;padding:4px 12px;
+    font-size:14px;font-family:Georgia,'Times New Roman',serif;cursor:pointer;
+    margin:0 2px;vertical-align:baseline;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
   /* The Back button (the Admin, 2026-12-13): the standing floating
      form — fixed at the window's top-left, traveling with the
      window as the page scrolls, so a guest can always go back from
@@ -252,7 +265,46 @@
   <p>If you have made or changed your character and tap <b>Back</b> before you have saved at the Hearth, the page stops you with an ask. It says your character is not saved, and to scroll to the bottom of the page and tap the save button to save it. One button — <b>&ldquo;Go back and save it&rdquo;</b> — takes you back to the page, at the save button. The other — <b>&ldquo;Leave without saving&rdquo;</b> — leaves without saving, if that is your choice. If nothing has changed since you came onto the page, or since your last save, no ask stands: you go straight back.</p>
   <p>Under the arrival day stands <b>Thy PIN</b>. A PIN is four digits, of your own choosing. It is the key that fetches your visit on another device, so no visit can be saved at the Hearth until a PIN stands. Type four digits and press <b>&ldquo;Set my PIN.&rdquo;</b> No two visits share a PIN: if yours already stands taken, the page says so, and you type another. Keep the PIN in memory. If it slips your mind, your host can look it up, or set your visit under a new PIN of his naming.</p>
   <p>At the page's foot, above the save button, stands <b>Thy fellow travelers</b>. If you are traveling with others, the travelers who have come to the Hearth and have not ended their story stand listed there — each by name, with their code beside the name. Check the boxes of your fellows; there is no typing to do, for the Hearth keeps the codes. However many you have — two, three, four. If a fellow comes later, open this page again and check them in then. Your own name never stands in the list, and a traveler whose story has ended does not stand in it. Out on the road, During the Visit will ask who stood with you at each stop, and your story and your book will tell it.</p>
-  <p>When you save your visit at the Hearth, the page gives your character a <b>code</b> — a word of four letters, like <i>DOVA</i>. The pick is made at random, from the codes no open story holds, so no one can know ahead which code a character will get. The save line names it, and from then on it stands in the blue box at the top right of this page, where you can see it and tell it to someone. The code names your character. It is not your PIN: your PIN fetches your visit, and the code does not. Your host can find your character by its code. If you want a different code, tap the blue box five times, fast: your code goes back into the bucket and a new one is picked at random — the same one may come up again. You can do it again the same way. When your story ends, your code goes back into the bucket, and a later visit may be given it.</p>
+  <p>When you save your visit at the Hearth, the page gives your character a <b>code</b> — a word of the dragon tongue, like <i>DOVA</i>. Some of the words have four letters, and some have three, like <i>HUN</i>. The pick is made at random, from the codes no open story holds, so no one can know ahead which code a character will get. The save line names it, and from then on it stands in the blue box at the top right of this page, where you can see it and tell it to someone. The code names your character. It is not your PIN: your PIN fetches your visit, and the code does not. Your host can find your character by its code. If you want a different code, tap the blue box five times, fast: your code goes back into the bucket and a new one is picked at random — the same one may come up again. You can do it again the same way. When your story ends, your code goes back into the bucket, and a later visit may be given it. Your word stands in the shout words list below — find it there, and learn how to say it and what it means.</p>
+  <h3>The shout words</h3>
+  <p>Thy code is a word of the dragon tongue — one of the words the shouts are made of. Here stand all the words a code can be, in the page's own order. Each word stands with how to say it and what it means. Where a word stands in a shout, the shout is named too. If thy screen can speak, a <b>Hear it</b> button stands by each word's sound: tap it, and the sound is spoken aloud.</p>
+  <ul>
+    <li><b>DOVA</b> — say it <i>DOH-vah</i>. <button class="hearbtn" type="button" data-say="DOH-vah">Hear it</button> It means dragon.</li>
+    <li><b>THUM</b> — say it <i>thoom</i>. <button class="hearbtn" type="button" data-say="thoom">Hear it</button> It means the Shout — the voice of power the dragons speak. It is this list's form of the word Thu'um.</li>
+    <li><b>KAAL</b> — say it <i>kahl</i>. <button class="hearbtn" type="button" data-say="kahl">Hear it</button> It means champion — a hero who fights for others.</li>
+    <li><b>HUN</b> — say it <i>hoon</i>. <button class="hearbtn" type="button" data-say="hoon">Hear it</button> It means hero.</li>
+    <li><b>ZIN</b> — say it <i>zeen</i>. <button class="hearbtn" type="button" data-say="zeen">Hear it</button> It means honor.</li>
+    <li><b>VUR</b> — say it <i>voor</i>. <button class="hearbtn" type="button" data-say="voor">Hear it</button> It means valor — a brave heart in battle. It stands in the Battle Fury shout, as its second word.</li>
+    <li><b>YOL</b> — say it <i>yohl</i>. <button class="hearbtn" type="button" data-say="yohl">Hear it</button> It means fire. It is the first word of the Fire Breath shout.</li>
+    <li><b>LOK</b> — say it <i>lohk</i>. <button class="hearbtn" type="button" data-say="lohk">Hear it</button> It means sky. It is the first word of the Clear Skies shout.</li>
+    <li><b>MIR</b> — say it <i>meer</i>. <button class="hearbtn" type="button" data-say="meer">Hear it</button> It means allegiance — standing true with your own. It stands in the Animal Allegiance shout, as its second word.</li>
+    <li><b>FUS</b> — say it <i>foos</i>. <button class="hearbtn" type="button" data-say="foos">Hear it</button> It means force. It is the first word of Unrelenting Force, the shout that throws foes back.</li>
+    <li><b>DREM</b> — say it <i>drem</i>. <button class="hearbtn" type="button" data-say="drem">Hear it</button> It means peace. It stands in the Kyne's Peace shout, as its second word.</li>
+    <li><b>SUUM</b> — say it <i>soom</i>. <button class="hearbtn" type="button" data-say="soom">Hear it</button> It means breath. It is this list's form of the word Su'um.</li>
+    <li><b>LAAS</b> — say it <i>lahs</i>. <button class="hearbtn" type="button" data-say="lahs">Hear it</button> It means life. It is the first word of the Aura Whisper shout.</li>
+    <li><b>LEIN</b> — say it <i>leen</i>. <button class="hearbtn" type="button" data-say="leen">Hear it</button> It means the world.</li>
+    <li><b>SHUL</b> — say it <i>shool</i>. <button class="hearbtn" type="button" data-say="shool">Hear it</button> It means the sun. It stands in the Fire Breath shout, as its third word.</li>
+    <li><b>TIID</b> — say it <i>teed</i>. <button class="hearbtn" type="button" data-say="teed">Hear it</button> It means time. It is the first word of the Slow Time shout.</li>
+    <li><b>WULD</b> — say it <i>woold</i>. <button class="hearbtn" type="button" data-say="woold">Hear it</button> It means whirlwind. It is the first word of the Whirlwind Sprint shout.</li>
+    <li><b>OFAN</b> — say it <i>oh-FAHN</i>. <button class="hearbtn" type="button" data-say="oh-FAHN">Hear it</button> It means give.</li>
+    <li><b>PAAZ</b> — say it <i>pahz</i>. <button class="hearbtn" type="button" data-say="pahz">Hear it</button> It means fair.</li>
+    <li><b>STIN</b> — say it <i>steen</i>. <button class="hearbtn" type="button" data-say="steen">Hear it</button> It means free.</li>
+    <li><b>SIIV</b> — say it <i>seev</i>. <button class="hearbtn" type="button" data-say="seev">Hear it</button> It means find. It is this list's form of the word Siiv.</li>
+    <li><b>WAHL</b> — say it <i>wahl</i>. <button class="hearbtn" type="button" data-say="wahl">Hear it</button> It means to build, or to make.</li>
+    <li><b>AHRK</b> — say it <i>ark</i>. <button class="hearbtn" type="button" data-say="ark">Hear it</button> It means and.</li>
+    <li><b>FENT</b> — say it <i>fent</i>. <button class="hearbtn" type="button" data-say="fent">Hear it</button> It means shall.</li>
+    <li><b>HAAL</b> — say it <i>hahl</i>. <button class="hearbtn" type="button" data-say="hahl">Hear it</button> It means hand.</li>
+    <li><b>KIIN</b> — say it <i>keen</i>. <button class="hearbtn" type="button" data-say="keen">Hear it</button> It means born. It stands in Dovahkiin — the Dragonborn.</li>
+    <li><b>KRIL</b> — say it <i>kril</i>. <button class="hearbtn" type="button" data-say="kril">Hear it</button> It means brave.</li>
+    <li><b>LAAT</b> — say it <i>laht</i>. <button class="hearbtn" type="button" data-say="laht">Hear it</button> It means last.</li>
+    <li><b>NAAL</b> — say it <i>nahl</i>. <button class="hearbtn" type="button" data-say="nahl">Hear it</button> It means by.</li>
+    <li><b>VOTH</b> — say it <i>vohth</i>. <button class="hearbtn" type="button" data-say="vohth">Hear it</button> It means with.</li>
+    <li><b>AAL</b> — say it <i>ahl</i>. <button class="hearbtn" type="button" data-say="ahl">Hear it</button> It means may — the word that starts a wish, as in: may your road lead you home.</li>
+    <li><b>KRAH</b> — say it <i>krah</i>. <button class="hearbtn" type="button" data-say="krah">Hear it</button> It means cold. It stands in the Frost Breath shout, as its second word.</li>
+    <li><b>ALOK</b> — say it <i>ah-LOHK</i>. <button class="hearbtn" type="button" data-say="ah-LOHK">Hear it</button> It means arise — rise up.</li>
+    <li><b>BRON</b> — say it <i>brohn</i>. <button class="hearbtn" type="button" data-say="brohn">Hear it</button> It means a Nord — one of the north people of Skyrim.</li>
+    <li><b>GRAH</b> — say it <i>grah</i>. <button class="hearbtn" type="button" data-say="grah">Hear it</button> It means battle. It stands in the Elemental Fury shout, as its second word.</li>
+  </ul>
   <h3>The book words — keeper of the sending</h3>
   <p>Thy page carries the words <b>&ldquo;The book is sent to this one.&rdquo;</b> Under them, two more fields stand open: the <b>Government name (GUH-V-MENT)</b> and the <b>email</b>.</p>
   <p>The <b>Government name</b> — say it <i>GUH-V-MENT</i>. It is your real name — the name on your official papers, like a driver's license. It is asked once, on your own character page. It is used only to send the book. It never appears in your story or in the book.</p>
@@ -410,7 +462,7 @@
     <li><b>By-name</b> — the second name on your character page, the one that stands with your character name — like &ldquo;the Tall&rdquo; standing with Bram.</li>
     <li><b>The book person</b> — the one person whose character page says &ldquo;The book is sent to this one.&rdquo; The book is sent to the email on that page.</li>
     <li><b>A place's code</b> — the short mark on a place’s own showing in its book. A shop's code is G and five numbers, like G00001. A trail place's code is a letter and two numbers, like A02. During the Visit, you name where you are by its code.</li>
-    <li><b>Thy code</b> — the word of four letters the page gives your character when you save your visit at the Hearth, like <i>DOVA</i>. The pick is made at random from the codes no open story holds. It stands in the blue box at the top right of the Character Page; tap the box five times, fast, to put the code back and pick again. It names your character — it is not your PIN, and it does not fetch your visit. When your story ends, the code goes back for a later visit.</li>
+    <li><b>Thy code</b> — the word the page gives your character when you save your visit at the Hearth, like <i>DOVA</i>. The pick is made at random from the codes no open story holds. It stands in the blue box at the top right of the Character Page; tap the box five times, fast, to put the code back and pick again. It names your character — it is not your PIN, and it does not fetch your visit. When your story ends, the code goes back for a later visit.</li>
     <li><b>Fellow travelers</b> — the travelers your character is linked to, checked off in the list at the foot of the Character Page. During the Visit asks who stood with you at each stop, and your book tells it.</li>
     <li><b>The scroll</b> — the file made when you tap &ldquo;Map it&rdquo; on the Journal page. It holds the day's map page first, then one page for each stop.</li>
     <li><b>A quest</b> — a day you mark as a quest on the Journal page, with its aim written in your own words. A quest day's journey name is The Dragon Bridge.</li>
@@ -535,6 +587,31 @@
   if (!from || !PAGES[from]) return;
   var back = document.querySelectorAll("a.menu-back");
   for (var i = 0; i < back.length; i++) back[i].href = PAGES[from];
+})();
+</script>
+<script>
+/* The shout words' Hear it taps (the Admin's word, 2026-12-17):
+   each word's sound in the shout words list can be heard, spoken
+   by the screen's own built-in speech road — the same family of
+   road the visit page's "Tell It in Your Voice" stands on. No
+   outside company, no new program, no sound files. Where the
+   road does not stand on a screen, the taps do not stand, and
+   the written sound stands alone, as the visit page handles it. */
+(function () {
+  var road = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  var btns = document.querySelectorAll(".hearbtn");
+  if (!road) return;
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].style.display = "inline-block";
+    btns[i].addEventListener("click", function () {
+      var say = this.getAttribute("data-say");
+      if (!say) return;
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(say));
+      } catch (e) {}
+    });
+  }
 })();
 </script>
 </body>
