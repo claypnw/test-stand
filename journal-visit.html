@@ -1127,9 +1127,10 @@
      the characters as the character page keeps them (the Courier
      lifts the sending facts out on its side), the guest's own
      places, every piece with its date, the ending record if it
-     stands, and any mail asks the Journal page had to keep on this
-     device when its own write could not be reached, so no ask is
-     ever lost. It goes as ONE file, under uploads/, named
+     stands (with any endings set aside before it \u2014 a stay's
+     endings all riding together), and any mail asks the Journal
+     page had to keep on this device when its own write could
+     not be reached, so no ask is ever lost. It goes as ONE file, under uploads/, named
      upload-<visitId>-<when>.json. */
   var DONE_KEY = "mhJournalVisitDone";
   var START_KEY = "mhJournalStart";
@@ -1147,6 +1148,17 @@
       var rawEnd = window.localStorage.getItem(DONE_KEY);
       if(rawEnd) ending = JSON.parse(rawEnd);
     }catch(e){ mhErrLog("reading the visit-done record for the upload", e, "the damaged record was read as not standing and the bundle went without it; the error was written in full"); ending = null; }
+    /* The endings this device set aside when a later ending
+       took their place (the more-than-one-ending design,
+       2026-12-17): they ride the same load, so the Courier
+       files every ending a stay has had, not only the one
+       standing last. */
+    var endingsPast = [];
+    try{
+      var rawPast = window.localStorage.getItem("mhJournalEndingsPast");
+      var pastVal = rawPast ? JSON.parse(rawPast) : [];
+      if(pastVal && pastVal.length !== undefined) endingsPast = pastVal;
+    }catch(e){ mhErrLog("reading the past-endings keeping for the upload", e, "the damaged keeping was read as holding no past endings and the bundle went without them; the error was written in full"); endingsPast = []; }
     var mailReqs = [];
     try{
       var rawBox = window.localStorage.getItem(MAIL_OUTBOX_KEY);
@@ -1165,6 +1177,7 @@
       guestPlaces: visit.guestPlaces,
       pieces: visit.pieces,
       ending: ending,
+      endingsPast: endingsPast,
       mailRequests: mailReqs
     };
   }
