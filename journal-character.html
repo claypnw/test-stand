@@ -53,7 +53,7 @@
     padding:8px 14px;color:#1b2a3a;
     background:#a9cdee;border:2px solid #4a7298;
     border-radius:10px;font-family:Georgia,'Times New Roman',serif;
-    font-weight:700;font-size:11pt}
+    font-weight:700;font-size:11pt;cursor:pointer}
   #codeChip[hidden]{display:none}
   @media print{#codeChip{display:none}}
   body>*{margin:0 0 12px}
@@ -159,13 +159,17 @@
   .pickblock>*:last-child{margin-bottom:0}
   .pickq{margin:0;font-size:20px;color:#e8b34b;font-variant:small-caps;letter-spacing:.5px}
   .picknote{margin:0;font-size:15px;color:#c9b18a;line-height:1.4}
-  /* the link box's field: it grows with the codes typed in it */
-  #linkBox{
-    width:100%;box-sizing:border-box;resize:vertical;min-height:52px;
+  /* the link box's field stood here while the codes were typed
+     in; the pick list (2026-12-17) took its place — the rows
+     below wear the field's dress */
+  .linkrow{
+    display:flex;align-items:center;gap:12px;
     background:#171008;color:#f3e5c3;border:2px solid #6b5320;border-radius:8px;
-    padding:11px 12px;font-size:19px;line-height:1.4;
-    font-family:inherit;box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+    padding:11px 12px;font-size:19px;line-height:1.4;margin:0 0 8px;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);cursor:pointer;
   }
+  .linkrow input[type="checkbox"]{width:26px;height:26px;flex:0 0 auto;accent-color:#2f5130;cursor:pointer}
+  .linkrow .linkwho{flex:1 1 auto}
   /* THE ARRIVAL CALENDAR (the cross-device round, 2026-12-15): the
      calendar in the Journal page's own dress, standing here so the
      day you arrive can be set on this page too — one keeping
@@ -222,8 +226,12 @@
        code, standing at the window's top-right whenever one stands
        for the character in this device's keeping; the script below
        fills it and hides it. It stands before the script because
-       the script takes hold of it as the page opens. -->
-  <div id="codeChip" hidden></div>
+       the script takes hold of it as the page opens.
+       THE FIVE TAPS (the pick-list round, 2026-12-17): the box is
+       a button — five taps fast put the code back into the bucket
+       and pick at random again; the script's own words below tell
+       the whole of it. -->
+  <button type="button" id="codeChip" hidden></button>
   <h1>The Character Page</h1>
   <p class="sub">Tell it true — these are the names the story will know you by.</p>
 
@@ -253,16 +261,21 @@
 
   <!-- THE LINK BOX (the link round, 2026-12-17): the Admin's
        first draft of 2026-12-16 — at the bottom of the character
-       page, a box that can grow holds the codes of the travelers
-       this character is linked to, typed in one after the other
-       with a comma between them. Two, three, four — however
-       many. The codes are the four-letter codes that stand at
-       the top of each traveler's own character page; the PIN
-       road stands untouched. -->
+       page, a box holds the travelers this character is linked
+       to. As first built the codes were typed in, one after the
+       other with a comma between them.
+       THE PICK LIST (the pick-list round, 2026-12-17, the
+       Admin's own better idea): no typing. The page lists the
+       people who have arrived and have not ended their story —
+       each by name, with their code beside the name — and the
+       guest checks the boxes of their fellows. If a new person
+       arrives later, the others come back to this page and
+       check that person in; that is the process. The typed box
+       is out. The PIN road stands untouched. -->
   <div class="pickblock" id="linkBlock">
     <p class="pickq">Thy fellow travelers</p>
-    <p class="picknote">Traveling with others? Each fellow traveler has a code of their own &mdash; it stands at the top of their character page. Type their codes here, one after the other with a comma between them, like this: THUM, KAAL. However many thou hast &mdash; two, three, four. Out on the road, During the Visit will ask who stood with thee at each stop, and thy story will tell it.</p>
-    <textarea id="linkBox" rows="2" autocomplete="off" placeholder="THUM, KAAL"></textarea>
+    <p class="picknote">Traveling with others? Here stand the travelers who have come to the Hearth and have not ended their story &mdash; each by name, with their code beside it. Check the boxes of thy fellows; there is no typing to do, for the Hearth keeps the codes. If a fellow comes later, open this page again and check them in then. Out on the road, During the Visit will ask who stood with thee at each stop, and thy story will tell it.</p>
+    <div id="linkList"></div>
     <p class="kept" id="linkNote"></p>
   </div>
 
@@ -890,12 +903,18 @@
      stand at four letters, each keeping its word's face —
      the last letter doubled. The order stands as it stood,
      and the three words already handed out in their true
-     form (DOVA, THUM, KAAL) are untouched. */
+     form (DOVA, THUM, KAAL) are untouched.
+     THE PICK-LIST ROUND (2026-12-17): the doubled forms then
+     came out the same day, at the Admin's word — in their
+     places stand true four-letter words of the dragon tongue,
+     of the same kind as the rest of the list: JOOR, KRII,
+     GAAN, HAAS, SLEN, IISS, FRUL, and FAAL. No code already
+     handed out changed. */
   var CODE_KEY = "mhJournalCode";
-  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "HUNN", "ZINN", "VURR", "YOLL", "LOKK", "MIRR", "FUSS",
+  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "JOOR", "KRII", "GAAN", "HAAS", "SLEN", "IISS", "FRUL",
     "DREM", "SUUM", "LAAS", "LEIN", "SHUL", "TIID", "WULD", "OFAN", "PAAZ", "STIN",
     "SIIV", "WAHL", "AHRK", "FENT", "HAAL", "KIIN", "KRIL", "LAAT", "NAAL", "VOTH",
-    "AALL", "KRAH", "ALOK", "BRON", "GRAH"];
+    "FAAL", "KRAH", "ALOK", "BRON", "GRAH"];
   function loadCode() {
     var raw = null;
     try { raw = localStorage.getItem(CODE_KEY); } catch (e) { raw = null; }
@@ -906,17 +925,16 @@
   }
   /* ---------- THE LINKS (the link round, 2026-12-17) ----------
      The Admin's first draft of 2026-12-16: at the bottom of this
-     page, a box that can grow holds the codes of the travelers
-     this character is linked to, typed in one after the other
-     with a comma between them — two, three, four, however many.
-     The links are kept on this device under mhJournalLinks,
-     ride in the visit file at the save beside the code, and
-     stand in the list entry too, so a fetch brings them to any
-     device and During the Visit can ask, at each stop, who
-     stood with this traveler there. A word that is not four
-     letters does not stand as a code, and the page says so;
-     this character's own code typed in the box is taken out —
-     a traveler is not their own fellow. */
+     page, a box holds the travelers this character is linked
+     to. As first built the codes were typed in, one after the
+     other with a comma between them; the pick-list round
+     (2026-12-17) took the typing out — the people are listed
+     and checked in, in the pick list below. The links are kept
+     on this device under mhJournalLinks, ride in the visit
+     file at the save beside the code, and stand in the list
+     entry too, so a fetch brings them to any device and During
+     the Visit can ask, at each stop, who stood with this
+     traveler there. */
   var LINKS_KEY = "mhJournalLinks";
   function loadLinks() {
     var v = keptJSON(LINKS_KEY, []);
@@ -931,57 +949,104 @@
   function saveLinks(codes) {
     try { localStorage.setItem(LINKS_KEY, JSON.stringify(codes)); } catch (e) { mhErrLog("keeping the links on this device", e, "the links could not be kept on this device; the page went on"); }
   }
-  /* the box's words, read as codes: split on the commas, each
-     word righted to its four letters; the words that cannot
-     stand are named back, and the character's own code is
-     named as standing apart */
-  function parseLinks(text) {
-    var parts = String(text || "").split(",");
-    var codes = [], bad = [], own = false;
-    var mine = loadCode();
-    for (var i = 0; i < parts.length; i++) {
-      var w = parts[i].replace(/\s+/g, "").toUpperCase();
-      if (!w) continue;
-      if (!/^[A-Z]{4}$/.test(w)) { bad.push(parts[i].replace(/^\s+|\s+$/g, "")); continue; }
-      if (mine && w === mine) { own = true; continue; }
-      if (codes.indexOf(w) === -1) codes.push(w);
-    }
-    return { codes: codes, bad: bad, own: own };
-  }
-  function linkNoteText(parsed) {
-    var bits = [];
-    if (parsed.codes.length) bits.push("Linked to: " + parsed.codes.join(", ") + ".");
-    else bits.push("No fellow travelers stand linked yet.");
-    if (parsed.own) bits.push("Thy own code stands apart \u2014 it is not typed here.");
-    if (parsed.bad.length) bits.push("These do not stand as codes: " + parsed.bad.join(", ") + " \u2014 a code is four letters, as stands at the top of a character page.");
-    return bits.join(" ");
-  }
-  var linkBoxEl = document.getElementById("linkBox");
+  /* THE PICK LIST (the pick-list round, 2026-12-17): the typed
+     box is out. The list names every character in the PIN list
+     whose story has not ended — each by name, with their code
+     beside the name, and a box to check. The name is read the
+     ending page's own way: the list names the PIN behind the
+     code, and that visit's file names the character. Checking
+     or unchecking settles the keeping at once, in the same
+     keeping as before (loadLinks / saveLinks), and the save
+     below carries the links into the visit file and the list
+     entry as it always has. This character's own name never
+     stands in the list; a person whose story has ended does
+     not stand in it. A kept link to someone not standing in
+     the list (their story has ended, or the list could not be
+     read) is left as it stands. If the PIN list cannot be
+     read, the page says so in plain words, the list stands
+     empty, and nothing is written. */
+  var linkListEl = document.getElementById("linkList");
   var linkNoteEl = document.getElementById("linkNote");
-  function settleLinkBox(parsed) {
-    /* the input road calls this with its event standing in the
-       place of the parse — anything that is not a parse is read
-       again from the box's own words */
-    if (!parsed || !parsed.codes) parsed = parseLinks(linkBoxEl.value);
-    saveLinks(parsed.codes);
-    linkNoteEl.textContent = linkNoteText(parsed);
-    linkNoteEl.className = "kept" + (parsed.bad.length ? " bad" : (parsed.codes.length ? " yes" : ""));
+  function linkNoteFromRows(rows) {
+    var named = [];
+    rows.forEach(function (r) { if (r.cb.checked) named.push(r.who); });
+    if (!linkNoteEl) return;
+    if (named.length) {
+      linkNoteEl.textContent = "Checked in: " + named.join(", ") + ". Save thy visit below, and the link is kept.";
+      linkNoteEl.className = "kept yes";
+    } else {
+      linkNoteEl.textContent = "No fellow travelers stand checked in yet.";
+      linkNoteEl.className = "kept";
+    }
   }
-  if (linkBoxEl) {
-    linkBoxEl.value = loadLinks().join(", ");
-    linkNoteEl.textContent = linkNoteText({ codes: loadLinks(), bad: [], own: false });
-    if (loadLinks().length) linkNoteEl.className = "kept yes";
-    linkBoxEl.addEventListener("input", settleLinkBox);
-    linkBoxEl.addEventListener("change", function () {
-      /* the box is rewritten to the standing codes alone, and
-         the note is settled from the words as typed — so what
-         was taken out (a word that does not stand, the own
-         code) is still named after the box is cleaned */
-      var parsed = parseLinks(linkBoxEl.value);
-      linkBoxEl.value = parsed.codes.join(", ");
-      settleLinkBox(parsed);
+  function settleLinkChecks(rows) {
+    var kept = loadLinks();
+    rows.forEach(function (r) {
+      var at = kept.indexOf(r.code);
+      if (r.cb.checked && at === -1) kept.push(r.code);
+      if (!r.cb.checked && at !== -1) kept.splice(at, 1);
+    });
+    saveLinks(kept);
+    linkNoteFromRows(rows);
+  }
+  function buildLinkList() {
+    if (!linkListEl) return;
+    readPinList().then(function (list) {
+      var mine = loadCode();
+      var myPin = "";
+      try { myPin = localStorage.getItem(PIN_KEY) || ""; } catch (e) { myPin = ""; }
+      var people = [];
+      if (list && list.pins) {
+        for (var pin in list.pins) {
+          var e = list.pins[pin];
+          if (!e || pin === myPin || e.ended) continue;
+          var code = String(e.code || "").toUpperCase();
+          if (!/^[A-Z]{4}$/.test(code) || code === mine) continue;
+          people.push({ pin: pin, code: code });
+        }
+      }
+      if (!people.length) {
+        linkListEl.innerHTML = "";
+        if (linkNoteEl) { linkNoteEl.textContent = "No other traveler has come to the Hearth yet. When one does, their name will stand here to check in."; linkNoteEl.className = "kept"; }
+        return;
+      }
+      var kept = loadLinks();
+      var rows = [];
+      linkListEl.innerHTML = "";
+      people.forEach(function (p) {
+        var row = document.createElement("label");
+        row.className = "linkrow";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = kept.indexOf(p.code) !== -1;
+        var span = document.createElement("span");
+        span.className = "linkwho";
+        span.textContent = p.code;
+        row.appendChild(cb);
+        row.appendChild(span);
+        linkListEl.appendChild(row);
+        var rec = { code: p.code, cb: cb, who: p.code, span: span };
+        rows.push(rec);
+        cb.addEventListener("change", function () { settleLinkChecks(rows); });
+        ghReadFile("visits/by-pin/" + p.pin + ".json").then(function (text) {
+          var v = JSON.parse(text);
+          var nm = (v.characters && v.characters[0] && v.characters[0].name) || "";
+          rec.who = (nm ? nm : p.code) + " (" + p.code + ")";
+          span.textContent = rec.who;
+          linkNoteFromRows(rows);
+        }).catch(function () {
+          rec.who = p.code + " \u2014 the name could not be read";
+          span.textContent = rec.who;
+        });
+      });
+      linkNoteFromRows(rows);
+    }).catch(function (err) {
+      mhErrLog("reading the list of fellow travelers", err, "the page said the list could not be read and nothing was changed");
+      linkListEl.innerHTML = "";
+      if (linkNoteEl) { linkNoteEl.textContent = "The list of fellow travelers could not be read just now, so no names stand here. Thy links as they stand are kept \u2014 nothing was changed. Try again when the connection is stronger."; linkNoteEl.className = "kept bad"; }
     });
   }
+  buildLinkList();
   /* the chip at the window's top-right: the code stands there
      whenever one stands for the character in this keeping, and
      the chip hides when none does */
@@ -992,32 +1057,156 @@
     if (code) { chip.textContent = "Thy code: " + code; chip.hidden = false; }
     else { chip.textContent = ""; chip.hidden = true; }
   }
-  /* a code the list names for another visit is that visit's own
-     and is never handed out again */
+  /* ---------- THE FIVE TAPS (the pick-list round, 2026-12-17) ----------
+     The Admin's word: the blue code box is a button. Five taps
+     fast — five taps inside three seconds; a tap older than
+     three seconds falls out of the count, so five slow taps do
+     nothing — put the character's code back into the bucket and
+     pick at random again from it (the character's own word
+     stands in the bucket, so the same code may come up; that is
+     fine). It can be done again the same way. The new code is
+     written everywhere the old one was kept, in this one act:
+     this device's keeping, the PIN list entry, and this visit's
+     file; and every other open entry whose links named the old
+     code is brought to the new code in the same list writing,
+     and that fellow's visit file is brought to it too, the
+     visit files one at a time (the road writes to one
+     repository, and writings sent together can crowd each
+     other out; a file that will not come is tried once more
+     after a wait and named in the line if it still will not).
+     NOT carried by these roads, named plain: a fellow's own
+     device keeps the old code in its links until they fetch
+     their visit again (the fetch writes the visit file's links
+     into the device, so the new code comes with it); the marks
+     already made at stops on a fellow's device, and stories
+     already filed at the Hearth, keep the code they were made
+     under. A character not yet saved at the Hearth (no PIN or
+     no code standing) is told to save first, in plain words. */
+  var chipTaps = [];
+  var repickBusy = false;
+  function repickCode() {
+    if (repickBusy) return;
+    var pin = "";
+    try { pin = localStorage.getItem(PIN_KEY) || ""; } catch (e) { pin = ""; }
+    var old = loadCode();
+    var note = document.getElementById("saveVisitNote");
+    if (!/^\d{4}$/.test(pin) || !old) {
+      if (note) { note.textContent = "There is no code to pick again yet \u2014 set thy PIN and save thy visit at the Hearth first, and the code will stand here."; note.className = "kept bad"; }
+      return;
+    }
+    repickBusy = true;
+    if (note) { note.textContent = "Picking thy code again\u2026"; note.className = "kept"; }
+    readPinList().then(function (list) {
+      if (!list || !list.pins || !list.pins[pin]) throw new Error("this visit does not stand in the Hearth's book yet");
+      var fresh = nextCode(list, pin);
+      if (!fresh) throw new Error("the bucket of codes stands empty");
+      var touchedVisits = [];
+      for (var p in list.pins) {
+        var e = list.pins[p];
+        if (!e) continue;
+        if (p === pin) { e.code = fresh; continue; }
+        if (e.links && e.links.indexOf(old) !== -1) {
+          e.links = e.links.map(function (c) { return c === old ? fresh : c; });
+          touchedVisits.push(p);
+        }
+      }
+      list.updatedAt = new Date().toISOString();
+      return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
+        saveCode(fresh);
+        showCode();
+        function bringFile(fp, isOwn) {
+          function once() {
+            return ghReadFile("visits/by-pin/" + fp + ".json").then(function (text) {
+              var v = JSON.parse(text);
+              if (isOwn) v.code = fresh;
+              else if (v.links && v.links.indexOf(old) !== -1) v.links = v.links.map(function (c) { return c === old ? fresh : c; });
+              else return null;
+              return ghPutFile("visits/by-pin/" + fp + ".json", JSON.stringify(v, null, 2));
+            }).catch(function (err) { if (err && err.ghStatus === 404) return null; throw err; });
+          }
+          return once().catch(function () {
+            return new Promise(function (resolve) { setTimeout(resolve, 2500); }).then(once);
+          });
+        }
+        var chain = bringFile(pin, true);
+        var unbrought = 0;
+        chain = chain.catch(function (err) { unbrought++; mhErrLog("bringing this visit's file to the new code", err, "the code stands changed in the Hearth's book; this visit's file could not be brought to it and the page said so"); });
+        touchedVisits.forEach(function (fp) {
+          chain = chain.then(function () { return bringFile(fp, false); })
+            .catch(function (err) { unbrought++; mhErrLog("bringing a fellow's visit file to the new code", err, "the code stands changed in the Hearth's book; the fellow's file could not be brought to it and the page said so"); });
+        });
+        return chain.then(function () { return unbrought; });
+      }).then(function (unbrought) {
+        repickBusy = false;
+        if (note) {
+          if (unbrought) {
+            note.textContent = "\u2713 Thy code is changed: it is now " + fresh + ", and it stands at the top of this page and in the Hearth's book. " + unbrought + (unbrought === 1 ? " visit file could" : " visit files could") + " not be brought to the new code just now \u2014 tell thy host, and he can set them right.";
+            note.className = "kept yes";
+          } else if (fresh === old) {
+            note.textContent = "\u2713 The bucket gave thee the same code again: " + fresh + ". It stands as it stood.";
+            note.className = "kept yes";
+          } else {
+            note.textContent = "\u2713 Thy code is changed: it is now " + fresh + ", and it stands at the top of this page. The Hearth's book and thy fellows' links were brought to the new code.";
+            note.className = "kept yes";
+          }
+        }
+      });
+    }).catch(function (err) {
+      repickBusy = false;
+      mhErrLog("picking the code again", err, "the code stands as it stood and the page said so");
+      if (note) { note.textContent = "Thy code could not be picked again just now. It stands as it stood \u2014 nothing was changed here. Try again when the connection is stronger."; note.className = "kept bad"; }
+    });
+  }
+  (function () {
+    var chip = document.getElementById("codeChip");
+    if (!chip) return;
+    chip.addEventListener("click", function () {
+      var now = Date.now();
+      chipTaps = chipTaps.filter(function (t) { return now - t <= 3000; });
+      chipTaps.push(now);
+      if (chipTaps.length >= 5) { chipTaps = []; repickCode(); }
+    });
+  })();
+  /* a code an OPEN story in the list names for another visit
+     is that visit's own while its story is open.
+     THE BUCKET IS PER VISIT (the Admin's word, 2026-12-17):
+     an entry carrying the ending's mark (ended, written by
+     the ending page) holds nothing — its code stands back in
+     the bucket for the next visit. */
   function codeTaken(list, code, notPin) {
     for (var p in list.pins) {
-      if (p !== notPin && list.pins[p] && list.pins[p].code === code) return true;
+      if (p !== notPin && list.pins[p] && list.pins[p].code === code && !list.pins[p].ended) return true;
     }
     return false;
   }
-  /* the next code in the line: the first word of the standing
-     list that no entry in the PIN list carries. An empty answer
-     means the line stands full — no code is invented past it. */
-  function nextCode(list) {
+  /* The words no open story holds — the bucket this visit
+     picks from. */
+  function bucketWords(list, notPin) {
+    var free = [];
     for (var i = 0; i < CODE_WORDS.length; i++) {
-      if (!codeTaken(list, CODE_WORDS[i], "")) return CODE_WORDS[i];
+      if (!codeTaken(list, CODE_WORDS[i], notPin)) free.push(CODE_WORDS[i]);
     }
-    return "";
+    return free;
+  }
+  /* THE RANDOM PICK (the Admin's word, 2026-12-17): the code
+     is picked at random from the bucket — no one can know
+     ahead who gets what code. The in-order hand-out is out.
+     An empty answer means the bucket stands empty — no code
+     is invented past the list. */
+  function nextCode(list, notPin) {
+    var free = bucketWords(list, notPin || "");
+    if (!free.length) return "";
+    return free[Math.floor(Math.random() * free.length)];
   }
   /* the code this visit stands under, settled against the list
      at the save: the one its own list entry already carries;
-     else the one this device keeps, when no other visit carries
-     it; else the next in the line */
+     else the one this device keeps, when no open story carries
+     it; else a random pick from the bucket */
   function settleCode(list, key, entry) {
     if (entry && entry.code) return String(entry.code);
     var kept = loadCode();
     if (kept && !codeTaken(list, kept, key.pin)) return kept;
-    return nextCode(list);
+    return nextCode(list, key.pin);
   }
   /* whose visit a list entry names, against this page's facts as
      they stand: the entry is this visit's own when its arrival
@@ -1115,12 +1304,15 @@
       /* THE CODE, settled at the save (the code round,
          2026-12-17): the visit's code is settled against the
          list before the claim is written — the one its entry
-         already carries, the one this device keeps, or the next
-         in the line. A line standing full stops the save in
-         plain words: no code is invented past it. The code is
-         written into the list entry with the claim, and into
-         the visit file below, and kept on this device, so all
-         three name the same word. */
+         already carries, the one this device keeps, or a
+         random pick from the bucket of words no open story
+         holds (the pick-list round, 2026-12-17: the pick is
+         random, and a code an ended story held stands free
+         again). A bucket standing empty stops the save in
+         plain words: no code is invented past the list. The
+         code is written into the list entry with the claim,
+         and into the visit file below, and kept on this
+         device, so all three name the same word. */
       var code = settleCode(list, key, entry);
       if (!code) {
         saveBusy = false;
