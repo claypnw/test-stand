@@ -869,12 +869,29 @@
      the PIN, and in the visit file itself, so a fetch brings it
      back with the visit. It stands at the window's top-right, in
      the chip above, every time this page opens with that
-     character standing in it. */
+     character standing in it.
+     THE LIST'S OWN FIX (the more-than-one-ending round,
+     2026-12-17): eight words of this list as first written
+     stood at three letters — HUN, ZIN, VUR, YOL, LOK, MIR,
+     FUS, AAL — while every road that reads a code (this
+     page's own loadCode and link box, During the Visit, the
+     Journal, the ending page) takes a code as four letters,
+     as the Admin's design says and the help says. A character
+     handed a three-letter word held a code no road could
+     read back: the chip never stood, the visit file carried
+     no code, and the word could not be typed as a link. The
+     fault slept because the first codes handed out (DOVA,
+     THUM, KAAL) are four letters; it woke the first time a
+     third traveler stood on one stay. The eight words now
+     stand at four letters, each keeping its word's face —
+     the last letter doubled. The order stands as it stood,
+     and the three words already handed out in their true
+     form (DOVA, THUM, KAAL) are untouched. */
   var CODE_KEY = "mhJournalCode";
-  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "HUN", "ZIN", "VUR", "YOL", "LOK", "MIR", "FUS",
+  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "HUNN", "ZINN", "VURR", "YOLL", "LOKK", "MIRR", "FUSS",
     "DREM", "SUUM", "LAAS", "LEIN", "SHUL", "TIID", "WULD", "OFAN", "PAAZ", "STIN",
     "SIIV", "WAHL", "AHRK", "FENT", "HAAL", "KIIN", "KRIL", "LAAT", "NAAL", "VOTH",
-    "AAL", "KRAH", "ALOK", "BRON", "GRAH"];
+    "AALL", "KRAH", "ALOK", "BRON", "GRAH"];
   function loadCode() {
     var raw = null;
     try { raw = localStorage.getItem(CODE_KEY); } catch (e) { raw = null; }
