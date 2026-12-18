@@ -874,13 +874,17 @@
      that cannot be read leaves the code standing alone, with
      plain words in the box. */
   var LINKS_KEY = "mhJournalLinks";
+  /* THE TWO-FORM CODE (the Admin's design, 2026-12-17): codes are
+     kept and matched by their key — three letters and the dash,
+     or four letters; what a person sees is the word alone. */
+  function seenOf(code) { return String(code || "").replace(/-$/, ""); }
   var LINKNAMES_KEY = "mhJournalLinkNames";
   function loadLinks(){
     try{
       var v = JSON.parse(localStorage.getItem(LINKS_KEY) || "[]");
       if(!v || v.length === undefined) return [];
       return v.map(function(c){ return String(c || "").toUpperCase(); })
-              .filter(function(c){ return /^[A-Z]{4}$/.test(c); });
+              .filter(function(c){ return /^[A-Z]{4}$/.test(c) || /^[A-Z]{3}-$/.test(c); }); /* the two-form code: keys of three letters carry the dash (2026-12-17) */
     }catch(e){ return []; }
   }
   function loadLinkNames(){
@@ -931,7 +935,7 @@
   var tipTimer = null;
   function showNameTip(code, x, y){
     var name = linkNames[code];
-    nameTip.textContent = name ? (name + " \u2014 " + code) : ("The name behind " + code + " could not be read.");
+    nameTip.textContent = name ? (name + " \u2014 " + seenOf(code)) : ("The name behind " + seenOf(code) + " could not be read.");
     nameTip.hidden = false;
     var w = nameTip.offsetWidth || 160, h = nameTip.offsetHeight || 40;
     nameTip.style.left = Math.max(4, Math.min(x - w / 2, (window.innerWidth || 360) - w - 4)) + "px";
@@ -943,7 +947,7 @@
     if(!w.length) return "Thou stood alone at this stop.";
     var bits = w.map(function(c){
       var n = (draft.withNames && draft.withNames[c]) || linkNames[c] || "";
-      return n ? (n + " (" + c + ")") : c;
+      return n ? (n + " (" + seenOf(c) + ")") : seenOf(c);
     });
     return "With thee at this stop: " + bits.join(", ") + ".";
   }
@@ -967,7 +971,7 @@
       var cb = document.createElement("input");
       cb.type = "checkbox";
       cb.checked = !!draft && draft.with.indexOf(code) >= 0;
-      cb.setAttribute("aria-label", "I am with this traveler at this stop: " + code);
+      cb.setAttribute("aria-label", "I am with this traveler at this stop: " + seenOf(code));
       cb.addEventListener("change", function(){
         if(!draft) return;
         var i = draft.with.indexOf(code);
@@ -977,7 +981,7 @@
         keepDraft();
         note.textContent = withLine();
       });
-      var span = el("span", "withcode", code);
+      var span = el("span", "withcode", seenOf(code));
       span.title = linkNames[code] || "";
       span.addEventListener("mouseenter", function(ev){ showNameTip(code, ev.clientX, ev.clientY); });
       span.addEventListener("mousemove", function(ev){ if(!nameTip.hidden) showNameTip(code, ev.clientX, ev.clientY); });
