@@ -28,24 +28,7 @@
      "title": "Projects"
     }
    ],
-   "waiting": [
-    {
-     "lines": [
-      "The map program for the motorhome search stopped on December 18, 2026, at 3:53 AM Arizona time. It was started with --help, the standard way to ask a program how it is used, and it has no help handling, so it stopped with an error. This has happened 2 times in real use.",
-      "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. Nothing else in the program changes.",
-      "Tested on a copy on December 15, 2026: it passed. It waits on your word to go in."
-     ],
-     "title": "The map program help fix"
-    },
-    {
-     "lines": [
-      "The daily job runner was started with --help on December 18, 2026, at 4:05 AM Arizona time, and stopped with an error: it tried to open --help as its record file. This has happened 7 times.",
-      "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. The checker and its answers do not change. This is the same change as the map program help fix.",
-      "Tested on a copy on December 18, 2026: it passed. It waits on your word to go in."
-     ],
-     "title": "The daily job runner help fix"
-    }
-   ]
+   "waiting": []
   },
   {
    "lines": [
@@ -222,6 +205,14 @@
  "done": [
   {
    "date": "December 18, 2026",
+   "text": "The daily job runner help fix went in at Clay's word: --help now prints how the program is used and ends cleanly, and a wrong word gets a plain answer instead of an error. The checker and its answers did not change. It was tested on the live road."
+  },
+  {
+   "date": "December 18, 2026",
+   "text": "The map program help fix went in at Clay's word: --help now prints how the program is used and ends cleanly, and a wrong word gets a plain answer instead of an error. It was tested on the live road."
+  },
+  {
+   "date": "December 18, 2026",
    "text": "The Hearth prop inventory publish check fix went in at Clay's word: its GitHub read now carries Clay's GitHub key, so the limit is 5,000 reads an hour in place of 60. Tested on the live road: the check ran and matched."
   },
   {
@@ -310,7 +301,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Friday, December 18, 2026, 7:15 AM Arizona time",
+ "updated": "Friday, December 18, 2026, 7:16 AM Arizona time",
  "waiting": [
   {
    "lines": [
@@ -318,22 +309,6 @@
     "The entries go up without them. The questions are yours to judge when you choose."
    ],
    "title": "The Gilded Pages — 81 questions about missing pieces"
-  },
-  {
-   "lines": [
-    "The map program for the motorhome search stopped on December 18, 2026, at 3:53 AM Arizona time. It was started with --help, the standard way to ask a program how it is used, and it has no help handling, so it stopped with an error. This has happened 2 times in real use.",
-    "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. Nothing else in the program changes.",
-    "Tested on a copy on December 15, 2026: it passed. It waits on your word to go in."
-   ],
-   "title": "The map program help fix"
-  },
-  {
-   "lines": [
-    "The daily job runner was started with --help on December 18, 2026, at 4:05 AM Arizona time, and stopped with an error: it tried to open --help as its record file. This has happened 7 times.",
-    "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. The checker and its answers do not change. This is the same change as the map program help fix.",
-    "Tested on a copy on December 18, 2026: it passed. It waits on your word to go in."
-   ],
-   "title": "The daily job runner help fix"
   }
  ]
 }
