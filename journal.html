@@ -572,7 +572,7 @@
   function keptCode() {
     try {
       var c = window.localStorage.getItem("mhJournalCode") || "";
-      return /^[A-Z]{4}$/.test(c) ? c : "";
+      return (/^[A-Z]{4}$/.test(c) || /^[A-Z]{3}-$/.test(c)) ? c : ""; /* the two-form code: a key is four letters, or three letters and the dash (the Admin's design, 2026-12-17) */
     } catch (e) { return ""; }
   }
   function keptLinks() {
