@@ -712,7 +712,7 @@ footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0
 </script>
 <script>
 (function () {
-  var ROAD = "https://morning-scroll-notes.claypnw.workers.dev/";
+  var ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
   var win = document.getElementById('note-win');
   var openB = document.getElementById('note-open');
   var closeB = document.getElementById('note-close');
@@ -739,7 +739,7 @@ footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0
     sendB.disabled = true;
     status.textContent = 'Sending thy note\u2026';
     fetch(ROAD, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: from, words: words, trap: trap }) })
+      body: JSON.stringify({ note: true, from: from, words: words, trap: trap }) })
     .then(function (r) {
       return r.json().then(function (a) { return { ok: r.ok && a.ok, a: a }; });
     })
