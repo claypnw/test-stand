@@ -216,6 +216,7 @@
     <div class="frame" id="picFrame"><span class="none">No picture yet.</span></div>
     <input type="file" id="picFile" accept="image/*" style="display:none">
     <button class="btn gold" id="picBtn" type="button">Take or Pick a Picture</button>
+    <p class="answer" id="picNote"></p>
     <button class="btn" id="toTaleBtn" type="button" style="display:none">Go On to Thy Tale</button>
     <button class="btn quiet" id="picBackBtn" type="button">Back to the Place</button>
   </div>
@@ -766,16 +767,45 @@
   document.getElementById("picBackBtn").addEventListener("click", function(){ show("stepPlace"); });
 
   /* read the picked picture, settle it to a size this device can hold,
-     and keep it in the draft (implementation choice: at most 1024px) */
+     and keep it in the draft (implementation choice: at most 1024px).
+     The photo checks (the security changes round, 2026-12-18 — check 04
+     of the final security document): the file's own type and size are
+     checked before it is read, and its width and height once it is
+     read. The settled picture — drawn through the canvas and written
+     out as a JPEG — is the only form ever kept, so the place data a
+     camera writes inside a photo file does not travel with the kept
+     picture. A picture that fails a check, or cannot be settled, is
+     refused in plain words on this step and nothing is kept. */
   function takePicture(file, done){
+    var picNote = document.getElementById("picNote");
+    var MAX_PHOTO_BYTES = 20 * 1024 * 1024;
+    var okTypes = { "image/jpeg": true, "image/png": true, "image/webp": true };
+    function refuse(line, where, err){
+      mhErrLog(where, err, "the error was written in full; the picture was refused in plain words and nothing was kept");
+      if(picNote) picNote.textContent = line;
+      done();
+    }
+    if(!okTypes[String(file.type || "")]){
+      refuse("That file is not a picture this page can take. Pick a photo in JPEG, PNG, or WebP form.", "checking the picked picture's type", new Error("the picked file's type is " + (file.type || "not named")));
+      return;
+    }
+    if(file.size > MAX_PHOTO_BYTES){
+      refuse("That picture file is too large for this page to take. Pick a smaller one.", "checking the picked picture's size", new Error("the picked file is " + file.size + " bytes, over the " + MAX_PHOTO_BYTES + " byte limit"));
+      return;
+    }
+    if(picNote) picNote.textContent = "";
     var reader = new FileReader();
     reader.onload = function(){
       var dataUrl = String(reader.result || "");
       var image = new Image();
       image.onload = function(){
+        var w = image.width, h = image.height;
+        if(!w || !h){
+          refuse("That file could not be read as a picture. Pick another.", "checking the picked picture's width and height", new Error("the read picture reports width " + w + " and height " + h));
+          return;
+        }
         try{
           var maxDim = 1024;
-          var w = image.width, h = image.height;
           var scale = Math.min(1, maxDim / Math.max(w, h));
           var cv = document.createElement("canvas");
           cv.width = Math.max(1, Math.round(w * scale));
@@ -784,13 +814,13 @@
           ctx.drawImage(image, 0, 0, cv.width, cv.height);
           draft.img = cv.toDataURL("image/jpeg", 0.85);
         }catch(e){
-          mhErrLog("settling the picture to a size this tablet can hold", e, "the error was written in full; the picture was kept as first read and the page goes on");
-          draft.img = dataUrl;
+          refuse("That picture could not be settled for keeping. Try the picture again.", "settling the picture to a size this tablet can hold", e);
+          return;
         }
         keepDraft();
         done();
       };
-      image.onerror = function(){ mhErrLog("reading the picked picture", new Error("the picture could not be read as an image"), "the error was written in full; the picture was kept as first read and the page goes on"); draft.img = dataUrl; keepDraft(); done(); };
+      image.onerror = function(){ refuse("That file could not be read as a picture. Pick another.", "reading the picked picture", new Error("the picture could not be read as an image")); };
       image.src = dataUrl;
     };
     reader.onerror = function(){ mhErrLog("reading the picked picture file", reader.error || new Error("the picture file could not be read"), "the error was written in full; no picture was kept from that read and the page goes on"); done(); };
