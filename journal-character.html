@@ -1046,7 +1046,7 @@
         row.appendChild(cb);
         row.appendChild(span);
         linkListEl.appendChild(row);
-        var rec = { code: p.code, cb: cb, who: p.code, span: span };
+        var rec = { code: p.code, cb: cb, who: seenOf(p.code), span: span };
         rows.push(rec);
         cb.addEventListener("change", function () { settleLinkChecks(rows); });
         ghReadFile("visits/by-pin/" + p.pin + ".json").then(function (text) {
@@ -1058,6 +1058,7 @@
         }).catch(function () {
           rec.who = seenOf(p.code) + " \u2014 the name could not be read";
           span.textContent = rec.who;
+          linkNoteFromRows(rows);
         });
       });
       linkNoteFromRows(rows);
