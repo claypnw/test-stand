@@ -149,6 +149,14 @@
      kept whole under mhJournalEndingsPast, so no ending is
      lost on this device either. */
   var CODE_KEY = "mhJournalCode";
+  /* THE TWO-FORM CODE (the Admin's design, 2026-12-17): a code
+     is kept and matched by its KEY — the word, with a dash at
+     the end when the word has three letters ("JUS-"); a word of
+     four letters is its own key. What a person sees is the word
+     alone: seenOf strips the dash for showing; isKey tests a
+     kept value as a key. */
+  function seenOf(code) { return String(code || "").replace(/-$/, ""); }
+  function isKey(c) { return /^[A-Z]{4}$/.test(c || "") || /^[A-Z]{3}-$/.test(c || ""); }
   var LINKS_KEY = "mhJournalLinks";
   var LINKNAMES_KEY = "mhJournalLinkNames";
   var PAST_KEY = "mhJournalEndingsPast";
@@ -342,7 +350,7 @@
   function readOwnCode(){
     try{
       var c = String(localStorage.getItem(CODE_KEY) || "").toUpperCase();
-      return /^[A-Z]{4}$/.test(c) ? c : "";
+      return isKey(c) ? c : "";
     }catch(e){ return ""; }
   }
   /* ---------- THE ENDING'S MARK IN THE PIN LIST (the pick-list
@@ -368,7 +376,7 @@
     if(rec && rec.endingPeople && rec.endingPeople.length){
       rec.endingPeople.forEach(function(p){
         var c = String((p && p.code) || "").toUpperCase();
-        if(/^[A-Z]{4}$/.test(c) && codes.indexOf(c) === -1) codes.push(c);
+        if(isKey(c) && codes.indexOf(c) === -1) codes.push(c);
       });
     }
     if(!codes.length){
@@ -399,7 +407,7 @@
       var v = JSON.parse(localStorage.getItem(LINKS_KEY) || "[]");
       if(!v || v.length === undefined) return [];
       return v.map(function(c){ return String(c || "").toUpperCase(); })
-              .filter(function(c){ return /^[A-Z]{4}$/.test(c); });
+              .filter(function(c){ return isKey(c); });
     }catch(e){ return []; }
   }
   function loadLinkNames(){
@@ -485,14 +493,14 @@
   }
   function personLabel(p){
     if(p.name) return p.name;
-    return p.code + " — the name could not be read";
+    return seenOf(p.code) + " — the name could not be read";
   }
   function peopleWords(people){
     var parts = [];
     for(var i=0;i<people.length;i++){
       var p = people[i];
-      if(p.code && p.name) parts.push(p.name + " (" + p.code + ")");
-      else if(p.code) parts.push(p.code);
+      if(p.code && p.name) parts.push(p.name + " (" + seenOf(p.code) + ")");
+      else if(p.code) parts.push(seenOf(p.code));
       else if(p.byname) parts.push(p.name + " (" + p.byname + ")");
       else parts.push(p.name);
     }
@@ -560,9 +568,9 @@
     var eps = done.endingPeople || [];
     for(var i=0;i<eps.length;i++){
       var ep = eps[i] || {};
-      if(ep.name && ep.code) parts.push(ep.name + " (" + ep.code + ")");
+      if(ep.name && ep.code) parts.push(ep.name + " (" + seenOf(ep.code) + ")");
       else if(ep.name) parts.push(ep.name);
-      else if(ep.code) parts.push(ep.code);
+      else if(ep.code) parts.push(seenOf(ep.code));
     }
     return parts.join(" \u00B7 ");
   }
@@ -712,11 +720,11 @@
         cb.type = "checkbox";
         cb.checked = isRunner ? true : !!checkedKeys[personKey(p)];
         cb.disabled = isRunner;
-        cb.setAttribute("aria-label", "Ending their visit this day: " + (p.name || p.code));
+        cb.setAttribute("aria-label", "Ending their visit this day: " + (p.name || seenOf(p.code)));
         cb.addEventListener("change", function(){ checkedKeys[personKey(p)] = cb.checked; });
         row.appendChild(cb);
         row.appendChild(el("span", "endwho", personLabel(p) + (isRunner ? " \u2014 thou, who art ending" : "")));
-        if(p.code) row.appendChild(el("span", "endcode", p.code));
+        if(p.code) row.appendChild(el("span", "endcode", seenOf(p.code)));
         listBox.appendChild(row);
       });
       markNote = el("p", "endmark", "");
