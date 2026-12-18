@@ -44,6 +44,14 @@
       "Tested on a copy on December 15, 2026: it passed. It waits on your word to go in."
      ],
      "title": "The map program help fix"
+    },
+    {
+     "lines": [
+      "The daily job runner was started with --help on December 18, 2026, at 4:05 AM Arizona time, and stopped with an error: it tried to open --help as its record file. This has happened 7 times.",
+      "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. The checker and its answers do not change. This is the same change as the map program help fix.",
+      "Tested on a copy on December 18, 2026: it passed. It waits on your word to go in."
+     ],
+     "title": "The daily job runner help fix"
     }
    ]
   },
@@ -310,7 +318,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Friday, December 18, 2026, 3:57 AM Arizona time",
+ "updated": "Friday, December 18, 2026, 4:08 AM Arizona time",
  "waiting": [
   {
    "lines": [
@@ -342,6 +350,14 @@
     "Tested on a copy on December 15, 2026: it passed. It waits on your word to go in."
    ],
    "title": "The map program help fix"
+  },
+  {
+   "lines": [
+    "The daily job runner was started with --help on December 18, 2026, at 4:05 AM Arizona time, and stopped with an error: it tried to open --help as its record file. This has happened 7 times.",
+    "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. The checker and its answers do not change. This is the same change as the map program help fix.",
+    "Tested on a copy on December 18, 2026: it passed. It waits on your word to go in."
+   ],
+   "title": "The daily job runner help fix"
   }
  ]
 }
