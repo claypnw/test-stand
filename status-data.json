@@ -74,7 +74,7 @@
      "lines": [
       "What it is: the Gilded Pages web page — the list of shops and care places.",
       "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
-      "What waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
+      "What waits: 61 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
      ],
      "name": "The Gilded Pages"
     },
@@ -129,7 +129,7 @@
        "lines": [
         "The Gilded Pages web page — the list of shops and care places.",
         "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
-        "Waits: 81 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
+        "Waits: 61 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
        ],
        "name": "The Gilded Pages"
       },
@@ -148,10 +148,10 @@
    "waiting": [
     {
      "lines": [
-      "81 questions stand written: phone numbers, hours, addresses, and whether a place is open or closed.",
+      "61 questions stand written: hours, addresses, and whether a place is open or closed. The 20 phone questions are closed by your phone rule of December 18, 2026: up to two numbers that stand go on an entry, one under the other.",
       "The entries go up without them. The questions are yours to judge when you choose."
      ],
-     "title": "The Gilded Pages — 81 questions about missing pieces"
+     "title": "The Gilded Pages — 61 questions about missing pieces"
     }
    ]
   },
@@ -301,14 +301,14 @@
    "title": "This status page"
   }
  ],
- "updated": "Friday, December 18, 2026, 7:16 AM Arizona time",
+ "updated": "Friday, December 18, 2026, 7:20 AM Arizona time",
  "waiting": [
   {
    "lines": [
-    "81 questions stand written: phone numbers, hours, addresses, and whether a place is open or closed.",
+    "61 questions stand written: hours, addresses, and whether a place is open or closed. The 20 phone questions are closed by your phone rule of December 18, 2026: up to two numbers that stand go on an entry, one under the other.",
     "The entries go up without them. The questions are yours to judge when you choose."
    ],
-   "title": "The Gilded Pages — 81 questions about missing pieces"
+   "title": "The Gilded Pages — 61 questions about missing pieces"
   }
  ]
 }
