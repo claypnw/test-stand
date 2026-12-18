@@ -36,6 +36,14 @@
       "No test run was made — a used-up limit cannot be set up on a copy to test against. It waits on your word to go in."
      ],
      "title": "The Morning Scroll build wait fix"
+    },
+    {
+     "lines": [
+      "The map program for the motorhome search stopped on December 18, 2026, at 3:53 AM Arizona time. It was started with --help, the standard way to ask a program how it is used, and it has no help handling, so it stopped with an error. This has happened 2 times in real use.",
+      "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. Nothing else in the program changes.",
+      "Tested on a copy on December 15, 2026: it passed. It waits on your word to go in."
+     ],
+     "title": "The map program help fix"
     }
    ]
   },
@@ -302,7 +310,7 @@
    "title": "This status page"
   }
  ],
- "updated": "Friday, December 18, 2026, 3:46 AM Arizona time",
+ "updated": "Friday, December 18, 2026, 3:57 AM Arizona time",
  "waiting": [
   {
    "lines": [
@@ -326,6 +334,14 @@
     "No test run was made — a used-up limit cannot be set up on a copy to test against. It waits on your word to go in."
    ],
    "title": "The Morning Scroll build wait fix"
+  },
+  {
+   "lines": [
+    "The map program for the motorhome search stopped on December 18, 2026, at 3:53 AM Arizona time. It was started with --help, the standard way to ask a program how it is used, and it has no help handling, so it stopped with an error. This has happened 2 times in real use.",
+    "The fix: the program reads its starting words with Python's standard reader, so --help prints how it is used and ends cleanly, and a wrong word gets a plain answer instead of an error. Nothing else in the program changes.",
+    "Tested on a copy on December 15, 2026: it passed. It waits on your word to go in."
+   ],
+   "title": "The map program help fix"
   }
  ]
 }
