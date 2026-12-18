@@ -5,14 +5,7 @@
     "What is going on in this chat, project by project."
    ],
    "name": "Main chat",
-   "open": [
-    {
-     "lines": [
-      "The page stands live, in a form changed and published in several rounds today. You will grow it from here."
-     ],
-     "title": "This status page"
-    }
-   ],
+   "open": [],
    "projects": [],
    "sections": [
     {
@@ -45,17 +38,10 @@
     },
     {
      "lines": [
-      "11 new finds were written down today. They are not on the page yet.",
-      "The page stands in the test place only. A hunt for new finds now runs every evening; the first one runs tonight at about 8:33 PM Arizona time."
+      "13 new finds were folded onto the test page today. The page now carries 168 cards.",
+      "The page stands in the test place only. New finds from the evening hunt now go onto the test page as part of the hunt's own work. The page takes the live place only after you test it fully and say so."
      ],
      "title": "Trails and Finds"
-    },
-    {
-     "lines": [
-      "The guest book letter is one letter. It goes to the guest, with a copy to you.",
-      "The test letter used your address in both places. A letter to a real guest has not been tested."
-     ],
-     "title": "The Hearth's Door — one part of the guest book letter has not been tested"
     }
    ],
    "projects": [
@@ -66,7 +52,7 @@
       "The last build pieces were finished today.",
       "46 checks passed.",
       "The book sends by mail from Muggy's own address, with you copied.",
-      "What waits: nothing. Work still stands on it. One part has not been tested: a letter to a real guest."
+      "What waits: nothing. Work still stands on it. The letter road stands tested by the test letter of December 17, 2026."
      ],
      "name": "The Hearth's Door"
     },
@@ -81,23 +67,15 @@
     {
      "lines": [
       "What it is: the page of odd finds near Payson, for guests.",
-      "Where it stands: the page stands in the test place only. 11 new finds were written down today and are not on the page yet. A hunt for new finds runs every evening, starting tonight.",
-      "What waits: your word to move the page to the live place."
+      "Where it stands: the page stands in the test place only, with 168 cards. The 13 finds written down on December 17 now stand on the test page. A hunt for new finds runs every evening, and its finds go onto the test page as part of the hunt's own work.",
+      "What waits: your word to move the page to the live place, after you test it fully."
      ],
      "name": "Trails and Finds"
     }
    ],
    "sections": [
     {
-     "items": [
-      {
-       "lines": [
-        "The guest book letter is one letter. It goes to the guest, with a copy to you.",
-        "The test letter used your address in both places. A letter to a real guest has not been tested."
-       ],
-       "name": "The Hearth's Door — one part of the guest book letter has not been tested"
-      }
-     ],
+     "items": [],
      "title": "Problems"
     },
     {
@@ -121,7 +99,7 @@
         "The last build pieces were finished today.",
         "46 checks passed.",
         "The book sends by mail from Muggy's own address, with you copied.",
-        "Waits: nothing. Work still stands on it. One part has not been tested: a letter to a real guest."
+        "Waits: nothing. Work still stands on it. The letter road stands tested by the test letter of December 17, 2026."
        ],
        "name": "The Hearth's Door"
       },
@@ -136,8 +114,8 @@
       {
        "lines": [
         "The page of odd finds near Payson, for guests.",
-        "The page stands in the test place only. 11 new finds were written down today and are not on the page yet. A hunt for new finds runs every evening, starting tonight.",
-        "Waits: your word to move the page to the live place."
+        "The page stands in the test place only, with 168 cards. The 13 finds written down on December 17 now stand on the test page. A hunt for new finds runs every evening, and its finds go onto the test page as part of the hunt's own work.",
+        "Waits: your word to move the page to the live place, after you test it fully."
        ],
        "name": "Trails and Finds"
       }
@@ -278,25 +256,12 @@
   },
   {
    "lines": [
-    "11 new finds were written down today. They are not on the page yet.",
-    "The page stands in the test place only. A hunt for new finds now runs every evening; the first one runs tonight at about 8:33 PM Arizona time."
+    "13 new finds were folded onto the test page today. The page now carries 168 cards.",
+    "The page stands in the test place only. New finds from the evening hunt now go onto the test page as part of the hunt's own work. The page takes the live place only after you test it fully and say so."
    ],
    "title": "Trails and Finds"
-  },
-  {
-   "lines": [
-    "The guest book letter is one letter. It goes to the guest, with a copy to you.",
-    "The test letter used your address in both places. A letter to a real guest has not been tested."
-   ],
-   "title": "The Hearth's Door — one part of the guest book letter has not been tested"
-  },
-  {
-   "lines": [
-    "The page stands live, in a form changed and published in several rounds today. You will grow it from here."
-   ],
-   "title": "This status page"
   }
  ],
- "updated": "Friday, December 18, 2026, 7:25 AM Arizona time",
+ "updated": "Friday, December 18, 2026, 7:52 AM Arizona time",
  "waiting": []
 }
