@@ -74,7 +74,7 @@
      "lines": [
       "What it is: the Gilded Pages web page — the list of shops and care places.",
       "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
-      "What waits: 22 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
+      "What waits: nothing. The written questions about missing pieces are closed under Clay's rules of December 18, 2026; the entries carry what stands, with a short note where a piece is in question."
      ],
      "name": "The Gilded Pages"
     },
@@ -129,7 +129,7 @@
        "lines": [
         "The Gilded Pages web page — the list of shops and care places.",
         "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
-        "Waits: 22 written questions about missing pieces stand for you to judge when you choose. The entries go up without them."
+        "Waits: nothing. The written questions about missing pieces are closed under Clay's rules of December 18, 2026."
        ],
        "name": "The Gilded Pages"
       },
@@ -145,15 +145,7 @@
      "title": "Projects"
     }
    ],
-   "waiting": [
-    {
-     "lines": [
-      "22 questions stand written: addresses, and whether a place is open or closed. The 20 phone questions are closed by your phone rule of December 18, 2026: up to two numbers that stand go on an entry, one under the other. The 39 hours questions are closed by your hours rule of December 18, 2026: the hours that stand in public view go on the entry, and where sources conflict the set that stands most widely goes on with a short not-sure mark.",
-      "The entries go up without them. The questions are yours to judge when you choose."
-     ],
-     "title": "The Gilded Pages — 22 questions about missing pieces"
-    }
-   ]
+   "waiting": []
   },
   {
    "lines": [
@@ -203,6 +195,10 @@
   }
  ],
  "done": [
+  {
+   "date": "December 18, 2026",
+   "text": "The Gilded Pages questions are closed at Clay's word: all 81 questions on the list are settled by his rules of December 18, 2026 — the phone numbers, hours, addresses, and open-or-closed pieces are settled by the standing rules and spelled out on the entry where in question. No questions from the list come to Clay again."
+  },
   {
    "date": "December 18, 2026",
    "text": "The daily job runner help fix went in at Clay's word: --help now prints how the program is used and ends cleanly, and a wrong word gets a plain answer instead of an error. The checker and its answers did not change. It was tested on the live road."
@@ -301,14 +297,6 @@
    "title": "This status page"
   }
  ],
- "updated": "Friday, December 18, 2026, 7:22 AM Arizona time",
- "waiting": [
-  {
-   "lines": [
-    "22 questions stand written: addresses, and whether a place is open or closed. The 20 phone questions are closed by your phone rule of December 18, 2026: up to two numbers that stand go on an entry, one under the other. The 39 hours questions are closed by your hours rule of December 18, 2026: the hours that stand in public view go on the entry, and where sources conflict the set that stands most widely goes on with a short not-sure mark.",
-    "The entries go up without them. The questions are yours to judge when you choose."
-   ],
-   "title": "The Gilded Pages — 22 questions about missing pieces"
-  }
- ]
+ "updated": "Friday, December 18, 2026, 7:25 AM Arizona time",
+ "waiting": []
 }
