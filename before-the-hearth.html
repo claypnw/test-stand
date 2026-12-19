@@ -186,6 +186,23 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
   .lean-box .picklabel{margin-bottom:.1rem}
   .lean-row{gap:.1rem .7rem}
   .lean-box>label{margin-top:.2rem}
+  /* THE SHARED SMALL LINE AND THE SECTION GROUPS (the Admin's
+     orders, 2026-12-19): where a field carries both the
+     untouched mark's line and its own standing small line, the
+     two stand on one line as two parts of that one line, their
+     colors kept — the mark's part in the mark's gold bold, the
+     field's own part in the muted small; when the mark clears,
+     the field's own part stays standing on that line. The
+     form's field blocks stand in groups, each group one block
+     in a shade of the page's parchment family, the shades
+     alternating a touch lighter and a touch deeper down the
+     page, so each group reads as one block. */
+  .note-line{display:block}
+  .note-line .stands-line{display:inline;margin-top:0}
+  .fgroup{border-radius:8px;padding:.3rem .55rem .45rem;margin-top:.5rem}
+  .fgroup>.field:first-child,.fgroup>.two:first-child{margin-top:.05rem}
+  .tint-light{background-color:rgba(255,248,232,.5)}
+  .tint-deep{background-color:rgba(181,125,62,.13)}
 </style>
 </head>
 <body>
@@ -197,23 +214,33 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
 <p class="muted">Use a fictional name. Leave the other answers blank to be surprised.</p>
 <noscript><p>This page needs JavaScript to make a story.</p></noscript>
 <form id="form" autocomplete="off">
+<div class="fgroup tint-light">
 <div class="field name-row"><div class="name-part"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div><div class="sex-part untouched" data-stands><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div><small class="stands-line">Stands as Female — change it if you wish.</small></div></div>
-<div class="field untouched" id="age-field" data-stands><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small class="stands-line">Stands as 30–39 — change it if you wish.</small><small>Only the group is asked — never a birth date, never an exact age.</small></div>
-<div class="field untouched" id="arrival-field" data-stands><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small class="stands-line">Blank means today at the Hearth.</small><small id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</small></div>
-<div class="two">
-<div class="field untouched" id="work-field" data-stands><label for="work">What did they do before traveling?</label><div class="combo"><input id="work" maxlength="40" value="Surprise me"><div class="picklist" id="work-list" role="listbox" aria-label="Trades" hidden></div></div><small>Pick a trade from the list, type one of your own, or leave it at Surprise me and the story picks.</small><small class="stands-line">The story picks if you leave it.</small></div>
+<div class="field untouched" id="age-field" data-stands><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small class="note-line"><span class="stands-line">Stands as 30–39 — change it if you wish.</span> <span>Only the group is asked — never a birth date, never an exact age.</span></small></div>
+</div>
+<div class="fgroup tint-deep">
+<div class="field untouched" id="arrival-field" data-stands><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small class="note-line"><span class="stands-line">Blank means today at the Hearth.</span> <span id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</span></small></div>
+</div>
+<div class="two fgroup tint-light">
+<div class="field untouched" id="work-field" data-stands><label for="work">What did they do before traveling?</label><div class="combo"><input id="work" maxlength="40" value="Surprise me"><div class="picklist" id="work-list" role="listbox" aria-label="Trades" hidden></div></div><small class="note-line"><span class="stands-line">The story picks if you leave it.</span> <span>Pick a trade from the list, type one of your own, or leave it at Surprise me and the story picks.</span></small></div>
 <div class="field untouched" id="goal-field" data-stands><label for="goal">Why did they set out?</label><select id="goal"><option value="">Give them a quest based on their trade</option><option value="promise">Keep a promise</option><option value="missing">Find someone</option><option value="start">Make a fresh start</option><option value="riddle">Solve a mystery</option><option value="belong">Find somewhere to belong</option></select><small class="stands-line">Stands as a quest based on their trade — change it if you wish.</small></div>
 </div>
-<div class="two">
+<div class="two fgroup tint-deep">
 <div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><div class="combo"><input id="fromPlace" maxlength="50" placeholder="Shor’s Stone"><div class="picklist" id="from-list" role="listbox" aria-label="Places" hidden></div></div></div>
 <div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><div class="combo"><input id="toPlace" maxlength="50" placeholder="Riften"><div class="picklist" id="to-list" role="listbox" aria-label="Places" hidden></div></div></div>
 </div>
+<div class="fgroup tint-light">
 <div class="field untouched" id="experience-field" data-stands><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select><small class="stands-line">The story picks if you leave it.</small></div>
-<div class="field untouched" id="scale-field" data-stands><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small class="stands-line">Stands as Personal stakes — change it if you wish.</small><small>What the traveler does matters more than any title.</small></div>
+<div class="field untouched" id="scale-field" data-stands><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small class="note-line"><span class="stands-line">Stands as Personal stakes — change it if you wish.</span> <span>What the traveler does matters more than any title.</span></small></div>
+</div>
+<div class="fgroup tint-deep">
 <div class="field"><label for="seen">What have they seen on this trip? <small>(Optional)</small></label><textarea id="seen" rows="2" maxlength="150" placeholder="Blue lanterns on an empty wagon"></textarea></div>
 <div class="field"><label for="look">What stands out about their appearance? <small>(Optional)</small></label><input id="look" maxlength="140" placeholder="A green cloak and a silver braid"></div>
 <div class="field"><label for="past">Is there one thing from their past to keep? <small>(Optional)</small></label><textarea id="past" rows="2" maxlength="220" placeholder="Their mother taught them to read the weather."></textarea></div>
+</div>
+<div class="fgroup tint-light">
 <div class="field lean-box"><span class="picklabel" id="lean-label">What do they love? <small>(Optional — pick up to three)</small></span><div class="pickrow lean-row" id="lean-list" role="group" aria-labelledby="lean-label"><label><input type="checkbox" name="lean" value="fairies"> Fairies</label><label><input type="checkbox" name="lean" value="hunting"> Hunting</label><label><input type="checkbox" name="lean" value="the road"> The road</label><label><input type="checkbox" name="lean" value="song"> Song</label><label><input type="checkbox" name="lean" value="horses"> Horses</label><label><input type="checkbox" name="lean" value="dragons"> Dragons</label><label><input type="checkbox" name="lean" value="the sea"> The sea</label><label><input type="checkbox" name="lean" value="cooking"> Cooking</label><label><input type="checkbox" name="lean" value="the stars"> The stars</label><label><input type="checkbox" name="lean" value="smithing"> Smithing</label><label><input type="checkbox" name="lean" value="tales"> Tales</label><label><input type="checkbox" name="lean" value="gardens"> Gardens</label></div><label for="lean-own">Or write your own — more than one, parted by commas</label><input id="lean-own" maxlength="100" placeholder="The forge, night rain"><small>None picked is a fair answer — the story then leans on nothing. One love leans light, two lean stronger, three lean heavy: the story's background takes their color, and a quest that names one of thy loves is offered first.</small></div>
+</div>
 <div class="actions"><button class="primary" type="submit">Create backstory</button><button type="button" id="sample">Try an example</button></div>
 </form></section>
 <section id="review" aria-labelledby="draft-title"><p class="eyebrow tag">02 · The backstory</p><h2 id="draft-title" tabindex="-1">Read it. Make it yours.</h2>
