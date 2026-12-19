@@ -661,10 +661,10 @@
      voice made for the character — a man's voice for a man, a
      woman's voice for a woman, the voice's age by the character's
      age group — made on Muggy's side a little after the visit
-     stands saved at the Hearth, and kept with the character in
+     is saved at the Hearth, and kept with the character in
      the stories repository. The button asks the journal program
-     for that kept reading, sending the mark of the story
-     standing here, so a story changed since its voice was made
+     for that kept reading, sending the mark of this page's
+     story, so a story changed since its voice was made
      is answered in plain words and no older draft is played as
      the guest's own. No device voice is used, anywhere. */
   function sha256hex(text){
@@ -682,7 +682,7 @@
       var key = visitKey();
       var code = loadCode();
       if(key.missing || !code){
-        note.textContent = "Save thy visit at the Hearth first \u2014 thy voice is made from the story as it stands saved there.";
+        note.textContent = "Save thy visit at the Hearth first \u2014 thy voice is made from the story as it is saved there.";
         return;
       }
       note.textContent = "Asking the Hearth for thy voice\u2026";
@@ -700,8 +700,8 @@
           });
         }
         return r.json().then(function(j){
-          if(r.status === 404) note.textContent = "Thy voice does not stand yet. It is made a little after thy visit is saved \u2014 try again soon.";
-          else if(r.status === 409) note.textContent = "Thy voice reads the story as it stands saved at the Hearth. Save thy visit, and a new voice will be made for the story as it stands.";
+          if(r.status === 404) note.textContent = "Thy voice is not made yet. It is made a little after thy visit is saved \u2014 try again soon.";
+          else if(r.status === 409) note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
           else note.textContent = (j && j.error) || "Thy voice could not be asked for. Try again in a little while.";
         }, function(){ note.textContent = "Thy voice could not be asked for. Try again in a little while."; });
       }).catch(function(e){
@@ -1713,8 +1713,9 @@
      Hearth already holds: the file form's own limits, this
      page's arrival rule (no day before today), the card in the
      file matching the character it travels with, and the picks
-     standing in their order — four helps first, then two with
-     a catch. A file that fails any check brings NOTHING in: the
+     in their order — two morning beverages, two teas, then two
+     night drinks, each pick's catch its own brew's. A file
+     that fails any check brings NOTHING in: the
      page names the faults in plain words and the character
      stands as it stood. A file that passes is shown first and
      is brought in only when the guest taps "Bring it in".
@@ -1748,7 +1749,33 @@
   var IMPORT_POTIONS = { "frostleaf":"P01", "ember-orchard":"P02", "sunspire":"P03",
     "snowberry-seal":"P04", "mistveil-velvet":"P05", "caravan-gold":"P06",
     "lake-honrich-glass":"P07", "millers-copper":"P08", "night-watch":"P09",
-    "guilds-cut":"P10" };
+    "guilds-cut":"P10", "forgefire":"M01", "black-glass":"M02",
+    "velothi-snowcap":"M04", "ebony-ingot":"M06", "blackbriar-ember":"N01",
+    "smugglers-passage":"N02", "crimson-watchwing":"N03", "storm-over-honrich":"N04",
+    "roadrash-ipa":"B01", "arizona-trail-ale":"B03", "bruzzi-vidal-blanc":"W01" };
+  /* The picks' kinds, catches, and strong shelf (the Admin's
+     orders, 2026-12-19): the six picks are two morning
+     beverages, two teas, and two night drinks, in that order; a
+     pick's catch must be its own brew's catch; and a strong
+     night drink — the book's Night Elixirs and the Tankards & Grapes shelf inside them — is only in the picks of a
+     character whose age group is 30–39 or older, the book
+     reserving those drinks for adults 21 and over. */
+  var IMPORT_KINDS = { "forgefire":"morning", "black-glass":"morning",
+    "velothi-snowcap":"morning", "ebony-ingot":"morning",
+    "frostleaf":"tea", "ember-orchard":"tea", "sunspire":"tea",
+    "snowberry-seal":"tea", "mistveil-velvet":"tea", "caravan-gold":"tea",
+    "lake-honrich-glass":"tea", "millers-copper":"tea",
+    "night-watch":"night", "guilds-cut":"night", "blackbriar-ember":"night",
+    "smugglers-passage":"night", "crimson-watchwing":"night",
+    "storm-over-honrich":"night", "roadrash-ipa":"night",
+    "arizona-trail-ale":"night", "bruzzi-vidal-blanc":"night" };
+  var IMPORT_CATCHES = { "millers-copper":true, "night-watch":true,
+    "guilds-cut":true, "blackbriar-ember":true, "smugglers-passage":true,
+    "crimson-watchwing":true, "storm-over-honrich":true, "roadrash-ipa":true,
+    "arizona-trail-ale":true, "bruzzi-vidal-blanc":true };
+  var IMPORT_GROWN = { "blackbriar-ember":true, "smugglers-passage":true,
+    "crimson-watchwing":true, "storm-over-honrich":true, "roadrash-ipa":true,
+    "arizona-trail-ale":true, "bruzzi-vidal-blanc":true };
   var IMPORT_QUESTS = { "hart-of-the-rim":"", "the-thing-with-two-names":"G00083",
     "a-cup-for-the-road":"G00221", "the-waystone-in-the-water":"A09" };
   var IMPORT_TRADES = ["smith","scout","healer","scribe","trader","inn","cook","adventurer","assassin"];
@@ -1825,12 +1852,21 @@
           bad.push("a pick names a brew the Hearth does not know: \u201c" + String(pk.id) + "\u201d.");
           continue;
         }
-        need(typeof pk.hasFictionalCatch === "boolean" && pk.hasFictionalCatch === (i >= 4),
-          "the picks do not stand in their order \u2014 four helps first, then two with a catch.");
+        need(typeof pk.hasFictionalCatch === "boolean" && pk.hasFictionalCatch === !!IMPORT_CATCHES[pk.id],
+          "a pick's catch does not match its brew.");
         if(pk.recipeId !== undefined) need(pk.recipeId === IMPORT_POTIONS[pk.id],
           "a pick's recipe number does not match its brew.");
         if(pk.recipeFragment !== undefined) need(pk.recipeFragment === "#recipe-" + IMPORT_POTIONS[pk.id],
           "a pick's recipe link does not match its brew.");
+      }
+    }
+    if(picks instanceof Array && picks.length === 6){
+      var kinds = picks.map(function(x){ return x && IMPORT_KINDS[x.id]; });
+      need(kinds.join(",") === "morning,morning,tea,tea,night,night",
+        "the picks are not in their order \u2014 two morning beverages, two teas, then two night drinks.");
+      if(v.ageGroup === "under-18" || v.ageGroup === "18-29"){
+        need(!picks.some(function(x){ return x && IMPORT_GROWN[x.id]; }),
+          "a strong night drink is among the picks of a character in a young age group \u2014 the book pours those only for grown travelers.");
       }
     }
     var card = v.characterCard;
