@@ -1681,13 +1681,17 @@
       }
     }
     var card = v.characterCard;
-    need(!!card && typeof card === "object" && card.style === "hearth-traveler-v1",
-      "the traveler card in the file does not stand in the form the Hearth knows.");
-    if(card && typeof card === "object" && card.front && card.back){
+    var cardWhole = !!card && typeof card === "object" && card.style === "hearth-traveler-v1" &&
+      !!card.front && typeof card.front === "object" && !!card.back && typeof card.back === "object";
+    need(cardWhole,
+      "the traveler card in the file is missing, or does not stand whole in the form the Hearth knows.");
+    if(cardWhole){
       need(card.front.name === v.characterName && card.front.arrivalDate === v.arrivalDate && card.front.season === v.season,
         "the traveler card in the file does not match the character it travels with.");
-      need(IMPORT_TRADES.indexOf(card.front.roleId) >= 0,
-        "the traveler card names a trade the Hearth does not know.");
+      need(card.front.roleId === a.formerLife,
+        "the traveler card's trade does not match the character's former trade.");
+      need(card.front.origin === a.origin && card.front.destination === a.destination,
+        "the traveler card's road does not match the character's road.");
       var ids = (picks instanceof Array) ? picks.map(function(x){ return x && x.id; }) : [];
       var bids = card.back.potionIds;
       need(bids instanceof Array && bids.length === ids.length && bids.every(function(x, j){ return x === ids[j]; }),
@@ -1741,7 +1745,7 @@
       if(v.specialQuest) show.appendChild(el("p", null, "With the special quest: " + v.specialQuest.title + "."));
       show.appendChild(el("p", null, "Its six picks: " + v.recommendedPotions.map(function(x){ return x.name; }).join(", ") + "."));
       show.appendChild(el("p", null, "Bringing it in sets thy name, thy road, and thy arrival day from the file, and stands the backstory on thy character. What stands on thy character now is replaced."));
-      var bring = el("button", "btn step", "Bring it in");
+      var bring = el("button", "btn", "Bring it in");
       bring.type = "button";
       bring.addEventListener("click", function(){ applyImport(v); });
       var leave = el("button", "btn", "Not now");
