@@ -1,0 +1,15 @@
+{
+ "note": "The quests that come from Trails and Finds (the Admin's rule, 2026-12-19): a find is a find, and when it is chosen as a quest, it is a quest. This record — the Trails and Finds record, kept beside the finds' own data parts in claypnw/test-stand — carries each chosen find's true spot and the size of its hunting ground for the map on the Trails and Finds page: the spot stands here for the drawing only and is never shown on the page; the page draws a red circle whose center the spot is not. The chosen finds' quest words join this record when the quest form is settled with the Quest Rules round (2026-12-19: quests of two or three stops, one piece won at each — the one-stop texts are held until then).",
+ "quests": [
+  {
+   "findCode": "A35",
+   "huntRadiusM": 300,
+   "place": "Plant Fair Nursery, Star Valley",
+   "spot": {
+    "lat": 34.25236,
+    "lng": -111.26795
+   }
+  }
+ ],
+ "record": "trails-and-finds-quests"
+}
