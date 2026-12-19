@@ -373,18 +373,18 @@ const originDefaults=['Shor’s Stone','Riften','a settlement on the edge of the
 let version=0,draftNumber=1,generated=null,lastDraft='';
 const pick=(a,i)=>a[i%a.length];
 const sideQuests={
- elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'A55',
+ elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'',
   storyText:'Before the guest rose from the hearthstone, Muggy slid a slip of ash bark across the table. “Where the painted hart keeps watch, look for the sort of shade a starflower would choose. Bring back no stem and no petal. A sketch or a few honest lines will serve; some secrets wilt when plucked.”',
-  journalPrompt:'Visit the painted elk (A55 in Guest Driving GPS). From the visitor area, sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
- attic:{id:'the-thing-with-two-names',title:'The Thing with Two Names',locationRef:'A8',
+  journalPrompt:'Visit the painted elk. From the visitor area, sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
+ attic:{id:'the-thing-with-two-names',title:'The Thing with Two Names',locationRef:'G00083',
   storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “At the curiosity shop, find a thing with two names: the one on its tag and the one a bard would give it. You needn’t buy it. Bring me the second name and tell me what an old jarl might once have used it for.”',
-  journalPrompt:'If Explore the Attic (A8 in Guest Driving GPS) is open, choose something on display. Invent a Skyrim name and a past life for it in your journal. No purchase needed.'},
- cup:{id:'a-cup-for-the-road',title:'A Cup for the Road',locationRef:'A28',
+  journalPrompt:'If Explore the Attic (G00083 in Guest Driving GPS) is open, choose something on display. Invent a Skyrim name and a past life for it in your journal. No purchase needed.'},
+ cup:{id:'a-cup-for-the-road',title:'A Cup for the Road',locationRef:'G00221',
   storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “Bring back a scent, a sound, or the look of something fresh from the oven. Give it a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
-  journalPrompt:'If Common Grounds Coffee House (A28 in Guest Driving GPS) is open, notice one scent, sound, or sight and turn it into a Skyrim inn’s special. You don’t have to buy anything.'},
- lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A53',
+  journalPrompt:'If Common Grounds Coffee House (G00221 in Guest Driving GPS) is open, notice one scent, sound, or sight and turn it into a Skyrim inn’s special. You don’t have to buy anything.'},
+ lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A09',
   storyText:'Muggy turned the traveler’s map around. “At the still water, choose a landmark worth trusting in a mist. Give it a name a tired courier could remember. Leave the place as you found it; the only mark you need to make is on the map.”',
-  journalPrompt:'From a public path at Green Valley Park (A53 in Guest Driving GPS), pick a landmark. Sketch or describe it and give it a Skyrim name. Stay on the path.'}
+  journalPrompt:'From a public path at Green Valley Park (A09 in Guest Driving GPS), pick a landmark. Sketch or describe it and give it a Skyrim name. Stay on the path.'}
 };
 const sideQuestByTrade={healer:'elk',scout:'elk',smith:'attic',trader:'attic',scribe:'attic',inn:'cup',cook:'cup',adventurer:'lake',assassin:'lake'};
 let offeredQuest=null;
