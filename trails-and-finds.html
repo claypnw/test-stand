@@ -109,6 +109,73 @@ a.mh-addbtn.mh-added{background:#33240d !important;color:#e8b34b !important;bord
 <div class="suggest"><h3>Suggest a Trail or an Outlook</h3>
 <p>Know a road or a wonder that should stand on this page? Write its name, and the button will run a Google search for it in a new tab, so you may see what the world says of it.</p>
 <input id="sug" type="text" placeholder="Name the trail or place"> <button id="sugbtn" type="button">Search Google for it</button></div>
+<section id="hunting-map"><h2>The Hunting Map</h2>
+<p>Some finds on this page carry a hunt, and this sketch of the Payson country is where their hunting grounds are marked. A hunted find is drawn as a red circle: the circle is the hunting ground — the ground to search — and it is not the spot. The true spot is somewhere inside the circle, and it is never in the circle's center. Go to the circle, then hunt.</p>
+<svg id="huntmap" viewBox="0 0 800 520" role="img" aria-label="A sketch map of the Payson country with red hunting circles" style="width:100%;height:auto;background:#f3e5c3;border:1px solid #6b5320;border-radius:8px">
+<rect x="0" y="0" width="800" height="520" fill="#f3e5c3"/>
+<path d="M120,520 C150,380 185,240 200,120 C208,60 214,20 216,0" fill="none" stroke="#8a6d3b" stroke-width="5"/>
+<path d="M60,392 C240,372 420,300 560,262 C660,236 740,224 800,218" fill="none" stroke="#8a6d3b" stroke-width="5"/>
+<text x="150" y="90" font-family="Georgia,serif" font-size="15" fill="#5a4517">Highway 87</text>
+<text x="620" y="205" font-family="Georgia,serif" font-size="15" fill="#5a4517">Highway 260</text>
+<circle cx="200" cy="371" r="7" fill="#30573c"/>
+<text x="214" y="376" font-family="Georgia,serif" font-size="17" fill="#221d15">Mogollon's Hearth — Payson</text>
+<text x="415" y="200" font-family="Georgia,serif" font-size="17" fill="#221d15">Star Valley</text>
+<g id="huntcircles"></g>
+</svg>
+<p id="huntlist" style="margin-top:.4rem"></p>
+</section>
+<script>
+(function () {
+  /* THE HUNTING CIRCLES (the Admin's design, 2026-12-19): a
+     find chosen as a quest stands in the Trails and Finds
+     record, trails-quests.json, with its true spot and the
+     size of its hunting ground. This script draws each such
+     find on the sketch map as a red circle — the hunting
+     ground, not the spot. The circle's center is set off
+     from the true spot by a fixed share of the radius, in a
+     direction taken from the find's own code, so the spot is
+     always inside the circle and never in its center, and
+     the circle stands in the same place at every opening.
+     The true spot is never drawn. Beside each circle stands
+     the Admin's line: thy treasure's never in the center. */
+  var MIN_LNG = -111.345, MAX_LNG = -111.225, MIN_LAT = 34.218, MAX_LAT = 34.2825;
+  var M_PER_PX = 13.8;
+  function px(lng) { return (lng - MIN_LNG) / (MAX_LNG - MIN_LNG) * 800; }
+  function py(lat) { return (MAX_LAT - lat) / (MAX_LAT - MIN_LAT) * 520; }
+  function hashOf(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+  var g = document.getElementById('huntcircles');
+  var list = document.getElementById('huntlist');
+  fetch('trails-quests.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (rec) {
+    if (!rec || !Array.isArray(rec.quests)) throw new Error('the quests record did not stand');
+    var lines = [];
+    rec.quests.forEach(function (e) {
+      if (!e || !e.spot) return;
+      var r = Math.max(10, (e.huntRadiusM || 300) / M_PER_PX);
+      var a = (hashOf(String(e.findCode)) % 360) * Math.PI / 180;
+      var cx = px(e.spot.lng) + Math.cos(a) * r * 0.45;
+      var cy = py(e.spot.lat) + Math.sin(a) * r * 0.45;
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', cx.toFixed(1)); c.setAttribute('cy', cy.toFixed(1)); c.setAttribute('r', r.toFixed(1));
+      c.setAttribute('fill', 'rgba(179,35,26,.10)'); c.setAttribute('stroke', '#b3231a'); c.setAttribute('stroke-width', '2.5');
+      g.appendChild(c);
+      var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', cx.toFixed(1)); t.setAttribute('y', (cy - r - 32).toFixed(1)); t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-family', 'Georgia,serif'); t.setAttribute('font-size', '16'); t.setAttribute('fill', '#7c2d1a');
+      t.textContent = '(' + e.findCode + ')';
+      g.appendChild(t);
+      var n = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      n.setAttribute('x', (cx - 20).toFixed(1)); n.setAttribute('y', (cy - r - 12).toFixed(1)); n.setAttribute('text-anchor', 'middle');
+      n.setAttribute('font-family', 'Georgia,serif'); n.setAttribute('font-style', 'italic'); n.setAttribute('font-size', '14'); n.setAttribute('fill', '#7c2d1a');
+      n.textContent = "thy treasure's never in the center.";
+      g.appendChild(n);
+      lines.push('<strong>(' + e.findCode + ')</strong> ' + e.place + ' — its hunting ground is the red circle.');
+    });
+    list.innerHTML = lines.join('<br>');
+  }).catch(function () {
+    list.textContent = 'The hunting circles could not be read just now — try again in a little while.';
+  });
+})();
+</script>
 <main id="trails-root"><p class="reader-loading" id="trails-loading">The trails are on their way — the ledger is a heavy book, and its pages are brought in a few at a time.</p></main>
 
 <section><h2>The Law of the Holds — Leave No Trace</h2>
