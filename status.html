@@ -58,9 +58,24 @@
   .choicebtn:hover { background: #f1e9d6; }
   .choicebtn:disabled { opacity: 0.55; cursor: default; }
   .pressnote { font-size: 14px; color: #5a4632; margin: 2px 0 0; }
+  .updatebar { flex: none; display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 4px 6px; }
+  .updatebtn { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; background: #efe6cf; color: #221d15; border: 2px solid #8a6d3b; border-radius: 6px; padding: 4px 14px; cursor: pointer; }
+  .updatebtn:hover { background: #f1e9d6; }
+  .updatebtn:disabled { opacity: 0.55; cursor: default; }
+  .datatime { font-size: 14px; color: #efe6cf; white-space: nowrap; }
+  .chartflex { display: flex; gap: 12px; align-items: center; margin: 0 0 6px; }
+  .chartbox { flex: none; }
+  .legend { flex: 1; }
+  .legendrow { font-size: 14px; line-height: 1.3; margin: 0 0 3px; text-align: left; }
+  .chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
 </style>
 </head>
 <body>
+<!-- The Update button (Clay's order, 2026-12-18): one tap reads the
+     standing record fresh and draws every box again, and the line
+     beside it shows the time of the data it read. It stands in a slim
+     strip at the top; the boxes fill the page under it. -->
+<div class="updatebar"><button class="updatebtn" id="updatebtn" type="button">Update</button><span class="datatime" id="datatime"></span></div>
 <div class="board" id="board"></div>
 <script>
 var LS_KEY = 'muggy-status-board-v1';
@@ -131,33 +146,66 @@ function loadLayout() {
 function saveLayout() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(layout)); return true; } catch (e) { return false; }
 }
-function defaultRect(id, i) {
+// First layout only (a layout Clay saved in his browser stands over
+// this, and a place he saved is never thrown away): with no saved
+// places, the boxes that stand are packed edge to edge with no dead
+// space — the Main chat box tall on the left, every other standing
+// box in three columns filling the right side. The packing is worked
+// out from the boxes that stand in this draw, so a box that does not
+// stand leaves no hole. When saved places stand, a box with no saved
+// place of its own (a new box) starts in a small stack at the bottom
+// right, clear of the places Clay saved, ready for him to drag where
+// he wants it; the drag saves its place like any other box.
+var defaultRects = {};
+function computeDefaults(ids) {
+  defaultRects = {};
   var gap = 4;
   var bw = board.clientWidth, bh = board.clientHeight;
-  // First layout only (a layout Clay saved in his browser stands over this):
-  // the Main chat box stands tall on the left, wide enough to hold its
-  // sections; the other four boxes fill the right side in two columns
-  // and two rows, edge to edge, no dead space.
-  var mainW = Math.floor(bw * 0.40);
-  if (id === 'chat-0') {
-    return { x: gap, y: gap, w: mainW - gap * 2, h: bh - gap * 2 };
+  var anySaved = ids.some(function (id) { return !!layout[id]; });
+  if (anySaved) {
+    var n = 0;
+    ids.forEach(function (id) {
+      if (layout[id]) { return; }
+      var w = Math.min(360, bw - gap * 2), h = Math.min(260, bh - gap * 2);
+      defaultRects[id] = {
+        x: Math.max(gap, bw - w - gap - n * 28),
+        y: Math.max(gap, bh - h - gap - n * 28),
+        w: w, h: h
+      };
+      n++;
+    });
+    return;
   }
-  var rx = mainW + gap;
-  var rw = bw - rx - gap;
-  var colW = Math.floor((rw - gap) / 2);
-  var rowH = Math.floor((bh - gap * 3) / 2);
-  var slots = {
-    'chat-1': { x: rx, y: gap, w: colW, h: rowH },
-    'chat-2': { x: rx + colW + gap, y: gap, w: colW, h: rowH },
-    'waiting': { x: rx, y: gap + (rowH + gap), w: colW, h: rowH },
-    'open': { x: rx + colW + gap, y: gap + (rowH + gap), w: colW, h: rowH }
-  };
-  if (slots[id]) { return slots[id]; }
-  var cols = 3, rows = 2;
-  var w = Math.floor((bw - gap * (cols + 1)) / cols);
-  var h = Math.floor((bh - gap * (rows + 1)) / rows);
-  var col = i % cols, row = Math.floor(i / cols);
-  return { x: gap + col * (w + gap), y: gap + row * (h + gap), w: w, h: h };
+  var rest = ids.slice();
+  var rx = gap, rw = bw - gap * 2;
+  if (ids.indexOf('chat-0') >= 0) {
+    var mainW = Math.floor(bw * 0.30);
+    defaultRects['chat-0'] = { x: gap, y: gap, w: mainW - gap * 2, h: bh - gap * 2 };
+    rest = ids.filter(function (id) { return id !== 'chat-0'; });
+    rx = mainW + gap;
+    rw = bw - rx - gap;
+  }
+  if (!rest.length) { return; }
+  var cols = Math.min(3, rest.length);
+  var rows = Math.ceil(rest.length / cols);
+  var colW = Math.floor((rw - gap * (cols - 1)) / cols);
+  var rowH = Math.floor((bh - gap * (rows + 1)) / rows);
+  rest.forEach(function (id, k) {
+    var col = k % cols, row = Math.floor(k / cols);
+    // The last row stretches its boxes across the full width, so no
+    // empty cell stands when the last row holds fewer boxes.
+    var inRow = (row === rows - 1) ? rest.length - row * cols : cols;
+    var w = Math.floor((rw - gap * (inRow - 1)) / inRow);
+    defaultRects[id] = {
+      x: rx + col * (w + gap),
+      y: gap + row * (rowH + gap),
+      w: w, h: rowH
+    };
+  });
+}
+function defaultRect(id, i) {
+  if (defaultRects[id]) { return defaultRects[id]; }
+  return { x: 8 + i * 24, y: 8 + i * 24, w: 320, h: 240 };
 }
 function applyRect(el, r) {
   el.style.left = r.x + 'px';
@@ -266,11 +314,14 @@ function wireResize(handle, el, id, mode) {
     handle.addEventListener('pointerup', up);
   });
 }
-// No corner buttons stand on the page (Clay's word, 2026-12-17): first
-// "Restore boxes" came off, then "Update boxes" came off too — he will
-// not use them. A move or a resize already saves itself when he lets
-// go, and the saved layout reads back when the page opens, so the
-// buttons did nothing the page does not already do on its own.
+// The old corner buttons ("Restore boxes", then "Update boxes") came
+// off the page at Clay's word (2026-12-17): a move or a resize already
+// saves itself when he lets go, and the saved layout reads back when
+// the page opens. The one button that stands now is the Update button
+// in the top corner (Clay's order, 2026-12-18): one tap reads the
+// standing record fresh and draws every box again, and the line
+// beside it shows the time of the data it read. That is the whole of
+// what the button does.
 function addLines(parent, lines) {
   (lines || []).forEach(function (line) {
     var p = document.createElement('p');
@@ -410,6 +461,98 @@ function addSection(parent, sec, num, chatName) {
   });
   parent.appendChild(box);
 }
+// The hourly status report boxes (Clay's order, 2026-12-18): the report
+// stands in its own boxes on this page, in the same box form as the
+// boxes already here. The report's items carry their own numbers, in
+// one run down the report, and each item's lines stand under its name.
+// The Outstanding work box carries the chart: every part named with
+// its count on the chart itself, the outstanding total in the middle.
+function reportTimeWords(ms) {
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Phoenix', weekday: 'long', year: 'numeric',
+      month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit',
+      hour12: true
+    }).formatToParts(new Date(ms));
+    var p = {};
+    parts.forEach(function (x) { p[x.type] = x.value; });
+    return p.weekday + ', ' + p.month + ' ' + p.day + ', ' + p.year + ', '
+      + p.hour + ':' + p.minute + ' ' + p.dayPeriod + ' Arizona time';
+  } catch (e) { return ''; }
+}
+function addReportItem(parent, it) {
+  var div = document.createElement('div');
+  div.className = 'numitem';
+  var head = document.createElement('p');
+  head.className = 'itemhead';
+  // The number and the name link to the Muse app, like every numbered
+  // item on the page, so Clay can name the item by its box and number.
+  var mark = document.createElement('a');
+  mark.className = 'mark';
+  setMuseLink(mark);
+  mark.textContent = it.number;
+  head.appendChild(mark);
+  var nm = document.createElement('a');
+  nm.className = 'itemname';
+  setMuseLink(nm);
+  nm.textContent = ' — ' + it.title;
+  head.appendChild(nm);
+  div.appendChild(head);
+  addLines(div, it.lines);
+  parent.appendChild(div);
+}
+function addChart(parent, counts) {
+  var parts = [
+    { name: 'Mine to do', n: counts.mineToDo || 0, color: '#8a6d3b' },
+    { name: 'Running now', n: counts.runningNow || 0, color: '#5a7d4f' },
+    { name: 'Waiting on a step', n: counts.waitingOnStep || 0, color: '#4f6d8a' },
+    { name: 'Waiting on Clay', n: counts.waitingOnClay || 0, color: '#b3541e' },
+    { name: 'Cannot move', n: counts.cannotMove || 0, color: '#7d4f6d' }
+  ];
+  var total = 0;
+  parts.forEach(function (x) { total += x.n; });
+  var wrap = document.createElement('div');
+  wrap.className = 'chartbox';
+  var r = 47, c = 2 * Math.PI * r;
+  var svg = '<svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Outstanding work chart">';
+  if (total === 0) {
+    svg += '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="#ddd3ba" stroke-width="21"/>';
+  } else {
+    var start = 0;
+    parts.forEach(function (x) {
+      if (x.n <= 0) { return; }
+      var frac = x.n / total;
+      svg += '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="' + x.color
+        + '" stroke-width="21" stroke-dasharray="' + (frac * c).toFixed(2) + ' ' + c.toFixed(2)
+        + '" stroke-dashoffset="' + (-start * c).toFixed(2)
+        + '" transform="rotate(-90 66 66)"/>';
+      start += frac;
+    });
+  }
+  svg += '<text x="66" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#221d15">' + total + '</text>';
+  svg += '<text x="66" y="84" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a4632">outstanding</text>';
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+  // The chart's parts stand beside the ring, every part named with its
+  // count where it can be read without scrolling the box.
+  var flex = document.createElement('div');
+  flex.className = 'chartflex';
+  flex.appendChild(wrap);
+  var legend = document.createElement('div');
+  legend.className = 'legend';
+  parts.forEach(function (x) {
+    var row = document.createElement('p');
+    row.className = 'legendrow';
+    var chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.style.background = x.color;
+    row.appendChild(chip);
+    row.appendChild(document.createTextNode(x.name + ' — ' + x.n));
+    legend.appendChild(row);
+  });
+  flex.appendChild(legend);
+  parent.appendChild(flex);
+}
 // Clay's rule (2026-12-17): a box stands only when something stands in
 // it. A chat box stands only when that chat holds a problem, a question,
 // or a project; General information alone does not hold a box up, and a
@@ -440,14 +583,23 @@ function chatStands(c) {
   }
   return (c.projects || []).length > 0;
 }
-// Clay's direction (2026-12-17): the record is read with no stored copy
-// (cache: 'no-store'), so a refresh always gets the newest file, never
-// one the browser kept from an earlier open.
-fetch('status-data.json', { cache: 'no-store' })
-  .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
-  .then(function (d) {
+function drawBoard(d) {
     var summaryByName = {};
     (d.chats || []).forEach(function (c) { summaryByName[c.name] = c.lines || []; });
+    // The boxes that stand in this draw, in draw order, so the first
+    // layout packs them edge to edge with no hole where a box that
+    // does not stand would have been.
+    var standingIds = [];
+    (d.chatProjects || []).forEach(function (c, ci) {
+      if (c.name === 'Main chat' || chatStands(c)) { standingIds.push('chat-' + ci); }
+    });
+    if ((d.waiting || []).length) { standingIds.push('waiting'); }
+    if ((d.open || []).length) { standingIds.push('open'); }
+    if (d.hourlyReport) {
+      standingIds.push('report-outstanding', 'report-errors', 'report-cannot',
+        'report-waiting', 'report-running', 'report-mine');
+    }
+    computeDefaults(standingIds);
     var idx = 0;
     (d.chatProjects || []).forEach(function (c, ci) {
       if (c.name !== 'Main chat' && !chatStands(c)) { return; }
@@ -492,13 +644,89 @@ fetch('status-data.json', { cache: 'no-store' })
       openBody.parentNode.classList.add('mainbox');
       (d.open || []).forEach(function (it, ii) { addLooseItem(openBody, it, ii + 1); });
     }
-  })
-  .catch(function () {
-    var wrap = document.createElement('div');
-    wrap.className = 'failwrap';
-    wrap.innerHTML = '<div class="fail">The newest standing record could not be read. The board may be empty. Muggy has to fix the record road.</div>';
-    board.appendChild(wrap);
-  });
+    // The hourly status report stands in its own boxes on this page
+    // (Clay's order, 2026-12-18), in this order: Outstanding work with
+    // its chart, Errors, Cannot move, Waiting on Clay, Running now,
+    // Mine to do. The six boxes stand whenever a report stands in the
+    // record; an empty part shows its own empty line.
+    var rep = d.hourlyReport;
+    if (rep) {
+      var outBody = makeBox('report-outstanding', 'Outstanding work', idx++, 'mainbox');
+      var when = reportTimeWords(rep.reportAtMs);
+      if (when) { addLines(outBody, ['Report of ' + when + '.']); }
+      addChart(outBody, rep.counts || {});
+      var errBody = makeBox('report-errors', 'Errors', idx++, 'mainbox');
+      if ((rep.errors || []).length) {
+        rep.errors.forEach(function (it) { addReportItem(errBody, it); });
+      } else {
+        addLines(errBody, ['No error is open in this run.']);
+      }
+      var canBody = makeBox('report-cannot', 'Cannot move', idx++, 'mainbox');
+      if ((rep.cannotMoveItems || []).length) {
+        rep.cannotMoveItems.forEach(function (it) { addReportItem(canBody, it); });
+      } else if (rep.cannotMoveEmptyLine) {
+        addLines(canBody, [rep.cannotMoveEmptyLine]);
+      }
+      var waitRepBody = makeBox('report-waiting', 'Waiting on Clay', idx++, 'mainbox');
+      if ((rep.waitingOnClayItems || []).length) {
+        rep.waitingOnClayItems.forEach(function (it) { addReportItem(waitRepBody, it); });
+      } else if (rep.waitingOnClayEmptyLine) {
+        addLines(waitRepBody, [rep.waitingOnClayEmptyLine]);
+      }
+      var runBody = makeBox('report-running', 'Running now', idx++, 'mainbox');
+      if ((rep.runningNowItems || []).length) {
+        rep.runningNowItems.forEach(function (it) { addReportItem(runBody, it); });
+      } else {
+        addLines(runBody, ['Nothing is running at this minute.']);
+      }
+      var mineBody = makeBox('report-mine', 'Mine to do', idx++, 'mainbox');
+      if ((rep.mineToDoItems || []).length) {
+        rep.mineToDoItems.forEach(function (it) { addReportItem(mineBody, it); });
+      } else {
+        addLines(mineBody, ['No task is mine to do in this run.']);
+      }
+    }
+}
+// Clay's direction (2026-12-17): the record is read with no stored copy
+// (cache: 'no-store'), so a refresh always gets the newest file, never
+// one the browser kept from an earlier open. The Update button runs
+// this same fresh read and draws every box again; the line beside the
+// button shows the time of the data it read.
+var updateBtn = document.getElementById('updatebtn');
+var datatimeEl = document.getElementById('datatime');
+function loadAndDraw() {
+  updateBtn.disabled = true;
+  // A read that hangs gives up after 15 seconds and says so in the
+  // time line, the same limit the press road keeps; the button never
+  // stays dead with no word.
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+  fetch('status-data.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
+    .then(function (d) {
+      if (timer) { clearTimeout(timer); }
+      board.innerHTML = '';
+      zTop = 10;
+      layout = loadLayout();
+      drawBoard(d);
+      datatimeEl.textContent = d.updated ? 'Data of: ' + d.updated : '';
+      updateBtn.disabled = false;
+    })
+    .catch(function () {
+      if (timer) { clearTimeout(timer); }
+      updateBtn.disabled = false;
+      if (board.children.length) {
+        datatimeEl.textContent = 'The newest record could not be read. The boxes are as they were.';
+        return;
+      }
+      var wrap = document.createElement('div');
+      wrap.className = 'failwrap';
+      wrap.innerHTML = '<div class="fail">The newest record could not be read, so the page is empty. Muggy has to fix it.</div>';
+      board.appendChild(wrap);
+    });
+}
+updateBtn.addEventListener('click', loadAndDraw);
+loadAndDraw();
 </script>
 </body>
 </html>
