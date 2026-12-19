@@ -198,6 +198,9 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 </div>
 </fieldset>
 <div class="actions"><button class="primary" id="copy" type="button">Copy backstory</button><button id="reroll" type="button">Try another draft</button><button id="saveText" type="button">Save text</button><button id="saveJson" type="button">Download full character</button><button id="savePrintable" type="button">Download printable copy</button></div>
+<div class="actions"><button id="readMe" type="button">Read this to me</button></div>
+<p id="voiceNote" class="muted" role="status" aria-live="polite"></p>
+<audio id="voicePlayer" controls hidden style="width:100%"></audio>
 <p class="muted"><a href="#brews">See the Hearth’s picks for this traveler ↓</a></p>
 <p class="muted">Copy just the story, or select Download full character for the answers, edited story, six picks, and both card sides. The backstory comes first in the visit: bring the downloaded file in on the Character Page, and the character is built there with thy backstory standing on it.</p>
 <details id="play-note" class="placeholder" hidden>
@@ -688,6 +691,33 @@ function download(suffix,mime,value){
  setTimeout(()=>URL.revokeObjectURL(url),30000);status('Download started: hearth-character.'+suffix);
 }
 $('saveText').addEventListener('click',()=>{const v=currentStory();if(v)download('txt','text/plain;charset=utf-8',generated.characterName+'\n'+$('scene').textContent+'\n\n'+storyWithQuest(v)+'\n');});
+/* Read this to me (the read-back round, 2026-12-19 — the Admin's
+   voices): the story is read aloud by a voice made for the
+   character — a man's voice for a man, a woman's voice for a
+   woman, the voice's age by the character's age group — made on
+   Muggy's side once the character stands saved at the Hearth,
+   and kept with the character. This page asks the journal
+   program for that kept reading, by the character's name and
+   arrival day, sending the mark of the story it holds so no
+   older draft is ever played as this one. No device voice is
+   used, anywhere. */
+const VOICE_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
+function sha256hex(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join(''));}
+$('readMe').addEventListener('click',()=>{
+ const v=currentStory();if(!v)return;
+ const nm=(generated&&generated.characterName)||cleaned($('name').value);
+ const ar=(generated&&generated.arrivalDate)||$('arrival').value;
+ const note=$('voiceNote'),player=$('voicePlayer');
+ if(!nm||!/^\d{4}-\d{2}-\d{2}$/.test(ar||'')){note.textContent='Give thy traveler a name and an arrival day first — the voice at the Hearth is asked for by the two of them together.';return;}
+ note.textContent='Asking the Hearth for the voice…';
+ sha256hex(v).then(hash=>fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:true,name:nm,arrival:ar,hash})}))
+ .then(r=>{
+  const ct=r.headers.get('Content-Type')||'';
+  if(r.ok&&ct.indexOf('audio')===0)return r.blob().then(b=>{player.src=URL.createObjectURL(b);player.hidden=false;note.textContent='';player.play();});
+  return r.json().then(j=>{note.textContent=r.status===404?'No voice stands for this story yet. Thy voice is made once thy character stands saved at the Hearth — bring the downloaded file in on the Character Page and save the visit — and then this story reads aloud, here and there.':(r.status===409?'The voice at the Hearth reads the story as it stands saved there, and this page\u2019s story does not match it. Bring this story in and save the visit, and a new voice will be made.':(j&&j.error)||'Thy voice could not be asked for. Try again in a little while.');},()=>{note.textContent='Thy voice could not be asked for. Try again in a little while.';});
+ })
+ .catch(()=>{note.textContent='Thy voice could not be asked for — the road did not answer. Try again in a little while.';});
+});
 $('savePrintable').addEventListener('click',()=>{
  const v=currentStory();if(!v||!generated)return;
  const d=document.implementation.createHTMLDocument('Mogollon’s Hearth · '+generated.characterName);
