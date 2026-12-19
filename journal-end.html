@@ -159,6 +159,7 @@
   function isKey(c) { return /^[A-Z]{4}$/.test(c || "") || /^[A-Z]{3}-$/.test(c || ""); }
   var LINKS_KEY = "mhJournalLinks";
   var LINKNAMES_KEY = "mhJournalLinkNames";
+  var LINKFACTS_KEY = "mhJournalLinkFacts";
   var PAST_KEY = "mhJournalEndingsPast";
 
   /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
@@ -297,7 +298,7 @@
     var parts = [];
     for(var i=0;i<chars.length;i++){
       var c = chars[i];
-      parts.push(c.byname ? (c.name + " (" + c.byname + ")") : c.name);
+      parts.push((c.byname ? (c.name + " (" + c.byname + ")") : c.name) + " \u2014 " + personFacts(c));
     }
     return parts.join(" \u00B7 ");
   }
@@ -420,6 +421,20 @@
     try{ localStorage.setItem(LINKNAMES_KEY, JSON.stringify(map)); }catch(e){ mhErrLog("keeping the link names on this device", e, "the names could not be kept; the codes stand and the names are read again next time"); }
   }
   var linkNames = loadLinkNames();
+  /* A linked traveler's sex and age group (the Admin's order,
+     2026-12-19), read from their own visit file beside their
+     name and kept the same way, so the ending list can stand
+     the two beside every traveler it names. */
+  function loadLinkFacts(){
+    try{
+      var v = JSON.parse(localStorage.getItem(LINKFACTS_KEY) || "{}");
+      return (v && typeof v === "object") ? v : {};
+    }catch(e){ return {}; }
+  }
+  function saveLinkFacts(map){
+    try{ localStorage.setItem(LINKFACTS_KEY, JSON.stringify(map)); }catch(e){ mhErrLog("keeping the link facts on this device", e, "the facts could not be kept; the names stand and the facts are read again next time"); }
+  }
+  var linkFacts = loadLinkFacts();
   var linkNamesTried = false;
   function resolveLinkNames(){
     var links = loadLinks();
@@ -440,23 +455,36 @@
           var v = JSON.parse(vtext);
           var chars = (v && v.characters) || [];
           for(var i = 0; i < chars.length; i++){
-            if(chars[i] && chars[i].name){ linkNames[code] = String(chars[i].name); return null; }
+            if(chars[i] && chars[i].name){
+              linkNames[code] = String(chars[i].name);
+              linkFacts[code] = { sex: chars[i].sex === "male" ? "male" : "female",
+                                  ageGroup: AGE_GROUPS.indexOf(chars[i].ageGroup) >= 0 ? chars[i].ageGroup : "30-39" };
+              return null;
+            }
           }
           return null;
         }).catch(function(){ return null; });
       }));
     }).then(function(){
       saveLinkNames(linkNames);
+      saveLinkFacts(linkFacts);
       /* The names stand read: any list row still waiting on a
          name takes it now, in place — the marks a guest has
          already made are not disturbed. */
       var rows = document.querySelectorAll("#endList .endrow");
       for(var i = 0; i < rows.length; i++){
         var p = rows[i]._person;
+        if(p && p.code && linkFacts[p.code]){
+          p.sex = linkFacts[p.code].sex;
+          p.ageGroup = linkFacts[p.code].ageGroup;
+        }
         if(p && p.code && !p.name && linkNames[p.code]){
           p.name = linkNames[p.code];
           var who = rows[i].querySelector(".endwho");
           if(who) who.textContent = personLabel(p);
+        } else if(p && p.code && p.name && linkFacts[p.code]){
+          var who2 = rows[i].querySelector(".endwho");
+          if(who2 && !p.own) who2.textContent = personLabel(p);
         }
       }
     }).catch(function(err){
@@ -473,6 +501,8 @@
       people.push({
         name: String(party[i].name),
         byname: party[i].byname || "",
+        sex: party[i].sex === "male" ? "male" : "female",
+        ageGroup: AGE_GROUPS.indexOf(party[i].ageGroup) >= 0 ? party[i].ageGroup : "30-39",
         code: (i === 0 ? ownCode : ""),
         own: true
       });
@@ -484,25 +514,42 @@
       var dup = false;
       for(var k=0;k<people.length;k++){ if(people[k].code && people[k].code === code) dup = true; }
       if(dup) continue;
-      people.push({ name: linkNames[code] || "", byname: "", code: code, own: false });
+      var lf = linkFacts[code] || {};
+      people.push({ name: linkNames[code] || "", byname: "", sex: lf.sex || "female", ageGroup: lf.ageGroup || "30-39", code: code, own: false });
     }
     return people;
+  }
+  /* The sex and the age group stand beside every traveler this
+     page lists (the Admin's order, 2026-12-19), in the same
+     standing form as everywhere else: Female and 30–39 are what
+     stand when a traveler's keeping names neither — the same
+     defaults the Character Page and the import read by. */
+  var AGE_GROUPS = ["under-18","18-29","30-39","40-49","50-59","60-69","70-79","80-89","90+"];
+  function ageWords(band){
+    if(band === "under-18") return "Under 18";
+    if(band === "90+") return "90 and over";
+    return String(band || "").replace("-", "\u2013");
+  }
+  function personFacts(p){
+    var sex = p.sex === "male" ? "Male" : "Female";
+    var band = AGE_GROUPS.indexOf(p.ageGroup) >= 0 ? ageWords(p.ageGroup) : "30\u201339";
+    return sex + " \u00B7 " + band;
   }
   function personKey(p){
     return p.code ? ("code:" + p.code) : ("name:" + p.name);
   }
   function personLabel(p){
-    if(p.name) return p.name;
-    return seenOf(p.code) + " — the name could not be read";
+    if(p.name) return p.name + " \u2014 " + personFacts(p);
+    return seenOf(p.code) + " — the name could not be read — " + personFacts(p);
   }
   function peopleWords(people){
     var parts = [];
     for(var i=0;i<people.length;i++){
       var p = people[i];
-      if(p.code && p.name) parts.push(p.name + " (" + seenOf(p.code) + ")");
-      else if(p.code) parts.push(seenOf(p.code));
-      else if(p.byname) parts.push(p.name + " (" + p.byname + ")");
-      else parts.push(p.name);
+      if(p.code && p.name) parts.push(p.name + " (" + seenOf(p.code) + ") \u2014 " + personFacts(p));
+      else if(p.code) parts.push(seenOf(p.code) + " \u2014 " + personFacts(p));
+      else if(p.byname) parts.push(p.name + " (" + p.byname + ") \u2014 " + personFacts(p));
+      else parts.push(p.name + " \u2014 " + personFacts(p));
     }
     return parts.join(" \u00B7 ");
   }
@@ -562,15 +609,38 @@
   }
 
   /* The names of the people one ending record names as
-     ending, in the list's own form. */
+     ending, in the list's own form — with the sex and the age
+     group beside each name, like every other list on this page
+     (the Admin's order, 2026-12-19). The record's entries name
+     a code and a name alone, so the facts are read from the
+     places that hold them: the record's own party snapshot,
+     the linked travelers' read facts, and the stay's people as
+     they stand now; a traveler none of them names stands with
+     the defaults, Female and 30–39. */
   function endingNamesWords(done){
+    var factsByKey = {};
+    var party = (done && done.party) || [];
+    for(var j=0;j<party.length;j++){
+      var pc = party[j] || {};
+      if(pc.name) factsByKey["name:" + pc.name] = personFacts(pc);
+    }
+    for(var code in linkFacts){
+      factsByKey["code:" + String(code).toUpperCase()] = personFacts(linkFacts[code]);
+    }
+    var folks = stayPeople(named(readChars()));
+    for(var k=0;k<folks.length;k++){
+      if(folks[k].code) factsByKey["code:" + String(folks[k].code).toUpperCase()] = personFacts(folks[k]);
+      if(folks[k].name) factsByKey["name:" + folks[k].name] = personFacts(folks[k]);
+    }
     var parts = [];
     var eps = done.endingPeople || [];
     for(var i=0;i<eps.length;i++){
       var ep = eps[i] || {};
-      if(ep.name && ep.code) parts.push(ep.name + " (" + seenOf(ep.code) + ")");
-      else if(ep.name) parts.push(ep.name);
-      else if(ep.code) parts.push(seenOf(ep.code));
+      var f = (ep.code && factsByKey["code:" + String(ep.code).toUpperCase()]) ||
+              (ep.name && factsByKey["name:" + ep.name]) || personFacts(ep);
+      if(ep.name && ep.code) parts.push(ep.name + " (" + seenOf(ep.code) + ") \u2014 " + f);
+      else if(ep.name) parts.push(ep.name + " \u2014 " + f);
+      else if(ep.code) parts.push(seenOf(ep.code) + " \u2014 " + f);
     }
     return parts.join(" \u00B7 ");
   }
