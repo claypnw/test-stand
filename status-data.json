@@ -251,7 +251,7 @@
   "cannotMoveItems": [],
   "counts": {
    "cannotMove": 0,
-   "mineToDo": 1,
+   "mineToDo": 3,
    "runningNow": 1,
    "waitingOnClay": 0,
    "waitingOnStep": 0
@@ -302,6 +302,20 @@
     ],
     "number": 6,
     "title": "Build the 149 gates"
+   },
+   {
+    "lines": [
+     "Clay used to program in SQL. When he asks, Muggy shows him how a page like this one could be recreated with a SQL command, as a refresher. Not started; waits for Clay to raise it."
+    ],
+    "number": 7,
+    "title": "SQL refresher — parked for a later talk"
+   },
+   {
+    "lines": [
+     "When a set event happens, a set action starts — music or a soundtrack playing is the example. For a different discussion, not tonight. Not started; waits for Clay to raise it."
+    ],
+    "number": 8,
+    "title": "If-then-else with the journals, routes, and home devices — parked for a later talk"
    }
   ],
   "reportAtMs": 1797642000000,
