@@ -1903,7 +1903,21 @@
   var IMPORT_QUESTS = { "hart-of-the-rim":"", "the-thing-with-two-names":"G00083",
     "a-cup-for-the-road":"G00221", "the-waystone-in-the-water":"A09",
     "the-bear-and-the-unbelieved":"" };
-  var IMPORT_TRADES = ["smith","scout","healer","scribe","trader","inn","cook","adventurer","assassin"];
+  /* The trades (the Admin's orders, 2026-12-19): Before the
+     Hearth now offers a big list of the trades people hold in
+     Skyrim — the trades themselves, never the helper level —
+     and a guest may type a trade of their own, which rides the
+     file as written. IMPORT_TRADE_KEYS are the story keys the
+     page tells a trade's story with; IMPORT_TRADE_NAMES is
+     each key's own listed name; IMPORT_TRADE_OLD_LABELS are
+     the two card wordings the page used before this day, kept
+     so a file made by the page that morning still comes in;
+     IMPORT_LISTED_TRADES is the page's whole list, name to
+     key, and must stand as the page's list stands. */
+  var IMPORT_TRADE_KEYS = ["smith","scout","healer","scribe","trader","inn","cook","adventurer","assassin"];
+  var IMPORT_TRADE_NAMES = {"smith":"Smith","scout":"Scout","healer":"Herbalist","scribe":"Scribe","trader":"Caravan trader","inn":"Innkeeper","cook":"Cook","adventurer":"Adventurer","assassin":"Assassin"};
+  var IMPORT_TRADE_OLD_LABELS = {"smith":"Smith’s apprentice","scout":"Trail scout"};
+  var IMPORT_LISTED_TRADES = {"Adventurer":"adventurer","Alchemist":"healer","Apothecary":"healer","Armorer":"smith","Assassin":"assassin","Baker":"cook","Bard":"scribe","Beekeeper":"cook","Blacksmith":"smith","Butcher":"cook","Candlemaker":"smith","Carpenter":"smith","Caravan trader":"trader","Clothier":"trader","Cook":"cook","Courier":"scout","Enchanter":"scribe","Explorer":"adventurer","Farmer":"cook","Fence":"trader","Fisher":"scout","Fletcher":"smith","Forester":"scout","Guard":"adventurer","Healer":"healer","Herbalist":"healer","Hostler":"inn","Hunter":"scout","Innkeeper":"inn","Jeweler":"smith","Lumberjack":"scout","Mage":"scribe","Mercenary":"adventurer","Merchant":"trader","Miller":"cook","Miner":"smith","Peddler":"trader","Priest":"healer","Sailor":"scout","Scholar":"scribe","Scout":"scout","Scribe":"scribe","Shopkeeper":"trader","Smith":"smith","Soldier":"adventurer","Tanner":"smith","Thief":"scout","Trader":"trader"};
   var IMPORT_GOALS = ["promise","missing","start","riddle","belong"];
   var IMPORT_ROADS = ["new","newroute","return"];
   var IMPORT_LEANINGS = ["fairies","hunting","the road","song","horses","dragons","the sea","cooking","the stars","smithing","tales","gardens"];
@@ -1949,8 +1963,12 @@
     var a = (v.answers && typeof v.answers === "object") ? v.answers : {};
     need(!!v.answers && typeof v.answers === "object", "the answers do not stand in the file.");
     if(v.answers && typeof v.answers === "object"){
-      need(a.formerLife === "" || IMPORT_TRADES.indexOf(a.formerLife) >= 0,
-        "the answer for what they did before traveling names a trade the Hearth does not know.");
+      /* a listed trade, a story key from an older file, or a
+         trade the guest typed in their own words — each rides
+         as written, under the same plain length limit a typed
+         place rides under in spirit: at most 40 letters. */
+      need(a.formerLife === "" || (typeof a.formerLife === "string" && a.formerLife.length <= 40),
+        "the answer for what they did before traveling is not a trade the Hearth takes — a trade from the Hearth's list, or one written in of at most 40 letters.");
       need(a.reasonForTravel === "" || IMPORT_GOALS.indexOf(a.reasonForTravel) >= 0,
         "the answer for why they set out names a road the Hearth does not know.");
       need(a.experience === "" || IMPORT_ROADS.indexOf(a.experience) >= 0,
@@ -2009,17 +2027,37 @@
     if(cardWhole){
       need(card.front.name === v.characterName && card.front.arrivalDate === v.arrivalDate && card.front.season === v.season,
         "the traveler card in the file does not match the character it travels with.");
-      /* "Surprise me" (the fault found 2026-12-19, fixed the
-         same day): the guest may leave the trade at "Surprise
-         me" on Before the Hearth. The answers then carry no
-         trade, while the card carries the trade the page rolled
-         for the story. So when the answers name a trade, the
-         card's trade must be that very trade; when they name
-         none, the card's trade stands if it is one of the
-         trades the page offers. A trade the page does not offer
-         is refused either way, in the same plain words. */
-      need(card.front.roleId === a.formerLife ||
-        (a.formerLife === "" && IMPORT_TRADES.indexOf(card.front.roleId) >= 0),
+      /* The card's trade (the "Surprise me" fault of 2026-12-19
+         and the big trade list, the same day): the answers
+         carry the trade as the guest gave it — a listed name,
+         a trade typed in their own words, a story key from an
+         older file, or nothing at all for "Surprise me," while
+         the card carries the trade's name and the key of the
+         story material it was told with. The card stands when:
+         for "Surprise me," its name is a listed trade whose
+         key is its key (or an older card wording for its key);
+         for a listed name, its name and key are that trade's
+         own; for a typed trade, its name is the typed words
+         and its key is one of the story keys; for an older
+         file's key, its key is that key and its name is that
+         key's listed name or its older card wording. Anything
+         else is refused, in the same plain words. */
+      var fl = a.formerLife, roleOk = false;
+      if(typeof fl === "string" && card.front && typeof card.front === "object"){
+        var rName = card.front.role, rKey = card.front.roleId;
+        if(fl === ""){
+          roleOk = IMPORT_LISTED_TRADES[rName] === rKey ||
+            IMPORT_TRADE_OLD_LABELS[rKey] === rName ||
+            IMPORT_TRADE_NAMES[rKey] === rName;
+        } else if(IMPORT_LISTED_TRADES[fl]){
+          roleOk = rName === fl && rKey === IMPORT_LISTED_TRADES[fl];
+        } else if(rName === fl){
+          roleOk = IMPORT_TRADE_KEYS.indexOf(rKey) >= 0;
+        } else if(IMPORT_TRADE_KEYS.indexOf(fl) >= 0){
+          roleOk = rKey === fl && (rName === IMPORT_TRADE_NAMES[fl] || rName === IMPORT_TRADE_OLD_LABELS[fl]);
+        }
+      }
+      need(roleOk,
         "the traveler card's trade does not match the character's former trade.");
       need(card.front.origin === a.origin && card.front.destination === a.destination,
         "the traveler card's road does not match the character's road.");
