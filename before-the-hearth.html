@@ -1122,6 +1122,19 @@ fileWindow('start');
 window.addEventListener('pagehide',()=>fileWindow('stop'));
 document.querySelector('.menu-back').addEventListener('click',()=>fileWindow('stop'));
 function sha256hex(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join(''));}
+/* the locked voices (the Admin's approvals, 2026-12-19; the
+   same picks stand in the Hearth ITIL, entry 3.15, and in the
+   map beside the maker): the voice's age feel by band, and
+   the voice's road name by sex and feel. THE VOICE GOES WITH
+   THE RECORD (the Admin's order, 2026-12-19): the character
+   file this page downloads names its voice by this road name,
+   the voice request it files carries the name, and its asks
+   name it — so the voice that reads the character here is the
+   voice that reads it on the Character Page, and in every
+   making after. */
+const VOICE_FEELS={'under-18':'young','18-29':'young','30-39':'middle','40-49':'middle','50-59':'older','60-69':'older','70-79':'eldest','80-89':'eldest','90+':'eldest'};
+const VOICE_NAMES={female:{young:'Cradling Moon',middle:'Wary Drawbridge',older:'Arch Clock',eldest:'Disapproving Bubble'},male:{young:'Sanguine Bell',middle:'Jaded Scroll',older:'Methodical Cobblestone',eldest:'Weary Driftwood'}};
+function voiceNameFor(sex,band){const s=sex==='male'?'male':'female';return VOICE_NAMES[s][VOICE_FEELS[band]||'middle'];}
 const voiceBtn=$('readMe'),voiceNoteEl=$('voiceNote'),voicePlayerEl=$('voicePlayer');
 let voiceHash='',voiceState='idle',voiceBlobUrl='',voiceTimer=null,voiceTries=0,voiceEditTimer=null;
 function voiceStopPoll(){if(voiceTimer){clearInterval(voiceTimer);voiceTimer=null;}}
@@ -1144,7 +1157,7 @@ function voiceAsk(){
   if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}
   voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');
   voiceSetMaking();
-  const body={voicerequest:true,name:generated.characterName,arrival:generated.arrivalDate,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',story:v};
+  const body={voicerequest:true,name:generated.characterName,arrival:generated.arrivalDate,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39'),story:v};
   fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   .then(r=>r.json().catch(()=>null))
   .then(j=>{
@@ -1160,7 +1173,7 @@ function voicePoll(){
  const poll=()=>{
   if(voiceState!=='making'||!generated)return;
   voiceTries++;
-  fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:true,name:generated.characterName,arrival:generated.arrivalDate,hash:voiceHash,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39'})})
+  fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:true,name:generated.characterName,arrival:generated.arrivalDate,hash:voiceHash,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39')})})
   .then(r=>{
    const ct=r.headers.get('Content-Type')||'';
    if(r.ok&&ct.indexOf('audio')===0)return r.blob().then(b=>{if(voiceState!=='making')return;voiceBlobUrl=URL.createObjectURL(b);voiceSetReady();});
@@ -1204,7 +1217,7 @@ $('savePrintable').addEventListener('click',()=>{
 $('saveJson').addEventListener('click',()=>{const v=currentStory();if(!v)return;
  const {characterName,sex,ageGroup,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings}=generated;
  const bundle=cardBundle();
- download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings:leanings||[]}},null,2)+'\n');
+ download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',voice:voiceNameFor(sex||'female',ageGroup||'30-39'),backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings:leanings||[]}},null,2)+'\n');
 });
 </script>
 </body>
