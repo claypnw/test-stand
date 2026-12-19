@@ -267,26 +267,10 @@
    },
    {
     "lines": [
-     "The December 3 edition's featured piece recording failed all three tries in that morning's briefing run, so its listen line is still missing; no record since shows it landing, and none was found in this run's check.",
-     "Solution: the recording work continues, and the listen line is added when the recording lands; the rest of the December 3 edition stands as published."
-    ],
-    "number": 2,
-    "title": "Morning Scroll featured recording is missing"
-   },
-   {
-    "lines": [
-     "The piece \"Trail Crew Tuesdays Move to Nine in Pine\" was named for the December 4 edition and did not stand in it, and it stands in none of the December 5 through December 19 editions — the December 19 edition file was checked in this run and this piece is not in it.",
-     "Solution: the piece stays on the story list for a coming edition; today's edition stands as published without it."
-    ],
-    "number": 3,
-    "title": "One story piece is missing from the Scroll"
-   },
-   {
-    "lines": [
      "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece, and it was carried to the December 19 edition's line-up; the December 19 edition file was checked in this run and this piece does not stand in it as a titled piece either.",
      "Solution: the piece stays on the story list for a coming edition; today's edition stands as published without it."
     ],
-    "number": 4,
+    "number": 2,
     "title": "One lined-up piece is missing as a titled piece in the Scroll"
    }
   ],
@@ -300,21 +284,21 @@
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
      "Next step: gate 89's next proof point is the December 20 maker finds run at 4:00 AM, only if its step-5b runner call stands in the job text by then. Gates 113 and 114 are judged at the Hearth check-in today, Saturday, December 19 at 4:54 PM, only if that run adds items and publishes. The early audit today moved no gate."
     ],
-    "number": 9,
+    "number": 7,
     "title": "Build the 149 gates"
    },
    {
     "lines": [
      "Clay used to program in SQL. When he asks, Muggy shows him how a page like this one could be recreated with a SQL command, as a refresher. Not started; waits for Clay to raise it."
     ],
-    "number": 10,
+    "number": 8,
     "title": "SQL refresher — parked for a later talk"
    },
    {
     "lines": [
      "When a set event happens, a set action starts — music or a soundtrack playing is the example. For a different discussion, not tonight. Not started; waits for Clay to raise it."
     ],
-    "number": 11,
+    "number": 9,
     "title": "If-then-else with the journals, routes, and home devices — parked for a later talk"
    }
   ],
@@ -325,7 +309,7 @@
      "Checked live in this run through the scheduler run record: this report run is running at this minute.",
      "Solution: it ends when this report stands in these boxes and reads back."
     ],
-    "number": 5,
+    "number": 3,
     "title": "The morning hourly status report run is running"
    },
    {
@@ -333,7 +317,7 @@
      "Checked live in this run through the scheduler run record: the morning jobs finished check run started at 5:59 AM Arizona time and is running at this minute.",
      "Solution: it ends on its own when its check is done; no step is needed from Clay."
     ],
-    "number": 6,
+    "number": 4,
     "title": "The morning jobs finished check run is running"
    },
    {
@@ -341,7 +325,7 @@
      "Checked live in this run through the scheduler run record: the community check idle watch run started at 5:59 AM Arizona time and is running at this minute.",
      "Solution: it ends on its own when its watch is done; no step is needed from Clay."
     ],
-    "number": 7,
+    "number": 5,
     "title": "The community check idle watch run is running"
    },
    {
@@ -349,7 +333,7 @@
      "Checked live in this run through the scheduler run record: the daily publish round run started at 5:26 AM Arizona time and is running at this minute.",
      "Solution: it ends on its own when its publish round is done; no step is needed from Clay."
     ],
-    "number": 8,
+    "number": 6,
     "title": "The daily publish round run is running"
    }
   ],
