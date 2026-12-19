@@ -218,6 +218,16 @@
     font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
     color:#4a2a0e;white-space:nowrap;
   }
+  .backstory{border-top:2px solid #6b5320;margin-top:12px;padding-top:10px}
+  .backstory h3{color:#e8b34b;font-size:19px;margin:0 0 8px;font-variant:small-caps;letter-spacing:.5px}
+  .backstory p{font-size:16px;line-height:1.5;margin:0 0 10px}
+  .backstory .bqtitle{font-weight:bold;color:#e8b34b}
+  .backstory .bquest{border:1px solid #6b5320;border-radius:8px;padding:10px 12px;margin:0 0 10px}
+  .backstory .bquest p:last-child{margin-bottom:0}
+  .backstory ul{margin:0 0 4px;padding-left:20px;font-size:16px;line-height:1.45}
+  .importshow{border:1px solid #6b5320;border-radius:8px;padding:10px 12px;margin-top:12px}
+  .importshow p{margin:0 0 8px;font-size:16px;line-height:1.45}
+  .importshow .btn{margin-top:4px}
 </style>
 </head>
 <body>
@@ -258,6 +268,23 @@
        alone. There is no second card and no road to add one. -->
   <div id="cards"></div>
   <div id="picks"></div>
+
+  <!-- THE IMPORT BLOCK (the import round, 2026-12-19; the
+       Admin's word the same day): a backstory made on the Before
+       the Hearth page comes in here as the file that page
+       downloads. The block stands after the character, before
+       the fellow travelers: the file fills the name, the road,
+       and the arrival day above, and the story itself stands on
+       the character card. The script's import section below
+       carries the checks. -->
+  <div class="pickblock" id="importBlock">
+    <p class="pickq">Thy backstory, made Before the Hearth</p>
+    <p class="picknote">The backstory comes first in the visit: it is made on the Before the Hearth page, before this page is filled in. If thou madest thy backstory there and downloaded thy character file, thou canst bring it in here. The page reads the file on this device alone &mdash; nothing is sent anywhere &mdash; checks it against the Hearth&rsquo;s own rules, and shows thee what stands in it before anything is brought in. A file that does not pass the checks brings nothing in, and the page says why in plain words. Thy name, where thou camest from, where thou art going, and the day you arrive take the file&rsquo;s values, and thy backstory stands on thy character below, to ride with thy visit when thou savest it at the Hearth.</p>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="btn" id="importBtn" type="button">Choose the character file</button>
+    <div id="importPreview"></div>
+    <p class="kept" id="importNote"></p>
+  </div>
 
   <!-- THE LINK BOX (the link round, 2026-12-17): the Admin's
        first draft of 2026-12-16 — at the bottom of the character
@@ -407,7 +434,8 @@
 
   function blank(){
     return { name:"", byname:"", from:"", going:"", portrait:"",
-             book:false, govname:"", email:"" };
+             book:false, govname:"", email:"",
+             backstory:"", backstoryQuest:null, backstoryPicks:[] };
   }
   function read(){
     try{
@@ -586,6 +614,39 @@
     picksEl.appendChild(vb);
   }
 
+  /* the backstory on the card (the import round, 2026-12-19):
+     the story as it was brought in, standing under the
+     character's own words — the story's paragraphs, the special
+     quest when one was taken up, and the Hearth's six picks.
+     It is shown, not edited: the story is made and changed on
+     the Before the Hearth page, and brought in again from
+     there. All guest words are set with textContent. */
+  function backstoryBlock(c){
+    var box = el("div", "backstory");
+    box.appendChild(el("h3", null, "Thy backstory \u2014 made Before the Hearth"));
+    var parts = String(c.backstory).split(/\n\n+/);
+    for(var i=0;i<parts.length;i++){
+      if(parts[i]) box.appendChild(el("p", null, parts[i]));
+    }
+    if(c.backstoryQuest){
+      var q = el("div", "bquest");
+      q.appendChild(el("p", "bqtitle", "Special quest: " + c.backstoryQuest.title));
+      q.appendChild(el("p", null, c.backstoryQuest.storyText));
+      q.appendChild(el("p", null, "For thy visit: " + c.backstoryQuest.journalPrompt));
+      box.appendChild(q);
+    }
+    if(c.backstoryPicks && c.backstoryPicks.length){
+      box.appendChild(el("p", "bqtitle", "The Hearth's picks for thee"));
+      var ul = el("ul", null);
+      for(var j=0;j<c.backstoryPicks.length;j++){
+        var pk = c.backstoryPicks[j];
+        ul.appendChild(el("li", null, pk.name + " \u2014 " + pk.flavor + (pk.hasFictionalCatch ? " (a catch, in the story only)" : "")));
+      }
+      box.appendChild(ul);
+    }
+    return box;
+  }
+
   function buildCard(idx){
     var c = chars[idx];
     var card = el("div", "card");
@@ -679,6 +740,7 @@
 
     markOneSaveLine(kept);
     card.appendChild(kept);
+    if(c.backstory) card.appendChild(backstoryBlock(c));
 
     /* No "take this person off" stands on the page (the
        one-character round, 2026-12-16): the page holds the one
@@ -1514,6 +1576,226 @@
     showArrival();
   });
   showArrival();
+
+  /* ---------- THE BACKSTORY IMPORT (the import round, 2026-12-19;
+     the Admin's word the same day) ----------
+     A guest who made a backstory on the Before the Hearth page
+     brings it in here as the file that page downloads
+     (hearth-character.json, of the form "mogollons-hearth/
+     backstory", version 1). The file is read on this device
+     alone; nothing is sent anywhere. Every check is a rule the
+     Hearth already holds: the file form's own limits, this
+     page's arrival rule (no day before today), the card in the
+     file matching the character it travels with, and the picks
+     standing in their order — four helps first, then two with
+     a catch. A file that fails any check brings NOTHING in: the
+     page names the faults in plain words and the character
+     stands as it stood. A file that passes is shown first and
+     is brought in only when the guest taps "Bring it in".
+     Bringing it in writes the character's name, where they came
+     from, and where they are going; stands the arrival day by
+     this page's own road (the same two writings the calendar
+     makes); and sets the backstory, the special quest when one
+     was taken up, and the six picks onto the character, where
+     they ride in the visit file at the save and stand in the
+     book when the book is made. Guest words are written with
+     textContent only, never as HTML. */
+  var IMPORT_POTIONS = { "frostleaf":"P01", "ember-orchard":"P02", "sunspire":"P03",
+    "snowberry-seal":"P04", "mistveil-velvet":"P05", "caravan-gold":"P06",
+    "lake-honrich-glass":"P07", "millers-copper":"P08", "night-watch":"P09",
+    "guilds-cut":"P10" };
+  var IMPORT_QUESTS = { "hart-of-the-rim":"A55", "the-thing-with-two-names":"A8",
+    "a-cup-for-the-road":"A28", "the-waystone-in-the-water":"A53" };
+  var IMPORT_TRADES = ["smith","scout","healer","scribe","trader","inn","cook","adventurer","assassin"];
+  var IMPORT_GOALS = ["promise","missing","start","riddle","belong"];
+  var IMPORT_ROADS = ["new","newroute","return"];
+  function importSeason(iso){
+    var m = Number(iso.slice(5, 7));
+    return (m === 12 || m <= 2) ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "fall";
+  }
+  function importDayOk(iso){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+    var d = parseISO(iso);
+    return !!d && isoOf(d) === iso;
+  }
+  function checkImport(v){
+    var bad = [];
+    function need(cond, words){ if(!cond) bad.push(words); }
+    if(!v || typeof v !== "object" || v instanceof Array){
+      return ["the file does not hold a character at all."];
+    }
+    need(v.schema === "mogollons-hearth/backstory",
+      "the file is not a Before the Hearth character file \u2014 its form line does not stand as the Hearth knows it.");
+    need(v.version === 1,
+      "the file's form is a version this page does not know.");
+    need(typeof v.characterName === "string" && v.characterName.trim().length >= 1 && v.characterName.trim().length <= 60,
+      "the character name does not stand, or stands longer than 60 letters.");
+    need(typeof v.backstory === "string" && v.backstory.trim().length >= 1 && v.backstory.length <= 4000,
+      "the backstory does not stand, or stands longer than 4,000 letters.");
+    var dayOk = typeof v.arrivalDate === "string" && importDayOk(v.arrivalDate);
+    need(dayOk, "the arrival day does not stand as a true day, in the form year-month-day.");
+    if(dayOk){
+      need(v.arrivalDate >= isoOf(new Date()),
+        "the arrival day in the file has already gone by \u2014 the day you arrive must be today or a day still to come.");
+      need(v.season === importSeason(v.arrivalDate),
+        "the season in the file does not match its arrival day.");
+    }
+    var a = (v.answers && typeof v.answers === "object") ? v.answers : {};
+    need(!!v.answers && typeof v.answers === "object", "the answers do not stand in the file.");
+    if(v.answers && typeof v.answers === "object"){
+      need(a.formerLife === "" || IMPORT_TRADES.indexOf(a.formerLife) >= 0,
+        "the answer for what they did before traveling names a trade the Hearth does not know.");
+      need(a.reasonForTravel === "" || IMPORT_GOALS.indexOf(a.reasonForTravel) >= 0,
+        "the answer for why they set out names a road the Hearth does not know.");
+      need(a.experience === "" || IMPORT_ROADS.indexOf(a.experience) >= 0,
+        "the answer for how well they know the road names a road the Hearth does not know.");
+      need(a.scale === "grounded" || a.scale === "epic",
+        "the answer for how big the stakes should be does not stand as the Hearth knows it.");
+      need(typeof a.appearance === "string" && a.appearance.length <= 140,
+        "the answer for what stands out about their appearance stands longer than 140 letters.");
+      need(typeof a.pastDetail === "string" && a.pastDetail.length <= 220,
+        "the answer for the thing from their past stands longer than 220 letters.");
+      need(typeof a.origin === "string" && a.origin.length <= 50,
+        "the answer for where this trip began stands longer than 50 letters.");
+      need(typeof a.destination === "string" && a.destination.length <= 50,
+        "the answer for where they are headed stands longer than 50 letters.");
+      need(typeof a.seen === "string" && a.seen.length <= 150,
+        "the answer for what they have seen stands longer than 150 letters.");
+    }
+    var picks = v.recommendedPotions;
+    need(!!picks && picks instanceof Array && picks.length === 6,
+      "the file does not hold the Hearth's six picks.");
+    if(picks instanceof Array){
+      for(var i=0;i<picks.length;i++){
+        var pk = picks[i] || {};
+        if(!Object.prototype.hasOwnProperty.call(IMPORT_POTIONS, pk.id)){
+          bad.push("a pick names a brew the Hearth does not know: \u201c" + String(pk.id) + "\u201d.");
+          continue;
+        }
+        need(typeof pk.hasFictionalCatch === "boolean" && pk.hasFictionalCatch === (i >= 4),
+          "the picks do not stand in their order \u2014 four helps first, then two with a catch.");
+        if(pk.recipeId !== undefined) need(pk.recipeId === IMPORT_POTIONS[pk.id],
+          "a pick's recipe number does not match its brew.");
+        if(pk.recipeFragment !== undefined) need(pk.recipeFragment === "#recipe-" + IMPORT_POTIONS[pk.id],
+          "a pick's recipe link does not match its brew.");
+      }
+    }
+    var card = v.characterCard;
+    need(!!card && typeof card === "object" && card.style === "hearth-traveler-v1",
+      "the traveler card in the file does not stand in the form the Hearth knows.");
+    if(card && typeof card === "object" && card.front && card.back){
+      need(card.front.name === v.characterName && card.front.arrivalDate === v.arrivalDate && card.front.season === v.season,
+        "the traveler card in the file does not match the character it travels with.");
+      need(IMPORT_TRADES.indexOf(card.front.roleId) >= 0,
+        "the traveler card names a trade the Hearth does not know.");
+      var ids = (picks instanceof Array) ? picks.map(function(x){ return x && x.id; }) : [];
+      var bids = card.back.potionIds;
+      need(bids instanceof Array && bids.length === ids.length && bids.every(function(x, j){ return x === ids[j]; }),
+        "the back of the traveler card does not name the same six picks, in their order.");
+    }
+    if(v.specialQuest !== undefined && v.specialQuest !== null){
+      var q = v.specialQuest;
+      var qOk = !!q && typeof q === "object" &&
+        Object.prototype.hasOwnProperty.call(IMPORT_QUESTS, q.id) &&
+        q.locationRef === IMPORT_QUESTS[q.id] &&
+        typeof q.title === "string" && q.title.length > 0 &&
+        typeof q.storyText === "string" && q.storyText.length > 0 &&
+        typeof q.journalPrompt === "string" && q.journalPrompt.length > 0;
+      need(qOk, "the special quest names a charge the Hearth does not know, or a stop that is not its own.");
+    }
+    return bad;
+  }
+  var importBtn = document.getElementById("importBtn");
+  var importFile = document.getElementById("importFile");
+  var importNote = document.getElementById("importNote");
+  var importPreview = document.getElementById("importPreview");
+  importBtn.addEventListener("click", function(){ importFile.click(); });
+  importFile.addEventListener("change", function(){
+    var f = importFile.files && importFile.files[0];
+    importFile.value = "";
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var v = null;
+      try { v = JSON.parse(String(reader.result || "")); }
+      catch(e){
+        mhErrLog("reading the character file", e, "the file could not be read as a character file; nothing was brought in and the page said so plainly");
+        importPreview.innerHTML = "";
+        importNote.textContent = "That file could not be read as a character file, so nothing was brought in. Thy character stands as it stood.";
+        importNote.className = "kept bad";
+        return;
+      }
+      var bad = checkImport(v);
+      importPreview.innerHTML = "";
+      if(bad.length){
+        importNote.textContent = "The file was not brought in. " + bad.map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+        importNote.className = "kept bad";
+        return;
+      }
+      importNote.textContent = "";
+      importNote.className = "kept";
+      var show = el("div", "importshow");
+      show.appendChild(el("p", null, "This file holds the backstory of " + v.characterCard.front.name + ", out of " + v.characterCard.front.origin + ", bound for " + v.characterCard.front.destination + "."));
+      show.appendChild(el("p", null, "Arrival: " + dateWords(v.arrivalDate) + " \u2014 " + v.season + ". The story stands at " + v.backstory.length + " letters."));
+      show.appendChild(el("p", null, "\u201c" + v.backstory.slice(0, 140).replace(/\s+/g, " ") + (v.backstory.length > 140 ? "\u2026" : "") + "\u201d"));
+      if(v.specialQuest) show.appendChild(el("p", null, "With the special quest: " + v.specialQuest.title + "."));
+      show.appendChild(el("p", null, "Its six picks: " + v.recommendedPotions.map(function(x){ return x.name; }).join(", ") + "."));
+      show.appendChild(el("p", null, "Bringing it in sets thy name, thy road, and thy arrival day from the file, and stands the backstory on thy character. What stands on thy character now is replaced."));
+      var bring = el("button", "btn step", "Bring it in");
+      bring.type = "button";
+      bring.addEventListener("click", function(){ applyImport(v); });
+      var leave = el("button", "btn", "Not now");
+      leave.type = "button";
+      leave.addEventListener("click", function(){
+        importPreview.innerHTML = "";
+        importNote.textContent = "Nothing was brought in. Thy character stands as it stood.";
+        importNote.className = "kept";
+      });
+      show.appendChild(bring);
+      show.appendChild(leave);
+      importPreview.appendChild(show);
+    };
+    reader.onerror = function(){
+      mhErrLog("reading the character file", new Error("the file could not be read"), "nothing was brought in and the page said so plainly");
+      importNote.textContent = "That file could not be read, so nothing was brought in. Thy character stands as it stood.";
+      importNote.className = "kept bad";
+    };
+    reader.readAsText(f);
+  });
+  function applyImport(v){
+    var c = chars[0];
+    c.name = v.characterCard.front.name;
+    c.from = v.characterCard.front.origin;
+    c.going = v.characterCard.front.destination;
+    c.backstory = String(v.backstory).replace(/^\s+|\s+$/g, "");
+    c.backstoryQuest = v.specialQuest ? {
+      id: v.specialQuest.id, title: v.specialQuest.title,
+      storyText: v.specialQuest.storyText, journalPrompt: v.specialQuest.journalPrompt,
+      locationRef: v.specialQuest.locationRef } : null;
+    c.backstoryPicks = v.recommendedPotions.map(function(pk){
+      return { id: pk.id, name: pk.name, flavor: pk.flavor, storyEffect: pk.storyEffect,
+        bestFor: pk.bestFor, hasFictionalCatch: !!pk.hasFictionalCatch,
+        whyItFits: pk.whyItFits || "", recipeId: pk.recipeId || IMPORT_POTIONS[pk.id],
+        recipeFragment: pk.recipeFragment || ("#recipe-" + IMPORT_POTIONS[pk.id]) };
+    });
+    /* the arrival day, by this page's own road: the same two
+       writings the calendar makes when a day is picked here */
+    try { localStorage.setItem(START_KEY, v.arrivalDate); }
+    catch(e){ mhErrLog("keeping the arrival day from the character file", e, "the arrival day could not be kept and the page went on"); }
+    try {
+      var rawD = localStorage.getItem(DATES_KEY);
+      if(rawD){
+        var dd = JSON.parse(rawD);
+        if(dd && dd.length !== undefined){ dd[0] = v.arrivalDate; localStorage.setItem(DATES_KEY, JSON.stringify(dd)); }
+      }
+    } catch(e){ mhErrLog("standing the arrival day from the character file as the first day's date", e, "the days' dates keeping was left as it stood and the page went on"); }
+    save();
+    render();
+    showArrival();
+    importPreview.innerHTML = "";
+    importNote.textContent = "\u2713 Thy backstory stands on thy character \u2014 scroll up to read it on the card. Save thy visit at the Hearth, below, to keep it with thy visit.";
+    importNote.className = "kept yes";
+  }
 
   render();
 
