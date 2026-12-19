@@ -674,11 +674,30 @@
      this page's story, so a story changed since its voice was
      made is answered in plain words and no older draft is
      played as the guest's own. No device voice is used,
-     anywhere. */
+     anywhere. The story the voice reads is the backstory and,
+     when the character carries a special quest taken up
+     Before the Hearth, the quest after it (the Admin's order,
+     2026-12-19) — voiceStoryOf below builds that form, and
+     the saved visit's own making follows the same form. */
   function sha256hex(text){
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text))).then(function(buf){
       return Array.from(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
     });
+  }
+  /* the story the voice reads for a character (the Admin's
+     order, 2026-12-19): the backstory, and — when the character
+     carries a special quest taken up Before the Hearth — the
+     quest after it, in the same form the Before the Hearth
+     page files it: "Special quest: <title>" and the quest's
+     own words. A character with no quest reads the backstory
+     alone, exactly as before. Every ask, mark, and request on
+     this page is made over this form, so the reading kept at
+     the Hearth is the reading this page asks for. */
+  function voiceStoryOf(c){
+    var s = String(c.backstory || "");
+    var q = c.backstoryQuest;
+    if(q && q.title && q.storyText) s += "\n\nSpecial quest: " + q.title + "\n" + q.storyText;
+    return s;
   }
   /* the story whose voice the bring-in tap asked for, and its
      place; set by applyImport before the card is drawn again */
@@ -693,7 +712,7 @@
     var player = null;
     var blobUrl = "";
     var mode = (voiceMakingStory !== null && idx === voiceMakingIndex &&
-                String(c.backstory) === voiceMakingStory) ? "making" : "ask";
+                voiceStoryOf(c) === voiceMakingStory) ? "making" : "ask";
     function playBlob(){
       if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
       player.src = blobUrl;
@@ -708,7 +727,7 @@
         return;
       }
       note.textContent = "Asking the Hearth for thy voice\u2026";
-      sha256hex(String(c.backstory)).then(function(hash){
+      sha256hex(voiceStoryOf(c)).then(function(hash){
         return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup }) });
       }).then(function(r){
@@ -743,7 +762,7 @@
       var poll = function(){
         if(mode !== "making") return;
         tries++;
-        sha256hex(String(c.backstory)).then(function(hash){
+        sha256hex(voiceStoryOf(c)).then(function(hash){
           var key = visitKey();
           var code = loadCode();
           var body;
@@ -765,7 +784,7 @@
               blobUrl = URL.createObjectURL(b);
               mode = "ready";
               if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
-              if(voiceMakingStory === String(c.backstory)){ voiceMakingStory = null; voiceMakingIndex = -1; }
+              if(voiceMakingStory === voiceStoryOf(c)){ voiceMakingStory = null; voiceMakingIndex = -1; }
               btn.disabled = false;
               btn.classList.add("voiceready");
               note.textContent = "Thy voice is ready \u2014 tap to hear thy story.";
@@ -816,7 +835,25 @@
       q.appendChild(el("p", "bqtitle", "Special quest: " + c.backstoryQuest.title));
       q.appendChild(el("p", null, c.backstoryQuest.storyText));
       q.appendChild(el("p", null, "For thy visit: " + c.backstoryQuest.journalPrompt));
+      if(c.backstoryQuest.hints && c.backstoryQuest.hints.length){
+        var hintBtn = el("button", "btn", "Hint");
+        hintBtn.type = "button";
+        var hintBox = el("div", null);
+        var hintShownC = 0;
+        var questHints = c.backstoryQuest.hints;
+        hintBtn.addEventListener("click", function(){
+          if(hintShownC >= questHints.length) return;
+          hintBox.appendChild(el("p", null, "Hint " + (hintShownC + 1) + ": " + questHints[hintShownC]));
+          hintShownC++;
+          if(hintShownC >= questHints.length){ hintBtn.textContent = "No more hints"; hintBtn.disabled = true; }
+        });
+        q.appendChild(hintBtn);
+        q.appendChild(hintBox);
+      }
       box.appendChild(q);
+    }
+    if(c.leanings && c.leanings.length){
+      box.appendChild(el("p", null, "Thy leanings: " + c.leanings.join(", ") + " — set Before the Hearth, and written here as thou picked them."));
     }
     if(c.backstoryPicks && c.backstoryPicks.length){
       box.appendChild(el("p", "bqtitle", "The Hearth's picks for thee"));
@@ -1864,10 +1901,12 @@
     "crimson-watchwing":true, "storm-over-honrich":true, "roadrash-ipa":true,
     "arizona-trail-ale":true, "bruzzi-vidal-blanc":true };
   var IMPORT_QUESTS = { "hart-of-the-rim":"", "the-thing-with-two-names":"G00083",
-    "a-cup-for-the-road":"G00221", "the-waystone-in-the-water":"A09" };
+    "a-cup-for-the-road":"G00221", "the-waystone-in-the-water":"A09",
+    "the-bear-and-the-unbelieved":"" };
   var IMPORT_TRADES = ["smith","scout","healer","scribe","trader","inn","cook","adventurer","assassin"];
   var IMPORT_GOALS = ["promise","missing","start","riddle","belong"];
   var IMPORT_ROADS = ["new","newroute","return"];
+  var IMPORT_LEANINGS = ["fairies","hunting","the road","song","horses","dragons","the sea","cooking","the stars","smithing","tales","gardens"];
   function importSeason(iso){
     var m = Number(iso.slice(5, 7));
     return (m === 12 || m <= 2) ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "fall";
@@ -1928,6 +1967,12 @@
         "the answer for where they are headed stands longer than 50 letters.");
       need(typeof a.seen === "string" && a.seen.length <= 150,
         "the answer for what they have seen stands longer than 150 letters.");
+      if(a.leanings !== undefined && a.leanings !== null){
+        var lOk = a.leanings instanceof Array && a.leanings.length <= 3 &&
+          a.leanings.every(function(t){ return typeof t === "string" && t.length >= 1 && t.length <= 30 &&
+            (IMPORT_LEANINGS.indexOf(t) >= 0 || t === t.toLowerCase()); });
+        need(lOk, "the leanings do not stand in their form \u2014 up to three picks, each from the Hearth's list or a written-in love of at most 30 letters.");
+      }
     }
     var picks = v.recommendedPotions;
     need(!!picks && picks instanceof Array && picks.length === 6,
@@ -1982,6 +2027,11 @@
         typeof q.storyText === "string" && q.storyText.length > 0 &&
         typeof q.journalPrompt === "string" && q.journalPrompt.length > 0;
       need(qOk, "the special quest names a charge the Hearth does not know, or a stop that is not its own.");
+      if(qOk && q.hints !== undefined && q.hints !== null){
+        var hOk = q.hints instanceof Array && q.hints.length >= 4 && q.hints.length <= 5 &&
+          q.hints.every(function(h){ return typeof h === "string" && h.length > 0 && h.length <= 300; });
+        need(hOk, "the special quest's hints do not stand in their form \u2014 a list of four or five short hints.");
+      }
     }
     return bad;
   }
@@ -2029,6 +2079,8 @@
       show.appendChild(el("p", null, "Arrival: " + dateWords(v.arrivalDate) + " \u2014 " + v.season + ". The story stands at " + v.backstory.length + " letters."));
       show.appendChild(el("p", null, "\u201c" + v.backstory.slice(0, 140).replace(/\s+/g, " ") + (v.backstory.length > 140 ? "\u2026" : "") + "\u201d"));
       if(v.specialQuest) show.appendChild(el("p", null, "With the special quest: " + v.specialQuest.title + "."));
+      if(v.answers && v.answers.leanings instanceof Array && v.answers.leanings.length)
+        show.appendChild(el("p", null, "Its leanings: " + v.answers.leanings.join(", ") + "."));
       show.appendChild(el("p", null, "Its six picks: " + v.recommendedPotions.map(function(x){ return x.name; }).join(", ") + "."));
       show.appendChild(el("p", null, "Bringing it in sets thy name, thy road, and thy arrival day from the file, and stands the backstory on thy character. What stands on thy character now is replaced."));
       var bring = el("button", "btn", "Bring it in");
@@ -2064,10 +2116,12 @@
     c.sex = (v.sex === "male" || v.sex === "female") ? v.sex : "female";
     c.ageGroup = AGE_GROUPS.indexOf(v.ageGroup) >= 0 ? v.ageGroup : "30-39";
     c.backstory = String(v.backstory).replace(/^\s+|\s+$/g, "");
+    c.leanings = (v.answers && v.answers.leanings instanceof Array) ? v.answers.leanings.slice() : [];
     c.backstoryQuest = v.specialQuest ? {
       id: v.specialQuest.id, title: v.specialQuest.title,
       storyText: v.specialQuest.storyText, journalPrompt: v.specialQuest.journalPrompt,
-      locationRef: v.specialQuest.locationRef } : null;
+      locationRef: v.specialQuest.locationRef,
+      hints: (v.specialQuest.hints instanceof Array) ? v.specialQuest.hints.slice() : null } : null;
     c.backstoryPicks = v.recommendedPotions.map(function(pk){
       return { id: pk.id, name: pk.name, flavor: pk.flavor, storyEffect: pk.storyEffect,
         bestFor: pk.bestFor, hasFictionalCatch: !!pk.hasFictionalCatch,
@@ -2090,17 +2144,20 @@
        request is filed at this same moment, carrying the story,
        the sex, and the age group — and the visit's PIN and code
        when they stand — and the backstory block drawn below
-       starts in its grayed, being-made form. A filing that
-       fails is not the end of the road: the visit's own voice
-       check names the character once the visit is saved, and
-       the voice is made from the saved visit. */
-    voiceMakingStory = c.backstory;
+       starts in its grayed, being-made form. The story carried
+       is the reading's whole form (the Admin's order,
+       2026-12-19): the backstory, and the character's accepted
+       quest after it when one stands. A filing that fails is
+       not the end of the road: the visit's own voice check
+       names the character once the visit is saved, and the
+       voice is made from the saved visit. */
+    voiceMakingStory = voiceStoryOf(c);
     voiceMakingIndex = 0;
     (function(){
       var key = visitKey();
       var code = loadCode();
       var body = { voicerequest: true, name: c.name, arrival: v.arrivalDate,
-        sex: c.sex, ageGroup: c.ageGroup, story: c.backstory, index: 0 };
+        sex: c.sex, ageGroup: c.ageGroup, story: voiceStoryOf(c), index: 0 };
       if(key && !key.missing && key.pin && code){ body.pin = key.pin; body.code = seenOf(code); }
       fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body) })
