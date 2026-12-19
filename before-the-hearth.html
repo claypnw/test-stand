@@ -429,16 +429,42 @@ const brews=[
  ['lake-honrich-glass','Lake Honrich Glass','Peach and green tea','shows the reflection of the last traveler to cross','Retracing a route or searching near water',['summer','scout','return','missing','adventurer'],'Steep one green tea bag in ½ cup water around 175°F for 2 minutes. Remove it, add ¼ cup chilled peach nectar, and pour over ¼ cup ice. Contains caffeine.'],
  ['millers-copper','The Miller’s Copper','Green tea and toasted rice','points toward lost metal but jingles at every pebble','Finding a lost tool, with a noisy catch',['smith','trader','scout','riddle','newroute'],'Steep one genmaicha bag or 1½ teaspoons loose blend in 1 cup water around 175°F for 2 minutes, then strain. Contains caffeine.',true],
  ['night-watch','Night Watch','Mint cocoa','lets the traveler see in shadow but makes their shadow wave','A search after dark, when secrecy may matter',['assassin','adventurer','missing','riddle','winter'],'Whisk 1 tablespoon unsweetened cocoa and 2 teaspoons sugar into a splash of the 1 cup milk, add the rest, and heat until steaming. Off the heat, steep one peppermint bag for 4 minutes, then remove it. Contains milk and cocoa.',true],
- ['guilds-cut','The Guild’s Cut','Caramel cocoa','wins a fair hearing but makes every boast rhyme','A bold bargain or difficult first impression',['trader','cook','smith','inn','start','belong','promise'],'Whisk 1 tablespoon unsweetened cocoa and 1 tablespoon caramel sauce into 1 cup milk and heat gently until steaming. Contains milk and cocoa; check the sauce label.',true]
+ ['guilds-cut','The Guild’s Cut','Caramel cocoa','wins a fair hearing but makes every boast rhyme','A bold bargain or difficult first impression',['trader','cook','smith','inn','start','belong','promise'],'Whisk 1 tablespoon unsweetened cocoa and 1 tablespoon caramel sauce into 1 cup milk and heat gently until steaming. Contains milk and cocoa; check the sauce label.',true],
+ ['forgefire','Forgefire','Maple cinnamon latte','reveals the name of a second claimant hidden in a maker’s mark','A smith finishing a promised blade before dawn',['smith','promise','winter','inn'],'Measure 2 teaspoons maple syrup into the mug. Add 1½ ounces hot espresso and a pinch of cinnamon, then fold in 5 ounces warm frothed milk. Contains milk and caffeine.'],
+ ['black-glass','Black Glass','Americano','shows a boot print on the wrong side of a locked gate','A scout looking for a friend lost in the ash',['scout','missing','adventurer','new'],'Pour 5 ounces water at 185°F into a mug. Float 1½ ounces fresh espresso on top. Contains caffeine.'],
+ ['velothi-snowcap','Velothi Snowcap','Cappuccino','sends a lone raven to mark a safe turn, for a song','A first-time traveler seeking the pass after snowfall',['new','scout','winter','adventurer'],'Froth 3 ounces warm milk to roughly double its volume. Pour the liquid milk into 1½ ounces espresso and spoon the deep foam on last. Contains milk and caffeine.'],
+ ['ebony-ingot','Ebony Ingot','Caffè mocha','shows one stone bearing a ring’s impression in reverse','A miner hunting a family ring among black stones',['smith','riddle','missing','winter'],'Dissolve 1 tablespoon chocolate sauce in 1½ ounces hot espresso. Whisk in 5 ounces warm milk until glossy. Contains milk and caffeine.'],
+ ['blackbriar-ember','Blackbriar & Ember','Whiskey and Coke','brings a blackened receipt naming a powerful guarantor','A factor seeking payment for a winter shipment',['trader','promise','inn'],'Pour 1½ ounces whiskey over ice in a tall glass. Ease in 4 ounces cola and stir gently. Alcohol — adults only.',true],
+ ['smugglers-passage','Smuggler’s Passage','Cuba Libre','shows a notch on the dock marking the passage at low tide','A smuggler planning a prisoner’s escape by water',['assassin','missing','summer','adventurer'],'Pour 2 ounces white rum over ice in a tall glass, add 4 ounces cola and a squeeze of lime, and stir once. Alcohol — adults only.',true],
+ ['crimson-watchwing','Crimson Watchwing','Jungle Bird','sends a crimson bird over the watchtower, waiting for the message','A courier whose warning must reach the next watchtower',['scribe','missing','riddle','inn'],'Shake 1½ ounces dark rum, ¾ ounce bitter aperitivo, 1½ ounces pineapple juice, ½ ounce lime juice and ½ ounce simple syrup with ice; strain over fresh ice. Alcohol — adults only.',true],
+ ['storm-over-honrich','Storm over Honrich','Dark and Stormy','shows a torn sail high in a lakeside pine','A captain searching for a ship after a squall',['adventurer','missing','summer'],'Pour 3½ ounces ginger beer over ice in a tall glass and float 2 ounces dark rum on top, dark as the storm. Alcohol — adults only.',true],
+ ['roadrash-ipa','Rash of the Rim Road','RoadRash IPA — THAT Brewery, Pine','spells the name of the next trailhead in the foam','A scout with dust on their boots and a story to tell',['scout','adventurer','missing','summer'],'Pour cold into a clean tall glass and let the foam settle. Brewed up the road in Pine, at THAT Brewery & Pub on Highway 87 — an American-style IPA at 7%, bold with hops. Alcohol — adults only.',true],
+ ['arizona-trail-ale','The Trail’s Own Ale','Arizona Trail Ale — THAT Brewery, Pine','makes the trail marker on the label glow faintly toward the next gate','A traveler who walked in off the Arizona Trail',['adventurer','new','newroute','promise'],'Pour cool into a stout glass. The flagship of THAT Brewery in Pine — an English-style pale ale, and the official beer of the Arizona National Scenic Trail. Alcohol — adults only.',true],
+ ['bruzzi-vidal-blanc','Young’s First White','Bruzzi Vineyard Vidal Blanc — Young, Arizona','fogs the glass with a tiny map of Pleasant Valley','A traveler resting at the valley’s edge',['adventurer','belong','return','summer'],'Pour chilled. From Bruzzi Vineyard in Young — the first vineyard in Gila County — and this white is its signature, grown on the estate: crisp, with Asian pear and bright acidity. Alcohol — adults only.',true]
 ];
 const defaultMotive={smith:'promise',scout:'missing',healer:'promise',scribe:'riddle',trader:'promise',inn:'belong',cook:'belong',adventurer:'riddle',assassin:'missing'};
+/* The kinds of the brews, and the strong shelf (the Admin's
+   orders, 2026-12-19): the six picks are two morning
+   beverages, two teas, and two night drinks, drawn kind by kind
+   in the scoring's order. The strong night drinks — the book's
+   Night Elixirs, and the Tankards & Grapes shelf inside them (the
+   Rim's own beers and wines among them) — are drawn only for
+   a character whose age group is 30–39 or older: the
+   book reserves them for adults 21 and over, and the two young
+   bands cannot be known to be 21. A younger character's night
+   pair is the book's alcohol-free night drinks. */
+const brewKind={'frostleaf':'tea','ember-orchard':'tea','sunspire':'tea','snowberry-seal':'tea','mistveil-velvet':'tea','caravan-gold':'tea','lake-honrich-glass':'tea','millers-copper':'tea','night-watch':'night','guilds-cut':'night','forgefire':'morning','black-glass':'morning','velothi-snowcap':'morning','ebony-ingot':'morning','blackbriar-ember':'night','smugglers-passage':'night','crimson-watchwing':'night','storm-over-honrich':'night','roadrash-ipa':'night','arizona-trail-ale':'night','bruzzi-vidal-blanc':'night'};
+const brewGrownOnly=new Set(['blackbriar-ember','smugglers-passage','crimson-watchwing','storm-over-honrich','roadrash-ipa','arizona-trail-ale','bruzzi-vidal-blanc']);
 function selectBrews(x,i){
  const trade=getTrade(x.formerLife,i);
  const motive=x.reasonForTravel||defaultMotive[trade];
  const experience=x.experience||pick(Object.keys(ways),i);
  const score=(b,j)=>14*b[5].includes(motive)+9*b[5].includes(trade)+5*b[5].includes(experience)+3*b[5].includes(x.season)+((i+j*7)%11)/20;
  const ranked=brews.map((b,j)=>({b,score:score(b,j)})).sort((a,b)=>b.score-a.score).map(p=>p.b);
- return [...ranked.filter(b=>!b[7]).slice(0,4),...ranked.filter(b=>b[7]).slice(0,2)];
+ const grown=x.ageGroup!=='under-18'&&x.ageGroup!=='18-29';
+ const ofKind=k=>ranked.filter(b=>brewKind[b[0]]===k);
+ const nightPool=ofKind('night').filter(b=>grown||!brewGrownOnly.has(b[0]));
+ return [...ofKind('morning').slice(0,2),...ofKind('tea').slice(0,2),...nightPool.slice(0,2)];
 }
 function textNode(tag,value,cls){
  const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e;
@@ -446,7 +472,10 @@ function textNode(tag,value,cls){
 const recipeIds={
  'frostleaf':'P01','ember-orchard':'P02','sunspire':'P03','snowberry-seal':'P04',
  'mistveil-velvet':'P05','caravan-gold':'P06','lake-honrich-glass':'P07',
- 'millers-copper':'P08','night-watch':'P09','guilds-cut':'P10'
+ 'millers-copper':'P08','night-watch':'P09','guilds-cut':'P10',
+ 'forgefire':'M01','black-glass':'M02','velothi-snowcap':'M04','ebony-ingot':'M06',
+ 'blackbriar-ember':'N01','smugglers-passage':'N02','crimson-watchwing':'N03','storm-over-honrich':'N04',
+ 'roadrash-ipa':'B01','arizona-trail-ale':'B03','bruzzi-vidal-blanc':'W01'
 };
 function reasonForPick(id,x,i,f){
  const name=f.name, destination=f.destination, role=f.roleId, quest=f.quest.replace(/^./,c=>c.toLowerCase());
@@ -492,6 +521,28 @@ function reasonForPick(id,x,i,f){
    return 'If '+name+' reaches '+destination+' after sundown, they can spot a clue tucked in shadow. The catch: their own shadow might draw attention.';
   case 'guilds-cut':
    return 'If '+name+' needs someone in '+destination+' to hear them out, this buys them a fair hearing. They’ll want to skip the boasting unless they mean to rhyme.';
+  case 'forgefire':
+   return 'At first light in '+destination+', the maker’s mark in the foam may name a second claimant — a name '+name+' will want before the bargaining starts.';
+  case 'black-glass':
+   return 'A strong, plain cup for a hard morning: somewhere on the road to '+destination+', a boot print on the wrong side of a locked gate may tell '+name+' which way the lost one went.';
+  case 'velothi-snowcap':
+   return 'If snow or high mist closes the road to '+destination+', a raven may mark the safe turn for '+name+'. The catch: the raven expects a song in payment.';
+  case 'ebony-ingot':
+   return 'Among the black stones on the way to '+destination+', one may bear a ring’s mark in reverse — worth '+name+' slowing down to look.';
+  case 'blackbriar-ember':
+   return 'A night drink for grown travelers: at the inn in '+destination+', a blackened receipt may name the powerful name standing behind a debt. The catch: everybody at the bar will hear it named.';
+  case 'smugglers-passage':
+   return 'A night drink for grown travelers: down by the water near '+destination+', a notch on the dock may show '+name+' the low-tide passage. The catch: the tide keeps its own hours, and so do the smugglers.';
+  case 'crimson-watchwing':
+   return 'A night drink for grown travelers: a crimson bird may wait over the watchtower at '+destination+' for '+name+'’s message. The catch: the bird delivers to whoever whistles first.';
+  case 'storm-over-honrich':
+   return 'A night drink for grown travelers: after a squall on the lake by '+destination+', a torn sail in a pine may tell '+name+' where the lost ship struck. The catch: the storm that shows it may not be done.';
+  case 'roadrash-ipa':
+   return 'A night drink for grown travelers, and a local one — brewed in Pine, up the Rim road: the foam may spell '+name+' the next trailhead. The catch: at 86 bitterness units, the first sip bites back.';
+  case 'arizona-trail-ale':
+   return 'A night drink for grown travelers, and a local one — the flagship of the brewery in Pine, and the Arizona Trail’s own beer: its marker may glow toward the next gate for '+name+'. The catch: one glass at the trailhead has a way of becoming two.';
+  case 'bruzzi-vidal-blanc':
+   return 'A night drink for grown travelers, and a local one — from the first vineyard in Gila County, down in Young: the glass may fog with a tiny map of Pleasant Valley for '+name+'. The catch: the map shows the valley as it was, not as it is.';
  }
 }
 function showBrews(picks,x,i){
@@ -508,7 +559,7 @@ function showBrews(picks,x,i){
   link.setAttribute('aria-label',title+' recipe (opens in a new tab)');
   aside.append(link,')');card.append(aside);holder.append(card);
  }
- $('brew-summary').textContent='For '+facts.name+' on the road to '+facts.destination+'. Their goal: '+facts.quest+'. Four helpful brews and two with a catch.';
+ $('brew-summary').textContent='For '+facts.name+' on the road to '+facts.destination+'. Their goal: '+facts.quest+'. Two morning beverages, two teas, and two night drinks.';
  $('brews').hidden=false;holder.hidden=false;$('brew-reality').hidden=false;
 }
 const marks={
@@ -695,7 +746,7 @@ $('saveText').addEventListener('click',()=>{const v=currentStory();if(v)download
    voices): the story is read aloud by a voice made for the
    character — a man's voice for a man, a woman's voice for a
    woman, the voice's age by the character's age group — made on
-   Muggy's side once the character stands saved at the Hearth,
+   Muggy's side once the character is saved at the Hearth,
    and kept with the character. This page asks the journal
    program for that kept reading, by the character's name and
    arrival day, sending the mark of the story it holds so no
@@ -714,7 +765,7 @@ $('readMe').addEventListener('click',()=>{
  .then(r=>{
   const ct=r.headers.get('Content-Type')||'';
   if(r.ok&&ct.indexOf('audio')===0)return r.blob().then(b=>{player.src=URL.createObjectURL(b);player.hidden=false;note.textContent='';player.play();});
-  return r.json().then(j=>{note.textContent=r.status===404?'No voice stands for this story yet. Thy voice is made once thy character stands saved at the Hearth — bring the downloaded file in on the Character Page and save the visit — and then this story reads aloud, here and there.':(r.status===409?'The voice at the Hearth reads the story as it stands saved there, and this page\u2019s story does not match it. Bring this story in and save the visit, and a new voice will be made.':(j&&j.error)||'Thy voice could not be asked for. Try again in a little while.');},()=>{note.textContent='Thy voice could not be asked for. Try again in a little while.';});
+  return r.json().then(j=>{note.textContent=r.status===404?'No voice is made for this story yet. Thy voice is made once thy character is saved at the Hearth — bring the downloaded file in on the Character Page and save the visit, or set the same story on the character there and save — and then this story reads aloud, here and there.':(r.status===409?'The voice at the Hearth reads the story as it is saved there, and this page\u2019s story does not match it. Bring this story in and save the visit, and a new voice will be made.':(j&&j.error)||'Thy voice could not be asked for. Try again in a little while.');},()=>{note.textContent='Thy voice could not be asked for. Try again in a little while.';});
  })
  .catch(()=>{note.textContent='Thy voice could not be asked for — the road did not answer. Try again in a little while.';});
 });
