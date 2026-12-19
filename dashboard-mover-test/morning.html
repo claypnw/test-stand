@@ -181,6 +181,11 @@ footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12p
    as they always have. */
 .mvboard{ position:relative; display:block; }
 .mvcard{ position:absolute; margin:0; }
+/* A section bar carries its own margins in its dress (26px
+   above, 12px below); as a moved card those margins would push
+   it away from the place the mover set, a little further on
+   every save. Out they come, the same as every other card. */
+h2.group.mvcard{ margin:0; }
 .mv-head{ position:absolute; top:5px; left:10px; right:10px; height:12px; z-index:6;
   cursor:move; touch-action:none; user-select:none; border-radius:6px;
   background-image:radial-gradient(circle at center, rgba(122,90,44,.55) 1.3px, rgba(0,0,0,0) 1.7px);
@@ -210,7 +215,7 @@ footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12p
 <div class="headrow">
   <div><h1>Morning Dashboard</h1><div class="date" id="dash-date"></div></div>
   <div class="refresh"><button onclick="location.reload()">↻ Refresh reports</button>
-  <div class="note">Latest reports · checked this morning</div><button type="button" id="dash-reset-layout">Put the cards back as they were</button><div class="note" id="dash-move-note">Drag a card by its top strip to move it. Drag a card's edge or corner to make it bigger or smaller.</div></div>
+  <div class="note">Latest reports · checked this morning</div><button type="button" id="dash-reset-layout">Put the cards back as they were</button><div class="note" id="dash-move-note">Drag a card by its top strip to move it. Drag a card's edge or corner to make it bigger or smaller. The layout saves by itself when you let go, and stands on the next open.</div></div>
 </div>
 <div id="dash-body"></div>
 <footer>This page is updated every morning. Anyone holding this page's address can open it and the reports behind it.</footer>
@@ -316,16 +321,23 @@ window.menuReturnApply();
    are measured where the page laid them, then set free inside
    the board; a board grows taller when a card is moved or
    resized past its foot, so no card is ever cut off. A card's
-   place is saved under its number in the page's order — the
-   morning's new cards take the places the layout saved for
-   their spots, the same way the status page's boxes do — with
-   two guards: a saved height never stands shorter than the
-   card's own height as the page laid it, so a taller new card
-   is never clipped; and a saved place that
-   no longer fits the board's width (a layout saved on a wide
-   screen, opened on a narrow one) is set at the board's left,
-   stacked under the cards already placed, so cards never pile
-   on top of each other. A dated archive page keeps its own
+   place is saved under the card's own name (its tile name, its
+   heading, or its bar title — see cardIdentity below), never
+   under its number in the page's order, and it stands on the
+   next open exactly as it was saved, its height too: the same
+   way the status page's boxes keep their saved places. (The
+   first form of this mover saved by number and forced a saved
+   height up to the morning's laid-out height; between opens a
+   changed card set shifted the numbers onto the wrong cards,
+   and a card made shorter stood tall again — the Admin's
+   report of 2026-12-19 that his resizes "did not keep." A
+   number-key entry from that form is still read once, as a
+   fallback, and is taken out when the card is next saved
+   under its name.) The brown section bars move and resize
+   with the cards. A saved place that runs past the board's
+   right edge is shifted left whole, its size kept, and set
+   clear of the cards already placed, so cards never pile on
+   top of each other. A dated archive page keeps its own
    layout, apart from the standing page's. If the mover itself
    fails, it takes its own changes back off and leaves the cards
    standing as the page laid them. The reader calls
@@ -344,6 +356,12 @@ window.menuReturnApply();
       // stand as numbers; a spoiled entry is set aside, never
       // let through to become a broken place on the page.
       Object.keys(l).forEach(function (k) {
+        if (k === '__w') {
+          // The width the layout was saved at (a number, not a
+          // place): it stands only as a number.
+          if (!isFinite(l[k])) { delete l[k]; }
+          return;
+        }
         var r = l[k];
         if (!r || !isFinite(r.x) || !isFinite(r.y) || !isFinite(r.w) || !isFinite(r.h)) {
           delete l[k];
@@ -372,12 +390,46 @@ window.menuReturnApply();
     el.style.width = r.w + 'px';
     el.style.height = r.h + 'px';
   }
-  function clampRect(r, board) {
+  function clampRect(r, board, minH) {
     var bw = board.clientWidth;
     r.w = Math.max(MIN_W, Math.min(r.w, bw));
-    r.h = Math.max(MIN_H, r.h);
+    r.h = Math.max(minH || MIN_H, r.h);
     r.x = Math.max(0, Math.min(r.x, Math.max(0, bw - 80)));
     r.y = Math.max(0, r.y);
+    return r;
+  }
+  // A place whose right edge runs past the board's right edge is
+  // brought back inside whole: a move shifts the card left with
+  // its size intact; a resize stops its right edge at the board's
+  // edge. A saved place therefore never stands outside the board
+  // it was saved on — the fault this guards was a card saved
+  // sticking out past the edge being thrown to the board's left
+  // and stacked under the others on the next open, its own place
+  // lost (the Admin's report, 2026-12-19).
+  // The clamp for a place being set on an open, as apart from a
+  // drag: no smallest-size floor. The floors belong to the
+  // reader's own drags; a place the page laid, or a place that
+  // was saved, stands at its own size — forcing a narrow card
+  // up to the floor on a narrow screen pushed it into its
+  // neighbour (found in this fix's own narrow-board test).
+  function applyClamp(r, board) {
+    var bw = board.clientWidth;
+    r.w = Math.min(r.w, bw);
+    r.x = Math.max(0, Math.min(r.x, Math.max(0, bw - 80)));
+    r.y = Math.max(0, r.y);
+    return r;
+  }
+  function fitInside(r, board, keepX) {
+    var bw = board.clientWidth;
+    if (r.x + r.w > bw) {
+      if (keepX) {
+        r.w = bw - r.x;
+        if (r.w < MIN_W) { r.w = Math.min(MIN_W, bw); r.x = Math.max(0, bw - r.w); }
+      } else {
+        r.x = Math.max(0, bw - r.w);
+        if (r.x + r.w > bw) { r.w = bw; r.x = 0; }
+      }
+    }
     return r;
   }
   function growBoard(board) {
@@ -390,7 +442,23 @@ window.menuReturnApply();
     }
     if (need > board.clientHeight) board.style.height = need + 'px';
   }
-  function wireDrag(handle, el, id, board) {
+  // A card's place is saved under the card's own name (see
+  // cardIdentity below). The number key of the first form of
+  // this mover ('card-<n>', the card's number in the page's
+  // order) is read once as a fallback and taken out when the
+  // card is next saved under its name, so a layout the reader
+  // already saved is not thrown away by the change of key.
+  function savePlace(id, legacyId, el, board) {
+    layout[id] = currentRect(el);
+    // The board's width rides along in the record: on a later
+    // open at a different width (a narrower screen), the places
+    // are set clear of each other; at the same width they stand
+    // exactly as saved, overlaps the reader chose included.
+    if (board) { layout.__w = board.clientWidth; }
+    if (legacyId && legacyId !== id && layout[legacyId]) { delete layout[legacyId]; }
+    saveLayout();
+  }
+  function wireDrag(handle, el, id, legacyId, board, minH) {
     handle.addEventListener('pointerdown', function (ev) {
       ev.preventDefault();
       if (handle.setPointerCapture) { try { handle.setPointerCapture(ev.pointerId); } catch (e) {} }
@@ -398,22 +466,21 @@ window.menuReturnApply();
       var r0 = currentRect(el);
       function move(e2) {
         var r = { x: r0.x + (e2.clientX - startX), y: r0.y + (e2.clientY - startY), w: r0.w, h: r0.h };
-        applyRect(el, clampRect(r, board));
+        applyRect(el, fitInside(clampRect(r, board, minH), board, false));
         growBoard(board);
       }
       function up() {
         handle.removeEventListener('pointermove', move);
         handle.removeEventListener('pointerup', up);
         handle.removeEventListener('pointercancel', up);
-        layout[id] = currentRect(el);
-        saveLayout();
+        savePlace(id, legacyId, el, board);
       }
       handle.addEventListener('pointermove', move);
       handle.addEventListener('pointerup', up);
       handle.addEventListener('pointercancel', up);
     });
   }
-  function wireResize(handle, el, id, board, mode) {
+  function wireResize(handle, el, id, legacyId, board, mode, minH) {
     handle.addEventListener('pointerdown', function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
@@ -428,21 +495,21 @@ window.menuReturnApply();
         if (mode.indexOf('l') >= 0) { r.x = r0.x + dx; r.w = r0.w - dx; }
         if (mode.indexOf('b') >= 0) { r.h = r0.h + dy; }
         if (mode.indexOf('t') >= 0) { r.y = r0.y + dy; r.h = r0.h - dy; }
-        // The smallest size stands (the same floor clampRect keeps):
+        // The smallest size stands (the same floor clampRect keeps;
+        // a section bar's floor is its own, lower one):
         // a left or top drag stops at it with the far edge held.
         if (r.w < MIN_W) { if (mode.indexOf('l') >= 0) { r.x = right0 - MIN_W; } r.w = MIN_W; }
-        if (r.h < MIN_H) { if (mode.indexOf('t') >= 0) { r.y = bottom0 - MIN_H; } r.h = MIN_H; }
+        if (r.h < minH) { if (mode.indexOf('t') >= 0) { r.y = bottom0 - minH; } r.h = minH; }
         if (r.x < 0) { r.w = right0; r.x = 0; }
         if (r.y < 0) { r.h = bottom0; r.y = 0; }
-        applyRect(el, clampRect(r, board));
+        applyRect(el, fitInside(clampRect(r, board, minH), board, true));
         growBoard(board);
       }
       function up() {
         handle.removeEventListener('pointermove', move);
         handle.removeEventListener('pointerup', up);
         handle.removeEventListener('pointercancel', up);
-        layout[id] = currentRect(el);
-        saveLayout();
+        savePlace(id, legacyId, el, board);
       }
       handle.addEventListener('pointermove', move);
       handle.addEventListener('pointerup', up);
@@ -451,7 +518,36 @@ window.menuReturnApply();
   }
   var HANDLE_CLASSES = ['mv-edge-r', 'mv-edge-b', 'mv-edge-l', 'mv-edge-t',
     'mv-grip', 'mv-corner-tl', 'mv-corner-tr', 'mv-corner-bl'];
-  function makeMovable(el, id, board) {
+  function slug(s) {
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  // What a card is, in its own words on the page: a tile by the
+  // name over it, a card by its heading (the words before any
+  // "(updated ...)" tail, which changes every morning), a brown
+  // section bar by its title, and the two standing wide blocks
+  // by their own class names. A card's place is saved under this
+  // name — never under its number in the page's order. The first
+  // form of this mover saved by number, so when the morning's
+  // card set changed between opens, every saved place after the
+  // change landed on the wrong card (the Admin's report,
+  // 2026-12-19: his resizes "did not keep"). A name that stands
+  // twice on the page takes a number after it, by order among
+  // its own name only.
+  function cardIdentity(el) {
+    var lab = el.querySelector ? el.querySelector('.lab') : null;
+    if (lab) { return 'tile-' + slug(lab.textContent); }
+    if (el.tagName === 'H2') { return 'bar-' + slug(el.textContent.split('(')[0].split('—')[0]); }
+    var h3 = el.querySelector ? el.querySelector('h3') : null;
+    if (h3) {
+      var a = h3.querySelector('a');
+      var t = a ? a.textContent : h3.textContent;
+      return 'card-' + slug(t.split('(')[0]);
+    }
+    if (el.classList.contains('decisions')) { return 'block-decisions'; }
+    if (el.classList.contains('filament')) { return 'block-filament'; }
+    return null;
+  }
+  function makeMovable(el, id, legacyId, board, minH) {
     // The strip lies over the card's own top padding, the space
     // every card already carries above its words: it takes no
     // room from the card, so no word is pushed or clipped.
@@ -470,10 +566,10 @@ window.menuReturnApply();
       return [h, p[1]];
     });
     el.addEventListener('pointerdown', function () { el.style.zIndex = ++zTop; });
-    wireDrag(head, el, id, board);
+    wireDrag(head, el, id, legacyId, board, minH);
     // Every card resizes like a regular window: from any edge —
     // left, right, top, bottom — and from any corner.
-    handles.forEach(function (hp) { wireResize(hp[0], el, id, board, hp[1]); });
+    handles.forEach(function (hp) { wireResize(hp[0], el, id, legacyId, board, hp[1], minH); });
     return head;
   }
   function unapply(host) {
@@ -495,13 +591,16 @@ window.menuReturnApply();
     var host = document.getElementById('dash-body');
     if (!host) { return; }
     // The boards, in the page's own order: each row of cards, and
-    // each wide block that stands alone, wrapped in a board of
-    // its own so it can move the same way.
-    var found = host.querySelectorAll('.tiles, .cards, .cards4, .decisions, .filament');
+    // each wide block that stands alone — and each brown section
+    // bar (an h2.group, the bar that runs all the way across) —
+    // wrapped in a board of its own so it can move the same way.
+    // The bars stood outside the mover in its first form and
+    // could not be moved at all (the Admin's report, 2026-12-19).
+    var found = host.querySelectorAll('.tiles, .cards, .cards4, .decisions, .filament, h2.group');
     var boards = [];
     for (var i = 0; i < found.length; i++) {
       var node = found[i];
-      if (node.classList.contains('decisions') || node.classList.contains('filament')) {
+      if (node.classList.contains('decisions') || node.classList.contains('filament') || node.tagName === 'H2') {
         if (node.parentNode !== host) { continue; }
         var wrap = document.createElement('div');
         node.parentNode.insertBefore(wrap, node);
@@ -519,6 +618,7 @@ window.menuReturnApply();
       }
     }
     var n = 0;
+    var seenIds = {};
     boards.forEach(function (b) {
       var board = b.el;
       // Measure every card where the page laid it, before the
@@ -528,36 +628,53 @@ window.menuReturnApply();
       var bw = board.clientWidth || brect.width;
       var measured = b.cards.map(function (card) {
         var cr = card.getBoundingClientRect();
-        var id = 'card-' + n;
+        var legacyId = 'card-' + n;
         n++;
+        var id = cardIdentity(card) || legacyId;
+        if (seenIds[id]) { seenIds[id]++; id = id + '-' + seenIds[id]; }
+        else { seenIds[id] = 1; }
         return {
-          card: card, id: id,
+          card: card, id: id, legacyId: legacyId,
+          minH: card.tagName === 'H2' ? 28 : MIN_H,
           rect: { x: cr.left - brect.left, y: cr.top - brect.top, w: cr.width, h: cr.height }
         };
       });
       var bottom = brect.height;
       var stackBottom = 0;
-      var stacking = false;
+      // A layout opened at a different board width than it was
+      // saved at (a narrower screen) gets the stacking guard
+      // from the first card, so no two cards land on each other;
+      // at the saved width, places stand exactly as saved.
+      var stacking = !!(layout.__w && Math.abs(layout.__w - bw) > 2);
       var placed = [];
       board.classList.add('mvboard');
       measured.forEach(function (m) {
-        var saved = layout[m.id];
+        var saved = layout[m.id] || layout[m.legacyId];
         var r;
         if (saved) {
-          r = { x: saved.x, y: saved.y, w: saved.w, h: Math.max(saved.h, m.rect.h) };
+          // The saved place stands exactly as it was saved —
+          // its height too. The first form of this mover forced
+          // a saved height up to the morning's laid-out height,
+          // so any card the reader had made shorter stood tall
+          // again on the next open: the resize never stuck (the
+          // Admin's report, 2026-12-19).
+          r = { x: saved.x, y: saved.y, w: saved.w, h: saved.h };
         } else {
           r = { x: m.rect.x, y: m.rect.y, w: m.rect.w, h: m.rect.h };
         }
         if (r.x + r.w > bw) {
-          // The place does not fit this board's width (a layout
-          // saved on a wide screen, opened on a narrow one): the
-          // card goes to the board's left, stacked under the
-          // cards already placed, never on top of one.
+          // The place runs past this board's right edge (a
+          // layout saved on a wider screen, opened on a narrow
+          // one — or a card the reader left sticking out): the
+          // card is shifted left whole, its size kept, and the
+          // stacking guard below keeps it from landing on a
+          // card already placed. The first form threw such a
+          // card to the board's left under the others, and its
+          // own place was lost.
+          r = fitInside(r, board, false);
           stacking = true;
-          r.x = 0;
-          r.y = stackBottom;
         }
-        r = clampRect(r, board);
+        r = applyClamp(r, board);
         if (stacking) {
           // Once stacking has begun on a narrow board, a later
           // card whose own place lands on a card already placed
@@ -578,7 +695,7 @@ window.menuReturnApply();
         stackBottom = Math.max(stackBottom, r.y + r.h + 6);
       });
       board.style.height = bottom + 'px';
-      measured.forEach(function (m) { makeMovable(m.card, m.id, board); });
+      measured.forEach(function (m) { makeMovable(m.card, m.id, m.legacyId, board, m.minH); });
     });
   }
   window.dashMoverApply = function () {
