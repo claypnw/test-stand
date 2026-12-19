@@ -35,10 +35,6 @@ button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disa
 .quest-check{display:block;cursor:pointer;margin-bottom:.35rem}
 .quest-check input{width:1.15rem;min-height:0;height:1.15rem;vertical-align:middle;margin:0 .4rem .12rem 0;accent-color:#30573c;box-shadow:none}
 #quest-preview{border-top:1px solid #ad8b5a;margin-top:.6rem}
-.quest-rules{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;margin:.85rem 0;padding:.65rem .85rem;min-width:0}
-.quest-rules p{margin:.1rem 0 .4rem}
-.quest-rules ul{margin:.2rem 0 .3rem;padding-left:1.25rem}
-.quest-rules li{margin:.18rem 0}
 .brew-rule{border-top:1px solid #d3c29c;padding-top:.5rem}
 @media(max-width:930px){.brew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){.brew-grid{grid-template-columns:minmax(0,1fr)}}
@@ -178,16 +174,17 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 <div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><input id="fromPlace" maxlength="50" list="places" placeholder="Shor’s Stone"></div>
 <div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><input id="toPlace" maxlength="50" list="places" placeholder="Riften"></div>
 </div>
-<datalist id="places"><option value="Riften"><option value="Shor’s Stone"><option value="Alderbank Ferry"></datalist>
+<datalist id="places"><option value="Darkwater Crossing"><option value="Dawnstar"><option value="Dragon Bridge"><option value="Falkreath"><option value="Helgen"><option value="Ivarstead"><option value="Karthwasten"><option value="Kynesgrove"><option value="Markarth"><option value="Morthal"><option value="Old Hroldan"><option value="Riften"><option value="Riverwood"><option value="Rorikstead"><option value="Shor’s Stone"><option value="Solitude"><option value="Stonehills"><option value="Whiterun"><option value="Windhelm"><option value="Winterhold"></datalist>
 <div class="field"><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select></div>
 <div class="field"><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small>What the traveler does matters more than any title.</small></div>
 <div class="field"><label for="seen">What have they seen on this trip? <small>(Optional)</small></label><textarea id="seen" rows="2" maxlength="150" placeholder="Blue lanterns on an empty wagon"></textarea></div>
 <div class="field"><label for="look">What stands out about their appearance? <small>(Optional)</small></label><input id="look" maxlength="140" placeholder="A green cloak and a silver braid"></div>
 <div class="field"><label for="past">Is there one thing from their past to keep? <small>(Optional)</small></label><textarea id="past" rows="2" maxlength="220" placeholder="Their mother taught them to read the weather."></textarea></div>
+<div class="field"><span class="picklabel" id="lean-label">What do they love? <small>(Optional — pick up to three)</small></span><div class="pickrow" role="group" aria-labelledby="lean-label"><label><input type="checkbox" name="lean" value="fairies"> Fairies</label><label><input type="checkbox" name="lean" value="hunting"> Hunting</label><label><input type="checkbox" name="lean" value="the road"> The road</label><label><input type="checkbox" name="lean" value="song"> Song</label><label><input type="checkbox" name="lean" value="horses"> Horses</label><label><input type="checkbox" name="lean" value="dragons"> Dragons</label><label><input type="checkbox" name="lean" value="the sea"> The sea</label><label><input type="checkbox" name="lean" value="cooking"> Cooking</label><label><input type="checkbox" name="lean" value="the stars"> The stars</label><label><input type="checkbox" name="lean" value="smithing"> Smithing</label><label><input type="checkbox" name="lean" value="tales"> Tales</label><label><input type="checkbox" name="lean" value="gardens"> Gardens</label></div><label for="lean-own">Or write one of thine own</label><input id="lean-own" maxlength="30" placeholder="The forge"><small>None picked is a fair answer — the story then leans on nothing. One love leans light, two lean stronger, three lean heavy: the story's background takes their color, and a quest that names one of thy loves is offered first.</small></div>
 <div class="actions"><button class="primary" type="submit">Create backstory</button><button type="button" id="sample">Try an example</button></div>
 </form></section>
 <section id="review" aria-labelledby="draft-title"><p class="eyebrow tag">02 · The backstory</p><h2 id="draft-title" tabindex="-1">Read it. Make it yours.</h2>
-<p id="empty" class="placeholder">Your story starts before the Hearth and follows the traveler toward their next stop. Edit anything before you copy it.</p>
+<p id="empty" class="placeholder">Your story is the traveler’s history: where they came from, the life they lived, and why they took the road. Edit anything before you copy it.</p>
 <div id="result" hidden>
 <p id="scene" class="muted"></p>
 <p id="draft-version" class="muted" role="status" hidden></p>
@@ -200,12 +197,10 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 <h3 id="quest-title"></h3>
 <p id="quest-story"></p>
 <p class="muted"><strong>For your visit:</strong> <span id="quest-visit"></span> The clues are fictional. Nothing is hidden at the stop.</p>
+<p><button type="button" id="quest-hint-btn">Hint</button></p>
+<div id="quest-hint-list"></div>
 </div>
 </fieldset>
-<div class="quest-rules" id="quest-rules-box">
-<p class="muted"><strong>The Hearth's quest rules</strong> — every quest is measured against these:</p>
-<ul id="quest-rules-list"></ul>
-</div>
 <div class="actions"><button class="primary" id="copy" type="button">Copy backstory</button><button id="reroll" type="button">Try another draft</button><button id="saveText" type="button">Save text</button><button id="saveJson" type="button">Download full character</button><button id="savePrintable" type="button">Download printable copy</button></div>
 <div class="actions"><button id="readMe" type="button">Read this to me</button></div>
 <p id="voiceNote" class="muted" role="status" aria-live="polite"></p>
@@ -291,65 +286,65 @@ start:[['One winter, they stood by a stranger when the village would not. The st
 riddle:[['A washed-out bridge exposed a carved stone with a mark that matched a keepsake from home. Locals had walked over it for years without knowing.','find who carved the mark'],['An old map shows a road that no living guide remembers. After a frost, the first stones of it were suddenly visible above the river.','learn why the road was forgotten']],
 belong:[['They had lived in rooms borrowed from other people long enough. When a traveler described a hearth where even strangers could trade a story for supper, they took the north road.','find a place that feels like home'],['After years of packing up at the season’s turn, they stayed once to help rebuild a neighbor’s roof. Leaving that spring felt different.','find people they want to stay for']]
 };
-// Each mission: stakes at home, goal, useful lead Muggy can give, bigger consequence if chosen.
+// Each mission: stakes at home, goal, a lead learned back home in the years before, bigger consequence if chosen.
 const missions={
  healer:[
- ['The miller back home had fallen ill with a strange fever. The local healer knew of a potion that might save her, but the page with its formula was missing from their book.','find a copy of the missing fever potion formula','Muggy sent them to the carved elk by the trail shelter. While sketching it, they could look for a white starflower at its feet. An apothecary at the market used that flower as the sign for the stall that kept the red ledger.','A letter came just before they left: the same fever had appeared in two more settlements, each drawing water from the same watershed. Finding the formula could buy all three settlements time to find out what was making people sick.'],
- ['A child back home had been getting weaker. The last person to treat the illness successfully had moved away and taken their notes. Nothing the village had tried was helping.','find the healer’s notes and bring back what the village needs','Muggy recognized the healer’s seal on the letter board at the trail shelter. He suggested asking the market herbalist which courier still carried that seal.','Other healers had begun sending the same account from distant steadings. Getting one set of good notes into their hands could change who made it through the season.']
+ ['The miller back home had fallen ill with a strange fever. The local healer knew of a potion that might save her, but the page with its formula was missing from their book.','find a copy of the missing fever potion formula','An old herb-wife in the next village had once shown them the apothecary’s sign: a white starflower, painted over the stall that kept the red ledger.','A letter came just before they left: the same fever had appeared in two more settlements, each drawing water from the same watershed. Finding the formula could buy all three settlements time to find out what was making people sick.'],
+ ['A child back home had been getting weaker. The last person to treat the illness successfully had moved away and taken their notes. Nothing the village had tried was helping.','find the healer’s notes and bring back what the village needs','The healer who had gone had left one thing behind: her seal, pressed into the wax of a letter the village still kept. A courier who carried that seal could be asked after, and the market herbalist would know the couriers.','Other healers had begun sending the same account from distant steadings. Getting one set of good notes into their hands could change who made it through the season.']
  ],
  trader:[
- ['The baker who had once lent them money now needed a new millstone spindle. No shop at home carried one that fit, and the mill was sitting idle.','bring back a spindle that fits the baker’s mill','Muggy had seen a spindle at {shop}. He drew the trader’s three-ring mark so they could find the shop and see whether it matched the old part.','Two outlying villages depend on that mill, too. If their stored grain can’t be ground before the cold sets in, a broken part will become a winter food shortage.'],
- ['A neighbor trusted them with the money for a load of sound seed barley. Everything for sale nearby came out of the same spoiled storehouse.','buy sound seed barley and arrange a wagon back','Muggy gave them a letter of introduction to a grain seller who would let them inspect a sack before paying.','The spoilage had reached the seed stores of three villages. If they found a clean supply and brought word back in time to plant, families along the road could have a harvest after all.']
+ ['The baker who had once lent them money now needed a new millstone spindle. No shop at home carried one that fit, and the mill was sitting idle.','bring back a spindle that fits the baker’s mill','In their traveling years they had seen such a spindle once, in a curiosity shop, under a trader’s three-ring mark scratched into the counter.','Two outlying villages depend on that mill, too. If their stored grain can’t be ground before the cold sets in, a broken part will become a winter food shortage.'],
+ ['A neighbor trusted them with the money for a load of sound seed barley. Everything for sale nearby came out of the same spoiled storehouse.','buy sound seed barley and arrange a wagon back','Years before, a grain seller two valleys over had let them inspect a sack before paying, and had written their name down as one to trust.','The spoilage had reached the seed stores of three villages. If they found a clean supply and brought word back in time to plant, families along the road could have a harvest after all.']
  ],
  smith:[
- ['The ferryman’s winch broke, and nobody at home had iron thick enough to replace the pin. Without the crossing he couldn’t earn enough to look after his family.','get the right iron for the ferry winch and bring it home','Muggy remembered a smith who saves heavy iron pulled from old wagons and offered a scrap of cloth bearing the forge mark.','The ferry was also the only practical way for relief wagons to cross after a bridge washed out. Fixing a single winch might get food and medicine to people cut off farther upriver.'],
- ['Their old master’s hands had grown unsteady, and the spring in the forge bellows broke. The village smithy had no spare.','find a replacement spring for the forge bellows','Muggy pointed them toward a repairer who sometimes buys tools from closing smithies.','Three settlements now depended on that forge to keep their plows working. A repair before planting could save more than one season’s crop.']
+ ['The ferryman’s winch broke, and nobody at home had iron thick enough to replace the pin. Without the crossing he couldn’t earn enough to look after his family.','get the right iron for the ferry winch and bring it home','They knew a smith two valleys away who saved heavy iron pulled from old wagons, and they kept a scrap of cloth bearing his forge mark.','The ferry was also the only practical way for relief wagons to cross after a bridge washed out. Fixing a single winch might get food and medicine to people cut off farther upriver.'],
+ ['Their old master’s hands had grown unsteady, and the spring in the forge bellows broke. The village smithy had no spare.','find a replacement spring for the forge bellows','A repairer who bought tools from closing smithies had passed through the year before, and left word of where he could be found.','Three settlements now depended on that forge to keep their plows working. A repair before planting could save more than one season’s crop.']
  ],
  scout:[
- ['A rockslide cut off the path a shepherd’s family used to bring its flock home. Nobody in the village had a reliable map of the ground beyond the slide.','find a surveyed route that will bring the shepherd’s flock home','Muggy marked the house of a surveyor who had measured the high ridges.','The slide cut the mail and supply road too. Finding a safe pass could reconnect whole settlements before the next supply wagons turned back.'],
- ['A friend took work marking a new trail and never reached the next checkpoint. Their own village had no recent reports from that side of the ridge.','find out what happened to the missing trail marker','Muggy handed over a rubbed copy of a survey mark from a traveler’s map, with the survey crew’s last stop written beside it.','The missing crew was scouting a way out for families trapped beyond the ridge. One person who could follow their marks might finish the route in time.']
+ ['A rockslide cut off the path a shepherd’s family used to bring its flock home. Nobody in the village had a reliable map of the ground beyond the slide.','find a surveyed route that will bring the shepherd’s flock home','The shepherd’s grandfather had known the high ground, and his survey marks, cut deep into the ridge stones, still stood above the slide.','The slide cut the mail and supply road too. Finding a safe pass could reconnect whole settlements before the next supply wagons turned back.'],
+ ['A friend took work marking a new trail and never reached the next checkpoint. Their own village had no recent reports from that side of the ridge.','find out what happened to the missing trail marker','They had learned the survey crew’s marks as a child, cut deep and painted on the ridge stones, and could still read them.','The missing crew was scouting a way out for families trapped beyond the ridge. One person who could follow their marks might finish the route in time.']
  ],
  scribe:[
- ['The paper that proved a widow’s right to keep her home burned with the village records. The witness said a second copy had been sent away years ago.','recover the missing deed before the widow loses her home','Muggy showed them the mark used on bundles of duplicate deeds so they could ask for the right shelf, not just a name.','The same fire left several families unable to prove what land was theirs. A duplicate register could protect an entire village, not just one house.'],
- ['The family of a caravan guard had waited months to learn whether he was coming home. The local copies of the caravan rolls stopped before his last trip.','find the missing caravan roll and bring word to the family','Muggy remembered which courier carried the old rolls and marked where to ask for the surviving books.','A dozen families were waiting on that same roll. Finding it could end years of silence and show where to start looking for people everyone else had given up on.']
+ ['The paper that proved a widow’s right to keep her home burned with the village records. The witness said a second copy had been sent away years ago.','recover the missing deed before the widow loses her home','The witness, before she died, had taught them the mark used on bundles of duplicate deeds, so they would know the right shelf and not just a name.','The same fire left several families unable to prove what land was theirs. A duplicate register could protect an entire village, not just one house.'],
+ ['The family of a caravan guard had waited months to learn whether he was coming home. The local copies of the caravan rolls stopped before his last trip.','find the missing caravan roll and bring word to the family','An old courier who had carried the rolls in his youth still lived by the river, and his memory for those years was long.','A dozen families were waiting on that same roll. Finding it could end years of silence and show where to start looking for people everyone else had given up on.']
  ],
  inn:[
- ['A storm tore through their neighbor’s roof. No one at home had enough sound boards left to make it dry before the next rain.','buy roofing boards and find a wagon to carry them home','Muggy gave them the name of a sawyer who sets aside short but sound boards at a fair price.','The storm damaged the only covered lodging on that stretch of road. Getting it dry again could give stranded families a place to sleep until they could return home.'],
- ['An inn hand had saved for an oven of her own, but the only oven door nearby had cracked clean through. The traveler promised to find a sound one.','bring back a sound oven door for the new baker','Muggy remembered an old bakehouse being dismantled, where the ironwork might still be for sale.','The nearest bread oven now served every household on her side of the ridge. Another working oven would let people keep baking even if the road closed.']
+ ['A storm tore through their neighbor’s roof. No one at home had enough sound boards left to make it dry before the next rain.','buy roofing boards and find a wagon to carry them home','A sawyer on the far side of the ridge set aside short but sound boards at a fair price; they had bought from him before and knew the road to his yard.','The storm damaged the only covered lodging on that stretch of road. Getting it dry again could give stranded families a place to sleep until they could return home.'],
+ ['An inn hand had saved for an oven of her own, but the only oven door nearby had cracked clean through. The traveler promised to find a sound one.','bring back a sound oven door for the new baker','An old bakehouse beyond the ridge had been taken down the year before, and its ironwork, folk said, was still for sale.','The nearest bread oven now served every household on her side of the ridge. Another working oven would let people keep baking even if the road closed.']
  ]
 };
 missions.cook=[
- ['The woman who taught them to cook had forgotten much, but still asked for the pepper bread she used to make. The pepper hadn’t come through in a season.','find the missing spice and bake the bread for their old teacher','Muggy drew a painted copper spoon from the market stalls. Beyond that sign, he said, a spice trader stored the old pepper in blue jars.','The same caravan carried the salt the smokehouses needed. Finding a new supplier could keep several settlements fed through the winter.'],
- ['The village’s only cauldron cracked just before a feast promised to families coming down from the hills. A much smaller pot was all the village had left.','borrow or buy a cauldron big enough to feed the guests','Muggy knew a retired caravan cook who kept an old cauldron under an awning and might lend it.','The feast was meant to bring two feuding villages to the same table. Feeding everyone might give neighbors a chance to talk before either side walked away.']
+ ['The woman who taught them to cook had forgotten much, but still asked for the pepper bread she used to make. The pepper hadn’t come through in a season.','find the missing spice and bake the bread for their old teacher','A spice trader at the far market stored the old pepper in blue jars, behind a painted copper spoon; they had seen the sign once, years before.','The same caravan carried the salt the smokehouses needed. Finding a new supplier could keep several settlements fed through the winter.'],
+ ['The village’s only cauldron cracked just before a feast promised to families coming down from the hills. A much smaller pot was all the village had left.','borrow or buy a cauldron big enough to feed the guests','A retired caravan cook in the next village kept an old cauldron under an awning, and had lent it before, for a share of the feast.','The feast was meant to bring two feuding villages to the same table. Feeding everyone might give neighbors a chance to talk before either side walked away.']
 ];
 missions.adventurer=[
- ['A shepherd asked them to find a bronze bell lost when a pack mule bolted. The bell was from her father and the only thing she had left of him.','recover the shepherd’s bronze bell','A drover told Muggy he heard a bell from the old road by the lake. The shelter there had a lost-property board; if someone found it, that was the first place to look.','A road keeper recognized the description: the old bell’s tone carries far enough to warn three hamlets when floodwater comes down the ravine.'],
- ['A retired guide gave them half a map and asked them to find the other half. Together, the pieces were said to show the way to a spring that never dried up.','find the missing half of the guide’s map','Muggy had seen a matching mark on a scrap of parchment behind the glass of an old picture frame at {shop}. The shopkeeper hadn’t known it was a map.','The local wells were running low. If the map was sound, its spring might keep several settlements supplied through the dry months.']
+ ['A shepherd asked them to find a bronze bell lost when a pack mule bolted. The bell was from her father and the only thing she had left of him.','recover the shepherd’s bronze bell','A drover on the old road by the lake swore he had heard a bell there on still nights, and the shelter on that road kept a lost-property board.','A road keeper recognized the description: the old bell’s tone carries far enough to warn three hamlets when floodwater comes down the ravine.'],
+ ['A retired guide gave them half a map and asked them to find the other half. Together, the pieces were said to show the way to a spring that never dried up.','find the missing half of the guide’s map','Behind the glass of an old picture frame in a curiosity shop, they had once seen a scrap of parchment with a matching mark — and thought nothing of it at the time.','The local wells were running low. If the map was sound, its spring might keep several settlements supplied through the dry months.']
 ];
 missions.assassin=[
- ['A courier had vanished with evidence that someone back home had been falsely accused. The contract called for a quiet handoff, not a death.','find the willing contact and bring the evidence home','Muggy gave them a blank wax token. At the next stop, the waiting contact would accept it after their agreed signal: a single tap on the left shoulder to confirm the handoff.','The papers might clear every family whose name had been added to the false charges. Bringing them home unopened would give those families a chance to be heard.'],
- ['A client had commissioned a contract to be canceled before it reached the next hall. Only the contract keeper could mark it closed.','get the contract keeper’s seal of cancellation','Muggy knew how to recognize the contract keeper’s stamp. The waiting keeper had agreed to one tap on the left shoulder as the signal to exchange the papers.','A forged seal tied several contracts to the same person. Closing this one could give the keeper a reason to stop the others and look at who had signed them.']
+ ['A courier had vanished with evidence that someone back home had been falsely accused. The contract called for a quiet handoff, not a death.','find the willing contact and bring the evidence home','The token for the handoff was a blank wax seal, agreed long before: the waiting contact would know it, and the signal — a single tap on the left shoulder.','The papers might clear every family whose name had been added to the false charges. Bringing them home unopened would give those families a chance to be heard.'],
+ ['A client had commissioned a contract to be canceled before it reached the next hall. Only the contract keeper could mark it closed.','get the contract keeper’s seal of cancellation','The contract keeper’s stamp was one they had learned to know on sight, in the years when such papers crossed their hands.','A forged seal tied several contracts to the same person. Closing this one could give the keeper a reason to stop the others and look at who had signed them.']
 ];
 const openings={
  winter:[
-  'Snow still lay in the ditches when {name} took the road toward Mogollon’s Hearth.',
-  'Frost silvered the pines when {name} first saw the lights of Mogollon’s Hearth.',
-  'The last light was fading over the frozen trail when {name} reached Mogollon’s Hearth.'
+  'Snow still lay in the ditches on the morning {name} set out.',
+  'Frost silvered the pines the day {name} left home.',
+  'The last light was fading over the frozen trail when {name} shut the door and took the road.'
  ],
  spring:[
-  'Meltwater ran along the trail when {name} took the road toward Mogollon’s Hearth.',
-  'The creek had risen with the thaw when {name} first saw the lights of Mogollon’s Hearth.',
-  'Green shoots were coming up along the road the evening {name} reached Mogollon’s Hearth.'
+  'Meltwater ran along the lane on the morning {name} set out.',
+  'The creek had risen with the thaw the day {name} left home.',
+  'Green shoots were coming up along the road on the evening {name} took to the road.'
  ],
  summer:[
-  'Heat shimmered off the red stone when {name} took the road toward Mogollon’s Hearth.',
-  'Summer thunder rolled over the pine ridges when {name} first saw the lights of Mogollon’s Hearth.',
-  'The last heat of the day lingered in the pines when {name} reached Mogollon’s Hearth.'
+  'Heat shimmered off the red stone on the morning {name} set out.',
+  'Summer thunder rolled over the pine ridges the day {name} left home.',
+  'The last heat of the day lingered in the pines when {name} took the road.'
  ],
  fall:[
-  'The aspens had turned gold when {name} took the road toward Mogollon’s Hearth.',
-  'Dry leaves skittered across the trail when {name} first saw the lights of Mogollon’s Hearth.',
-  'The first chill of autumn had settled into the pines when {name} reached Mogollon’s Hearth.'
+  'The aspens had turned gold on the morning {name} set out.',
+  'Dry leaves skittered across the lane the day {name} left home.',
+  'The first chill of autumn had settled into the pines when {name} took the road.'
  ]
 };
 const dateFormat=new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -362,36 +357,72 @@ function seasonFor(date){
  const month=Number(date.slice(5,7));
  return month===12||month<=2?'winter':month<=5?'spring':month<=8?'summer':'fall';
 }
-const roads=[
- ['a stone bridge with a blue cord tied to the rail','a ferryman walking a mule on the far bank','stay on the marked trail above the water','A blue cord marks where a footing has given way. It’s a warning, not a trail marker.'],
- ['a waypost turned to face the wrong trail','a peddler who’d been sent half a day in the wrong direction','use the cut mark at the foot of the waypost instead of its arrow','Somebody turned the post. The old notch on the stone hasn’t moved.'],
- ['a blackened mile stone wrapped in fresh linen','a drover leading a tired horse away from the ridge','look for the second stone before leaving the main trail','The stones are still there, but the path between them has shifted.'],
- ['a roadside shrine with three cups full of pine needles','a courier coming back to recover a dropped bundle','keep to the open road until the next signed fork','The old shortcut by the shrine is rough enough to tear a boot.']
-];
+
 const ways={
- new:{
-  approach:'It was their first long trip. Until now, distances had meant the time it took to reach a familiar door. Out here, what looked close across a ridge could take most of the afternoon. They started keeping track of the water they drank and the daylight they had left instead of counting bends in the trail.',
-  question:'They asked Muggy how to tell a marked trail from a game path and what they should carry for the next leg.',
-  gift:'a charcoal route sketch tucked around a packet of dried apples',
-  action:'They checked their water, folded the sketch where it could be reached, and repeated the first turn back to Muggy before setting out.'
- },
- newroute:{
-  approach:'They had traveled plenty, but never on this road. An old habit served them well: ask whoever was coming the other way about the stretch they had just crossed. Advice from a warm room could be a week old. Advice from someone with mud on their boots was worth remembering.',
-  question:'They asked Muggy which turn a regular would take, whether there was a worthwhile stop along the way, and which local warning didn’t show on the map.',
-  gift:'a strip of birch bark marked with the next safe fork',
-  action:'They slipped the bark into the map fold and left room in the day to look at the turn Muggy had described.'
- },
- return:{
-  approach:'They had made this trip before and knew the feel of the road underfoot. The outline of the ridges was much the same, but a familiar road wasn’t a promise that everything would be where they left it. This time they made a point of noticing what had changed instead of walking past it.',
-  question:'They asked Muggy what had changed since their last trip, which detour was worth taking, and whether anyone farther down the road needed something carried.',
-  gift:'a sealed note for the first willing road keeper',
-  action:'They tucked the note inside their coat, away from the weather. They’d pass it on unopened.'
- }
+ new:{years:'Until this road, their journeys had been short ones \u2014 to the next village and back by dark. Distances had meant the time to a familiar door, and a long road was a thing other people told of.'},
+ newroute:{years:'They had traveled for years, on many roads, though never this one. The habit of those years served them still: ask whoever came the other way, and trust the word of muddy boots over the word of a warm room.'},
+ return:{years:'They had walked the long road once before, in younger years, and knew its feel underfoot \u2014 though a familiar road was never a promise that everything stood where they had left it.'}
 };
+/* The history stock (the Admin's order, 2026-12-19): a
+   backstory is the character's history \u2014 kin and friends,
+   the hard seasons and the good ones \u2014 never the visit,
+   never the Hearth as a place reached, never Muggy, never
+   today. */
+const kinfolk=[
+ 'Their mother kept the house and the household books, and could make a thin stew taste like a feast. Their father mended what the village broke, and charged what folk could pay.',
+ 'They were the middle child of three, and the one who asked questions. The eldest stayed to work the family plot; the youngest followed them everywhere, until they were old enough to be left behind.',
+ 'Their closest friend was the miller\u2019s daughter, who could out-walk and out-argue anyone in the village. Half the scrapes of their childhood had been her idea, and the other half theirs.',
+ 'Their grandmother had come from over the mountains as a young woman and never lost the songs of her own country. On winter nights she told of the old roads, and the children listened as if the tales were maps.'
+];
+const hardYears=[
+ 'the winter the goblins came down from the hills, when the village barred its doors at dusk and the men took turns at the watch',
+ 'the year the river froze hard and the mill stood silent till spring, and flour was measured out by the cup',
+ 'the flood year, when the lower fields went under and the village rebuilt two bridges before planting',
+ 'the year the harvest failed, and the storehouse shelves went thin long before midwinter',
+ 'the year sickness took the two houses at the end of their street, and the lane stayed quiet for a season'
+];
+const goodYears=[
+ 'the summer the wheat stood taller than anyone could remember, and the barns filled before the first frost',
+ 'the year the new bridge went up, and the wagons began coming through every week with news and goods',
+ 'the autumn the orchards bent under apples, and every house on the street put up preserves',
+ 'the year the road was mended end to end, and three weddings were danced in the square before the snows'
+];
+/* The road places (the Admin's order, 2026-12-19): the two
+   road questions offer every city and town in Skyrim, and
+   only those — the nine hold capitals, the towns, and the
+   villages, as the game's own record lists them (UESP Wiki,
+   Skyrim:Cities and Skyrim:Settlements). Solstheim's towns
+   stand on another island and are not in the list, and
+   neither are the orc strongholds, the lone inns, farms, and
+   mills. A guest may still type a place of their own in
+   either box, and a typed place rides as it always has. Each
+   listed place carries one true word of itself — its hold,
+   its river, its trade, its known sights — and when a listed
+   place is picked, the story weaves that word in: a little
+   the traveler knew of the place they are bound for, and, for
+   a place they named as their start, a little of what they
+   knew of home. A typed place gets no added word. */
 const places=[
+ ['Darkwater Crossing','a small mining settlement in the hot springs country of Eastmarch, where the miners dig corundum','ask the miners what the warm ground gives up'],
+ ['Dawnstar','a harbor town on the northern coast, capital of the Pale, where ships tie up under cold stars','ask the sailors and miners what the last ship brought in'],
+ ['Dragon Bridge','a milling town in Haafingar, named for the great stone bridge carved with dragon heads that spans the river','ask the millers who has crossed the bridge this week'],
+ ['Falkreath','the capital of its hold in the pine forests of the south, a town known for its great graveyard','ask the graveyard keeper whose names the pines remember'],
+ ['Helgen','a border town in the mountains of Falkreath Hold, on the road that climbs toward Cyrodiil','ask the innkeeper what word has come down the mountain road'],
+ ['Ivarstead','a milling town at the foot of the Throat of the World, where pilgrims begin the climb of the seven thousand steps','ask the pilgrims what the mountain gave them on the way down'],
+ ['Karthwasten','a mining town in the northern Reach, where the miners dig silver out of stubborn rock','ask the miners what the last cart of silver bought the town'],
+ ['Kynesgrove','a small mining settlement east of Windhelm, where malachite is dug under the sacred trees of Kyne','ask the miners what the old trees have seen'],
+ ['Markarth','a city of stone in the Reach, carved into the mountain by the Dwemer of old, with silver in its veins','ask the silversmiths who has come up from the mines'],
+ ['Morthal','a quiet town in the marshes of Hjaalmarch, where the mist lies on the water','ask the ferryman what the marsh showed him at first light'],
+ ['Old Hroldan','a lone inn in the Reach, named for the village where Tiber Septim himself once slept, by the tale','ask the innkeeper for the tale of the old emperor’s night there'],
  ['Riften','the market and the canals','ask the market traders who has come in off the road'],
+ ['Riverwood','a lumber town on the White River in Whiterun Hold, where the mill saws the pine of the northern woods','ask the miller whose timber went down the river last'],
+ ['Rorikstead','a farming town on the western plains of Whiterun Hold, where the wheat grows tall out of dry ground','ask the farmers how the crop stands this year'],
  ['Shor’s Stone','a small settlement north of Riften','ask who has recently come through with the supply wagons'],
- ['Alderbank Ferry','a small roadside crossing where word travels with the boats','ask the ferryman which people and goods have passed through']
+ ['Solitude','the capital of Skyrim, seat of the High King, standing on a great stone arch over the sea in Haafingar','ask the bards at the college what song the court is singing'],
+ ['Stonehills','a tiny mining settlement in Hjaalmarch — one house, an iron mine, and little else','ask the mine boss what the last load of iron weighed'],
+ ['Whiterun','the great trading city at Skyrim’s heart, capital of its hold, where the sky-forge burns beside the jarl’s hall','ask the merchants in the market who has come in off the plains'],
+ ['Windhelm','the oldest city in Skyrim, capital of Eastmarch, standing in the snow where the White River meets the road east','ask the dockworkers what the cold has kept from sailing'],
+ ['Winterhold','a small town in the far north, all that stands of a great city, with the College of mages on its cliff above the sea','ask the college gatekeeper what the mages are studying']
 ];
 const originDefaults=['Shor’s Stone','Riften','a settlement on the edge of the pine forest'];
 let version=0,draftNumber=1,generated=null,lastDraft='';
@@ -420,15 +451,43 @@ const pick=(a,i)=>a[i%a.length];
 const sideQuests={
  elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'',findCode:'A21',
   storyText:'Before the guest rose from the hearthstone, Muggy slid a slip of ash bark across the table. “Where the painted hart keeps watch, look for the sort of shade a starflower would choose. Bring back no stem and no petal. A sketch or a few honest lines will serve; some secrets wilt when plucked.”',
+  hints:[
+   'The hart in the charge is no living deer. Look for one that never moves and never eats.',
+   'It is painted, and it stands where travelers coming into Payson can see it \u2014 one of the painted elk of the Payson Elk Parade.',
+   'The parade\u2019s elk stand in public places about the town. This one keeps watch where visitors first stop for word of the town.',
+   'Go to the visitor area in Payson and look for the painted elk there. Look it over well: a word is written on it.',
+   'Go to the Payson visitor center and find the painted elk there. The word is written on the elk. Take a picture of the word \u2014 that picture is what you bring back. Leave the elk as it stands; take nothing from it.'
+  ],
   journalPrompt:'Visit the painted elk (find A21 on Trails and Finds). From the visitor area, sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
  attic:{id:'the-thing-with-two-names',title:'The Thing with Two Names',locationRef:'G00083',
   storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “In the attic of curiosities, find a thing with two names: the one on its tag, and the one a bard would sing. Take it from no shelf. A picture, a sketch, or a few honest lines will serve — bring me the second name, and tell me what an old jarl might once have used it for.”',
+  hints:[
+   'The attic in the charge is a real one, over a real shop in Payson \u2014 not a loft in a tale.',
+   'The shop deals in old things: antiques. Its attic is open to guests when the shop is open; the stop is called Explore the Attic.',
+   'Look on the Hearth\u2019s lists for the stop numbered G00083. That is the shop the charge means.',
+   'The shop stands in Payson. Go up to its attic and choose a thing on display.',
+   'Go to the Carpenter\u2019s Wife Antiques in Payson (stop G00083) and go up to its attic. Pick one thing on display, take its picture or sketch it, and write the name on its tag and the second name you give it. Bring back the picture and the two names \u2014 leave the thing on its shelf; buy nothing.'
+  ],
   journalPrompt:'If Explore the Attic (G00083 in Guest Driving GPS) is open, choose something on display. Photograph it or sketch it, invent a Skyrim name and a past life for it, and write them in your journal. Leave the thing on its shelf; no purchase needed.'},
  cup:{id:'a-cup-for-the-road',title:'A Cup for the Road',locationRef:'G00221',
   storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “At the coffee house, keep your coin in your pocket and your senses open. Bring back a scent, a sound, or the look of something fresh from the oven — take nothing away but what you noticed. A few honest lines will serve; give what you found a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
+  hints:[
+   'The cup in the charge is not a cup you carry away. What you bring back is something you noticed.',
+   'The place is a coffee house in Payson, and the charge asks for a scent, a sound, or a sight inside it.',
+   'Look on the Hearth\u2019s lists for the stop numbered G00221. That is the coffee house the charge means.',
+   'The coffee house stands in Payson. Keep your coin in your pocket; you do not have to buy anything.',
+   'Go to the Common Grounds Coffee House in Payson (stop G00221). Notice one scent, one sound, or one sight, and write it in your journal with a name fit for a Skyrim inn. That writing is what you bring back \u2014 you buy nothing and take nothing away.'
+  ],
   journalPrompt:'If Common Grounds Coffee House (G00221 in Guest Driving GPS) is open, notice one scent, sound, or sight. Write it in your journal and turn it into a Skyrim inn’s special. Leave everything as you found it; you don’t have to buy anything.'},
  lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A09',findCode:'A09',
   storyText:'Muggy turned the traveler’s map around and set one finger on the still water. “At the lake’s edge, choose a landmark worth trusting in a mist. Take no stone, and move no branch. A picture, a sketch, or a few honest lines will serve — give it a name a tired courier could remember, and leave the shore as you found it.”',
+  hints:[
+   'The waystone in the charge is a landmark you choose yourself \u2014 the charge does not name it.',
+   'The water is a lake in a Payson park, and the shore is reached from a public path.',
+   'Look on the Hearth\u2019s lists for the stop numbered A09. That is the park the charge means.',
+   'The park stands in Payson. Walk its public path to the lake\u2019s edge and pick a landmark worth trusting in a mist.',
+   'Go to Green Valley Park in Payson (stop A09) and walk the public path to the lake\u2019s edge. Pick one landmark, take its picture or sketch it, and give it a name a tired courier could remember. Bring back the picture and the name \u2014 take no stone, move no branch, and stay on the path.'
+  ],
   journalPrompt:'From a public path at Green Valley Park (A09 in Guest Driving GPS; find A09 on Trails and Finds), pick a landmark. Photograph it or sketch it, give it a Skyrim name, and write it in your journal. Stay on the path, and leave the place as you found it.'}
 };
 /* The quests that come from the finds: read at the page's
@@ -443,51 +502,44 @@ fetch(TRAILS_QUESTS_ROAD).then(function(r){return r.ok?r.json():null;}).then(fun
  rec.quests.forEach(function(e){
   if(!e||!e.quest||!e.quest.id||sideQuests['find-'+String(e.findCode||'').toLowerCase()])return;
   var q={id:e.quest.id,title:e.quest.title,locationRef:e.quest.locationRef||'',findCode:e.findCode,
-   storyText:e.quest.storyText,journalPrompt:e.quest.journalPrompt};
+   storyText:e.quest.storyText,journalPrompt:e.quest.journalPrompt,hints:(e.quest.hints instanceof Array)?e.quest.hints:null};
   sideQuests['find-'+String(e.findCode).toLowerCase()]=q;
  });
 }).catch(function(){});
-/* THE QUEST RULES RECORD (the quest rules round, 2026-12-19 —
-   the Admin's order: the rules that say what a quest can be,
-   and the leanings, are kept by the Admin on the Quest Rules
-   page of the Admin menu, and this build follows what that
-   page's record says): the record is one file,
-   settings/quest-rules.json in the stories repository, read
-   through the journal program when this page opens. The rules
-   are shown in the box beside the quest offer, as the build's
-   own list. The leanings shape the writing: a light leaning
-   touches the backstory's background once; a strong one
-   colors the background through; a heavy one colors the
-   background and the talk by the fire — and a quest that
-   names a strong or heavy leaning's term is offered first.
-   If the record cannot be read, this page works exactly as
-   it did before the Quest Rules page existed — the rules
-   built in below are shown — and nothing is said of it to
-   the guest. */
-const QUEST_RULES_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
-const BUILT_IN_RULES=[
- 'A quest is a charge: one named task, given to the traveler in the Hearth\'s own words.',
- 'Quests are drawn from Trails and Finds, and a quest sends the traveler to a real place from the Hearth\'s lists. A find picked as a quest is a quest.',
- 'Nothing in a quest is made up. A riddle is a riddle with an answer: every riddle\'s answer is a real thing, read in a record — a published picture, the parade\'s own list, or the stop index. A mark is used only if it has been read; an unread mark is not used.',
- 'Nothing is hidden at the stop. A quest never sends a guest to dig, to move anything, or to uncover anything.',
- 'Capture, do not take: what the guest brings back is a picture taken with a phone, a sketch, or a few honest lines of writing. The place is left as it was found — no stem and no petal taken.',
- 'The writing measure is the Hart of the Rim: the same flow in every quest, and never the same words twice.',
- 'The quest is built on the rules in this record — the Quest Rules file that the Admin and Muggy can both open and change. The rules stand in that file, and the quest follows them.',
- 'A quest never points directly to where the guest goes, and never tells the guest what the end result is supposed to be. The guest figures out the quest\'s answer by answering all the riddles.',
- 'The riddles are easy to figure out, and the places are easy to find — worked out from the riddle, or hunted inside a red circle on the map.',
- 'Each riddle\'s answer is one piece. The pieces together are the quest\'s answer.',
- 'A riddle carries enough true detail to single out the one place — what kind of place it is, its town, what stands near it, what it is known for — so the guest can say, I know where to look. It never uses the place\'s own name, and it never leaves the guest choosing among many places of a kind.'
-];
-let questRulesList=BUILT_IN_RULES.slice();
-let questLeanings=[];
-function drawQuestRules(){
- const ul=$('quest-rules-list');if(!ul)return;
- ul.replaceChildren(...questRulesList.map(r=>textNode('li',r)));
+/* THE QUEST RULES STAND IN THE BUILD (the Admin's word,
+   2026-12-19): the Quest Rules page is removed — per-person
+   quest rules cannot work, and he is not going to use them.
+   The rules the page kept are the build's own standing
+   rules now: they stand in the standing rules and the
+   Hearth ITIL, and this build follows them as its own.
+   No record is read when this page opens, and no rules
+   box stands on the guest page. The record file
+   settings/quest-rules.json stays in the repository as a
+   kept record; nothing reads it, and the journal
+   program's quest rules road stands unused. */
+/* THE GUEST'S LEANINGS (the Admin's order, 2026-12-19):
+   the guest picks what the traveler loves from the
+   standing list, or writes one of their own — up to three
+   picks, and none picked is a fair answer. The picks lean
+   the writing: one pick leans light, two lean stronger,
+   three lean heavy — the story's background takes their
+   color, and a quest whose words name a picked love is
+   offered first. The picks ride the character file with
+   the answers, and the import checks them like the other
+   answer sets. */
+const LEANINGS_LIST=['fairies','hunting','the road','song','horses','dragons','the sea','cooking','the stars','smithing','tales','gardens'];
+function gatherLeanings(){
+ const picked=Array.from(document.querySelectorAll('input[name="lean"]:checked')).map(b=>b.value);
+ const own=cleaned($('lean-own').value).toLowerCase();
+ if(own&&!picked.includes(own))picked.push(own);
+ return picked.slice(0,3);
 }
+document.querySelectorAll('input[name="lean"]').forEach(b=>b.addEventListener('change',()=>{
+ if(gatherLeanings().length>3){b.checked=false;status('Three is the most the story can lean on.');}
+}));
 function leaningQuestKey(){
- for(const L of questLeanings){
-  if(!L||!L.term||L.weight==='light')continue;
-  const t=String(L.term).toLowerCase();
+ const terms=gatherLeanings();
+ for(const t of terms){
   for(const k of Object.keys(sideQuests)){
    const q=sideQuests[k];
    if((q.title+' '+q.storyText+' '+q.journalPrompt).toLowerCase().includes(t))return k;
@@ -495,32 +547,38 @@ function leaningQuestKey(){
  }
  return null;
 }
-function leaningBeats(){
+function leaningBeats(x){
  let bg='',fire='';
- for(const L of questLeanings){
-  if(!L||!L.term)continue;
-  const t=String(L.term);
-  if(L.weight==='light'){
-   bg+=' Talk on the road behind them often turned to '+t+'.';
-  }else if(L.weight==='strong'){
-   bg+=' Talk on the road behind them often turned to '+t+', and more than once '+t+' had crossed their path before the Hearth; the memory rode with them.';
-  }else if(L.weight==='heavy'){
-   bg+=' Talk on the road behind them often turned to '+t+', and more than once '+t+' had crossed their path before the Hearth; the memory rode with them.';
-   fire+=' By the fire, the talk turned to '+t+' before it turned to sleep.';
-  }
- }
+ const terms=(x&&x.leanings instanceof Array)?x.leanings:[];
+ const weight=terms.length>=3?'heavy':terms.length===2?'strong':'light';
+ terms.forEach((t,idx)=>{
+  if(weight==='light'){bg+=' Talk on the road behind them often turned to '+t+'.';}
+  else{bg+=' Talk on the road behind them often turned to '+t+', and more than once '+t+' had crossed their path in the old years; the memory stayed with them.';}
+  if(weight==='heavy'&&idx===0){fire+=' By the fire at home, the talk turned to '+t+' before it turned to sleep.';}
+ });
  return {bg,fire};
 }
-fetch(QUEST_RULES_ROAD+'?questrules').then(function(r){return r.ok?r.json():null;}).then(function(ans){
- if(!ans||!ans.ok||!ans.record)return;
- if(Array.isArray(ans.record.rules)&&ans.record.rules.length)questRulesList=ans.record.rules;
- if(Array.isArray(ans.record.leanings))questLeanings=ans.record.leanings;
- drawQuestRules();
-}).catch(function(){});
-drawQuestRules();
 const sideQuestByTrade={healer:'elk',scout:'elk',smith:'attic',trader:'attic',scribe:'attic',inn:'cup',cook:'cup',adventurer:'lake',assassin:'lake'};
 let offeredQuest=null;
 function selectedQuest(){return $('accept-quest').checked?offeredQuest:null;}
+let hintShown=0;
+function drawHintButton(){
+ const b=$('quest-hint-btn');if(!b)return;
+ const list=(offeredQuest&&offeredQuest.hints instanceof Array)?offeredQuest.hints:null;
+ b.hidden=!list;
+ if(!list){b.disabled=true;return;}
+ if(hintShown>=list.length){b.textContent='No more hints';b.disabled=true;}
+ else{b.textContent='Hint';b.disabled=false;}
+}
+$('quest-hint-btn').addEventListener('click',()=>{
+ const list=(offeredQuest&&offeredQuest.hints instanceof Array)?offeredQuest.hints:null;
+ if(!list||hintShown>=list.length)return;
+ const p=document.createElement('p');
+ p.textContent='Hint '+(hintShown+1)+': '+list[hintShown];
+ $('quest-hint-list').appendChild(p);
+ hintShown++;
+ drawHintButton();
+});
 function showQuestOffer(role,keepId,questKey){
  offeredQuest=(questKey&&sideQuests[questKey])?sideQuests[questKey]:sideQuests[(!keepId?leaningQuestKey():null)||sideQuestByTrade[role]||'lake'];
  $('accept-quest').checked=!!keepId&&offeredQuest.id===keepId;
@@ -529,11 +587,19 @@ function showQuestOffer(role,keepId,questKey){
  $('quest-story').textContent=offeredQuest.storyText;
  $('quest-visit').textContent=offeredQuest.journalPrompt;
  $('quest-preview').hidden=!selectedQuest();
+ hintShown=0;
+ $('quest-hint-list').replaceChildren();
+ drawHintButton();
 }
 const sealBreakSound=new Audio('seal-break.wav');
 sealBreakSound.preload='auto';
 $('accept-quest').addEventListener('change',()=>{
  $('quest-preview').hidden=!selectedQuest();
+ /* the reading follows the box: checked, the quest is read
+    after the story; unchecked, the story reads alone — the
+    ask goes out again in the new form (voiceAsk stands down
+    when the story's mark is unchanged) */
+ if(generated){if(voiceEditTimer)clearTimeout(voiceEditTimer);voiceEditTimer=setTimeout(()=>{if(generated)voiceAsk();},800);}
  if($('accept-quest').checked){
   try{
    sealBreakSound.currentTime=0;
@@ -748,7 +814,7 @@ const cleaned=v=>v.trim().replace(/\s+/g,' ');
 const fill=(template,key,value)=>template.replace(key,()=>value);
 function picked(name,fallback){const on=document.querySelector('input[name="'+name+'"]:checked');return on?on.value:fallback;}
 function collect(){
- return {characterName:cleaned($('name').value),sex:picked('sex','female'),ageGroup:picked('agegroup','30-39'),arrivalDate:$('arrival').value,formerLife:$('work').value,reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value)};
+ return {characterName:cleaned($('name').value),sex:picked('sex','female'),ageGroup:picked('agegroup','30-39'),arrivalDate:$('arrival').value,formerLife:$('work').value,reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value),leanings:gatherLeanings()};
 }
 function storyFor(x,i) {
  const trade=getTrade(x.formerLife,i);
@@ -756,48 +822,39 @@ function storyFor(x,i) {
  const mission=pick(missions[trade],Math.floor(i/6));
  const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
  const quest=chosen?chosen[1]:mission[1];
- const picks=selectBrews(x,i);
- const list=rows=>rows.map(b=>b[1]+' '+b[3]).join('; ');
- const brewBeat=' Before they left, the Hearth tucked a note into their pack: “'+list(picks.slice(0,4))+'. Beware: '+list(picks.slice(4))+'. Drink whichever the road calls for.”';
- const missionBeat=chosen
-  ? chosen[0]+' '+(x.scale==='epic'?'By the time they stopped at the Hearth, news had reached them that others farther down the road were caught up in the same trouble. What they decided next might matter to people they had never met.':'It was a personal matter, not a grand adventure.')+' That was why they set out: to '+quest+'. They carried the tools of their old trade in case they needed to earn their keep along the way.'
-  : mission[0]+(x.scale==='epic'?' '+mission[3]:'')+' They meant to '+quest+'.';
- const shop=pick(['a peddler’s stall','a curiosity shop','the Crow’s Cupboard','the Lantern Vault'],i);
- const missionLead=chosen?' Muggy suggested the first person they should ask about it at their next stop.':' '+fill(mission[2],'{shop}',shop);
- const road=pick(roads,i);
- const way=ways[x.experience]||pick(Object.values(ways),i);
- const key=t=>t.toLowerCase().replace(/’/g,"'");
+ const key=t=>t.toLowerCase().replace(/\u2019/g,"'");
  const to=x.destination|| (key(pick(places,i)[0])===key(x.origin)?pick(places,i+1)[0]:pick(places,i)[0]);
  let origin=x.origin||pick(originDefaults,i);
  if(!x.origin&&key(origin)===key(to))origin=pick(originDefaults,i+1);
+ const knownFrom=places.find(place=>key(place[0])===key(origin));
  const known=places.find(place=>key(place[0])===key(to));
- const destinationDetail=known
-  ? 'They knew only a little about '+to+': '+known[1]+'. Once there, they planned to '+known[2]+'.'
-  : 'They knew the destination only through travelers’ tales. They planned to ask for fresh news where people came off the road.';
- const dep=fill(pick(openings[x.season],i),'{name}',x.characterName);
- const quote=t=>'“'+t.replace(/[.!?]+$/,'')+'”';
- const visual=x.appearance?' A stranger might describe them this way: '+quote(x.appearance)+'.':'';
- const past=x.pastDetail?' They carried one memory from home: '+quote(x.pastDetail)+'.':'';
- const sight=x.seen?' They would later put one more sight into their account: '+quote(x.seen)+'.':'';
- const changed=way===ways.return?' It was the sort of change they might have missed if they’d relied on memory.':' It was a small thing, but it mattered more than the line on their map.';
- const lean=leaningBeats();
- const workNote=x.formerLife||way!==ways.new
-  ? ' Their old trade had taught them '+life[1]+', but there was always something a road could teach that a workshop or a village could not.'
-  : ' Back home, they rarely asked for help. Out here, they were learning which directions to trust.';
+ const quote=t=>'\u201c'+t.replace(/[.!?]+$/,'')+'\u201d';
+ const visual=x.appearance?' Folk at home knew them by sight: '+quote(x.appearance)+'.':'';
+ const homeTown=knownFrom?origin+' was '+knownFrom[1]+'.':'It was a small place, and everyone in it knew everyone else\u2019s business, for good and ill.';
+ const lean=leaningBeats(x);
+ const yearsText=(ways[x.experience]||pick(Object.values(ways),i)).years;
+ const past=x.pastDetail?' They carried one memory from those years above the rest: '+quote(x.pastDetail)+'.':'';
+ const sight=x.seen?' On the road out, one sight stayed with them \u2014 '+x.seen.replace(/[.!?]+$/,'')+'.':'';
+ const reasonBeat=chosen
+  ? chosen[0]+(x.scale==='epic'?' And it was not their trouble alone: others farther off were caught in the same snare, and what they did could matter to people they had never met.':'')
+  : mission[0]+(x.scale==='epic'?' '+mission[3]:'');
+ const lead=chosen?'':' '+mission[2];
+ const destKnow=known
+  ? 'Of '+to+' they knew only a little: '+known[1]+'. The word that reached home of it said to '+known[2]+'.'
+  : 'Of '+to+' they knew nothing but travelers\u2019 tales, and no two tales agreed.';
+ const setOut=fill(pick(openings[x.season],i),'{name}',x.characterName);
  return [
   pick([
-   x.characterName+' had set out from '+origin+' bound for '+to+'.',
-   'The last house in '+origin+' had already slipped from sight when '+x.characterName+' took the road to '+to+'.',
-   'The road to '+to+' began in '+origin+', but '+x.characterName+' would remember the first mile best.',
-   'By the time '+x.characterName+' left '+origin+' behind, the name '+to+' had begun to sound less like a place and more like a promise.'
-  ],i)+' Before this trip, they had made a living '+life[0]+'.'+workNote+visual+past+lean.bg,
-  missionBeat,
-  way.approach+' One thing they knew how to do well was '+life[2]+'.',
-  'Along the way they came across '+road[0]+'. There was also '+road[1]+'. They stopped to trade news of the road.'+changed+sight+'',
-  dep+' By the fire at this waypoint, they told Muggy why the next stop mattered.'+lean.fire+brewBeat,
-  way.question+' “'+road[3]+'” Muggy said. Then he offered '+way.gift+'.'+missionLead+' In the morning, he advised them to '+road[2]+'.',
-  destinationDetail+'',
-  way.action+' Outside, they looked back once at the Hearth. For now, '+to+' was still ahead.'
+   x.characterName+' was born in '+origin+', and grew up there.',
+   x.characterName+' came from '+origin+', and had lived there all their life.',
+   'The whole of '+x.characterName+'\u2019s early life was spent in '+origin+'.',
+   x.characterName+' was '+origin+' born and '+origin+' raised, as the saying goes.'
+  ],i)+' '+homeTown+visual,
+  pick(kinfolk,i)+lean.fire,
+  'They made their living '+life[0]+'. The work had taught them '+life[1]+'; given a hard job, they could '+life[2]+'.',
+  'The years at home had not all been of one kind. There was '+pick(hardYears,i)+' \u2014 and there were good years too: '+pick(goodYears,i+1)+'.',
+  yearsText+past+lean.bg,
+  setOut+' '+reasonBeat+' That was why, in the end, they took the road: to '+quest+'.'+lead+' '+destKnow+sight
  ].join('\n\n');
 }
 function status(msg){$('status').textContent=msg;}
@@ -834,6 +891,7 @@ $('sample').addEventListener('click',()=>{
  $('fromPlace').value='Shor’s Stone';$('toPlace').value='Riften';$('experience').value='return';$('seen').value='blue lanterns on an empty wagon';
  $('look').value='a pine-green cloak stitched with copper thread';
  $('past').value='Her older brother taught her to read the weather by the way pine needles moved.';
+ document.querySelectorAll('input[name="lean"]').forEach(b=>b.checked=false);$('lean-own').value='';
  version=0;draftNumber=1;show(version,collect());
 });
 $('reroll').addEventListener('click',()=>{
@@ -891,8 +949,48 @@ $('saveText').addEventListener('click',()=>{const v=currentStory();if(v)download
    so no older draft is ever played as this one. The reading
    is also the one the Character Page plays for the saved
    character, by the visit's own road. No device voice is
-   used, anywhere. */
+   used, anywhere. When the special quest box is checked, the
+   reading carries the quest after the backstory, in the
+   page's order (the Admin's order, 2026-12-19): the story
+   filed with every ask is storyWithQuest's form — the
+   backstory, then "Special quest: <title>" and the quest's
+   own words — and checking or unchecking the box asks again
+   in the new form. Unchecked, the story is filed exactly as
+   it stands, as before. */
 const VOICE_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
+/* THE FAST-CHECK WINDOW (the Admin's design, 2026-12-19,
+   in his form): when this page is opened from the menu,
+   that open starts a window — the page files a
+   window-start through the journal program at open, keyed
+   to a session mark the page makes at open and keeps for
+   this one run of the page. While a window stands live,
+   the character voice watch checks the voice roads every
+   15 seconds; the window runs 30 minutes from the open,
+   and no longer. Many guests at once means many sessions,
+   each with its own timer, running side by side; an open
+   that comes again under the same mark wipes that
+   session's old timer and starts a fresh 30 minutes.
+   Leaving by the Back chip files a window-stop, and a
+   page-hide filing goes too where the device allows it.
+   Named limit: a closed tab or a lost connection may
+   never send the stop — that session's window then ends
+   at its 30 minutes, and no harm rides on it, the checks
+   being light. Outside a window, the watch's standing
+   check every 30 seconds continues exactly as it stands;
+   the window adds the fast checks and takes nothing away. */
+let bthSession='';
+try{
+ bthSession=sessionStorage.getItem('mhBthSession')||'';
+ if(!bthSession){bthSession='s-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('mhBthSession',bthSession);}
+}catch(e){bthSession='s-'+Date.now().toString(36);}
+function fileWindow(kind){
+ try{
+  fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(kind==='start'?{windowstart:true,session:bthSession}:{windowstop:true,session:bthSession})}).catch(()=>{});
+ }catch(e){}
+}
+fileWindow('start');
+window.addEventListener('pagehide',()=>fileWindow('stop'));
+document.querySelector('.menu-back').addEventListener('click',()=>fileWindow('stop'));
 function sha256hex(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join(''));}
 const voiceBtn=$('readMe'),voiceNoteEl=$('voiceNote'),voicePlayerEl=$('voicePlayer');
 let voiceHash='',voiceState='idle',voiceBlobUrl='',voiceTimer=null,voiceTries=0,voiceEditTimer=null;
@@ -902,7 +1000,13 @@ function voiceSetReady(){voiceState='ready';voiceStopPoll();voiceBtn.disabled=fa
 function voiceSetFailed(msg){voiceState='failed';voiceStopPoll();voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent=msg;}
 function voiceReset(){voiceStopPoll();if(voiceEditTimer){clearTimeout(voiceEditTimer);voiceEditTimer=null;}voiceHash='';voiceState='idle';voiceTries=0;if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent='';voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');}
 function voiceAsk(){
- const v=$('story').value.trim();
+ /* the reading is the backstory, and — when the quest box is
+    checked — the accepted quest after it, in the page's order
+    (the Admin's order, 2026-12-19): the story filed with the
+    voice request is storyWithQuest's form, so the maker reads
+    the quest's own words after the story, and a story with no
+    quest taken up is filed exactly as it stands */
+ const v=storyWithQuest($('story').value.trim());
  if(!v||!generated)return;
  sha256hex(v).then(hash=>{
   if(hash===voiceHash&&(voiceState==='making'||voiceState==='ready'))return;
@@ -968,9 +1072,9 @@ $('savePrintable').addEventListener('click',()=>{
  download('html','text/html;charset=utf-8','<!doctype html>'+d.documentElement.outerHTML);
 });
 $('saveJson').addEventListener('click',()=>{const v=currentStory();if(!v)return;
- const {characterName,sex,ageGroup,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}=generated;
+ const {characterName,sex,ageGroup,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings}=generated;
  const bundle=cardBundle();
- download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}},null,2)+'\n');
+ download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings:leanings||[]}},null,2)+'\n');
 });
 </script>
 </body>
