@@ -112,19 +112,32 @@ function setMuseLink(a) {
   a.rel = 'noopener';
   return a;
 }
-// The press road (Clay's order, built 2026-12-17): an item whose
-// record carries choices gets buttons under its lines. A tap sends
-// the press to the "Status page presses" form in Clay's Google
-// Drive — two answers: the item (chat name and mark) and the
-// choice tapped. The form takes an answer with no sign-in and
-// collects no email address. The send is a plain post from this
-// page: no tab opens and this page stays as it was. A watcher on
-// Muggy's machine reads the form's answers into the sheet of the
-// same name every 30 seconds, and a new line wakes Muggy in the
-// main chat to do what the line says.
-var PRESS_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd7DtPPGcpRT_ef2_zlqpGkpqSLUg2njREab_fAaSozfcnQyA/formResponse';
-var PRESS_ENTRY_ITEM = 'entry.1111983895';
-var PRESS_ENTRY_CHOICE = 'entry.2028876236';
+// The press road (Clay's order, built 2026-12-17; moved to the
+// GitHub road at Clay's order, 2026-12-19): an item whose record
+// carries choices gets buttons under its lines. A tap sends the
+// press — the item (chat name and mark) and the choice tapped —
+// to the journal program, the small program that stands between
+// the Hearth's pages and their keeping; the program writes the
+// press as one file in the presses folder of that keeping. No
+// key or secret stands in this page. The send is a plain post
+// from this page: no tab opens and this page stays as it was,
+// and the program answers back, so the page knows the press
+// landed. A watcher on Muggy's machine reads the presses folder
+// every 30 seconds, and a new press wakes Muggy in the main chat
+// to do what it says. (The presses first rode a Google Form, and
+// the reading of its answers rode a connector with a daily cap
+// on Muggy's side; the Admin had the road moved off it.)
+// Every press carries a mark the page makes for that tap. The
+// mark stands until the program answers that the press was
+// taken, so a tap sent again after a stall — when the first send
+// may have landed unseen — carries the same mark, and the
+// program, seeing the mark already standing, does not write the
+// press twice. One tap stands as one press.
+var PRESS_URL = 'https://mogollons-journal-send.claypnw.workers.dev/';
+function makePressMark() {
+  return 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36);
+}
+var pressMarks = {};
 var board = document.getElementById('board');
 var zTop = 10;
 var layout = loadLayout();
@@ -393,9 +406,9 @@ function addLooseItem(parent, it, num) {
   parent.appendChild(div);
 }
 function sendPress(itemText, choice, note, btns) {
-  var body = new URLSearchParams();
-  body.append(PRESS_ENTRY_ITEM, itemText);
-  body.append(PRESS_ENTRY_CHOICE, choice);
+  var markKey = itemText + '|' + choice;
+  if (!pressMarks[markKey]) { pressMarks[markKey] = makePressMark(); }
+  var pressId = pressMarks[markKey];
   var settled = false;
   function fail(text) {
     if (settled) { return; }
@@ -404,14 +417,27 @@ function sendPress(itemText, choice, note, btns) {
     btns.forEach(function (x) { x.disabled = false; });
     note.textContent = text;
   }
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
   var timer = setTimeout(function () {
+    if (ctl) { try { ctl.abort(); } catch (e) { /* the send stands as it stands */ } }
     fail('The tap is taking too long, so this page cannot say it went out. You can try the tap again.');
   }, 15000);
-  fetch(PRESS_FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
-    .then(function () {
+  fetch(PRESS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ press: true, item: itemText, choice: choice, pressId: pressId }),
+    signal: ctl ? ctl.signal : undefined
+  })
+    .then(function (resp) { return resp.json(); })
+    .then(function (ans) {
       if (settled) { return; }
+      if (!ans || ans.ok !== true || ans.taken !== true) {
+        fail('The tap did not go out. Nothing was sent. You can try the tap again.');
+        return;
+      }
       settled = true;
       clearTimeout(timer);
+      delete pressMarks[markKey];
       note.textContent = 'Tap sent out: ' + choice + '. Muggy checks for it and reports in the main chat.';
     })
     .catch(function () {
@@ -790,24 +816,42 @@ function loadAndDraw() {
 // 6 AM, noon, and 6 PM report runs, each with its own time in
 // its title.
 function askForUpdate() {
-  var code = 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36);
+  // The tap's code is kept across a stall and a re-tap, like the
+  // choice buttons' marks: a first send that landed unseen and a
+  // re-tap then carry the same code, and the program writes the
+  // press once. The code is spent when the press is answered
+  // taken — the next tap of the button is a new press, with a
+  // new code for the page to watch for.
+  if (!pressMarks['update-tan']) { pressMarks['update-tan'] = makePressMark(); }
+  var code = pressMarks['update-tan'];
   updateBtn.disabled = true;
   datatimeEl.textContent = 'Update asked for. The tan boxes are being made fresh…';
-  var body = new URLSearchParams();
-  body.append(PRESS_ENTRY_ITEM, 'update-tan ' + code);
-  body.append(PRESS_ENTRY_CHOICE, 'Update');
   var settled = false;
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
   var timer = setTimeout(function () {
     if (settled) { return; }
     settled = true;
+    if (ctl) { try { ctl.abort(); } catch (e) { /* the send stands as it stands */ } }
     updateBtn.disabled = false;
     datatimeEl.textContent = 'The tap is taking too long, so this page cannot say it went out. The boxes are as they were. You can try the tap again.';
   }, 15000);
-  fetch(PRESS_FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
-    .then(function () {
+  fetch(PRESS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ press: true, item: 'update-tan ' + code, choice: 'Update', pressId: code }),
+    signal: ctl ? ctl.signal : undefined
+  })
+    .then(function (resp) { return resp.json(); })
+    .then(function (ans) {
       if (settled) { return; }
       settled = true;
       clearTimeout(timer);
+      if (!ans || ans.ok !== true || ans.taken !== true) {
+        updateBtn.disabled = false;
+        datatimeEl.textContent = 'The tap did not go out. Nothing was sent. The boxes are as they were. You can try the tap again.';
+        return;
+      }
+      delete pressMarks['update-tan'];
       watchForFresh(code, 0);
     })
     .catch(function () {
