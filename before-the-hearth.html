@@ -140,6 +140,16 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
     color:#4a2a0e;white-space:nowrap;
   }
   @media print{.mh-help-tab{display:none}}
+  /* THE SEX AND AGE-GROUP PICKS (the Admin's order, 2026-12-19):
+     beside the name stand the sex — Male or Female, one always
+     standing, Female when neither is touched — and the age group,
+     one of nine bands, 30–39 standing when nothing is touched.
+     No true age and no birth date is ever asked: the band alone
+     rides in the character file. */
+  .picklabel{display:block;font-weight:730;margin-bottom:.25rem}
+  .pickrow{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center}
+  .pickrow label{display:inline-flex;align-items:center;gap:.35rem;font-weight:400;margin-bottom:0;white-space:nowrap}
+  .pickrow input[type=radio]{width:1.15rem;height:1.15rem;min-height:0;padding:0;margin:0;accent-color:#30573c;box-shadow:none;flex:none}
 </style>
 </head>
 <body>
@@ -152,6 +162,8 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 <noscript><p>This page needs JavaScript to make a story.</p></noscript>
 <form id="form" autocomplete="off">
 <div class="field"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div>
+<div class="field"><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div></div>
+<div class="field"><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small>Only the group is asked — never a birth date, never an exact age.</small></div>
 <div class="field"><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</small></div>
 <div class="two">
 <div class="field"><label for="work">What did they do before traveling?</label><select id="work"><option value="">Surprise me</option><option value="smith">Smith’s apprentice</option><option value="scout">Trail scout</option><option value="healer">Herbalist</option><option value="scribe">Scribe</option><option value="trader">Caravan trader</option><option value="inn">Innkeeper</option><option value="cook">Cook</option><option value="adventurer">Adventurer</option><option value="assassin">Assassin (fictional)</option></select></div>
@@ -552,8 +564,9 @@ function showCard(){
 const roll=()=>Math.floor(Math.random()*1000000);
 const cleaned=v=>v.trim().replace(/\s+/g,' ');
 const fill=(template,key,value)=>template.replace(key,()=>value);
+function picked(name,fallback){const on=document.querySelector('input[name="'+name+'"]:checked');return on?on.value:fallback;}
 function collect(){
- return {characterName:cleaned($('name').value),arrivalDate:$('arrival').value,formerLife:$('work').value,reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value)};
+ return {characterName:cleaned($('name').value),sex:picked('sex','female'),ageGroup:picked('agegroup','30-39'),arrivalDate:$('arrival').value,formerLife:$('work').value,reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value)};
 }
 function storyFor(x,i) {
  const trade=getTrade(x.formerLife,i);
@@ -633,7 +646,7 @@ $('form').addEventListener('submit',e=>{
 });
 $('sample').addEventListener('click',()=>{
  if((generated||collect().characterName||['look','past','work','goal','fromPlace','toPlace','experience','seen'].some(id=>$(id).value))&&!window.confirm('Replace your current answers with the example?'))return;
- $('name').setCustomValidity('');$('name').value='Tova Ashmantle';$('work').value='healer';$('goal').value='';$('scale').value='grounded';
+ $('name').setCustomValidity('');$('name').value='Tova Ashmantle';document.querySelector('input[name="sex"][value="female"]').checked=true;document.querySelector('input[name="agegroup"][value="30-39"]').checked=true;$('work').value='healer';$('goal').value='';$('scale').value='grounded';
  $('fromPlace').value='Shor’s Stone';$('toPlace').value='Riften';$('experience').value='return';$('seen').value='blue lanterns on an empty wagon';
  $('look').value='a pine-green cloak stitched with copper thread';
  $('past').value='Her older brother taught her to read the weather by the way pine needles moved.';
@@ -697,9 +710,9 @@ $('savePrintable').addEventListener('click',()=>{
  download('html','text/html;charset=utf-8','<!doctype html>'+d.documentElement.outerHTML);
 });
 $('saveJson').addEventListener('click',()=>{const v=currentStory();if(!v)return;
- const {characterName,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}=generated;
+ const {characterName,sex,ageGroup,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}=generated;
  const bundle=cardBundle();
- download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}},null,2)+'\n');
+ download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}},null,2)+'\n');
 });
 </script>
 </body>
