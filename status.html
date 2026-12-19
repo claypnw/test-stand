@@ -486,6 +486,21 @@ function reportTimeWords(ms) {
       + p.hour + ':' + p.minute + ' ' + p.dayPeriod + ' Arizona time';
   } catch (e) { return ''; }
 }
+// The time alone, no date (Clay's order, 2026-12-18): each hourly
+// report box carries the time of the report it stands from beside its
+// title, in the form "Errors — 6:00 PM", read from the report's own
+// reportAtMs so every report run moves the time on its own.
+function reportTimeShort(ms) {
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Phoenix', hour: 'numeric', minute: '2-digit',
+      hour12: true
+    }).formatToParts(new Date(ms));
+    var p = {};
+    parts.forEach(function (x) { p[x.type] = x.value; });
+    return p.hour + ':' + p.minute + ' ' + p.dayPeriod;
+  } catch (e) { return ''; }
+}
 function addReportItem(parent, it) {
   var div = document.createElement('div');
   div.className = 'numitem';
@@ -657,35 +672,40 @@ function drawBoard(d) {
     // record; an empty part shows its own empty line.
     var rep = d.hourlyReport;
     if (rep) {
-      var outBody = makeBox('report-outstanding', 'Outstanding work', idx++, 'mainbox reportbox');
+      // Each report box's title carries the report's time after a
+      // dash (Clay's order, 2026-12-18): "Outstanding work — 6:00 PM".
+      var repSuffix = '';
+      var repTime = reportTimeShort(rep.reportAtMs);
+      if (repTime) { repSuffix = ' — ' + repTime; }
+      var outBody = makeBox('report-outstanding', 'Outstanding work' + repSuffix, idx++, 'mainbox reportbox');
       var when = reportTimeWords(rep.reportAtMs);
       if (when) { addLines(outBody, ['Report of ' + when + '.']); }
       addChart(outBody, rep.counts || {});
-      var errBody = makeBox('report-errors', 'Errors', idx++, 'mainbox reportbox');
+      var errBody = makeBox('report-errors', 'Errors' + repSuffix, idx++, 'mainbox reportbox');
       if ((rep.errors || []).length) {
         rep.errors.forEach(function (it) { addReportItem(errBody, it); });
       } else {
         addLines(errBody, ['No error is open in this run.']);
       }
-      var canBody = makeBox('report-cannot', 'Cannot move', idx++, 'mainbox reportbox');
+      var canBody = makeBox('report-cannot', 'Cannot move' + repSuffix, idx++, 'mainbox reportbox');
       if ((rep.cannotMoveItems || []).length) {
         rep.cannotMoveItems.forEach(function (it) { addReportItem(canBody, it); });
       } else if (rep.cannotMoveEmptyLine) {
         addLines(canBody, [rep.cannotMoveEmptyLine]);
       }
-      var waitRepBody = makeBox('report-waiting', 'Waiting on Clay', idx++, 'mainbox reportbox');
+      var waitRepBody = makeBox('report-waiting', 'Waiting on Clay' + repSuffix, idx++, 'mainbox reportbox');
       if ((rep.waitingOnClayItems || []).length) {
         rep.waitingOnClayItems.forEach(function (it) { addReportItem(waitRepBody, it); });
       } else if (rep.waitingOnClayEmptyLine) {
         addLines(waitRepBody, [rep.waitingOnClayEmptyLine]);
       }
-      var runBody = makeBox('report-running', 'Running now', idx++, 'mainbox reportbox');
+      var runBody = makeBox('report-running', 'Running now' + repSuffix, idx++, 'mainbox reportbox');
       if ((rep.runningNowItems || []).length) {
         rep.runningNowItems.forEach(function (it) { addReportItem(runBody, it); });
       } else {
         addLines(runBody, ['Nothing is running at this minute.']);
       }
-      var mineBody = makeBox('report-mine', 'Mine to do', idx++, 'mainbox reportbox');
+      var mineBody = makeBox('report-mine', 'Mine to do' + repSuffix, idx++, 'mainbox reportbox');
       if ((rep.mineToDoItems || []).length) {
         rep.mineToDoItems.forEach(function (it) { addReportItem(mineBody, it); });
       } else {
