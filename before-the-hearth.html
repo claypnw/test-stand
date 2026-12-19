@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="hearth-recipe-book" content="hearthmist.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Before the Hearth | Mogollon’s Hearth</title>
+<style>
+:root{color-scheme:light;--ink:#29251d;--green:#264634;--paper:#f8efda;--line:#af9d80;--gold:#73501e;--muted:#575044}
+*{box-sizing:border-box}body{margin:0;background:#171008;color:var(--ink);font:1rem/1.5 Arial,Helvetica,sans-serif}
+main{width:100%;margin:0;padding:clamp(.65rem,1.6vw,1.5rem)}
+.hero{color:#fff2d6;padding:clamp(.8rem,3vw,2rem) .25rem 1.35rem;border-top:1px solid #b89c57}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:750;margin:0 0 .3rem}
+h1,h2{font-family:Georgia,serif;line-height:1.08;margin:0}h1{font-size:clamp(2.4rem,7.5vw,4.8rem)}h2{font-size:1.65rem}.hero p:last-child{margin:.55rem 0 0}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+section{border:1px solid #d2bd89;background:radial-gradient(ellipse at top left,#fff8e8,var(--paper));border-radius:12px;padding:clamp(.95rem,3vw,1.65rem);min-width:0}
+.tag{color:var(--gold)}.muted,small{color:var(--muted)}.field{margin-top:.9rem}label{display:block;font-weight:730;margin-bottom:.25rem}
+input,textarea,select{color:var(--ink);background:#fffdf4;border:1px solid var(--line);border-radius:6px;width:100%;font:inherit;padding:.58rem .65rem;min-height:46px}textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+button{border:2px solid #2f1a12;border-radius:9px;min-height:50px;padding:.5rem .8rem;font:inherit;font-weight:700;cursor:pointer;background:#542d1b;color:#fff}
+button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(.93)}
+:focus-visible{outline:3px solid #8e5010;outline-offset:2px}#status{margin:.55rem 0 0;color:var(--green);font-weight:670}#status:empty{display:none}
+#story{min-height:16rem;font:1.08rem/1.62 Georgia,serif}.placeholder{border:1px dashed var(--line);border-radius:8px;padding:1rem;color:var(--muted);margin-top:1rem}
+.brew-jump{display:inline-block;color:#fff2cf;margin-top:.4rem;text-underline-offset:.2em}
+#brews{margin-top:1rem;scroll-margin-top:.75rem}
+.brew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1rem}
+.brew{padding:.85rem;border:1px solid #b8a584;border-radius:8px;background:#fff8e7;min-width:0}
+.brew h3{font:700 1.3rem/1.15 Georgia,serif;margin:.2rem 0 .5rem;color:var(--green)}
+.brew p{margin:.5rem 0}.brew a,#brews a{color:#254a36}
+.brew p.recipe-aside{font-size:.88rem;color:#614f3a;margin-top:.75rem}.recipe-aside a{font-weight:normal;text-underline-offset:.18em}
+.quest-choice{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;margin:.85rem 0;padding:.65rem .85rem;min-width:0}
+.quest-choice legend{font:700 1.12rem Georgia,serif;color:var(--green);padding:0 .45rem}
+.quest-check{display:block;cursor:pointer;margin-bottom:.35rem}
+.quest-check input{width:1.15rem;min-height:0;height:1.15rem;vertical-align:middle;margin:0 .4rem .12rem 0;accent-color:#30573c;box-shadow:none}
+#quest-preview{border-top:1px solid #ad8b5a;margin-top:.6rem}
+.brew-rule{border-top:1px solid #d3c29c;padding-top:.5rem}
+@media(max-width:930px){.brew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.brew-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ body.print-card{background:white;color:#222;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-card main{width:auto;margin:0;padding:0}
+ body.print-card main>:not(#traveler-card){display:none!important}
+ body.print-card #traveler-card{border:0;margin:0;padding:0;background:none}
+ body.print-card #traveler-card>:not(.card-sides){display:none!important}
+ body.print-card .card-sides{display:flex!important;justify-content:center;gap:.23in;align-items:flex-start;padding:.2in .05in}
+ body.print-card .travel-card,body.print-card .travel-card[hidden]{display:block!important;width:2.5in;flex:0 0 2.5in;height:3.5in;margin:0;padding:.115in;border:4pt double #775929;border-radius:8pt;box-shadow:none;font-size:8.2pt;line-height:1.19;break-inside:avoid;overflow:hidden}
+ body.print-card .travel-card h3{font-size:14pt;margin:.035in 0}
+ body.print-card .travel-card h3.long-name{font-size:9.4pt}body.print-card .travel-card h4{font-size:9.4pt;margin:.035in 0}
+ body.print-card .travel-card p{margin:.04in 0}
+ body.print-card .travel-card svg{height:.82in;margin:.04in 0}
+ body.print-card .card-row{padding-bottom:.028in;margin:0}
+ body.print-card .card-conditions,body.print-card .travel-card .eyebrow{font-size:7pt}
+ body.print-card .card-inset{padding:.045in 0}
+ body.print-card .card-potions{font-size:7.6pt;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:.13in;gap:.03in .07in}
+}
+.card-intro{margin:.55rem 0 0}
+#traveler-card{margin-top:1rem;scroll-margin:.75rem}
+.card-controls{justify-content:center;margin-bottom:.85rem}
+.card-controls button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.travel-card{width:min(100%,31rem);margin:auto;padding:clamp(.8rem,3vw,1.45rem);color:#2a2418;background:radial-gradient(ellipse at center,#fcefc9,#dfbb78);border:7px double #775929;border-radius:14px;box-shadow:0 .35rem 1rem #1e291d35;overflow-wrap:anywhere}
+.travel-card h3,.travel-card h4{font-family:Georgia,serif;line-height:1.17;margin:.35rem 0}
+.travel-card h3{font-size:clamp(1.45rem,4vw,2.1rem);color:#243c2b}
+.travel-card h4{font-size:1.1rem}.travel-card p{margin:.42rem 0}.travel-card svg{display:block;width:100%;height:auto;border:1px solid #694c26;border-radius:5px;margin:.7rem 0;max-height:174px;background:#294438}
+.card-row{display:flex;gap:.4rem .8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #987343;padding-bottom:.32rem;margin-bottom:.3rem}
+.card-conditions{font-size:.88rem;color:#423923}.card-inset{border-block:1px solid #987343;padding-block:.45rem}
+.card-potions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .85rem;margin:.35rem 0 .5rem;padding-left:1.15rem;font-size:.94rem}
+@media(max-width:389px){.card-potions{grid-template-columns:minmax(0,1fr)}}
+.footer{color:#f0e3c5;margin:.9rem .25rem 0;font-size:.89rem}.footer a{color:#fff2cf}[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:390px){.two{grid-template-columns:1fr;gap:0}}
+
+:root{--hairgrain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22385%22%20height%3D%22263%22%3E%3Cfilter%20id%3D%22t%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.64%20.89%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%20seed%3D%2213%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.32%200%200%200%200%20.19%200%200%200%200%20.09%20.16%20.15%20.10%200%20-.09%22%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%22M0%200H385V263H0Z%22%20filter%3D%22url%28%23t%29%22%20opacity%3D%22.69%22%2F%3E%3C%2Fsvg%3E");--deckle:polygon(1.00% 1.56px,3.00% 4.99px,5.00% 1.84px,7.00% 2.54px,9.00% 1.77px,11.00% 1.56px,13.00% 2.89px,15.00% 4.08px,17.00% 4.57px,19.00% 3.73px,21.00% 4.64px,23.00% 2.40px,25.00% 1.91px,27.00% 4.50px,29.00% 4.64px,31.00% 3.10px,33.00% 2.05px,35.00% 3.17px,37.00% 3.80px,39.00% 3.03px,41.00% 3.03px,43.00% 3.94px,45.00% 4.64px,47.00% 3.31px,49.00% 2.68px,51.00% 1.63px,53.00% 3.73px,55.00% 2.05px,57.00% 2.68px,59.00% 1.63px,61.00% 2.33px,63.00% 4.36px,65.00% 2.40px,67.00% 5.06px,69.00% 2.05px,71.00% 3.66px,73.00% 1.49px,75.00% 4.15px,77.00% 5.34px,79.00% 3.66px,81.00% 3.66px,83.00% 3.38px,85.00% 3.38px,87.00% 3.52px,89.00% 3.52px,91.00% 4.50px,93.00% 1.56px,95.00% 4.43px,97.00% 4.43px,99.00% 3.38px,99.49% 1.00%,99.49% 3.00%,99.88% 5.00%,99.88% 7.00%,99.91% 9.00%,99.78% 11.00%,99.70% 13.00%,99.57% 15.00%,99.57% 17.00%,99.94% 19.00%,99.57% 21.00%,99.80% 23.00%,99.66% 25.00%,99.71% 27.00%,99.84% 29.00%,99.82% 31.00%,99.72% 33.00%,99.93% 35.00%,99.90% 37.00%,99.92% 39.00%,99.59% 41.00%,99.60% 43.00%,99.80% 45.00%,99.94% 47.00%,99.58% 49.00%,99.88% 51.00%,99.90% 53.00%,99.61% 55.00%,99.73% 57.00%,99.74% 59.00%,99.55% 61.00%,99.86% 63.00%,99.72% 65.00%,99.83% 67.00%,99.50% 69.00%,99.84% 71.00%,99.96% 73.00%,99.78% 75.00%,99.91% 77.00%,99.76% 79.00%,99.86% 81.00%,99.86% 83.00%,99.65% 85.00%,99.95% 87.00%,99.82% 89.00%,99.76% 91.00%,99.93% 93.00%,99.78% 95.00%,99.56% 97.00%,99.59% 99.00%,99.00% calc(100% - 5.27px),97.00% calc(100% - 1.63px),95.00% calc(100% - 5.48px),93.00% calc(100% - 2.19px),91.00% calc(100% - 2.26px),89.00% calc(100% - 4.15px),87.00% calc(100% - 4.01px),85.00% calc(100% - 3.94px),83.00% calc(100% - 3.87px),81.00% calc(100% - 5.06px),79.00% calc(100% - 2.12px),77.00% calc(100% - 2.05px),75.00% calc(100% - 4.57px),73.00% calc(100% - 3.31px),71.00% calc(100% - 1.91px),69.00% calc(100% - 2.54px),67.00% calc(100% - 4.64px),65.00% calc(100% - 3.03px),63.00% calc(100% - 3.31px),61.00% calc(100% - 4.36px),59.00% calc(100% - 2.19px),57.00% calc(100% - 3.94px),55.00% calc(100% - 2.61px),53.00% calc(100% - 4.36px),51.00% calc(100% - 2.12px),49.00% calc(100% - 4.57px),47.00% calc(100% - 1.70px),45.00% calc(100% - 2.40px),43.00% calc(100% - 4.99px),41.00% calc(100% - 3.73px),39.00% calc(100% - 3.10px),37.00% calc(100% - 3.87px),35.00% calc(100% - 4.22px),33.00% calc(100% - 3.38px),31.00% calc(100% - 2.05px),29.00% calc(100% - 1.70px),27.00% calc(100% - 2.33px),25.00% calc(100% - 2.12px),23.00% calc(100% - 4.71px),21.00% calc(100% - 2.75px),19.00% calc(100% - 4.85px),17.00% calc(100% - 4.36px),15.00% calc(100% - 2.05px),13.00% calc(100% - 1.63px),11.00% calc(100% - 2.75px),9.00% calc(100% - 4.64px),7.00% calc(100% - 4.57px),5.00% calc(100% - 4.78px),3.00% calc(100% - 5.06px),1.00% calc(100% - 2.61px),0.39% 99.00%,0.37% 97.00%,0.33% 95.00%,0.20% 93.00%,0.27% 91.00%,0.38% 89.00%,0.32% 87.00%,0.32% 85.00%,0.15% 83.00%,0.36% 81.00%,0.35% 79.00%,0.32% 77.00%,0.47% 75.00%,0.40% 73.00%,0.34% 71.00%,0.31% 69.00%,0.26% 67.00%,0.46% 65.00%,0.06% 63.00%,0.06% 61.00%,0.17% 59.00%,0.30% 57.00%,0.15% 55.00%,0.13% 53.00%,0.41% 51.00%,0.44% 49.00%,0.35% 47.00%,0.30% 45.00%,0.36% 43.00%,0.42% 41.00%,0.25% 39.00%,0.25% 37.00%,0.07% 35.00%,0.10% 33.00%,0.50% 31.00%,0.19% 29.00%,0.49% 27.00%,0.19% 25.00%,0.32% 23.00%,0.43% 21.00%,0.40% 19.00%,0.15% 17.00%,0.35% 15.00%,0.38% 13.00%,0.34% 11.00%,0.14% 9.00%,0.04% 7.00%,0.33% 5.00%,0.19% 3.00%,0.43% 1.00%);--paper-wear:radial-gradient(ellipse at 14% 10%,#aa621a31,transparent 40%),radial-gradient(ellipse at 88% 83%,#a65b2a23,transparent 43%),linear-gradient(105deg,transparent 0 57.8%,#71411418 58%,#fff9db44 58.2%,transparent 58.55%),linear-gradient(6deg,transparent 0 71.1%,#73462118 71.3%,#fff2bb55 71.55%,transparent 71.85%),radial-gradient(ellipse at center,#f8edcb 40%,#edcf94 82%,#b57d3e 100%);}
+
+@media screen {
+body{background:radial-gradient(ellipse at 50% 0,#3a2c1c 0,#241a12 37%,#171008 92%);color:#2a2217}
+.hero,main section{background-image:var(--hairgrain),var(--paper-wear);box-shadow:inset 0 0 20px 3px #70421960,inset 0 0 48px #90592125;clip-path:var(--deckle);border:0;border-radius:0;position:relative;isolation:isolate}
+.hero:after,main section:before{content:"";position:absolute;z-index:-1;inset:.55rem;pointer-events:none;border:3px double #855b356f}
+.hero{color:#39291a;margin-bottom:1rem;text-align:center;padding:clamp(1.5rem,3.8vw,2.9rem) 1.45rem 1.75rem}
+.hero h1{color:#2a4335;font-size:clamp(2.35rem,7.5vw,4.9rem);letter-spacing:-.035em}
+.hero .eyebrow{color:#6f4824}
+.hero h1:after{display:block;content:"⋄ ─── ◆ ─── ⋄";font-size:.98rem;letter-spacing:.13em;color:#946534;margin-top:.68rem}
+.hero .brew-jump{color:#263d2a}
+main section{padding:clamp(1.25rem,3vw,2.05rem)}
+.layout{gap:.8rem}
+#story,input,textarea,select{background:#fff5d5bd;border-color:#ad8b5a;box-shadow:inset 0 0 7px #b57c2113}
+.brew,.travel-card{background-image:var(--hairgrain),radial-gradient(ellipse at 45% 35%,#fbefd1,#f5ddab 78%,#bf955d)}
+.brew{border-radius:4px;background-color:#f5e7c8}
+.travel-card{background-color:#f0d59f}
+}
+</style>
+<style>
+/* THE STANDARD MARKS (the import round, 2026-12-19): the standing
+   Back chip and the one Band-Aid mark of help, in the guest set's
+   settled dress, copied whole from the standing pages. The Back
+   chip goes to the Hearth menu, the guests' production menu; the
+   Band-Aid opens this page's part of the help, which stands with
+   the guest set. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+  @media print{.mh-help-tab{display:none}}
+</style>
+</head>
+<body>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<main>
+<header class="hero"><h1>Before you arrive at the Hearth, let’s build your story.</h1></header>
+<div class="layout">
+<section aria-labelledby="questions"><p class="eyebrow tag">01 · The traveler</p><h2 id="questions">Tell us a little</h2>
+<p class="muted">Use a fictional name. Leave the other answers blank to be surprised.</p>
+<noscript><p>This page needs JavaScript to make a story.</p></noscript>
+<form id="form" autocomplete="off">
+<div class="field"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div>
+<div class="field"><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</small></div>
+<div class="two">
+<div class="field"><label for="work">What did they do before traveling?</label><select id="work"><option value="">Surprise me</option><option value="smith">Smith’s apprentice</option><option value="scout">Trail scout</option><option value="healer">Herbalist</option><option value="scribe">Scribe</option><option value="trader">Caravan trader</option><option value="inn">Innkeeper</option><option value="cook">Cook</option><option value="adventurer">Adventurer</option><option value="assassin">Assassin (fictional)</option></select></div>
+<div class="field"><label for="goal">Why did they set out?</label><select id="goal"><option value="">Give them a quest based on their trade</option><option value="promise">Keep a promise</option><option value="missing">Find someone</option><option value="start">Make a fresh start</option><option value="riddle">Solve a mystery</option><option value="belong">Find somewhere to belong</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><input id="fromPlace" maxlength="50" list="places" placeholder="Shor’s Stone"></div>
+<div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><input id="toPlace" maxlength="50" list="places" placeholder="Riften"></div>
+</div>
+<datalist id="places"><option value="Riften"><option value="Shor’s Stone"><option value="Alderbank Ferry"></datalist>
+<div class="field"><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select></div>
+<div class="field"><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small>What the traveler does matters more than any title.</small></div>
+<div class="field"><label for="seen">What have they seen on this trip? <small>(Optional)</small></label><textarea id="seen" rows="2" maxlength="150" placeholder="Blue lanterns on an empty wagon"></textarea></div>
+<div class="field"><label for="look">What stands out about their appearance? <small>(Optional)</small></label><input id="look" maxlength="140" placeholder="A green cloak and a silver braid"></div>
+<div class="field"><label for="past">Is there one thing from their past to keep? <small>(Optional)</small></label><textarea id="past" rows="2" maxlength="220" placeholder="Their mother taught them to read the weather."></textarea></div>
+<div class="actions"><button class="primary" type="submit">Create backstory</button><button type="button" id="sample">Try an example</button></div>
+</form></section>
+<section id="review" aria-labelledby="draft-title"><p class="eyebrow tag">02 · The backstory</p><h2 id="draft-title" tabindex="-1">Read it. Make it yours.</h2>
+<p id="empty" class="placeholder">Your story starts before the Hearth and follows the traveler toward their next stop. Edit anything before you copy it.</p>
+<div id="result" hidden>
+<p id="scene" class="muted"></p>
+<p id="draft-version" class="muted" role="status" hidden></p>
+<div class="field"><label for="story">Your backstory</label><textarea id="story" aria-describedby="scene" maxlength="4000" rows="19" spellcheck="true"></textarea></div>
+<fieldset class="quest-choice" id="side-quest">
+<legend>◆ A Sealed Charge from the Hearth</legend>
+<label class="quest-check"><input type="checkbox" id="accept-quest" autocomplete="off" aria-describedby="quest-choice-hint"> Take up a special quest: <strong id="quest-offer"></strong></label>
+<p class="muted" id="quest-choice-hint">Break the seal only if you wish. Accepting adds this quest to your story and character download.</p>
+<div id="quest-preview" hidden>
+<h3 id="quest-title"></h3>
+<p id="quest-story"></p>
+<p class="muted"><strong>For your visit:</strong> <span id="quest-visit"></span> The clues are fictional. Nothing is hidden at the stop.</p>
+</div>
+</fieldset>
+<div class="actions"><button class="primary" id="copy" type="button">Copy backstory</button><button id="reroll" type="button">Try another draft</button><button id="saveText" type="button">Save text</button><button id="saveJson" type="button">Download full character</button><button id="savePrintable" type="button">Download printable copy</button></div>
+<p class="muted"><a href="#brews">See the Hearth’s picks for this traveler ↓</a></p>
+<p class="muted">Copy just the story, or select Download full character for the answers, edited story, six picks, and both card sides. The backstory comes first in the visit: bring the downloaded file in on the Character Page, and the character is built there with thy backstory standing on it.</p>
+<details id="play-note" class="placeholder" hidden>
+<summary>Optional tabletop play (outside the story)</summary>
+<p>With a willing player or host, place a coin on the left shoulder drawn on the contact’s character card to mark the contract complete. Playing on paper is enough; there’s no need to approach or touch anyone.</p>
+</details>
+</div>
+<div class="actions"><button id="clear" type="button">Clear for next guest</button></div>
+<p id="status" role="status" aria-live="polite"></p></section>
+</div>
+<section id="brews" aria-labelledby="brew-title" hidden>
+<p class="eyebrow tag">◆ Chosen at Mogollon’s Hearth</p><h2 id="brew-title">The Hearth’s picks for your traveler</h2>
+<p id="brew-summary">Create a backstory to see the Hearth’s recommendations.</p>
+<div id="brew-picks" class="brew-grid" hidden></div>
+<p id="brew-reality" class="muted" hidden>The magic and mishaps happen in the story only. The real drinks are ordinary recipes; use the ingredient lists to check caffeine and allergens.</p>
+</section>
+<section id="traveler-card" aria-labelledby="traveler-title" hidden>
+ <p class="eyebrow tag">◆ The wayfarer’s record</p><h2 id="traveler-title">Traveler Card</h2>
+ <p class="card-intro">A record to carry out of Mogollon’s Hearth. Print at 100% scale, then cut out the two sides and join them back-to-back.</p>
+ <div class="actions card-controls" aria-label="Card side">
+  <button id="card-front-button" type="button" aria-controls="card-front" aria-pressed="true">Front</button>
+  <button id="card-back-button" type="button" aria-controls="card-back" aria-pressed="false">Back</button>
+  <button id="print-card" type="button">Print card</button>
+ </div>
+ <div class="card-sides"><article class="travel-card" id="card-front" aria-label="Front of traveler card">
+  <div class="card-row"><span class="eyebrow tag">Mogollon’s Hearth</span><span id="mark-season" class="card-conditions"></span></div>
+  <h3 id="mark-name"></h3><p id="mark-trade"></p>
+  <svg viewBox="0 0 360 148" role="img" aria-labelledby="mark-icon-title">
+   <title id="mark-icon-title">Traveler’s crest over a Skyrim mountain pass</title>
+   <path fill="#294438" d="M0 0h360v148H0z"/>
+   <path fill="#49654d" d="M0 119l79-67 36 28 60-54 51 49 27-31 107 75v29H0z"/>
+   <path fill="#d4bf8b" fill-opacity=".7" d="M60 69l19-17 18 14-9-3-8 9-5-7zm101-30l14-13 18 17-10-5-8 8-5-7zm79 19l13-14 20 14-10-3-8 8-4-7z"/>
+   <path fill="#22382d" d="M0 125l7-16h-4l10-22 10 22h-4l9 16h-6v11h-18v-11zm299 7l10-21h-4l12-26 12 26h-4l11 21h-7v16h-19v-16zm30-5l8-18h-3l10-25 11 25h-4l9 18h-7v21h-14v-21z"/>
+   <path fill="none" stroke="#ad8c51" stroke-width="2" d="M8 8h344v132H8zM24 17l9-5 9 5-9 5zM318 17l9-5 9 5-9 5z"/>
+   <circle cx="180" cy="74" r="39" fill="#2b3c30" stroke="#d3ac66" stroke-width="3"/>
+   <circle cx="180" cy="74" r="34" fill="none" stroke="#8f7243"/>
+   <path id="mark-icon" transform="translate(156 50)" fill="none" stroke="#fbe6ae" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <h4>Why they ride</h4><p id="mark-quest"></p>
+  <p id="mark-route" class="card-conditions"></p>
+ </article>
+ <article class="travel-card" id="card-back" aria-label="Back of traveler card" hidden>
+  <div class="card-row"><span class="eyebrow tag">Seal of the Hearth</span><span class="card-conditions">◆ ◆ ◆</span></div>
+  <h3 id="reverse-name"></h3><p class="card-inset" id="mark-excerpt"></p>
+  <h4>Hearth picks</h4><ul class="card-potions" id="mark-potions"></ul>
+  <p class="card-conditions">The traveler carries the full story and the brew notes in their own record.</p>
+ </article></div>
+</section>
+</main>
+<a class="mh-help-tab" href="https://claypnw.github.io/test-stand/help.html?from=before-the-hearth#before-the-hearth" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const work={
+smith:['learning a smith’s trade','the ring of a hammer and the way rushed work shows in cold iron','mend a split buckle with a nail and a flat stone'],
+scout:['scouting winter trails','where the wind hides tracks and how ravens sound before a storm','find the trail again after fresh snow'],
+healer:['gathering herbs for a village healer','which roots survived the frost and when a warm meal did more good than a tincture','spot the last of the healing herbs beneath the frost'],
+scribe:['copying ledgers and letters','how much can hide in a line someone has crossed out','rebuild a torn map from the marks at its edges'],
+trader:['traveling with a small caravan','how to judge a bargain and which roads stayed open after the first snow','trade for supplies when the nearest market is closed'],
+inn:['keeping a village inn','who needed a hot supper and who needed someone to listen','stretch a thin stew to feed an unexpected guest'],
+ cook:['cooking at a roadside inn','how to feed six people from a pot meant for four','make a decent stew from travel rations'],
+ adventurer:['taking odd jobs from travelers','how to tell a good lead from a tale sold for the price of an ale','sketch landmarks from memory'],
+ assassin:['taking secret contracts as an assassin','that a contract can turn on a word or a witness','memorize the seal on a letter without keeping the letter']
+};
+const goals={
+promise:[['An old friend once asked for a favor: return a sealed letter if the friend ever failed to come home. That winter, the friend’s horse came back alone.','find the person named on the letter'],['A dying traveler entrusted a plain iron key to them, with one request: put it back before the next full moon. The only directions were scratched into the bow.','find the lock before the next full moon']],
+missing:[['Someone dear to them is missing. The last witness saw a familiar pack on the road into the mountains, but there was a stranger carrying it.','find the witness who last saw the missing traveler'],['The letters had always come with the spring caravans. This year there was only a folded scrap with the right handwriting and the words “don’t come alone.”','learn where the letters stopped']],
+start:[['One winter, they stood by a stranger when the village would not. The stranger got away safely, but it cost them their place at home.','earn a place without hiding why they left'],['After a hard winter left the village short of food, they gave away more than they could afford. By the thaw, it was time to leave and try again.','build a life that feels worth staying for']],
+riddle:[['A washed-out bridge exposed a carved stone with a mark that matched a keepsake from home. Locals had walked over it for years without knowing.','find who carved the mark'],['An old map shows a road that no living guide remembers. After a frost, the first stones of it were suddenly visible above the river.','learn why the road was forgotten']],
+belong:[['They had lived in rooms borrowed from other people long enough. When a traveler described a hearth where even strangers could trade a story for supper, they took the north road.','find a place that feels like home'],['After years of packing up at the season’s turn, they stayed once to help rebuild a neighbor’s roof. Leaving that spring felt different.','find people they want to stay for']]
+};
+// Each mission: stakes at home, goal, useful lead Muggy can give, bigger consequence if chosen.
+const missions={
+ healer:[
+ ['The miller back home had fallen ill with a strange fever. The local healer knew of a potion that might save her, but the page with its formula was missing from their book.','find a copy of the missing fever potion formula','Muggy sent them to the carved elk by the trail shelter. While sketching it, they could look for a white starflower at its feet. An apothecary at the market used that flower as the sign for the stall that kept the red ledger.','A letter came just before they left: the same fever had appeared in two more settlements, each drawing water from the same watershed. Finding the formula could buy all three settlements time to find out what was making people sick.'],
+ ['A child back home had been getting weaker. The last person to treat the illness successfully had moved away and taken their notes. Nothing the village had tried was helping.','find the healer’s notes and bring back what the village needs','Muggy recognized the healer’s seal on the letter board at the trail shelter. He suggested asking the market herbalist which courier still carried that seal.','Other healers had begun sending the same account from distant steadings. Getting one set of good notes into their hands could change who made it through the season.']
+ ],
+ trader:[
+ ['The baker who had once lent them money now needed a new millstone spindle. No shop at home carried one that fit, and the mill was sitting idle.','bring back a spindle that fits the baker’s mill','Muggy had seen a spindle at {shop}. He drew the trader’s three-ring mark so they could find the shop and see whether it matched the old part.','Two outlying villages depend on that mill, too. If their stored grain can’t be ground before the cold sets in, a broken part will become a winter food shortage.'],
+ ['A neighbor trusted them with the money for a load of sound seed barley. Everything for sale nearby came out of the same spoiled storehouse.','buy sound seed barley and arrange a wagon back','Muggy gave them a letter of introduction to a grain seller who would let them inspect a sack before paying.','The spoilage had reached the seed stores of three villages. If they found a clean supply and brought word back in time to plant, families along the road could have a harvest after all.']
+ ],
+ smith:[
+ ['The ferryman’s winch broke, and nobody at home had iron thick enough to replace the pin. Without the crossing he couldn’t earn enough to look after his family.','get the right iron for the ferry winch and bring it home','Muggy remembered a smith who saves heavy iron pulled from old wagons and offered a scrap of cloth bearing the forge mark.','The ferry was also the only practical way for relief wagons to cross after a bridge washed out. Fixing a single winch might get food and medicine to people cut off farther upriver.'],
+ ['Their old master’s hands had grown unsteady, and the spring in the forge bellows broke. The village smithy had no spare.','find a replacement spring for the forge bellows','Muggy pointed them toward a repairer who sometimes buys tools from closing smithies.','Three settlements now depended on that forge to keep their plows working. A repair before planting could save more than one season’s crop.']
+ ],
+ scout:[
+ ['A rockslide cut off the path a shepherd’s family used to bring its flock home. Nobody in the village had a reliable map of the ground beyond the slide.','find a surveyed route that will bring the shepherd’s flock home','Muggy marked the house of a surveyor who had measured the high ridges.','The slide cut the mail and supply road too. Finding a safe pass could reconnect whole settlements before the next supply wagons turned back.'],
+ ['A friend took work marking a new trail and never reached the next checkpoint. Their own village had no recent reports from that side of the ridge.','find out what happened to the missing trail marker','Muggy handed over a rubbed copy of a survey mark from a traveler’s map, with the survey crew’s last stop written beside it.','The missing crew was scouting a way out for families trapped beyond the ridge. One person who could follow their marks might finish the route in time.']
+ ],
+ scribe:[
+ ['The paper that proved a widow’s right to keep her home burned with the village records. The witness said a second copy had been sent away years ago.','recover the missing deed before the widow loses her home','Muggy showed them the mark used on bundles of duplicate deeds so they could ask for the right shelf, not just a name.','The same fire left several families unable to prove what land was theirs. A duplicate register could protect an entire village, not just one house.'],
+ ['The family of a caravan guard had waited months to learn whether he was coming home. The local copies of the caravan rolls stopped before his last trip.','find the missing caravan roll and bring word to the family','Muggy remembered which courier carried the old rolls and marked where to ask for the surviving books.','A dozen families were waiting on that same roll. Finding it could end years of silence and show where to start looking for people everyone else had given up on.']
+ ],
+ inn:[
+ ['A storm tore through their neighbor’s roof. No one at home had enough sound boards left to make it dry before the next rain.','buy roofing boards and find a wagon to carry them home','Muggy gave them the name of a sawyer who sets aside short but sound boards at a fair price.','The storm damaged the only covered lodging on that stretch of road. Getting it dry again could give stranded families a place to sleep until they could return home.'],
+ ['An inn hand had saved for an oven of her own, but the only oven door nearby had cracked clean through. The traveler promised to find a sound one.','bring back a sound oven door for the new baker','Muggy remembered an old bakehouse being dismantled, where the ironwork might still be for sale.','The nearest bread oven now served every household on her side of the ridge. Another working oven would let people keep baking even if the road closed.']
+ ]
+};
+missions.cook=[
+ ['The woman who taught them to cook had forgotten much, but still asked for the pepper bread she used to make. The pepper hadn’t come through in a season.','find the missing spice and bake the bread for their old teacher','Muggy drew a painted copper spoon from the market stalls. Beyond that sign, he said, a spice trader stored the old pepper in blue jars.','The same caravan carried the salt the smokehouses needed. Finding a new supplier could keep several settlements fed through the winter.'],
+ ['The village’s only cauldron cracked just before a feast promised to families coming down from the hills. A much smaller pot was all the village had left.','borrow or buy a cauldron big enough to feed the guests','Muggy knew a retired caravan cook who kept an old cauldron under an awning and might lend it.','The feast was meant to bring two feuding villages to the same table. Feeding everyone might give neighbors a chance to talk before either side walked away.']
+];
+missions.adventurer=[
+ ['A shepherd asked them to find a bronze bell lost when a pack mule bolted. The bell was from her father and the only thing she had left of him.','recover the shepherd’s bronze bell','A drover told Muggy he heard a bell from the old road by the lake. The shelter there had a lost-property board; if someone found it, that was the first place to look.','A road keeper recognized the description: the old bell’s tone carries far enough to warn three hamlets when floodwater comes down the ravine.'],
+ ['A retired guide gave them half a map and asked them to find the other half. Together, the pieces were said to show the way to a spring that never dried up.','find the missing half of the guide’s map','Muggy had seen a matching mark on a scrap of parchment behind the glass of an old picture frame at {shop}. The shopkeeper hadn’t known it was a map.','The local wells were running low. If the map was sound, its spring might keep several settlements supplied through the dry months.']
+];
+missions.assassin=[
+ ['A courier had vanished with evidence that someone back home had been falsely accused. The contract called for a quiet handoff, not a death.','find the willing contact and bring the evidence home','Muggy gave them a blank wax token. At the next stop, the waiting contact would accept it after their agreed signal: a single tap on the left shoulder to confirm the handoff.','The papers might clear every family whose name had been added to the false charges. Bringing them home unopened would give those families a chance to be heard.'],
+ ['A client had commissioned a contract to be canceled before it reached the next hall. Only the contract keeper could mark it closed.','get the contract keeper’s seal of cancellation','Muggy knew how to recognize the contract keeper’s stamp. The waiting keeper had agreed to one tap on the left shoulder as the signal to exchange the papers.','A forged seal tied several contracts to the same person. Closing this one could give the keeper a reason to stop the others and look at who had signed them.']
+];
+const openings={
+ winter:[
+  'Snow still lay in the ditches when {name} took the road toward Mogollon’s Hearth.',
+  'Frost silvered the pines when {name} first saw the lights of Mogollon’s Hearth.',
+  'The last light was fading over the frozen trail when {name} reached Mogollon’s Hearth.'
+ ],
+ spring:[
+  'Meltwater ran along the trail when {name} took the road toward Mogollon’s Hearth.',
+  'The creek had risen with the thaw when {name} first saw the lights of Mogollon’s Hearth.',
+  'Green shoots were coming up along the road the evening {name} reached Mogollon’s Hearth.'
+ ],
+ summer:[
+  'Heat shimmered off the red stone when {name} took the road toward Mogollon’s Hearth.',
+  'Summer thunder rolled over the pine ridges when {name} first saw the lights of Mogollon’s Hearth.',
+  'The last heat of the day lingered in the pines when {name} reached Mogollon’s Hearth.'
+ ],
+ fall:[
+  'The aspens had turned gold when {name} took the road toward Mogollon’s Hearth.',
+  'Dry leaves skittered across the trail when {name} first saw the lights of Mogollon’s Hearth.',
+  'The first chill of autumn had settled into the pines when {name} reached Mogollon’s Hearth.'
+ ]
+};
+const dateFormat=new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'});
+const dateLabel=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});
+function todayAtHearth(){
+ const parts=Object.fromEntries(dateFormat.formatToParts(new Date()).map(p=>[p.type,p.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;
+}
+function seasonFor(date){
+ const month=Number(date.slice(5,7));
+ return month===12||month<=2?'winter':month<=5?'spring':month<=8?'summer':'fall';
+}
+const roads=[
+ ['a stone bridge with a blue cord tied to the rail','a ferryman walking a mule on the far bank','stay on the marked trail above the water','A blue cord marks where a footing has given way. It’s a warning, not a trail marker.'],
+ ['a waypost turned to face the wrong trail','a peddler who’d been sent half a day in the wrong direction','use the cut mark at the foot of the waypost instead of its arrow','Somebody turned the post. The old notch on the stone hasn’t moved.'],
+ ['a blackened mile stone wrapped in fresh linen','a drover leading a tired horse away from the ridge','look for the second stone before leaving the main trail','The stones are still there, but the path between them has shifted.'],
+ ['a roadside shrine with three cups full of pine needles','a courier coming back to recover a dropped bundle','keep to the open road until the next signed fork','The old shortcut by the shrine is rough enough to tear a boot.']
+];
+const ways={
+ new:{
+  approach:'It was their first long trip. Until now, distances had meant the time it took to reach a familiar door. Out here, what looked close across a ridge could take most of the afternoon. They started keeping track of the water they drank and the daylight they had left instead of counting bends in the trail.',
+  question:'They asked Muggy how to tell a marked trail from a game path and what they should carry for the next leg.',
+  gift:'a charcoal route sketch tucked around a packet of dried apples',
+  action:'They checked their water, folded the sketch where it could be reached, and repeated the first turn back to Muggy before setting out.'
+ },
+ newroute:{
+  approach:'They had traveled plenty, but never on this road. An old habit served them well: ask whoever was coming the other way about the stretch they had just crossed. Advice from a warm room could be a week old. Advice from someone with mud on their boots was worth remembering.',
+  question:'They asked Muggy which turn a regular would take, whether there was a worthwhile stop along the way, and which local warning didn’t show on the map.',
+  gift:'a strip of birch bark marked with the next safe fork',
+  action:'They slipped the bark into the map fold and left room in the day to look at the turn Muggy had described.'
+ },
+ return:{
+  approach:'They had made this trip before and knew the feel of the road underfoot. The outline of the ridges was much the same, but a familiar road wasn’t a promise that everything would be where they left it. This time they made a point of noticing what had changed instead of walking past it.',
+  question:'They asked Muggy what had changed since their last trip, which detour was worth taking, and whether anyone farther down the road needed something carried.',
+  gift:'a sealed note for the first willing road keeper',
+  action:'They tucked the note inside their coat, away from the weather. They’d pass it on unopened.'
+ }
+};
+const places=[
+ ['Riften','the market and the canals','ask the market traders who has come in off the road'],
+ ['Shor’s Stone','a small settlement north of Riften','ask who has recently come through with the supply wagons'],
+ ['Alderbank Ferry','a small roadside crossing where word travels with the boats','ask the ferryman which people and goods have passed through']
+];
+const originDefaults=['Shor’s Stone','Riften','a settlement on the edge of the pine forest'];
+let version=0,draftNumber=1,generated=null,lastDraft='';
+const pick=(a,i)=>a[i%a.length];
+const sideQuests={
+ elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'A55',
+  storyText:'Before the guest rose from the hearthstone, Muggy slid a slip of ash bark across the table. “Where the painted hart keeps watch, look for the sort of shade a starflower would choose. Bring back no stem and no petal. A sketch or a few honest lines will serve; some secrets wilt when plucked.”',
+  journalPrompt:'Visit the painted elk (A55 in Guest Driving GPS). From the visitor area, sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
+ attic:{id:'the-thing-with-two-names',title:'The Thing with Two Names',locationRef:'A8',
+  storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “At the curiosity shop, find a thing with two names: the one on its tag and the one a bard would give it. You needn’t buy it. Bring me the second name and tell me what an old jarl might once have used it for.”',
+  journalPrompt:'If Explore the Attic (A8 in Guest Driving GPS) is open, choose something on display. Invent a Skyrim name and a past life for it in your journal. No purchase needed.'},
+ cup:{id:'a-cup-for-the-road',title:'A Cup for the Road',locationRef:'A28',
+  storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “Bring back a scent, a sound, or the look of something fresh from the oven. Give it a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
+  journalPrompt:'If Common Grounds Coffee House (A28 in Guest Driving GPS) is open, notice one scent, sound, or sight and turn it into a Skyrim inn’s special. You don’t have to buy anything.'},
+ lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A53',
+  storyText:'Muggy turned the traveler’s map around. “At the still water, choose a landmark worth trusting in a mist. Give it a name a tired courier could remember. Leave the place as you found it; the only mark you need to make is on the map.”',
+  journalPrompt:'From a public path at Green Valley Park (A53 in Guest Driving GPS), pick a landmark. Sketch or describe it and give it a Skyrim name. Stay on the path.'}
+};
+const sideQuestByTrade={healer:'elk',scout:'elk',smith:'attic',trader:'attic',scribe:'attic',inn:'cup',cook:'cup',adventurer:'lake',assassin:'lake'};
+let offeredQuest=null;
+function selectedQuest(){return $('accept-quest').checked?offeredQuest:null;}
+function showQuestOffer(role,keepId,questKey){
+ offeredQuest=(questKey&&sideQuests[questKey])?sideQuests[questKey]:sideQuests[sideQuestByTrade[role]||'lake'];
+ $('accept-quest').checked=!!keepId&&offeredQuest.id===keepId;
+ $('quest-offer').textContent=offeredQuest.title;
+ $('quest-title').textContent=offeredQuest.title;
+ $('quest-story').textContent=offeredQuest.storyText;
+ $('quest-visit').textContent=offeredQuest.journalPrompt;
+ $('quest-preview').hidden=!selectedQuest();
+}
+$('accept-quest').addEventListener('change',()=>{$('quest-preview').hidden=!selectedQuest();});
+function storyWithQuest(s){
+ const quest=selectedQuest();
+ return quest?s+'\n\nSpecial quest: '+quest.title+'\n'+quest.storyText:s;
+}
+const getTrade=(wanted,i)=>Object.hasOwn(work,wanted)?wanted:pick(Object.keys(work).filter(k=>k!=='assassin'),i);
+const brews=[
+ ['frostleaf','Frostleaf Draught','Mint and lemon','reveals tracks hidden beneath frost','Keeping to a faint trail when the weather turns',['scout','adventurer','missing','winter','new'],'Steep one peppermint tea bag in 1 cup hot water for 5 minutes. Remove the bag and add ½ teaspoon lemon juice.'],
+ ['ember-orchard','Ember Orchard','Apple and cinnamon','brings a forgotten promise to mind','Travelers carrying a promise home',['promise','trader','cook','inn','fall','winter'],'Steep one cinnamon-apple herbal tea bag in 1 cup hot water for 4–6 minutes. Remove the bag and add two thin apple slices.'],
+ ['sunspire','Sunspire Brew','Ginger, lemon and orange','makes the right trail marker shine until dusk','First trips and unfamiliar paths',['new','newroute','scout','spring','adventurer'],'Steep one lemon-ginger tea bag in 1 cup hot water for the time on the box. Remove the bag and add an orange slice.'],
+ ['snowberry-seal','Snowberry Seal','Raspberry and black tea','makes a faded line of a letter readable','A search that hinges on old letters or records',['scribe','healer','missing','riddle','promise'],'Steep one black tea bag in 1 cup hot water for 3 minutes, remove it, then stir in 2 teaspoons seedless raspberry jam. Contains caffeine.'],
+ ['mistveil-velvet','Mistveil Velvet','Earl Grey and vanilla milk','lets the traveler hear a whisper through a closed door','Finding a contact or hearing what others missed',['assassin','missing','belong','inn','newroute'],'Steep one Earl Grey bag in ⅔ cup hot water for 4 minutes. Remove it, then stir in ⅓ cup warm milk whisked with 1 teaspoon vanilla sugar. Contains milk and caffeine.'],
+ ['caravan-gold','Caravan Gold','Milky spiced chai','makes a shy stranger willing to share a useful clue','Bargaining, making introductions, and starting over',['trader','cook','inn','start','belong'],'Steep one plain chai tea bag in ⅔ cup hot water for 5 minutes. Remove it and stir in ⅓ cup warm milk and 1 teaspoon brown sugar. Contains milk and caffeine.'],
+ ['lake-honrich-glass','Lake Honrich Glass','Peach and green tea','shows the reflection of the last traveler to cross','Retracing a route or searching near water',['summer','scout','return','missing','adventurer'],'Steep one green tea bag in ½ cup water around 175°F for 2 minutes. Remove it, add ¼ cup chilled peach nectar, and pour over ¼ cup ice. Contains caffeine.'],
+ ['millers-copper','The Miller’s Copper','Green tea and toasted rice','points toward lost metal but jingles at every pebble','Finding a lost tool, with a noisy catch',['smith','trader','scout','riddle','newroute'],'Steep one genmaicha bag or 1½ teaspoons loose blend in 1 cup water around 175°F for 2 minutes, then strain. Contains caffeine.',true],
+ ['night-watch','Night Watch','Mint cocoa','lets the traveler see in shadow but makes their shadow wave','A search after dark, when secrecy may matter',['assassin','adventurer','missing','riddle','winter'],'Whisk 1 tablespoon unsweetened cocoa and 2 teaspoons sugar into a splash of the 1 cup milk, add the rest, and heat until steaming. Off the heat, steep one peppermint bag for 4 minutes, then remove it. Contains milk and cocoa.',true],
+ ['guilds-cut','The Guild’s Cut','Caramel cocoa','wins a fair hearing but makes every boast rhyme','A bold bargain or difficult first impression',['trader','cook','smith','inn','start','belong','promise'],'Whisk 1 tablespoon unsweetened cocoa and 1 tablespoon caramel sauce into 1 cup milk and heat gently until steaming. Contains milk and cocoa; check the sauce label.',true]
+];
+const defaultMotive={smith:'promise',scout:'missing',healer:'promise',scribe:'riddle',trader:'promise',inn:'belong',cook:'belong',adventurer:'riddle',assassin:'missing'};
+function selectBrews(x,i){
+ const trade=getTrade(x.formerLife,i);
+ const motive=x.reasonForTravel||defaultMotive[trade];
+ const experience=x.experience||pick(Object.keys(ways),i);
+ const score=(b,j)=>14*b[5].includes(motive)+9*b[5].includes(trade)+5*b[5].includes(experience)+3*b[5].includes(x.season)+((i+j*7)%11)/20;
+ const ranked=brews.map((b,j)=>({b,score:score(b,j)})).sort((a,b)=>b.score-a.score).map(p=>p.b);
+ return [...ranked.filter(b=>!b[7]).slice(0,4),...ranked.filter(b=>b[7]).slice(0,2)];
+}
+function textNode(tag,value,cls){
+ const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e;
+}
+const recipeIds={
+ 'frostleaf':'P01','ember-orchard':'P02','sunspire':'P03','snowberry-seal':'P04',
+ 'mistveil-velvet':'P05','caravan-gold':'P06','lake-honrich-glass':'P07',
+ 'millers-copper':'P08','night-watch':'P09','guilds-cut':'P10'
+};
+function reasonForPick(id,x,i,f){
+ const name=f.name, destination=f.destination, role=f.roleId, quest=f.quest.replace(/^./,c=>c.toLowerCase());
+ const motive=x.reasonForTravel||defaultMotive[role];
+ const experience=x.experience||pick(Object.keys(ways),i);
+ const newRoad=experience!=='return';
+ switch(id){
+  case 'frostleaf':
+   return motive==='missing'
+    ? 'If the trail to the missing person goes cold, '+name+' can pick up a faint set of tracks instead of turning back.'
+    : x.season==='winter'
+     ? 'Frost could erase the route to '+destination+'. Seeing the tracks underneath gives '+name+' a line to follow.'
+     : 'A cold patch high on the road can hide a trail. This gives '+name+' a way to tell whether anyone took that turn.';
+  case 'ember-orchard':
+   return motive==='promise'
+    ? 'When the road offers an easier way out, it reminds '+name+' who is counting on them to keep their promise.'
+    : 'If the road to '+destination+' distracts '+name+' from their errand, a remembered promise can point them back toward the person they set out to help.';
+  case 'sunspire':
+   return newRoad
+    ? 'On an unfamiliar road to '+destination+', a marker that shines until dusk gives '+name+' one reliable turn before nightfall.'
+    : 'Even a familiar road can change. A shining marker helps '+name+' spot the right turn without trusting an old memory of it.';
+  case 'snowberry-seal':
+   return motive==='riddle'||motive==='missing'||motive==='promise'
+    ? 'To '+quest+', '+name+' may need one name or place from an old letter. This brew lets them read a line someone else might discard.'
+    : 'If a clue at '+destination+' survives only in a faded letter, this gives '+name+' a chance to read it before following the wrong lead.';
+  case 'mistveil-velvet':
+   return motive==='missing'
+    ? 'A voice on the other side of a door might tell '+name+' whether the person they seek passed through.'
+    : 'If a contact at '+destination+' is reluctant to speak openly, a whispered place or name may tell '+name+' where to ask next.';
+  case 'caravan-gold':
+   return motive==='start'||motive==='belong'
+    ? 'A stranger willing to talk can give '+name+' something useful on a fresh start: a name and a door worth knocking on.'
+    : 'When '+name+' runs out of leads, a friendly introduction at '+destination+' can turn a routine trade into a useful clue.';
+  case 'lake-honrich-glass':
+   return experience==='return'
+    ? 'On a road '+name+' already knows, the last traveler’s reflection can show what happened at the crossing since their last trip.'
+    : 'At a crossing, '+name+' can check who passed through before deciding whether to follow the trail or double back.';
+  case 'millers-copper':
+   return role==='smith'
+    ? 'The ring points '+name+' toward a lost tool, but every pebble jingles. Better on an open road than when quiet matters.'
+    : 'If a missing key, pin, or buckle stalls the trip, it gives '+name+' a direction to look. The jingling can give them away.';
+  case 'night-watch':
+   return 'If '+name+' reaches '+destination+' after sundown, they can spot a clue tucked in shadow. The catch: their own shadow might draw attention.';
+  case 'guilds-cut':
+   return 'If '+name+' needs someone in '+destination+' to hear them out, this buys them a fair hearing. They’ll want to skip the boasting unless they mean to rhyme.';
+ }
+}
+function showBrews(picks,x,i){
+ const facts=cardFacts(x,i);
+ const book=document.querySelector('meta[name="hearth-recipe-book"]').content;
+ const holder=$('brew-picks');holder.replaceChildren();
+ for(const [id,title,flavor,effect,best,tags,recipe,catchFlag] of picks){
+  const card=textNode('article','','brew');card.dataset.potion=id;card.dataset.catch=!!catchFlag;
+  card.append(textNode('p',catchFlag?'◆ A little mischief':'◆ A help on the road','eyebrow tag'),textNode('h3',title),textNode('p','Why it fits: '+reasonForPick(id,x,i,facts)),textNode('p','In the story: It '+effect+'.','brew-rule'));
+  const aside=textNode('p','(','recipe-aside');
+  const link=textNode('a',flavor+' recipe ↗');
+  link.setAttribute('href',book+'#recipe-'+recipeIds[id]);
+  link.target='_blank';link.rel='noopener noreferrer';
+  link.setAttribute('aria-label',title+' recipe (opens in a new tab)');
+  aside.append(link,')');card.append(aside);holder.append(card);
+ }
+ $('brew-summary').textContent='For '+facts.name+' on the road to '+facts.destination+'. Their goal: '+facts.quest+'. Four helpful brews and two with a catch.';
+ $('brews').hidden=false;holder.hidden=false;$('brew-reality').hidden=false;
+}
+const marks={
+ smith:['Smith’s apprentice','M8 19h32l-5 7H28v7h10v5H10v-5h10v-7H12z M8 19l-3 5h8'],
+ scout:['Trail scout','M24 5l15 19-15 19L9 24z M24 11l5 13-5 13-5-13z'],
+ healer:['Herbalist','M24 42V16 M24 30c-11 0-17-5-17-14 10 0 17 6 17 14zm0-7c0-9 6-14 17-14-1 10-8 14-17 14z'],
+ scribe:['Scribe','M8 13c7-3 13-2 16 3 3-5 9-6 16-3v22c-6-3-11-1-16 3-5-4-10-6-16-3zm16 3v22'],
+ trader:['Caravan trader','M24 8v28m-8 3h16M9 17h30M14 17l-5 12h10zm20 0-5 12h10z'],
+ inn:['Innkeeper','M14 20h19v19H14z M33 22h7v8h-7M18 15c-5-5 4-5 0-10m8 10c-5-5 4-5 0-10'],
+ cook:['Cook','M10 22h28l-4 15H14zM7 22h34m-24-5c-5-5 4-7 0-11m10 11c-5-5 4-7 0-11'],
+ adventurer:['Adventurer','M6 35l12-17 7 8L35 9l9 26z M30 17l5-8 4 8'],
+ assassin:['Assassin','M24 7l15 32-15-6-15 6z M16 25h16m-11 0 3 4 3-4']
+};
+function cardFacts(x,i){
+ const role=getTrade(x.formerLife,i);
+ const key=t=>t.toLowerCase().replace(/’/g,"'");
+ const to=x.destination||(key(pick(places,i)[0])===key(x.origin)?pick(places,i+1)[0]:pick(places,i)[0]);
+ let from=x.origin||pick(originDefaults,i);
+ if(!x.origin&&key(from)===key(to))from=pick(originDefaults,i+1);
+ const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
+ const quest=chosen?chosen[1]:pick(missions[role],Math.floor(i/6))[1];
+ return {name:x.characterName,role:marks[role][0],roleId:role,origin:from,destination:to,quest:quest[0].toUpperCase()+quest.slice(1),season:x.season,arrivalDate:x.arrivalDate};
+}
+function cardBundle(){
+ if(!generated)return null;
+ const front=cardFacts(generated,version);
+ const full=cleaned($('story').value);
+ const excerpt=full.length>185?full.slice(0,185).replace(/\s+\S*$/,'')+'…':full;
+ const potions=selectBrews(generated,version).map(b=>({id:b[0],name:b[1],flavor:b[2],storyEffect:b[3],bestFor:b[4],hasFictionalCatch:!!b[7],
+  whyItFits:reasonForPick(b[0],generated,version,front),recipeId:recipeIds[b[0]],recipeFragment:'#recipe-'+recipeIds[b[0]]}));
+ return {front,back:{excerpt,potionIds:potions.map(p=>p.id)},potions};
+}
+function setCardSide(back){
+ $('card-front').hidden=back;$('card-back').hidden=!back;
+ $('card-front-button').setAttribute('aria-pressed',String(!back));$('card-back-button').setAttribute('aria-pressed',String(back));
+}
+$('card-front-button').addEventListener('click',()=>setCardSide(false));
+$('card-back-button').addEventListener('click',()=>setCardSide(true));
+$('print-card').addEventListener('click',()=>{
+ if(!generated)return;
+ document.body.classList.add('print-card');window.print();
+});
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-card'));
+$('story').addEventListener('input',()=>{const card=cardBundle();if(card)$('mark-excerpt').textContent=card.back.excerpt;});
+function showCard(){
+ const card=cardBundle();if(!card)return;
+ const f=card.front;
+ $('mark-name').textContent=f.name;$('reverse-name').textContent=f.name;for(const id of ['mark-name','reverse-name'])$(id).classList.toggle('long-name',f.name.length>32);$('mark-trade').textContent=f.role;
+ $('mark-season').textContent=f.season[0].toUpperCase()+f.season.slice(1)+' arrival';
+ $('mark-quest').textContent=f.quest;$('mark-route').textContent=f.origin+' → '+f.destination;
+ $('mark-icon').setAttribute('d',marks[f.roleId][1]);$('mark-icon-title').textContent=f.role+' crest over a Skyrim mountain pass';
+ $('mark-excerpt').textContent=card.back.excerpt;
+ $('mark-potions').replaceChildren(...card.potions.map(p=>textNode('li',p.name)));
+ $('traveler-card').hidden=false;setCardSide(false);
+}
+const roll=()=>Math.floor(Math.random()*1000000);
+const cleaned=v=>v.trim().replace(/\s+/g,' ');
+const fill=(template,key,value)=>template.replace(key,()=>value);
+function collect(){
+ return {characterName:cleaned($('name').value),arrivalDate:$('arrival').value,formerLife:$('work').value,reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value)};
+}
+function storyFor(x,i) {
+ const trade=getTrade(x.formerLife,i);
+ const life=work[trade];
+ const mission=pick(missions[trade],Math.floor(i/6));
+ const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
+ const quest=chosen?chosen[1]:mission[1];
+ const picks=selectBrews(x,i);
+ const list=rows=>rows.map(b=>b[1]+' '+b[3]).join('; ');
+ const brewBeat=' Before they left, the Hearth tucked a note into their pack: “'+list(picks.slice(0,4))+'. Beware: '+list(picks.slice(4))+'. Drink whichever the road calls for.”';
+ const missionBeat=chosen
+  ? chosen[0]+' '+(x.scale==='epic'?'By the time they stopped at the Hearth, news had reached them that others farther down the road were caught up in the same trouble. What they decided next might matter to people they had never met.':'It was a personal matter, not a grand adventure.')+' That was why they set out: to '+quest+'. They carried the tools of their old trade in case they needed to earn their keep along the way.'
+  : mission[0]+(x.scale==='epic'?' '+mission[3]:'')+' They meant to '+quest+'.';
+ const shop=pick(['a peddler’s stall','a curiosity shop','the Crow’s Cupboard','the Lantern Vault'],i);
+ const missionLead=chosen?' Muggy suggested the first person they should ask about it at their next stop.':' '+fill(mission[2],'{shop}',shop);
+ const road=pick(roads,i);
+ const way=ways[x.experience]||pick(Object.values(ways),i);
+ const key=t=>t.toLowerCase().replace(/’/g,"'");
+ const to=x.destination|| (key(pick(places,i)[0])===key(x.origin)?pick(places,i+1)[0]:pick(places,i)[0]);
+ let origin=x.origin||pick(originDefaults,i);
+ if(!x.origin&&key(origin)===key(to))origin=pick(originDefaults,i+1);
+ const known=places.find(place=>key(place[0])===key(to));
+ const destinationDetail=known
+  ? 'They knew only a little about '+to+': '+known[1]+'. Once there, they planned to '+known[2]+'.'
+  : 'They knew the destination only through travelers’ tales. They planned to ask for fresh news where people came off the road.';
+ const dep=fill(pick(openings[x.season],i),'{name}',x.characterName);
+ const quote=t=>'“'+t.replace(/[.!?]+$/,'')+'”';
+ const visual=x.appearance?' A stranger might describe them this way: '+quote(x.appearance)+'.':'';
+ const past=x.pastDetail?' They carried one memory from home: '+quote(x.pastDetail)+'.':'';
+ const sight=x.seen?' They would later put one more sight into their account: '+quote(x.seen)+'.':'';
+ const changed=way===ways.return?' It was the sort of change they might have missed if they’d relied on memory.':' It was a small thing, but it mattered more than the line on their map.';
+ const workNote=x.formerLife||way!==ways.new
+  ? ' Their old trade had taught them '+life[1]+', but there was always something a road could teach that a workshop or a village could not.'
+  : ' Back home, they rarely asked for help. Out here, they were learning which directions to trust.';
+ return [
+  pick([
+   x.characterName+' had set out from '+origin+' bound for '+to+'.',
+   'The last house in '+origin+' had already slipped from sight when '+x.characterName+' took the road to '+to+'.',
+   'The road to '+to+' began in '+origin+', but '+x.characterName+' would remember the first mile best.',
+   'By the time '+x.characterName+' left '+origin+' behind, the name '+to+' had begun to sound less like a place and more like a promise.'
+  ],i)+' Before this trip, they had made a living '+life[0]+'.'+workNote+visual+past,
+  missionBeat,
+  way.approach+' One thing they knew how to do well was '+life[2]+'.',
+  'Along the way they came across '+road[0]+'. There was also '+road[1]+'. They stopped to trade news of the road.'+changed+sight+'',
+  dep+' By the fire at this waypoint, they told Muggy why the next stop mattered.'+brewBeat,
+  way.question+' “'+road[3]+'” Muggy said. Then he offered '+way.gift+'.'+missionLead+' In the morning, he advised them to '+road[2]+'.',
+  destinationDetail+'',
+  way.action+' Outside, they looked back once at the Hearth. For now, '+to+' was still ahead.'
+ ].join('\n\n');
+}
+function status(msg){$('status').textContent=msg;}
+function changes(){return generated&&$('story').value!==lastDraft;}
+function show(i,a,move=true,keepQuestId=null,questKey=null){
+ const arrivalDate=a.arrivalDate||todayAtHearth();
+ generated={...a,arrivalDate,season:seasonFor(arrivalDate)};
+ const label=dateLabel.format(new Date(arrivalDate+'T12:00:00Z'));
+ $('scene').textContent='Arrival: '+label+' · '+generated.season[0].toUpperCase()+generated.season.slice(1);
+ lastDraft=storyFor(generated,i);
+ $('play-note').open=false;$('play-note').hidden=generated.formerLife!=='assassin';
+ const role=getTrade(generated.formerLife,i);
+ showBrews(selectBrews(generated,i),generated,i);
+ showQuestOffer(role,keepQuestId,questKey);
+ $('story').value=lastDraft;$('story').scrollTop=0;showCard();
+ $('draft-version').hidden=draftNumber===1;
+ $('draft-version').textContent=draftNumber===1?'':'Draft '+draftNumber+' · Same answers, a new telling.';
+ $('empty').hidden=true;$('result').hidden=false;
+ status('Backstory ready.');
+ if(move)$('draft-title').focus();
+}
+$('name').addEventListener('input',()=> $('name').setCustomValidity(''));
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const a=collect();
+ if(!a.characterName){$('name').setCustomValidity('Enter a character name.');$('name').reportValidity();return;}
+ if(changes()&&!window.confirm('Replace your edited backstory with a new draft?'))return;
+ version=roll();draftNumber=1;show(version,a);
+});
+$('sample').addEventListener('click',()=>{
+ if((generated||collect().characterName||['look','past','work','goal','fromPlace','toPlace','experience','seen'].some(id=>$(id).value))&&!window.confirm('Replace your current answers with the example?'))return;
+ $('name').setCustomValidity('');$('name').value='Tova Ashmantle';$('work').value='healer';$('goal').value='';$('scale').value='grounded';
+ $('fromPlace').value='Shor’s Stone';$('toPlace').value='Riften';$('experience').value='return';$('seen').value='blue lanterns on an empty wagon';
+ $('look').value='a pine-green cloak stitched with copper thread';
+ $('past').value='Her older brother taught her to read the weather by the way pine needles moved.';
+ version=0;draftNumber=1;show(version,collect());
+});
+$('reroll').addEventListener('click',()=>{
+ if(!generated||(changes()&&!window.confirm('Replace your edited backstory with another draft?')))return;
+ /* A NEW DRAFT BRINGS A NEW QUEST (the Admin's word, 2026-12-19):
+    the quest offered turns to the next one in the round, so the
+    quest and the story of the new draft go together. The guest's
+    own yes or no stands as they set it: a quest taken up is the
+    new draft's quest; one not taken up stays not taken up. */
+ const wasChecked=$('accept-quest').checked;
+ const questKeys=Object.keys(sideQuests);
+ const curKey=questKeys.find(k=>sideQuests[k]===offeredQuest);
+ const nextKey=questKeys[(questKeys.indexOf(curKey)+1)%questKeys.length];
+ version++;draftNumber++;show(version,generated,false,wasChecked?sideQuests[nextKey].id:null,nextKey);
+ status('New draft. Your answers stayed the same.');
+});
+$('clear').addEventListener('click',()=>{
+ if(!window.confirm('Clear these answers and the story for the next guest? Downloads and clipboard copies won’t be deleted.'))return;
+ $('form').reset();$('name').setCustomValidity('');$('story').value='';generated=null;lastDraft='';offeredQuest=null;$('accept-quest').checked=false;$('quest-preview').hidden=true;$('result').hidden=true;$('empty').hidden=false;$('brews').hidden=true;$('brew-picks').replaceChildren();$('brew-picks').hidden=true;$('brew-reality').hidden=true;$('traveler-card').hidden=true;$('brew-summary').textContent='Create a backstory to see the Hearth’s recommendations.';status('Cleared for the next guest.');$('name').focus();
+});
+function currentStory(){const v=$('story').value.trim();if(!v){status('Enter a backstory first.');$('story').focus();}return v;}
+$('copy').addEventListener('click',async()=>{
+ const v=currentStory();if(!v)return;
+ const all=storyWithQuest(v);
+ try{if(navigator.clipboard){await navigator.clipboard.writeText(all);status('Copied.');return;}}catch(e){}
+ const temp=document.createElement('textarea');
+ temp.value=all;temp.style.position='fixed';temp.style.left='-9999px';temp.readOnly=true;
+ document.body.append(temp);temp.select();
+ let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+ temp.remove();$('copy').focus();
+ status(ok?'Copied.':'Copy is unavailable. Use Save text to keep this story.');
+});
+function download(suffix,mime,value){
+ const url=URL.createObjectURL(new Blob([value],{type:mime}));
+ const a=document.createElement('a');a.href=url;a.download='hearth-character.'+suffix;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);status('Download started: hearth-character.'+suffix);
+}
+$('saveText').addEventListener('click',()=>{const v=currentStory();if(v)download('txt','text/plain;charset=utf-8',generated.characterName+'\n'+$('scene').textContent+'\n\n'+storyWithQuest(v)+'\n');});
+$('savePrintable').addEventListener('click',()=>{
+ const v=currentStory();if(!v||!generated)return;
+ const d=document.implementation.createHTMLDocument('Mogollon’s Hearth · '+generated.characterName);
+ d.documentElement.lang='en';
+ const meta=d.createElement('meta');meta.name='viewport';meta.content='width=device-width,initial-scale=1';d.head.append(meta);
+ d.head.append(d.importNode(document.querySelector('style'),true));
+ const m=d.createElement('main');d.body.append(m);
+ const story=d.createElement('section'),h=d.createElement('h1'),text=d.createElement('p');
+ h.textContent=generated.characterName+' · The road through Skyrim';text.style.whiteSpace='pre-wrap';text.textContent=storyWithQuest(v);story.append(h,text);
+ const quest=selectedQuest();
+ if(quest){const note=d.createElement('p');note.textContent='For your visit: '+quest.journalPrompt+' The clues are fictional. Nothing is hidden at the stop.';story.append(note);}
+ m.append(story);
+ const picks=d.importNode($('brews'),true);m.append(picks);
+ const card=d.importNode($('traveler-card'),true);m.append(card);
+ const controls=card.querySelector('.card-controls');controls.querySelector('#card-front-button').remove();controls.querySelector('#card-back-button').remove();
+ card.querySelector('#card-front').hidden=false;card.querySelector('#card-back').hidden=false;
+ const script=d.createElement('script');
+ script.textContent="document.getElementById('print-card').onclick=function(){document.body.classList.add('print-card');window.print()};window.addEventListener('afterprint',function(){document.body.classList.remove('print-card')});";
+ d.body.append(script);
+ download('html','text/html;charset=utf-8','<!doctype html>'+d.documentElement.outerHTML);
+});
+$('saveJson').addEventListener('click',()=>{const v=currentStory();if(!v)return;
+ const {characterName,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}=generated;
+ const bundle=cardBundle();
+ download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen}},null,2)+'\n');
+});
+</script>
+</body>
+</html>
