@@ -8,34 +8,35 @@
 <title>Before the Hearth | Mogollon’s Hearth</title>
 <style>
 :root{color-scheme:light;--ink:#29251d;--green:#264634;--paper:#f8efda;--line:#af9d80;--gold:#73501e;--muted:#575044}
-*{box-sizing:border-box}body{margin:0;background:#171008;color:var(--ink);font:1rem/1.5 Arial,Helvetica,sans-serif}
-main{width:100%;margin:0;padding:clamp(.65rem,1.6vw,1.5rem)}
-.hero{color:#fff2d6;padding:clamp(.8rem,3vw,2rem) .25rem 1.35rem;border-top:1px solid #b89c57}
-.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:750;margin:0 0 .3rem}
-h1,h2{font-family:Georgia,serif;line-height:1.08;margin:0}h1{font-size:clamp(2.4rem,7.5vw,4.8rem)}h2{font-size:1.65rem}.hero p:last-child{margin:.55rem 0 0}
+*{box-sizing:border-box}body{margin:0;background:#171008;color:var(--ink);font:1rem/1.34 Arial,Helvetica,sans-serif}
+main{width:100%;margin:0;padding:clamp(.4rem,1vw,.8rem)}
+.hero{color:#fff2d6;padding:clamp(.6rem,2vw,1.1rem) .25rem .7rem;border-top:1px solid #b89c57}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:750;margin:0 0 .12rem}
+h1,h2{font-family:Georgia,serif;line-height:1.08;margin:0}h1{font-size:clamp(2.4rem,7.5vw,4.8rem)}h2{font-size:1.65rem}.hero p:last-child{margin:.3rem 0 0}
 .layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
-section{border:1px solid #d2bd89;background:radial-gradient(ellipse at top left,#fff8e8,var(--paper));border-radius:12px;padding:clamp(.95rem,3vw,1.65rem);min-width:0}
-.tag{color:var(--gold)}.muted,small{color:var(--muted)}.field{margin-top:.9rem}label{display:block;font-weight:730;margin-bottom:.25rem}
-input,textarea,select{color:var(--ink);background:#fffdf4;border:1px solid var(--line);border-radius:6px;width:100%;font:inherit;padding:.58rem .65rem;min-height:46px}textarea{resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+section{border:1px solid #d2bd89;background:radial-gradient(ellipse at top left,#fff8e8,var(--paper));border-radius:12px;padding:clamp(.6rem,1.6vw,.95rem);min-width:0}
+main section p{margin:.32rem 0}
+.tag{color:var(--gold)}.muted,small{color:var(--muted)}.field{margin-top:.45rem}label{display:block;font-weight:730;margin-bottom:.08rem}
+input,textarea,select{color:var(--ink);background:#fffdf4;border:1px solid var(--line);border-radius:6px;width:100%;font:inherit;padding:.38rem .55rem;min-height:42px}textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 button{border:2px solid #2f1a12;border-radius:9px;min-height:50px;padding:.5rem .8rem;font:inherit;font-weight:700;cursor:pointer;background:#542d1b;color:#fff}
 button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(.93)}
 #readMe.voiceready{border-color:#c9a227;box-shadow:0 0 0 2px #c9a227 inset}
-:focus-visible{outline:3px solid #8e5010;outline-offset:2px}#status{margin:.55rem 0 0;color:var(--green);font-weight:670}#status:empty{display:none}
-#story{min-height:16rem;font:1.08rem/1.62 Georgia,serif}.placeholder{border:1px dashed var(--line);border-radius:8px;padding:1rem;color:var(--muted);margin-top:1rem}
+:focus-visible{outline:3px solid #8e5010;outline-offset:2px}#status{margin:.3rem 0 0;color:var(--green);font-weight:670}#status:empty{display:none}
+#story{min-height:13rem;font:1.08rem/1.45 Georgia,serif}.placeholder{border:1px dashed var(--line);border-radius:8px;padding:.55rem .7rem;color:var(--muted);margin-top:.5rem}
 .brew-jump{display:inline-block;color:#fff2cf;margin-top:.4rem;text-underline-offset:.2em}
-#brews{margin-top:1rem;scroll-margin-top:.75rem}
-.brew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1rem}
-.brew{padding:.85rem;border:1px solid #b8a584;border-radius:8px;background:#fff8e7;min-width:0}
-.brew h3{font:700 1.3rem/1.15 Georgia,serif;margin:.2rem 0 .5rem;color:var(--green)}
-.brew p{margin:.5rem 0}.brew a,#brews a{color:#254a36}
-.brew p.recipe-aside{font-size:.88rem;color:#614f3a;margin-top:.75rem}.recipe-aside a{font-weight:normal;text-underline-offset:.18em}
-.quest-choice{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;margin:.85rem 0;padding:.65rem .85rem;min-width:0}
+#brews{margin-top:.5rem;scroll-margin-top:.75rem}
+.brew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.5rem}
+.brew{padding:.5rem .6rem;border:1px solid #b8a584;border-radius:8px;background:#fff8e7;min-width:0}
+.brew h3{font:700 1.3rem/1.15 Georgia,serif;margin:.1rem 0 .25rem;color:var(--green)}
+.brew p{margin:.28rem 0}.brew a,#brews a{color:#254a36}
+.brew p.recipe-aside{font-size:.88rem;color:#614f3a;margin-top:.4rem}.recipe-aside a{font-weight:normal;text-underline-offset:.18em}
+.quest-choice{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;margin:.45rem 0;padding:.4rem .6rem;min-width:0}
 .quest-choice legend{font:700 1.12rem Georgia,serif;color:var(--green);padding:0 .45rem}
-.quest-check{display:block;cursor:pointer;margin-bottom:.35rem}
+.quest-check{display:block;cursor:pointer;margin-bottom:.15rem}
 .quest-check input{width:1.15rem;min-height:0;height:1.15rem;vertical-align:middle;margin:0 .4rem .12rem 0;accent-color:#30573c;box-shadow:none}
-#quest-preview{border-top:1px solid #ad8b5a;margin-top:.6rem}
-.brew-rule{border-top:1px solid #d3c29c;padding-top:.5rem}
+#quest-preview{border-top:1px solid #ad8b5a;margin-top:.35rem}
+.brew-rule{border-top:1px solid #d3c29c;padding-top:.3rem}
 @media(max-width:930px){.brew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){.brew-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{
@@ -55,19 +56,19 @@ button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disa
  body.print-card .card-inset{padding:.045in 0}
  body.print-card .card-potions{font-size:7.6pt;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:.13in;gap:.03in .07in}
 }
-.card-intro{margin:.55rem 0 0}
-#traveler-card{margin-top:1rem;scroll-margin:.75rem}
-.card-controls{justify-content:center;margin-bottom:.85rem}
+.card-intro{margin:.3rem 0 0}
+#traveler-card{margin-top:.5rem;scroll-margin:.75rem}
+.card-controls{justify-content:center;margin-bottom:.45rem}
 .card-controls button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
-.travel-card{width:min(100%,31rem);margin:auto;padding:clamp(.8rem,3vw,1.45rem);color:#2a2418;background:radial-gradient(ellipse at center,#fcefc9,#dfbb78);border:7px double #775929;border-radius:14px;box-shadow:0 .35rem 1rem #1e291d35;overflow-wrap:anywhere}
+.travel-card{width:min(100%,31rem);margin:auto;padding:clamp(.55rem,2vw,.9rem);color:#2a2418;background:radial-gradient(ellipse at center,#fcefc9,#dfbb78);border:7px double #775929;border-radius:14px;box-shadow:0 .35rem 1rem #1e291d35;overflow-wrap:anywhere}
 .travel-card h3,.travel-card h4{font-family:Georgia,serif;line-height:1.17;margin:.35rem 0}
 .travel-card h3{font-size:clamp(1.45rem,4vw,2.1rem);color:#243c2b}
-.travel-card h4{font-size:1.1rem}.travel-card p{margin:.42rem 0}.travel-card svg{display:block;width:100%;height:auto;border:1px solid #694c26;border-radius:5px;margin:.7rem 0;max-height:174px;background:#294438}
-.card-row{display:flex;gap:.4rem .8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #987343;padding-bottom:.32rem;margin-bottom:.3rem}
-.card-conditions{font-size:.88rem;color:#423923}.card-inset{border-block:1px solid #987343;padding-block:.45rem}
-.card-potions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .85rem;margin:.35rem 0 .5rem;padding-left:1.15rem;font-size:.94rem}
+.travel-card h4{font-size:1.1rem}.travel-card p{margin:.22rem 0}.travel-card svg{display:block;width:100%;height:auto;border:1px solid #694c26;border-radius:5px;margin:.35rem 0;max-height:174px;background:#294438}
+.card-row{display:flex;gap:.4rem .8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #987343;padding-bottom:.18rem;margin-bottom:.15rem}
+.card-conditions{font-size:.88rem;color:#423923}.card-inset{border-block:1px solid #987343;padding-block:.25rem}
+.card-potions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.12rem .6rem;margin:.2rem 0 .3rem;padding-left:1.15rem;font-size:.94rem}
 @media(max-width:389px){.card-potions{grid-template-columns:minmax(0,1fr)}}
-.footer{color:#f0e3c5;margin:.9rem .25rem 0;font-size:.89rem}.footer a{color:#fff2cf}[hidden]{display:none!important}
+.footer{color:#f0e3c5;margin:.45rem .25rem 0;font-size:.89rem}.footer a{color:#fff2cf}[hidden]{display:none!important}
 @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:390px){.two{grid-template-columns:1fr;gap:0}}
 
 :root{--hairgrain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22385%22%20height%3D%22263%22%3E%3Cfilter%20id%3D%22t%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.64%20.89%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%20seed%3D%2213%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.32%200%200%200%200%20.19%200%200%200%200%20.09%20.16%20.15%20.10%200%20-.09%22%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%22M0%200H385V263H0Z%22%20filter%3D%22url%28%23t%29%22%20opacity%3D%22.69%22%2F%3E%3C%2Fsvg%3E");--deckle:polygon(1.00% 1.56px,3.00% 4.99px,5.00% 1.84px,7.00% 2.54px,9.00% 1.77px,11.00% 1.56px,13.00% 2.89px,15.00% 4.08px,17.00% 4.57px,19.00% 3.73px,21.00% 4.64px,23.00% 2.40px,25.00% 1.91px,27.00% 4.50px,29.00% 4.64px,31.00% 3.10px,33.00% 2.05px,35.00% 3.17px,37.00% 3.80px,39.00% 3.03px,41.00% 3.03px,43.00% 3.94px,45.00% 4.64px,47.00% 3.31px,49.00% 2.68px,51.00% 1.63px,53.00% 3.73px,55.00% 2.05px,57.00% 2.68px,59.00% 1.63px,61.00% 2.33px,63.00% 4.36px,65.00% 2.40px,67.00% 5.06px,69.00% 2.05px,71.00% 3.66px,73.00% 1.49px,75.00% 4.15px,77.00% 5.34px,79.00% 3.66px,81.00% 3.66px,83.00% 3.38px,85.00% 3.38px,87.00% 3.52px,89.00% 3.52px,91.00% 4.50px,93.00% 1.56px,95.00% 4.43px,97.00% 4.43px,99.00% 3.38px,99.49% 1.00%,99.49% 3.00%,99.88% 5.00%,99.88% 7.00%,99.91% 9.00%,99.78% 11.00%,99.70% 13.00%,99.57% 15.00%,99.57% 17.00%,99.94% 19.00%,99.57% 21.00%,99.80% 23.00%,99.66% 25.00%,99.71% 27.00%,99.84% 29.00%,99.82% 31.00%,99.72% 33.00%,99.93% 35.00%,99.90% 37.00%,99.92% 39.00%,99.59% 41.00%,99.60% 43.00%,99.80% 45.00%,99.94% 47.00%,99.58% 49.00%,99.88% 51.00%,99.90% 53.00%,99.61% 55.00%,99.73% 57.00%,99.74% 59.00%,99.55% 61.00%,99.86% 63.00%,99.72% 65.00%,99.83% 67.00%,99.50% 69.00%,99.84% 71.00%,99.96% 73.00%,99.78% 75.00%,99.91% 77.00%,99.76% 79.00%,99.86% 81.00%,99.86% 83.00%,99.65% 85.00%,99.95% 87.00%,99.82% 89.00%,99.76% 91.00%,99.93% 93.00%,99.78% 95.00%,99.56% 97.00%,99.59% 99.00%,99.00% calc(100% - 5.27px),97.00% calc(100% - 1.63px),95.00% calc(100% - 5.48px),93.00% calc(100% - 2.19px),91.00% calc(100% - 2.26px),89.00% calc(100% - 4.15px),87.00% calc(100% - 4.01px),85.00% calc(100% - 3.94px),83.00% calc(100% - 3.87px),81.00% calc(100% - 5.06px),79.00% calc(100% - 2.12px),77.00% calc(100% - 2.05px),75.00% calc(100% - 4.57px),73.00% calc(100% - 3.31px),71.00% calc(100% - 1.91px),69.00% calc(100% - 2.54px),67.00% calc(100% - 4.64px),65.00% calc(100% - 3.03px),63.00% calc(100% - 3.31px),61.00% calc(100% - 4.36px),59.00% calc(100% - 2.19px),57.00% calc(100% - 3.94px),55.00% calc(100% - 2.61px),53.00% calc(100% - 4.36px),51.00% calc(100% - 2.12px),49.00% calc(100% - 4.57px),47.00% calc(100% - 1.70px),45.00% calc(100% - 2.40px),43.00% calc(100% - 4.99px),41.00% calc(100% - 3.73px),39.00% calc(100% - 3.10px),37.00% calc(100% - 3.87px),35.00% calc(100% - 4.22px),33.00% calc(100% - 3.38px),31.00% calc(100% - 2.05px),29.00% calc(100% - 1.70px),27.00% calc(100% - 2.33px),25.00% calc(100% - 2.12px),23.00% calc(100% - 4.71px),21.00% calc(100% - 2.75px),19.00% calc(100% - 4.85px),17.00% calc(100% - 4.36px),15.00% calc(100% - 2.05px),13.00% calc(100% - 1.63px),11.00% calc(100% - 2.75px),9.00% calc(100% - 4.64px),7.00% calc(100% - 4.57px),5.00% calc(100% - 4.78px),3.00% calc(100% - 5.06px),1.00% calc(100% - 2.61px),0.39% 99.00%,0.37% 97.00%,0.33% 95.00%,0.20% 93.00%,0.27% 91.00%,0.38% 89.00%,0.32% 87.00%,0.32% 85.00%,0.15% 83.00%,0.36% 81.00%,0.35% 79.00%,0.32% 77.00%,0.47% 75.00%,0.40% 73.00%,0.34% 71.00%,0.31% 69.00%,0.26% 67.00%,0.46% 65.00%,0.06% 63.00%,0.06% 61.00%,0.17% 59.00%,0.30% 57.00%,0.15% 55.00%,0.13% 53.00%,0.41% 51.00%,0.44% 49.00%,0.35% 47.00%,0.30% 45.00%,0.36% 43.00%,0.42% 41.00%,0.25% 39.00%,0.25% 37.00%,0.07% 35.00%,0.10% 33.00%,0.50% 31.00%,0.19% 29.00%,0.49% 27.00%,0.19% 25.00%,0.32% 23.00%,0.43% 21.00%,0.40% 19.00%,0.15% 17.00%,0.35% 15.00%,0.38% 13.00%,0.34% 11.00%,0.14% 9.00%,0.04% 7.00%,0.33% 5.00%,0.19% 3.00%,0.43% 1.00%);--paper-wear:radial-gradient(ellipse at 14% 10%,#aa621a31,transparent 40%),radial-gradient(ellipse at 88% 83%,#a65b2a23,transparent 43%),linear-gradient(105deg,transparent 0 57.8%,#71411418 58%,#fff9db44 58.2%,transparent 58.55%),linear-gradient(6deg,transparent 0 71.1%,#73462118 71.3%,#fff2bb55 71.55%,transparent 71.85%),radial-gradient(ellipse at center,#f8edcb 40%,#edcf94 82%,#b57d3e 100%);}
@@ -76,13 +77,13 @@ button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disa
 body{background:radial-gradient(ellipse at 50% 0,#3a2c1c 0,#241a12 37%,#171008 92%);color:#2a2217}
 .hero,main section{background-image:var(--hairgrain),var(--paper-wear);box-shadow:inset 0 0 20px 3px #70421960,inset 0 0 48px #90592125;clip-path:var(--deckle);border:0;border-radius:0;position:relative;isolation:isolate}
 .hero:after,main section:before{content:"";position:absolute;z-index:-1;inset:.55rem;pointer-events:none;border:3px double #855b356f}
-.hero{color:#39291a;margin-bottom:1rem;text-align:center;padding:clamp(1.5rem,3.8vw,2.9rem) 1.45rem 1.75rem}
+.hero{color:#39291a;margin-bottom:.45rem;text-align:center;padding:clamp(.8rem,2.4vw,1.5rem) .9rem .9rem}
 .hero h1{color:#2a4335;font-size:clamp(2.35rem,7.5vw,4.9rem);letter-spacing:-.035em}
 .hero .eyebrow{color:#6f4824}
-.hero h1:after{display:block;content:"⋄ ─── ◆ ─── ⋄";font-size:.98rem;letter-spacing:.13em;color:#946534;margin-top:.68rem}
+.hero h1:after{display:block;content:"⋄ ─── ◆ ─── ⋄";font-size:.98rem;letter-spacing:.13em;color:#946534;margin-top:.3rem}
 .hero .brew-jump{color:#263d2a}
-main section{padding:clamp(1.25rem,3vw,2.05rem)}
-.layout{gap:.8rem}
+main section{padding:clamp(.6rem,1.6vw,.95rem)}
+.layout{gap:.5rem}
 #story,input,textarea,select{background:#fff5d5bd;border-color:#ad8b5a;box-shadow:inset 0 0 7px #b57c2113}
 .brew,.travel-card{background-image:var(--hairgrain),radial-gradient(ellipse at 45% 35%,#fbefd1,#f5ddab 78%,#bf955d)}
 .brew{border-radius:4px;background-color:#f5e7c8}
@@ -147,10 +148,25 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
      one of nine bands, 30–39 standing when nothing is touched.
      No true age and no birth date is ever asked: the band alone
      rides in the character file. */
-  .picklabel{display:block;font-weight:730;margin-bottom:.25rem}
-  .pickrow{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center}
+  .picklabel{display:block;font-weight:730;margin-bottom:.08rem}
+  .pickrow{display:flex;flex-wrap:wrap;gap:.18rem .8rem;align-items:center}
   .pickrow label{display:inline-flex;align-items:center;gap:.35rem;font-weight:400;margin-bottom:0;white-space:nowrap}
   .pickrow input[type=radio]{width:1.15rem;height:1.15rem;min-height:0;padding:0;margin:0;accent-color:#30573c;box-shadow:none;flex:none}
+  /* THE NAME'S ROW AND THE LEANINGS BOX (the Admin's orders,
+     2026-12-19): the Sex pick stands at the right of the
+     character's name, on the name's own row; the age group
+     stands tight under it. The leanings stand in a box of
+     their own, its lines tight. */
+  .name-row{display:flex;gap:.9rem;align-items:flex-end}
+  .name-row .name-part{flex:1 1 auto;min-width:0}
+  .name-row .sex-part{flex:none}
+  .name-row .sex-part .pickrow{flex-wrap:nowrap}
+  @media(max-width:760px){.name-row .sex-part{padding-right:2.75rem}}
+  @media(max-width:560px){.name-row{flex-direction:column;align-items:stretch;gap:.45rem}.name-row .sex-part{padding-right:0}}
+  .lean-box{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;padding:.45rem .6rem .55rem}
+  .lean-box .picklabel{margin-bottom:.15rem}
+  .lean-row{gap:.1rem .7rem;line-height:1.25}
+  .lean-box>label{margin-top:.35rem}
 </style>
 </head>
 <body>
@@ -162,8 +178,7 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 <p class="muted">Use a fictional name. Leave the other answers blank to be surprised.</p>
 <noscript><p>This page needs JavaScript to make a story.</p></noscript>
 <form id="form" autocomplete="off">
-<div class="field"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div>
-<div class="field"><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div></div>
+<div class="field name-row"><div class="name-part"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div><div class="sex-part"><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div></div></div>
 <div class="field"><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small>Only the group is asked — never a birth date, never an exact age.</small></div>
 <div class="field"><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</small></div>
 <div class="two">
@@ -180,7 +195,7 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 <div class="field"><label for="seen">What have they seen on this trip? <small>(Optional)</small></label><textarea id="seen" rows="2" maxlength="150" placeholder="Blue lanterns on an empty wagon"></textarea></div>
 <div class="field"><label for="look">What stands out about their appearance? <small>(Optional)</small></label><input id="look" maxlength="140" placeholder="A green cloak and a silver braid"></div>
 <div class="field"><label for="past">Is there one thing from their past to keep? <small>(Optional)</small></label><textarea id="past" rows="2" maxlength="220" placeholder="Their mother taught them to read the weather."></textarea></div>
-<div class="field"><span class="picklabel" id="lean-label">What do they love? <small>(Optional — pick up to three)</small></span><div class="pickrow" role="group" aria-labelledby="lean-label"><label><input type="checkbox" name="lean" value="fairies"> Fairies</label><label><input type="checkbox" name="lean" value="hunting"> Hunting</label><label><input type="checkbox" name="lean" value="the road"> The road</label><label><input type="checkbox" name="lean" value="song"> Song</label><label><input type="checkbox" name="lean" value="horses"> Horses</label><label><input type="checkbox" name="lean" value="dragons"> Dragons</label><label><input type="checkbox" name="lean" value="the sea"> The sea</label><label><input type="checkbox" name="lean" value="cooking"> Cooking</label><label><input type="checkbox" name="lean" value="the stars"> The stars</label><label><input type="checkbox" name="lean" value="smithing"> Smithing</label><label><input type="checkbox" name="lean" value="tales"> Tales</label><label><input type="checkbox" name="lean" value="gardens"> Gardens</label></div><label for="lean-own">Or write one of thine own</label><input id="lean-own" maxlength="30" placeholder="The forge"><small>None picked is a fair answer — the story then leans on nothing. One love leans light, two lean stronger, three lean heavy: the story's background takes their color, and a quest that names one of thy loves is offered first.</small></div>
+<div class="field lean-box"><span class="picklabel" id="lean-label">What do they love? <small>(Optional — pick up to three)</small></span><div class="pickrow lean-row" id="lean-list" role="group" aria-labelledby="lean-label"><label><input type="checkbox" name="lean" value="fairies"> Fairies</label><label><input type="checkbox" name="lean" value="hunting"> Hunting</label><label><input type="checkbox" name="lean" value="the road"> The road</label><label><input type="checkbox" name="lean" value="song"> Song</label><label><input type="checkbox" name="lean" value="horses"> Horses</label><label><input type="checkbox" name="lean" value="dragons"> Dragons</label><label><input type="checkbox" name="lean" value="the sea"> The sea</label><label><input type="checkbox" name="lean" value="cooking"> Cooking</label><label><input type="checkbox" name="lean" value="the stars"> The stars</label><label><input type="checkbox" name="lean" value="smithing"> Smithing</label><label><input type="checkbox" name="lean" value="tales"> Tales</label><label><input type="checkbox" name="lean" value="gardens"> Gardens</label></div><label for="lean-own">Or write your own — more than one, parted by commas</label><input id="lean-own" maxlength="100" placeholder="The forge, night rain"><small>None picked is a fair answer — the story then leans on nothing. One love leans light, two lean stronger, three lean heavy: the story's background takes their color, and a quest that names one of thy loves is offered first.</small></div>
 <div class="actions"><button class="primary" type="submit">Create backstory</button><button type="button" id="sample">Try an example</button></div>
 </form></section>
 <section id="review" aria-labelledby="draft-title"><p class="eyebrow tag">02 · The backstory</p><h2 id="draft-title" tabindex="-1">Read it. Make it yours.</h2>
@@ -216,13 +231,13 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 <p id="status" role="status" aria-live="polite"></p></section>
 </div>
 <section id="brews" aria-labelledby="brew-title" hidden>
-<p class="eyebrow tag">◆ Chosen at Mogollon’s Hearth</p><h2 id="brew-title">The Hearth’s picks for your traveler</h2>
+<p class="eyebrow tag">03 · Chosen at Mogollon’s Hearth</p><h2 id="brew-title">The Hearth’s picks for your traveler</h2>
 <p id="brew-summary">Create a backstory to see the Hearth’s recommendations.</p>
 <div id="brew-picks" class="brew-grid" hidden></div>
 <p id="brew-reality" class="muted" hidden>The magic and mishaps happen in the story only. The real drinks are ordinary recipes; use the ingredient lists to check caffeine and allergens.</p>
 </section>
 <section id="traveler-card" aria-labelledby="traveler-title" hidden>
- <p class="eyebrow tag">◆ The wayfarer’s record</p><h2 id="traveler-title">Traveler Card</h2>
+ <p class="eyebrow tag">04 · The wayfarer’s record</p><h2 id="traveler-title">Traveler Card</h2>
  <p class="card-intro">A record to carry out of Mogollon’s Hearth. Print at 100% scale, then cut out the two sides and join them back-to-back.</p>
  <div class="actions card-controls" aria-label="Card side">
   <button id="card-front-button" type="button" aria-controls="card-front" aria-pressed="true">Front</button>
@@ -517,26 +532,65 @@ fetch(TRAILS_QUESTS_ROAD).then(function(r){return r.ok?r.json():null;}).then(fun
    settings/quest-rules.json stays in the repository as a
    kept record; nothing reads it, and the journal
    program's quest rules road stands unused. */
-/* THE GUEST'S LEANINGS (the Admin's order, 2026-12-19):
-   the guest picks what the traveler loves from the
-   standing list, or writes one of their own — up to three
-   picks, and none picked is a fair answer. The picks lean
-   the writing: one pick leans light, two lean stronger,
-   three lean heavy — the story's background takes their
-   color, and a quest whose words name a picked love is
-   offered first. The picks ride the character file with
-   the answers, and the import checks them like the other
-   answer sets. */
-const LEANINGS_LIST=['fairies','hunting','the road','song','horses','dragons','the sea','cooking','the stars','smithing','tales','gardens'];
+/* THE GUEST'S LEANINGS (the Admin's order, 2026-12-19; the
+   list made his to change, and the write-in widened, the
+   same day): the guest picks what the traveler loves — up
+   to three picks, and none picked is a fair answer. The
+   list of loves stands in a record the keeper keeps —
+   settings/leanings.json in the stories repository, kept
+   on the Leanings page on the Admin menu. This page reads
+   the record when it opens, through the journal program,
+   and shows its terms; when the record cannot be read, the
+   built-in twelve below stand, and the page says nothing.
+   The guest may also write loves of their own — more than
+   one, parted by commas; each comma part is one written-in
+   love. The whole set — checked loves plus written-in
+   ones — caps at three. The picks lean the writing: one
+   pick leans light, two lean stronger, three lean heavy —
+   the story's background takes their color, and a quest
+   whose words name a picked love is offered first. The
+   picks ride the character file with the answers, and the
+   import checks them like the other answer sets: each pick
+   from the list or a written-in love of at most 30
+   letters, and a set past three is refused in plain
+   words. */
+const LEANINGS_BUILTIN=['fairies','hunting','the road','song','horses','dragons','the sea','cooking','the stars','smithing','tales','gardens'];
+const LEANINGS_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
+let leaningsTerms=LEANINGS_BUILTIN.slice();
+function leaningsCap(b){
+ if(gatherLeanings().length>3){b.checked=false;status('Three is the most the story can lean on.');}
+}
+function drawLeanings(){
+ const box=$('lean-list');if(!box)return;
+ box.replaceChildren();
+ leaningsTerms.forEach(t=>{
+  const lab=document.createElement('label');
+  const inp=document.createElement('input');
+  inp.type='checkbox';inp.name='lean';inp.value=t;
+  inp.addEventListener('change',()=>leaningsCap(inp));
+  lab.appendChild(inp);
+  lab.appendChild(document.createTextNode(' '+t.charAt(0).toUpperCase()+t.slice(1)));
+  box.appendChild(lab);
+ });
+}
 function gatherLeanings(){
  const picked=Array.from(document.querySelectorAll('input[name="lean"]:checked')).map(b=>b.value);
- const own=cleaned($('lean-own').value).toLowerCase();
- if(own&&!picked.includes(own))picked.push(own);
+ const ownParts=cleaned($('lean-own').value).toLowerCase().split(',').map(s=>s.trim()).filter(s=>s.length>0);
+ for(const p of ownParts){if(!picked.includes(p))picked.push(p);}
  return picked.slice(0,3);
 }
-document.querySelectorAll('input[name="lean"]').forEach(b=>b.addEventListener('change',()=>{
- if(gatherLeanings().length>3){b.checked=false;status('Three is the most the story can lean on.');}
-}));
+function leaningsPickedCount(){
+ const picked=Array.from(document.querySelectorAll('input[name="lean"]:checked')).map(b=>b.value);
+ const ownParts=cleaned($('lean-own').value).toLowerCase().split(',').map(s=>s.trim()).filter(s=>s.length>0);
+ for(const p of ownParts){if(!picked.includes(p))picked.push(p);}
+ return picked.length;
+}
+document.querySelectorAll('input[name="lean"]').forEach(b=>b.addEventListener('change',()=>leaningsCap(b)));
+fetch(LEANINGS_ROAD+'?leanings').then(r=>r.ok?r.json():null).then(ans=>{
+ if(!ans||ans.ok!==true||!ans.record||!(ans.record.terms instanceof Array))return;
+ const terms=ans.record.terms.filter(t=>typeof t==='string'&&t.trim().length>0).map(t=>t.trim().toLowerCase());
+ if(terms.length){leaningsTerms=terms;drawLeanings();}
+}).catch(()=>{});
 function leaningQuestKey(){
  const terms=gatherLeanings();
  for(const t of terms){
@@ -882,6 +936,7 @@ $('form').addEventListener('submit',e=>{
  e.preventDefault();
  const a=collect();
  if(!a.characterName){$('name').setCustomValidity('Enter a character name.');$('name').reportValidity();return;}
+ if(leaningsPickedCount()>3)status('Three is the most the story can lean on — the first three of thy loves stand.');
  if(changes()&&!window.confirm('Replace your edited backstory with a new draft?'))return;
  version=roll();draftNumber=1;show(version,a);
 });
