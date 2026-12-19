@@ -259,11 +259,24 @@
     if(isNaN(d.getTime())) return iso;
     return d.toLocaleString();
   }
+  /* The sex and the age group stand beside every character
+     this page names (the Admin's order, 2026-12-19), in the
+     standing form: Female and 30–39 are what stand when a
+     character's keeping names neither — the same defaults the
+     Character Page and the import read by. */
+  var AGE_GROUPS = ["under-18","18-29","30-39","40-49","50-59","60-69","70-79","80-89","90+"];
+  function ageWords(band){
+    if(band === "under-18") return "Under 18";
+    if(band === "90+") return "90 and over";
+    return String(band || "").replace("-", "\u2013");
+  }
   function partyWords(chars){
     var parts = [];
     for(var i=0;i<chars.length;i++){
       var c = chars[i];
-      parts.push(c.byname ? (c.name + " (" + c.byname + ")") : c.name);
+      var sex = c.sex === "male" ? "Male" : "Female";
+      var band = AGE_GROUPS.indexOf(c.ageGroup) >= 0 ? ageWords(c.ageGroup) : "30\u201339";
+      parts.push((c.byname ? (c.name + " (" + c.byname + ")") : c.name) + " \u2014 " + sex + " \u00B7 " + band);
     }
     return parts.join(" \u00B7 ");
   }
