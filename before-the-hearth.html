@@ -35,6 +35,10 @@ button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disa
 .quest-check{display:block;cursor:pointer;margin-bottom:.35rem}
 .quest-check input{width:1.15rem;min-height:0;height:1.15rem;vertical-align:middle;margin:0 .4rem .12rem 0;accent-color:#30573c;box-shadow:none}
 #quest-preview{border-top:1px solid #ad8b5a;margin-top:.6rem}
+.quest-rules{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;margin:.85rem 0;padding:.65rem .85rem;min-width:0}
+.quest-rules p{margin:.1rem 0 .4rem}
+.quest-rules ul{margin:.2rem 0 .3rem;padding-left:1.25rem}
+.quest-rules li{margin:.18rem 0}
 .brew-rule{border-top:1px solid #d3c29c;padding-top:.5rem}
 @media(max-width:930px){.brew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){.brew-grid{grid-template-columns:minmax(0,1fr)}}
@@ -198,6 +202,10 @@ main section{padding:clamp(1.25rem,3vw,2.05rem)}
 <p class="muted"><strong>For your visit:</strong> <span id="quest-visit"></span> The clues are fictional. Nothing is hidden at the stop.</p>
 </div>
 </fieldset>
+<div class="quest-rules" id="quest-rules-box">
+<p class="muted"><strong>The Hearth's quest rules</strong> — every quest is measured against these:</p>
+<ul id="quest-rules-list"></ul>
+</div>
 <div class="actions"><button class="primary" id="copy" type="button">Copy backstory</button><button id="reroll" type="button">Try another draft</button><button id="saveText" type="button">Save text</button><button id="saveJson" type="button">Download full character</button><button id="savePrintable" type="button">Download printable copy</button></div>
 <div class="actions"><button id="readMe" type="button">Read this to me</button></div>
 <p id="voiceNote" class="muted" role="status" aria-live="polite"></p>
@@ -388,25 +396,132 @@ const places=[
 const originDefaults=['Shor’s Stone','Riften','a settlement on the edge of the pine forest'];
 let version=0,draftNumber=1,generated=null,lastDraft='';
 const pick=(a,i)=>a[i%a.length];
+/* The special quests (the Admin's orders, 2026-12-19). The
+   four standing charges stand here in their form; their
+   texts were reworked the same day to flow in the Hart of
+   the Rim's vein, each carrying the capture-don't-take form
+   in the Hearth's words: nothing is picked and nothing is
+   taken away — what the guest brings back is a picture, a
+   sketch, or a few honest lines. Where a charge's place is
+   also a find on Trails and Finds, the charge carries the
+   find's code as its findCode, and the two agree: the hart's
+   painted elk is the Payson Elk Parade, find A21 (its stop
+   reference stands empty, as settled — no stop in the Guest
+   Driving GPS index is the one painted elk); the waystone's
+   Green Valley Park is find A09, the same code as its stop.
+   Quests beyond the four come from Trails and Finds itself
+   (the Admin's rule, the same day): a find is a find, and
+   when it is chosen as a quest, it is a quest. The chosen
+   finds stand in the Trails and Finds record,
+   trails-quests.json, beside the finds' own data on the test
+   stand; this page reads that record and joins each chosen
+   find's quest to the offer and to the draft turning below,
+   so a quest is never kept in a list apart from the finds. */
 const sideQuests={
- elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'',
+ elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'',findCode:'A21',
   storyText:'Before the guest rose from the hearthstone, Muggy slid a slip of ash bark across the table. “Where the painted hart keeps watch, look for the sort of shade a starflower would choose. Bring back no stem and no petal. A sketch or a few honest lines will serve; some secrets wilt when plucked.”',
-  journalPrompt:'Visit the painted elk. From the visitor area, sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
+  journalPrompt:'Visit the painted elk (find A21 on Trails and Finds). From the visitor area, sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
  attic:{id:'the-thing-with-two-names',title:'The Thing with Two Names',locationRef:'G00083',
-  storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “At the curiosity shop, find a thing with two names: the one on its tag and the one a bard would give it. You needn’t buy it. Bring me the second name and tell me what an old jarl might once have used it for.”',
-  journalPrompt:'If Explore the Attic (G00083 in Guest Driving GPS) is open, choose something on display. Invent a Skyrim name and a past life for it in your journal. No purchase needed.'},
+  storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “In the attic of curiosities, find a thing with two names: the one on its tag, and the one a bard would sing. Take it from no shelf. A picture, a sketch, or a few honest lines will serve — bring me the second name, and tell me what an old jarl might once have used it for.”',
+  journalPrompt:'If Explore the Attic (G00083 in Guest Driving GPS) is open, choose something on display. Photograph it or sketch it, invent a Skyrim name and a past life for it, and write them in your journal. Leave the thing on its shelf; no purchase needed.'},
  cup:{id:'a-cup-for-the-road',title:'A Cup for the Road',locationRef:'G00221',
-  storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “Bring back a scent, a sound, or the look of something fresh from the oven. Give it a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
-  journalPrompt:'If Common Grounds Coffee House (G00221 in Guest Driving GPS) is open, notice one scent, sound, or sight and turn it into a Skyrim inn’s special. You don’t have to buy anything.'},
- lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A09',
-  storyText:'Muggy turned the traveler’s map around. “At the still water, choose a landmark worth trusting in a mist. Give it a name a tired courier could remember. Leave the place as you found it; the only mark you need to make is on the map.”',
-  journalPrompt:'From a public path at Green Valley Park (A09 in Guest Driving GPS), pick a landmark. Sketch or describe it and give it a Skyrim name. Stay on the path.'}
+  storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “At the coffee house, keep your coin in your pocket and your senses open. Bring back a scent, a sound, or the look of something fresh from the oven — take nothing away but what you noticed. A few honest lines will serve; give what you found a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
+  journalPrompt:'If Common Grounds Coffee House (G00221 in Guest Driving GPS) is open, notice one scent, sound, or sight. Write it in your journal and turn it into a Skyrim inn’s special. Leave everything as you found it; you don’t have to buy anything.'},
+ lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A09',findCode:'A09',
+  storyText:'Muggy turned the traveler’s map around and set one finger on the still water. “At the lake’s edge, choose a landmark worth trusting in a mist. Take no stone, and move no branch. A picture, a sketch, or a few honest lines will serve — give it a name a tired courier could remember, and leave the shore as you found it.”',
+  journalPrompt:'From a public path at Green Valley Park (A09 in Guest Driving GPS; find A09 on Trails and Finds), pick a landmark. Photograph it or sketch it, give it a Skyrim name, and write it in your journal. Stay on the path, and leave the place as you found it.'}
 };
+/* The quests that come from the finds: read at the page's
+   opening from the Trails and Finds record and joined to
+   the offer. A record that cannot be read leaves the four
+   standing charges as they are — the page says nothing of
+   it, and the offer stands whole without the finds' quests
+   for that opening. */
+const TRAILS_QUESTS_ROAD='https://claypnw.github.io/test-stand/trails-quests.json';
+fetch(TRAILS_QUESTS_ROAD).then(function(r){return r.ok?r.json():null;}).then(function(rec){
+ if(!rec||!Array.isArray(rec.quests))return;
+ rec.quests.forEach(function(e){
+  if(!e||!e.quest||!e.quest.id||sideQuests['find-'+String(e.findCode||'').toLowerCase()])return;
+  var q={id:e.quest.id,title:e.quest.title,locationRef:e.quest.locationRef||'',findCode:e.findCode,
+   storyText:e.quest.storyText,journalPrompt:e.quest.journalPrompt};
+  sideQuests['find-'+String(e.findCode).toLowerCase()]=q;
+ });
+}).catch(function(){});
+/* THE QUEST RULES RECORD (the quest rules round, 2026-12-19 —
+   the Admin's order: the rules that say what a quest can be,
+   and the leanings, are kept by the Admin on the Quest Rules
+   page of the Admin menu, and this build follows what that
+   page's record says): the record is one file,
+   settings/quest-rules.json in the stories repository, read
+   through the journal program when this page opens. The rules
+   are shown in the box beside the quest offer, as the build's
+   own list. The leanings shape the writing: a light leaning
+   touches the backstory's background once; a strong one
+   colors the background through; a heavy one colors the
+   background and the talk by the fire — and a quest that
+   names a strong or heavy leaning's term is offered first.
+   If the record cannot be read, this page works exactly as
+   it did before the Quest Rules page existed — the rules
+   built in below are shown — and nothing is said of it to
+   the guest. */
+const QUEST_RULES_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
+const BUILT_IN_RULES=[
+ 'A quest is a charge: one named task, given to the traveler in the Hearth\'s own words.',
+ 'Quests are drawn from Trails and Finds, and a quest sends the traveler to a real place from the Hearth\'s lists. A find picked as a quest is a quest.',
+ 'Nothing in a quest is made up. A riddle is a riddle with an answer: every riddle\'s answer is a real thing, read in a record — a published picture, the parade\'s own list, or the stop index. A mark is used only if it has been read; an unread mark is not used.',
+ 'Nothing is hidden at the stop. A quest never sends a guest to dig, to move anything, or to uncover anything.',
+ 'Capture, do not take: what the guest brings back is a picture taken with a phone, a sketch, or a few honest lines of writing. The place is left as it was found — no stem and no petal taken.',
+ 'The writing measure is the Hart of the Rim: the same flow in every quest, and never the same words twice.',
+ 'The quest is built on the rules in this record — the Quest Rules file that the Admin and Muggy can both open and change. The rules stand in that file, and the quest follows them.',
+ 'A quest never points directly to where the guest goes, and never tells the guest what the end result is supposed to be. The guest figures out the quest\'s answer by answering all the riddles.',
+ 'The riddles are easy to figure out, and the places are easy to find — worked out from the riddle, or hunted inside a red circle on the map.',
+ 'Each riddle\'s answer is one piece. The pieces together are the quest\'s answer.'
+];
+let questRulesList=BUILT_IN_RULES.slice();
+let questLeanings=[];
+function drawQuestRules(){
+ const ul=$('quest-rules-list');if(!ul)return;
+ ul.replaceChildren(...questRulesList.map(r=>textNode('li',r)));
+}
+function leaningQuestKey(){
+ for(const L of questLeanings){
+  if(!L||!L.term||L.weight==='light')continue;
+  const t=String(L.term).toLowerCase();
+  for(const k of Object.keys(sideQuests)){
+   const q=sideQuests[k];
+   if((q.title+' '+q.storyText+' '+q.journalPrompt).toLowerCase().includes(t))return k;
+  }
+ }
+ return null;
+}
+function leaningBeats(){
+ let bg='',fire='';
+ for(const L of questLeanings){
+  if(!L||!L.term)continue;
+  const t=String(L.term);
+  if(L.weight==='light'){
+   bg+=' Talk on the road behind them often turned to '+t+'.';
+  }else if(L.weight==='strong'){
+   bg+=' Talk on the road behind them often turned to '+t+', and more than once '+t+' had crossed their path before the Hearth; the memory rode with them.';
+  }else if(L.weight==='heavy'){
+   bg+=' Talk on the road behind them often turned to '+t+', and more than once '+t+' had crossed their path before the Hearth; the memory rode with them.';
+   fire+=' By the fire, the talk turned to '+t+' before it turned to sleep.';
+  }
+ }
+ return {bg,fire};
+}
+fetch(QUEST_RULES_ROAD+'?questrules').then(function(r){return r.ok?r.json():null;}).then(function(ans){
+ if(!ans||!ans.ok||!ans.record)return;
+ if(Array.isArray(ans.record.rules)&&ans.record.rules.length)questRulesList=ans.record.rules;
+ if(Array.isArray(ans.record.leanings))questLeanings=ans.record.leanings;
+ drawQuestRules();
+}).catch(function(){});
+drawQuestRules();
 const sideQuestByTrade={healer:'elk',scout:'elk',smith:'attic',trader:'attic',scribe:'attic',inn:'cup',cook:'cup',adventurer:'lake',assassin:'lake'};
 let offeredQuest=null;
 function selectedQuest(){return $('accept-quest').checked?offeredQuest:null;}
 function showQuestOffer(role,keepId,questKey){
- offeredQuest=(questKey&&sideQuests[questKey])?sideQuests[questKey]:sideQuests[sideQuestByTrade[role]||'lake'];
+ offeredQuest=(questKey&&sideQuests[questKey])?sideQuests[questKey]:sideQuests[(!keepId?leaningQuestKey():null)||sideQuestByTrade[role]||'lake'];
  $('accept-quest').checked=!!keepId&&offeredQuest.id===keepId;
  $('quest-offer').textContent=offeredQuest.title;
  $('quest-title').textContent=offeredQuest.title;
@@ -414,7 +529,18 @@ function showQuestOffer(role,keepId,questKey){
  $('quest-visit').textContent=offeredQuest.journalPrompt;
  $('quest-preview').hidden=!selectedQuest();
 }
-$('accept-quest').addEventListener('change',()=>{$('quest-preview').hidden=!selectedQuest();});
+const sealBreakSound=new Audio('seal-break.wav');
+sealBreakSound.preload='auto';
+$('accept-quest').addEventListener('change',()=>{
+ $('quest-preview').hidden=!selectedQuest();
+ if($('accept-quest').checked){
+  try{
+   sealBreakSound.currentTime=0;
+   const breaking=sealBreakSound.play();
+   if(breaking&&breaking.catch)breaking.catch(()=>{});
+  }catch(e){}
+ }
+});
 function storyWithQuest(s){
  const quest=selectedQuest();
  return quest?s+'\n\nSpecial quest: '+quest.title+'\n'+quest.storyText:s;
@@ -653,6 +779,7 @@ function storyFor(x,i) {
  const past=x.pastDetail?' They carried one memory from home: '+quote(x.pastDetail)+'.':'';
  const sight=x.seen?' They would later put one more sight into their account: '+quote(x.seen)+'.':'';
  const changed=way===ways.return?' It was the sort of change they might have missed if they’d relied on memory.':' It was a small thing, but it mattered more than the line on their map.';
+ const lean=leaningBeats();
  const workNote=x.formerLife||way!==ways.new
   ? ' Their old trade had taught them '+life[1]+', but there was always something a road could teach that a workshop or a village could not.'
   : ' Back home, they rarely asked for help. Out here, they were learning which directions to trust.';
@@ -662,11 +789,11 @@ function storyFor(x,i) {
    'The last house in '+origin+' had already slipped from sight when '+x.characterName+' took the road to '+to+'.',
    'The road to '+to+' began in '+origin+', but '+x.characterName+' would remember the first mile best.',
    'By the time '+x.characterName+' left '+origin+' behind, the name '+to+' had begun to sound less like a place and more like a promise.'
-  ],i)+' Before this trip, they had made a living '+life[0]+'.'+workNote+visual+past,
+  ],i)+' Before this trip, they had made a living '+life[0]+'.'+workNote+visual+past+lean.bg,
   missionBeat,
   way.approach+' One thing they knew how to do well was '+life[2]+'.',
   'Along the way they came across '+road[0]+'. There was also '+road[1]+'. They stopped to trade news of the road.'+changed+sight+'',
-  dep+' By the fire at this waypoint, they told Muggy why the next stop mattered.'+brewBeat,
+  dep+' By the fire at this waypoint, they told Muggy why the next stop mattered.'+lean.fire+brewBeat,
   way.question+' “'+road[3]+'” Muggy said. Then he offered '+way.gift+'.'+missionLead+' In the morning, he advised them to '+road[2]+'.',
   destinationDetail+'',
   way.action+' Outside, they looked back once at the Hearth. For now, '+to+' was still ahead.'
