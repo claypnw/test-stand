@@ -2009,7 +2009,17 @@
     if(cardWhole){
       need(card.front.name === v.characterName && card.front.arrivalDate === v.arrivalDate && card.front.season === v.season,
         "the traveler card in the file does not match the character it travels with.");
-      need(card.front.roleId === a.formerLife,
+      /* "Surprise me" (the fault found 2026-12-19, fixed the
+         same day): the guest may leave the trade at "Surprise
+         me" on Before the Hearth. The answers then carry no
+         trade, while the card carries the trade the page rolled
+         for the story. So when the answers name a trade, the
+         card's trade must be that very trade; when they name
+         none, the card's trade stands if it is one of the
+         trades the page offers. A trade the page does not offer
+         is refused either way, in the same plain words. */
+      need(card.front.roleId === a.formerLife ||
+        (a.formerLife === "" && IMPORT_TRADES.indexOf(card.front.roleId) >= 0),
         "the traveler card's trade does not match the character's former trade.");
       need(card.front.origin === a.origin && card.front.destination === a.destination,
         "the traveler card's road does not match the character's road.");
