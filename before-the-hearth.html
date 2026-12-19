@@ -163,6 +163,17 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
   .name-row .sex-part .pickrow{flex-wrap:nowrap}
   @media(max-width:760px){.name-row .sex-part{padding-right:2.75rem}}
   @media(max-width:560px){.name-row{flex-direction:column;align-items:stretch;gap:.45rem}.name-row .sex-part{padding-right:0}}
+  /* THE PAGE'S OWN LISTS (the Admin's orders, 2026-12-19): the
+     trade field and the two road fields draw their own lists —
+     the device's own menu drew the road lists at about double
+     spacing, and that spacing is the device's, not the page's,
+     to set. The page's rows stand at a little more than single
+     spacing: line height 1.2, with .14rem of air above and
+     below each row. */
+  .combo{position:relative}
+  .picklist{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:40;max-height:14.5rem;overflow-y:auto;background:#fff8e2;border:1px solid #ad8b5a;border-radius:6px;box-shadow:0 .35rem .8rem rgba(30,41,29,.25);padding:.15rem 0}
+  .picklist [role="option"]{padding:.14rem .55rem;line-height:1.2;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .picklist [role="option"]:hover,.picklist [role="option"].on{background:#e9d9ae}
   .lean-box{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;padding:.45rem .6rem .55rem}
   .lean-box .picklabel{margin-bottom:.15rem}
   .lean-row{gap:.1rem .7rem;line-height:1.25}
@@ -182,14 +193,13 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
 <div class="field"><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small>Only the group is asked — never a birth date, never an exact age.</small></div>
 <div class="field"><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</small></div>
 <div class="two">
-<div class="field"><label for="work">What did they do before traveling?</label><select id="work"><option value="">Surprise me</option><option value="smith">Smith’s apprentice</option><option value="scout">Trail scout</option><option value="healer">Herbalist</option><option value="scribe">Scribe</option><option value="trader">Caravan trader</option><option value="inn">Innkeeper</option><option value="cook">Cook</option><option value="adventurer">Adventurer</option><option value="assassin">Assassin (fictional)</option></select></div>
+<div class="field"><label for="work">What did they do before traveling?</label><div class="combo"><input id="work" maxlength="40" value="Surprise me"><div class="picklist" id="work-list" role="listbox" aria-label="Trades" hidden></div></div><small>Pick a trade from the list, type one of your own, or leave it at Surprise me and the story picks.</small></div>
 <div class="field"><label for="goal">Why did they set out?</label><select id="goal"><option value="">Give them a quest based on their trade</option><option value="promise">Keep a promise</option><option value="missing">Find someone</option><option value="start">Make a fresh start</option><option value="riddle">Solve a mystery</option><option value="belong">Find somewhere to belong</option></select></div>
 </div>
 <div class="two">
-<div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><input id="fromPlace" maxlength="50" list="places" placeholder="Shor’s Stone"></div>
-<div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><input id="toPlace" maxlength="50" list="places" placeholder="Riften"></div>
+<div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><div class="combo"><input id="fromPlace" maxlength="50" placeholder="Shor’s Stone"><div class="picklist" id="from-list" role="listbox" aria-label="Places" hidden></div></div></div>
+<div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><div class="combo"><input id="toPlace" maxlength="50" placeholder="Riften"><div class="picklist" id="to-list" role="listbox" aria-label="Places" hidden></div></div></div>
 </div>
-<datalist id="places"><option value="Darkwater Crossing"><option value="Dawnstar"><option value="Dragon Bridge"><option value="Falkreath"><option value="Helgen"><option value="Ivarstead"><option value="Karthwasten"><option value="Kynesgrove"><option value="Markarth"><option value="Morthal"><option value="Old Hroldan"><option value="Riften"><option value="Riverwood"><option value="Rorikstead"><option value="Shor’s Stone"><option value="Solitude"><option value="Stonehills"><option value="Whiterun"><option value="Windhelm"><option value="Winterhold"></datalist>
 <div class="field"><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select></div>
 <div class="field"><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small>What the traveler does matters more than any title.</small></div>
 <div class="field"><label for="seen">What have they seen on this trip? <small>(Optional)</small></label><textarea id="seen" rows="2" maxlength="150" placeholder="Blue lanterns on an empty wagon"></textarea></div>
@@ -666,7 +676,73 @@ function storyWithQuest(s){
  const quest=selectedQuest();
  return quest?s+'\n\nSpecial quest: '+quest.title+'\n'+quest.storyText:s;
 }
-const getTrade=(wanted,i)=>Object.hasOwn(work,wanted)?wanted:pick(Object.keys(work).filter(k=>k!=='assassin'),i);
+/* The trades (the Admin's orders, 2026-12-19): the "What did
+   they do before traveling?" field offers a big list of the
+   trades people hold in Skyrim — the trades themselves, never
+   the helper level: Smith stands, and no apprentice, assistant,
+   or helper form stands anywhere in the list. The names are
+   drawn from the game's own record (UESP Wiki — Skyrim's NPC
+   professions and merchant services: Adventurer, Alchemist,
+   Apothecary, Armorer, Baker, Bard, Beekeeper, Blacksmith,
+   Butcher, Candlemaker, Carpenter, Enchanter, Farmer, Fisher,
+   Fletcher, Guard, Hunter, Innkeeper, Jeweler, Mercenary,
+   Messenger's kin the Courier, Miner, Priest, Sailor, Scholar,
+   Shopkeeper, and the rest as they stand here). Each listed
+   trade carries the key of the story material it is told with.
+   "Surprise me" stands at the head of the list, as it did.
+   A guest may type a trade of their own instead: a typed trade
+   rides the character file as written, its story is told with
+   a rolled trade's material, and its quest offer falls to the
+   standing default offer, as an unnamed trade always has. */
+const trades=[
+ ['Adventurer','adventurer'],['Alchemist','healer'],['Apothecary','healer'],['Armorer','smith'],['Assassin','assassin'],
+ ['Baker','cook'],['Bard','scribe'],['Beekeeper','cook'],['Blacksmith','smith'],['Butcher','cook'],
+ ['Candlemaker','smith'],['Carpenter','smith'],['Caravan trader','trader'],['Clothier','trader'],['Cook','cook'],
+ ['Courier','scout'],['Enchanter','scribe'],['Explorer','adventurer'],['Farmer','cook'],['Fence','trader'],
+ ['Fisher','scout'],['Fletcher','smith'],['Forester','scout'],['Guard','adventurer'],['Healer','healer'],
+ ['Herbalist','healer'],['Hostler','inn'],['Hunter','scout'],['Innkeeper','inn'],['Jeweler','smith'],
+ ['Lumberjack','scout'],['Mage','scribe'],['Mercenary','adventurer'],['Merchant','trader'],['Miller','cook'],
+ ['Miner','smith'],['Peddler','trader'],['Priest','healer'],['Sailor','scout'],['Scholar','scribe'],
+ ['Scout','scout'],['Scribe','scribe'],['Shopkeeper','trader'],['Smith','smith'],['Soldier','adventurer'],
+ ['Tanner','smith'],['Thief','scout'],['Trader','trader']
+];
+const tradeNamesByKey={smith:'Smith',scout:'Scout',healer:'Herbalist',scribe:'Scribe',trader:'Caravan trader',inn:'Innkeeper',cook:'Cook',adventurer:'Adventurer',assassin:'Assassin'};
+const sameWord=v=>String(v||'').trim().replace(/\s+/g,' ').replace(/’/g,"'").toLowerCase();
+const listedTrade=w=>trades.find(t=>sameWord(t[0])===sameWord(w))||null;
+const rolledEntry=i=>pick(trades.filter(t=>t[1]!=='assassin'),i);
+const getTrade=(wanted,i)=>{ if(!wanted)return rolledEntry(i)[1]; const hit=listedTrade(wanted); if(hit)return hit[1]; if(Object.hasOwn(work,wanted))return wanted; return rolledEntry(i)[1]; };
+const tradeName=(x,i)=>{ const fl=x.formerLife||''; if(!fl)return rolledEntry(i)[0]; const hit=listedTrade(fl); if(hit)return hit[0]; if(Object.hasOwn(work,fl))return tradeNamesByKey[fl]; return fl; };
+/* The quest offer keys off the trades it names: a listed trade
+   (or a story key from an older file) offers by its key; a
+   typed trade names none of them, so its offer falls to the
+   standing default — the leaning's quest first, then the lake. */
+const questTrade=(x,i)=>{ const fl=x.formerLife||''; if(fl&&!listedTrade(fl)&&!Object.hasOwn(work,fl))return null; return getTrade(fl,i); };
+const tradeAnswer=()=>{ const t=cleaned($('work').value); if(!t||sameWord(t)==='surprise me')return ''; const hit=listedTrade(t); return hit?hit[0]:t; };
+/* The page's own lists, for the trade field and the two road
+   fields: rows drawn by the page at the tight spacing above.
+   Typing one's own words stands as it always has — the list
+   offers, it does not bind. */
+function attachCombo(input,list,items,wholeWhen){
+ let active=-1,shown=[];
+ const hide=()=>{ list.hidden=true; active=-1; input.setAttribute('aria-expanded','false'); };
+ const render=()=>{ let q=sameWord(input.value); if(wholeWhen&&q===sameWord(wholeWhen))q=''; shown=items.filter(n=>!q||sameWord(n).includes(q));
+  list.replaceChildren(...shown.map((n,idx)=>{ const d=document.createElement('div'); d.setAttribute('role','option'); d.textContent=n; if(idx===active)d.className='on';
+   d.addEventListener('pointerdown',e=>{ e.preventDefault(); input.value=n; hide(); input.dispatchEvent(new Event('input',{bubbles:true})); }); return d; }));
+  list.hidden=!shown.length; input.setAttribute('aria-expanded',String(!list.hidden)); };
+ input.setAttribute('role','combobox'); input.setAttribute('aria-expanded','false'); input.setAttribute('aria-haspopup','listbox');
+ input.addEventListener('focus',render);
+ input.addEventListener('input',()=>{ active=-1; render(); });
+ input.addEventListener('blur',()=>setTimeout(hide,120));
+ input.addEventListener('keydown',e=>{
+  if(list.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){ render(); return; }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(!shown.length)return; e.preventDefault(); active=(active+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length; render(); const on=list.children[active]; if(on)on.scrollIntoView({block:'nearest'}); }
+  else if(e.key==='Enter'&&!list.hidden&&active>=0&&shown[active]){ e.preventDefault(); input.value=shown[active]; hide(); }
+  else if(e.key==='Escape'){ hide(); }
+ });
+}
+attachCombo($('work'),$('work-list'),['Surprise me',...trades.map(t=>t[0])],'Surprise me');
+attachCombo($('fromPlace'),$('from-list'),places.map(p=>p[0]));
+attachCombo($('toPlace'),$('to-list'),places.map(p=>p[0]));
 const brews=[
  ['frostleaf','Frostleaf Draught','Mint and lemon','reveals tracks hidden beneath frost','Keeping to a faint trail when the weather turns',['scout','adventurer','missing','winter','new'],'Steep one peppermint tea bag in 1 cup hot water for 5 minutes. Remove the bag and add ½ teaspoon lemon juice.'],
  ['ember-orchard','Ember Orchard','Apple and cinnamon','brings a forgotten promise to mind','Travelers carrying a promise home',['promise','trader','cook','inn','fall','winter'],'Steep one cinnamon-apple herbal tea bag in 1 cup hot water for 4–6 minutes. Remove the bag and add two thin apple slices.'],
@@ -811,7 +887,7 @@ function showBrews(picks,x,i){
  $('brews').hidden=false;holder.hidden=false;$('brew-reality').hidden=false;
 }
 const marks={
- smith:['Smith’s apprentice','M8 19h32l-5 7H28v7h10v5H10v-5h10v-7H12z M8 19l-3 5h8'],
+ smith:['Smith','M8 19h32l-5 7H28v7h10v5H10v-5h10v-7H12z M8 19l-3 5h8'],
  scout:['Trail scout','M24 5l15 19-15 19L9 24z M24 11l5 13-5 13-5-13z'],
  healer:['Herbalist','M24 42V16 M24 30c-11 0-17-5-17-14 10 0 17 6 17 14zm0-7c0-9 6-14 17-14-1 10-8 14-17 14z'],
  scribe:['Scribe','M8 13c7-3 13-2 16 3 3-5 9-6 16-3v22c-6-3-11-1-16 3-5-4-10-6-16-3zm16 3v22'],
@@ -829,7 +905,7 @@ function cardFacts(x,i){
  if(!x.origin&&key(from)===key(to))from=pick(originDefaults,i+1);
  const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
  const quest=chosen?chosen[1]:pick(missions[role],Math.floor(i/6))[1];
- return {name:x.characterName,role:marks[role][0],roleId:role,origin:from,destination:to,quest:quest[0].toUpperCase()+quest.slice(1),season:x.season,arrivalDate:x.arrivalDate};
+ return {name:x.characterName,role:tradeName(x,i),roleId:role,origin:from,destination:to,quest:quest[0].toUpperCase()+quest.slice(1),season:x.season,arrivalDate:x.arrivalDate};
 }
 function cardBundle(){
  if(!generated)return null;
@@ -868,7 +944,7 @@ const cleaned=v=>v.trim().replace(/\s+/g,' ');
 const fill=(template,key,value)=>template.replace(key,()=>value);
 function picked(name,fallback){const on=document.querySelector('input[name="'+name+'"]:checked');return on?on.value:fallback;}
 function collect(){
- return {characterName:cleaned($('name').value),sex:picked('sex','female'),ageGroup:picked('agegroup','30-39'),arrivalDate:$('arrival').value,formerLife:$('work').value,reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value),leanings:gatherLeanings()};
+ return {characterName:cleaned($('name').value),sex:picked('sex','female'),ageGroup:picked('agegroup','30-39'),arrivalDate:$('arrival').value,formerLife:tradeAnswer(),reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value),leanings:gatherLeanings()};
 }
 function storyFor(x,i) {
  const trade=getTrade(x.formerLife,i);
@@ -919,10 +995,9 @@ function show(i,a,move=true,keepQuestId=null,questKey=null){
  const label=dateLabel.format(new Date(arrivalDate+'T12:00:00Z'));
  $('scene').textContent='Arrival: '+label+' · '+generated.season[0].toUpperCase()+generated.season.slice(1);
  lastDraft=storyFor(generated,i);
- $('play-note').open=false;$('play-note').hidden=generated.formerLife!=='assassin';
- const role=getTrade(generated.formerLife,i);
+ $('play-note').open=false;$('play-note').hidden=getTrade(generated.formerLife,i)!=='assassin';
  showBrews(selectBrews(generated,i),generated,i);
- showQuestOffer(role,keepQuestId,questKey);
+ showQuestOffer(questTrade(generated,i),keepQuestId,questKey);
  $('story').value=lastDraft;$('story').scrollTop=0;showCard();
  $('draft-version').hidden=draftNumber===1;
  $('draft-version').textContent=draftNumber===1?'':'Draft '+draftNumber+' · Same answers, a new telling.';
@@ -942,7 +1017,7 @@ $('form').addEventListener('submit',e=>{
 });
 $('sample').addEventListener('click',()=>{
  if((generated||collect().characterName||['look','past','work','goal','fromPlace','toPlace','experience','seen'].some(id=>$(id).value))&&!window.confirm('Replace your current answers with the example?'))return;
- $('name').setCustomValidity('');$('name').value='Tova Ashmantle';document.querySelector('input[name="sex"][value="female"]').checked=true;document.querySelector('input[name="agegroup"][value="30-39"]').checked=true;$('work').value='healer';$('goal').value='';$('scale').value='grounded';
+ $('name').setCustomValidity('');$('name').value='Tova Ashmantle';document.querySelector('input[name="sex"][value="female"]').checked=true;document.querySelector('input[name="agegroup"][value="30-39"]').checked=true;$('work').value='Herbalist';$('goal').value='';$('scale').value='grounded';
  $('fromPlace').value='Shor’s Stone';$('toPlace').value='Riften';$('experience').value='return';$('seen').value='blue lanterns on an empty wagon';
  $('look').value='a pine-green cloak stitched with copper thread';
  $('past').value='Her older brother taught her to read the weather by the way pine needles moved.';
