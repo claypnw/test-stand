@@ -72,6 +72,7 @@
      "lines": [
       "What it is: the guest's backstory page and the Hearth's recipe book. Both stand live.",
       "Where it stands: today's rounds are done and read back — the voices, the hints, the leanings, the Skyrim places, and the history-only backstory. The Hearth ITIL stands at version 2.10.",
+      "The voice goes with the record: each character's file names its voice, and that voice reads the character on every page.",
       "What waits: your test of the updated pages."
      ]
     },
@@ -94,15 +95,7 @@
    ],
    "sections": [
     {
-     "items": [
-      {
-       "name": "A character file with the trade “Surprise me” is refused",
-       "lines": [
-        "Before the Hearth offers “Surprise me” as a trade, and the Character Page's import refuses a character file that carries it.",
-        "The fix is running now."
-       ]
-      }
-     ],
+     "items": [],
      "title": "Problems"
     },
     {
@@ -137,7 +130,8 @@
         "The read-back voices are in: the approved pair is locked, the voice follows the age group, the create tap starts the voice, and the button is gray while the voice is made and gold when it is ready. The voice check runs every 30 seconds, and every 15 seconds while the page stands open, for 30 minutes at a time.",
         "Tankards & Grapes stands in the Hearthmist with the local drinks, and the six picks are two morning drinks, two teas, and two night drinks.",
         "The Quest Rules page was built, put on the Admin menu, and taken away again at your later word; the rules stand inside the build.",
-        "The last round is in: 20 Skyrim places in both road fields, the backstory tells the character's history only, the quest is read aloud when its box is checked, five hints stand with each quest on both pages, and the guest picks their own leanings. The Hearth ITIL stands at version 2.10."
+        "The last round is in: 20 Skyrim places in both road fields, the backstory tells the character's history only, the quest is read aloud when its box is checked, five hints stand with each quest on both pages, and the guest picks their own leanings. The Hearth ITIL stands at version 2.10.",
+        "The voice goes with the record: the character file names its voice, the import keeps it on the character, and the same voice reads the character on every page of the guest set, in every making."
        ]
       },
       {
@@ -393,7 +387,7 @@
   }
  ],
  "tanPress": "pmxuz4yaq1yzfmg",
- "updated": "Saturday, December 19, 2026, 3:13 PM Arizona time",
+ "updated": "Saturday, December 19, 2026, 3:42 PM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
