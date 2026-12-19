@@ -228,6 +228,7 @@
   .backstory .bvoice{margin:0 0 10px}
   .backstory .vnote{font-size:14px;line-height:1.45;margin:6px 0 0}
   .backstory .bvoice audio{width:100%;margin-top:8px}
+  .backstory .bvoice button.voiceready{border-color:#c9a227;box-shadow:0 0 0 2px #c9a227 inset}
   .importshow{border:1px solid #6b5320;border-radius:8px;padding:10px 12px;margin-top:12px}
   .importshow p{margin:0 0 8px;font-size:16px;line-height:1.45}
   .importshow .btn{margin-top:4px}
@@ -657,28 +658,49 @@
      the standing words under their own heading — the character
      is a mysterious stranger whose past is not told. */
   /* Read this to me (the read-back round, 2026-12-19 — the
-     Admin's approved voices): the backstory is read aloud by a
+     Admin's approved voices; the timing round, the same day —
+     the Admin's design): the backstory is read aloud by a
      voice made for the character — a man's voice for a man, a
      woman's voice for a woman, the voice's age by the character's
-     age group — made on Muggy's side a little after the visit
-     is saved at the Hearth, and kept with the character in
-     the stories repository. The button asks the journal program
-     for that kept reading, sending the mark of this page's
-     story, so a story changed since its voice was made
-     is answered in plain words and no older draft is played as
-     the guest's own. No device voice is used, anywhere. */
+     age group — made on Muggy's side and kept with the character
+     in the stories repository. The bring-in tap is the trigger:
+     at that same moment the page files a voice request with
+     the journal program, and this block starts grayed, with a
+     line saying the voice is being made; the page asks the
+     serve road every ten seconds, and when the reading is kept
+     the button takes its working color and the line clears.
+     A character whose voice was asked for by an earlier save
+     keeps the plain tap below. Every ask sends the mark of
+     this page's story, so a story changed since its voice was
+     made is answered in plain words and no older draft is
+     played as the guest's own. No device voice is used,
+     anywhere. */
   function sha256hex(text){
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text))).then(function(buf){
       return Array.from(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
     });
   }
+  /* the story whose voice the bring-in tap asked for, and its
+     place; set by applyImport before the card is drawn again */
+  var voiceMakingStory = null;
+  var voiceMakingIndex = -1;
+  var voiceTimers = {};
   function voiceBlock(c, idx){
     var wrap = el("div", "bvoice");
     var btn = el("button", null, "Read this to me");
     btn.type = "button";
     var note = el("p", "vnote", "");
     var player = null;
-    btn.addEventListener("click", function(){
+    var blobUrl = "";
+    var mode = (voiceMakingStory !== null && idx === voiceMakingIndex &&
+                String(c.backstory) === voiceMakingStory) ? "making" : "ask";
+    function playBlob(){
+      if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
+      player.src = blobUrl;
+      note.textContent = "";
+      player.play();
+    }
+    function askNow(){
       var key = visitKey();
       var code = loadCode();
       if(key.missing || !code){
@@ -688,7 +710,7 @@
       note.textContent = "Asking the Hearth for thy voice\u2026";
       sha256hex(String(c.backstory)).then(function(hash){
         return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash }) });
+          body: JSON.stringify({ voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup }) });
       }).then(function(r){
         var ct = r.headers.get("Content-Type") || "";
         if(r.ok && ct.indexOf("audio") === 0){
@@ -700,7 +722,7 @@
           });
         }
         return r.json().then(function(j){
-          if(r.status === 404) note.textContent = "Thy voice is not made yet. It is made a little after thy visit is saved \u2014 try again soon.";
+          if(r.status === 404) note.textContent = "Thy voice is not made yet. The ask for it goes out at the bring-in, and for a story set here, when the visit is saved \u2014 and the making takes a little while. Try again soon.";
           else if(r.status === 409) note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
           else note.textContent = (j && j.error) || "Thy voice could not be asked for. Try again in a little while.";
         }, function(){ note.textContent = "Thy voice could not be asked for. Try again in a little while."; });
@@ -708,7 +730,72 @@
         mhErrLog("asking for the character's voice", e, "the ask was answered in plain words on the page and the page went on");
         note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Try again in a little while.";
       });
+    }
+    btn.addEventListener("click", function(){
+      if(mode === "ready"){ playBlob(); return; }
+      if(mode === "ask"){ askNow(); }
     });
+    if(mode === "making"){
+      btn.disabled = true;
+      note.textContent = "Thy voice is being made \u2014 this button will light when the reading is ready.";
+      if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+      var tries = 0;
+      var poll = function(){
+        if(mode !== "making") return;
+        tries++;
+        sha256hex(String(c.backstory)).then(function(hash){
+          var key = visitKey();
+          var code = loadCode();
+          var body;
+          if(!key.missing && key.pin && code){
+            body = { voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup };
+          } else {
+            var ar = "";
+            try { ar = localStorage.getItem(START_KEY) || ""; } catch(e){ ar = ""; }
+            body = { voice: true, name: c.name, arrival: ar, hash: hash, sex: c.sex, ageGroup: c.ageGroup };
+          }
+          return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body) });
+        }).then(function(r){
+          if(mode !== "making") return;
+          var ct = r.headers.get("Content-Type") || "";
+          if(r.ok && ct.indexOf("audio") === 0){
+            return r.blob().then(function(b){
+              if(mode !== "making") return;
+              blobUrl = URL.createObjectURL(b);
+              mode = "ready";
+              if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+              if(voiceMakingStory === String(c.backstory)){ voiceMakingStory = null; voiceMakingIndex = -1; }
+              btn.disabled = false;
+              btn.classList.add("voiceready");
+              note.textContent = "Thy voice is ready \u2014 tap to hear thy story.";
+            });
+          }
+          if(r.status === 409){
+            mode = "ask";
+            if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+            btn.disabled = false;
+            note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
+            return;
+          }
+          if(tries >= 90){
+            mode = "ask";
+            if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+            btn.disabled = false;
+            note.textContent = "Thy voice is taking longer than is usual, and it is still being made. Tap the button in a little while, and it will ask again.";
+          }
+        }).catch(function(){
+          if(tries >= 90 && mode === "making"){
+            mode = "ask";
+            if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+            btn.disabled = false;
+            note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Tap the button to ask again.";
+          }
+        });
+      };
+      poll();
+      voiceTimers[idx] = setInterval(poll, 10000);
+    }
     wrap.appendChild(btn);
     wrap.appendChild(note);
     return wrap;
@@ -1998,6 +2085,27 @@
         if(dd && dd.length !== undefined){ dd[0] = v.arrivalDate; localStorage.setItem(DATES_KEY, JSON.stringify(dd)); }
       }
     } catch(e){ mhErrLog("standing the arrival day from the character file as the first day's date", e, "the days' dates keeping was left as it stood and the page went on"); }
+    /* the voice request (the timing round, 2026-12-19 — the
+       Admin's design): the bring-in tap is the trigger. The
+       request is filed at this same moment, carrying the story,
+       the sex, and the age group — and the visit's PIN and code
+       when they stand — and the backstory block drawn below
+       starts in its grayed, being-made form. A filing that
+       fails is not the end of the road: the visit's own voice
+       check names the character once the visit is saved, and
+       the voice is made from the saved visit. */
+    voiceMakingStory = c.backstory;
+    voiceMakingIndex = 0;
+    (function(){
+      var key = visitKey();
+      var code = loadCode();
+      var body = { voicerequest: true, name: c.name, arrival: v.arrivalDate,
+        sex: c.sex, ageGroup: c.ageGroup, story: c.backstory, index: 0 };
+      if(key && !key.missing && key.pin && code){ body.pin = key.pin; body.code = seenOf(code); }
+      fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body) })
+      .catch(function(e){ mhErrLog("filing the voice request at the bring-in", e, "the visit's own voice check still names the character once the visit is saved"); });
+    })();
     save();
     render();
     showArrival();
