@@ -161,8 +161,13 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
   .name-row .name-part{flex:1 1 auto;min-width:0}
   .name-row .sex-part{flex:none}
   .name-row .sex-part .pickrow{flex-wrap:nowrap}
+  /* The word Sex is the title over the Male and Female picks and
+     stands centered over the two of them taken as one group (the
+     Admin's word, 2026-12-19): the label is centered over the
+     pair, and where the row stacks, the pair centers under it. */
+  .name-row .sex-part .picklabel{text-align:center}
   @media(max-width:760px){.name-row .sex-part{padding-right:2.75rem}}
-  @media(max-width:560px){.name-row{flex-direction:column;align-items:stretch;gap:.45rem}.name-row .sex-part{padding-right:0}}
+  @media(max-width:560px){.name-row{flex-direction:column;align-items:stretch;gap:.45rem}.name-row .sex-part{padding-right:0}.name-row .sex-part .pickrow{justify-content:center}}
   /* THE PAGE'S OWN LISTS (the Admin's orders, 2026-12-19): the
      trade field and the two road fields draw their own lists —
      the device's own menu drew the road lists at about double
