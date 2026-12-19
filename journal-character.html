@@ -279,7 +279,7 @@
        carries the checks. -->
   <div class="pickblock" id="importBlock">
     <p class="pickq">Thy backstory, made Before the Hearth</p>
-    <p class="picknote">The backstory comes first in the visit: it is made on the Before the Hearth page, before this page is filled in. If thou madest thy backstory there and downloaded thy character file, thou canst bring it in here. The page reads the file on this device alone &mdash; nothing is sent anywhere &mdash; checks it against the Hearth&rsquo;s own rules, and shows thee what stands in it before anything is brought in. A file that does not pass the checks brings nothing in, and the page says why in plain words. Thy name, where thou camest from, where thou art going, and the day you arrive take the file&rsquo;s values, and thy backstory stands on thy character below, to ride with thy visit when thou savest it at the Hearth.</p>
+    <p class="picknote">The backstory comes first in the visit: it is made on the Before the Hearth page, before this page is filled in. It is not a requirement: a guest who makes none is the Mysterious Stranger, and the standing words on thy character below tell that tale until a backstory of thine own takes their place. If thou madest thy backstory there and downloaded thy character file, thou canst bring it in here. The page reads the file on this device alone &mdash; nothing is sent anywhere &mdash; checks it against the Hearth&rsquo;s own rules, and shows thee what stands in it before anything is brought in. A file that does not pass the checks brings nothing in, and the page says why in plain words. Thy name, where thou camest from, where thou art going, and the day you arrive take the file&rsquo;s values, and thy backstory stands on thy character below, to ride with thy visit when thou savest it at the Hearth.</p>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
     <button class="btn" id="importBtn" type="button">Choose the character file</button>
     <div id="importPreview"></div>
@@ -522,6 +522,32 @@
     return changed;
   }
 
+  /* THE MYSTERIOUS STRANGER (the Admin's corrected ruling,
+     2026-12-19): the backstory is first in the visit, and it is
+     NOT a requirement — no gate stands on this page, and the
+     build goes on as it always did for a guest who makes no
+     backstory. A guest with none is the Mysterious Stranger: the
+     standing words below stand where their backstory would
+     stand — on the card, in the keeping, and in the book (the
+     book-maker holds the same words for a character whose
+     keeping carries none). The settle below sets the words into
+     the keeping when no backstory stands, the same housekeeping
+     road as settleBook; a backstory brought in from Before the
+     Hearth takes their place, and the words stand again only
+     while no backstory stands. */
+  var DEFAULT_BACKSTORY = "Of this traveler\u2019s road before the Hearth, nothing is told. They came out of the wild as the Mysterious Stranger: no home named, no kin spoken of, no tale of the years behind them. The Hearth does not press them. What they were is theirs to keep \u2014 their story begins at the door.";
+  function backstoryIsDefault(c){
+    return !!c && c.backstory === DEFAULT_BACKSTORY;
+  }
+  function settleDefault(){
+    if(!chars.length) return false;
+    var c = chars[0];
+    if(c.backstory && String(c.backstory).replace(/^\s+|\s+$/g, "")) return false;
+    if(c.backstory === DEFAULT_BACKSTORY) return false;
+    c.backstory = DEFAULT_BACKSTORY;
+    return true;
+  }
+
   var chars = read();
   if(!chars || chars.length === 0){ chars = [blank()]; save(); }
   for(var i=0;i<chars.length;i++){
@@ -540,6 +566,7 @@
   if(partyVis !== "guests") partyVis = "private";
   settleShape();
   settleBook();
+  settleDefault();
   save();
 
   var cardsEl = document.getElementById("cards");
@@ -620,10 +647,16 @@
      quest when one was taken up, and the Hearth's six picks.
      It is shown, not edited: the story is made and changed on
      the Before the Hearth page, and brought in again from
-     there. All guest words are set with textContent. */
+     there. All guest words are set with textContent.
+     THE MYSTERIOUS STRANGER (the Admin's corrected ruling,
+     2026-12-19): while no backstory stands, the block carries
+     the standing words under their own heading — the character
+     is a mysterious stranger whose past is not told. */
   function backstoryBlock(c){
     var box = el("div", "backstory");
-    box.appendChild(el("h3", null, "Thy backstory \u2014 made Before the Hearth"));
+    box.appendChild(el("h3", null, backstoryIsDefault(c)
+      ? "Thy backstory \u2014 the Mysterious Stranger"
+      : "Thy backstory \u2014 made Before the Hearth"));
     var parts = String(c.backstory).split(/\n\n+/);
     for(var i=0;i<parts.length;i++){
       if(parts[i]) box.appendChild(el("p", null, parts[i]));
