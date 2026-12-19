@@ -32,9 +32,9 @@
     {
      "lines": [
       "719 names in all. 443 are done. 276 are not yet on the page.",
-      "49 names stand ready and go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold."
+      "49 names stand ready and go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 \u2014 Alma Medical Clinic \u2014 on Clay's hold."
      ],
-     "title": "The Gilded Pages — health care entries"
+     "title": "The Gilded Pages \u2014 health care entries"
     },
     {
      "lines": [
@@ -58,8 +58,8 @@
     },
     {
      "lines": [
-      "What it is: the Gilded Pages web page — the list of shops and care places.",
-      "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
+      "What it is: the Gilded Pages web page \u2014 the list of shops and care places.",
+      "Where it stands: 443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 \u2014 Alma Medical Clinic \u2014 on Clay's hold.",
       "What waits: nothing. The written questions about missing pieces are closed under Clay's rules of December 18, 2026; the entries carry what stands, with a short note where a piece is in question."
      ],
      "name": "The Gilded Pages"
@@ -85,7 +85,7 @@
         "The guest pages stand built and checked in the test place.",
         "They are not ready to go live. Work still stands on them. They do not wait on you."
        ],
-       "name": "The Hearth's Door — the guest pages are not ready to go live"
+       "name": "The Hearth's Door \u2014 the guest pages are not ready to go live"
       }
      ],
      "title": "Questions"
@@ -105,8 +105,8 @@
       },
       {
        "lines": [
-        "The Gilded Pages web page — the list of shops and care places.",
-        "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold.",
+        "The Gilded Pages web page \u2014 the list of shops and care places.",
+        "443 of 719 health care names are done. 49 names go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 \u2014 Alma Medical Clinic \u2014 on Clay's hold.",
         "Waits: nothing. The written questions about missing pieces are closed under Clay's rules of December 18, 2026."
        ],
        "name": "The Gilded Pages"
@@ -175,7 +175,7 @@
  "done": [
   {
    "date": "December 18, 2026",
-   "text": "The Gilded Pages questions are closed at Clay's word: all 81 questions on the list are settled by his rules of December 18, 2026 — the phone numbers, hours, addresses, and open-or-closed pieces are settled by the standing rules and spelled out on the entry where in question. No questions from the list come to Clay again."
+   "text": "The Gilded Pages questions are closed at Clay's word: all 81 questions on the list are settled by his rules of December 18, 2026 \u2014 the phone numbers, hours, addresses, and open-or-closed pieces are settled by the standing rules and spelled out on the entry where in question. No questions from the list come to Clay again."
   },
   {
    "date": "December 18, 2026",
@@ -191,7 +191,7 @@
   },
   {
    "date": "December 18, 2026",
-   "text": "The Morning Scroll build's proof read now carries Clay's GitHub key, at Clay's word — the key road, not the wait — so its limit is 5,000 reads an hour in place of 60. Tested on the live road: the proof read ran and the copies matched."
+   "text": "The Morning Scroll build's proof read now carries Clay's GitHub key, at Clay's word \u2014 the key road, not the wait \u2014 so its limit is 5,000 reads an hour in place of 60. Tested on the live road: the proof read ran and the copies matched."
   },
   {
    "date": "December 17, 2026",
@@ -259,7 +259,7 @@
   "errors": [
    {
     "lines": [
-     "The X Docs step stopped again on a Drive rate limit in the night's X post log runs (the December 18 nightly run and the December 19 second run, both naming the fault in full). The posts themselves were folded in and published — 44 posts in the nightly run and 43 posts in the second run — and only the X Docs step stands undone.",
+     "The X Docs step stopped again on a Drive rate limit in the night's X post log runs (the December 18 nightly run and the December 19 second run, both naming the fault in full). The posts themselves were folded in and published \u2014 44 posts in the nightly run and 43 posts in the second run \u2014 and only the X Docs step stands undone.",
      "Solution: under the rate-limit rule there is no retry now; the next nightly run retries the step when Drive allows."
     ],
     "number": 1,
@@ -278,10 +278,10 @@
    {
     "lines": [
      "This work comes first when nothing else is running. The counts stand in four groups:",
-     "(a) Done in full — 21: the check stands inside a real production job, the job calls it on every run, and it can stop that job. Proven at a real run.",
-     "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
-     "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
-     "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
+     "(a) Done in full \u2014 21: the check stands inside a real production job, the job calls it on every run, and it can stop that job. Proven at a real run.",
+     "(b) Wired, proof still owed \u2014 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
+     "(c) Re-homed \u2014 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
+     "(d) Nothing to do \u2014 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
      "Next step: gate 89's next proof point is the December 20 maker finds run at 4:00 AM, only if its step-5b runner call stands in the job text by then. Gates 113 and 114 are judged at the Hearth check-in today, Saturday, December 19 at 4:54 PM, only if that run adds items and publishes. The early audit today moved no gate."
     ],
     "number": 7,
@@ -292,14 +292,14 @@
      "Clay used to program in SQL. When he asks, Muggy shows him how a page like this one could be recreated with a SQL command, as a refresher. Not started; waits for Clay to raise it."
     ],
     "number": 8,
-    "title": "SQL refresher — parked for a later talk"
+    "title": "SQL refresher \u2014 parked for a later talk"
    },
    {
     "lines": [
-     "When a set event happens, a set action starts — music or a soundtrack playing is the example. For a different discussion, not tonight. Not started; waits for Clay to raise it."
+     "When a set event happens, a set action starts \u2014 music or a soundtrack playing is the example. For a different discussion, not tonight. Not started; waits for Clay to raise it."
     ],
     "number": 9,
-    "title": "If-then-else with the journals, routes, and home devices — parked for a later talk"
+    "title": "If-then-else with the journals, routes, and home devices \u2014 parked for a later talk"
    }
   ],
   "reportAtMs": 1797685200000,
@@ -344,9 +344,9 @@
   {
    "lines": [
     "719 names in all. 443 are done. 276 are not yet on the page.",
-    "49 names stand ready and go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 — Alma Medical Clinic — on Clay's hold."
+    "49 names stand ready and go up in tonight's run. 60 names are held: 59 because too little stands in public view to settle the name and the place, and 1 \u2014 Alma Medical Clinic \u2014 on Clay's hold."
    ],
-   "title": "The Gilded Pages — health care entries"
+   "title": "The Gilded Pages \u2014 health care entries"
   },
   {
    "lines": [
@@ -356,6 +356,7 @@
    "title": "Trails and Finds"
   }
  ],
- "updated": "Saturday, December 19, 2026, 6:00 AM Arizona time",
+ "tanPress": "pmxuncopydshcgo",
+ "updated": "Saturday, December 19, 2026, 9:43 AM Arizona time",
  "waiting": []
 }
