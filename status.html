@@ -77,10 +77,18 @@
 </style>
 </head>
 <body>
-<!-- The Update button (Clay's order, 2026-12-18): one tap reads the
-     standing record fresh and draws every box again, and the line
-     beside it shows the time of the data it read. It stands in a slim
-     strip at the top; the boxes fill the page under it. -->
+<!-- The Update button (Clay's order, 2026-12-18; what it does set
+     right 2026-12-19): one tap sends a press down the press road —
+     the same road the choice buttons use — asking for the tan boxes
+     (the chat boxes, Waiting for Clay, Standing open) to be made
+     fresh from the standing record. Muggy's side does the making
+     and puts the fresh record out; the line beside the button
+     shows the time of the tan data the page stands on, and the
+     page keeps reading until the fresh record lands, then draws
+     every box again. The button does nothing to the blue report
+     boxes: they change only at the 6 AM, noon, and 6 PM report
+     runs, each with its own time in its title. The button stands
+     in a slim strip at the top; the boxes fill the page under it. -->
 <div class="updatebar"><button class="updatebtn" id="updatebtn" type="button">Update</button><span class="datatime" id="datatime"></span></div>
 <div class="board" id="board"></div>
 <script>
@@ -324,10 +332,11 @@ function wireResize(handle, el, id, mode) {
 // off the page at Clay's word (2026-12-17): a move or a resize already
 // saves itself when he lets go, and the saved layout reads back when
 // the page opens. The one button that stands now is the Update button
-// in the top corner (Clay's order, 2026-12-18): one tap reads the
-// standing record fresh and draws every box again, and the line
-// beside it shows the time of the data it read. That is the whole of
-// what the button does.
+// in the top corner (Clay's order, 2026-12-18). What the button does
+// was set right at Clay's word on 2026-12-19: a tap sends a press
+// down the press road asking for the tan boxes to be made fresh, and
+// the page then watches for the fresh record and draws every box
+// again when it lands. The reading code below carries the detail.
 function addLines(parent, lines) {
   (lines || []).forEach(function (line) {
     var p = document.createElement('p');
@@ -715,31 +724,39 @@ function drawBoard(d) {
 }
 // Clay's direction (2026-12-17): the record is read with no stored copy
 // (cache: 'no-store'), so a refresh always gets the newest file, never
-// one the browser kept from an earlier open. The Update button runs
-// this same fresh read and draws every box again; the line beside the
-// button shows the time of the data it read.
+// one the browser kept from an earlier open.
 var updateBtn = document.getElementById('updatebtn');
 var datatimeEl = document.getElementById('datatime');
-function loadAndDraw() {
-  updateBtn.disabled = true;
-  // A read that hangs gives up after 15 seconds and says so in the
-  // time line, the same limit the press road keeps; the button never
-  // stays dead with no word.
+// The "Data of" line names the tan boxes' time: the updated line of
+// the record the page last read. The blue report boxes carry their
+// own times in their titles and are no part of this line.
+var shownUpdated = null;
+function readRecord() {
+  // One fresh read of the record. A read that hangs gives up after
+  // 15 seconds, the same limit the press road keeps.
   var ctl = ('AbortController' in window) ? new AbortController() : null;
   var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
-  fetch('status-data.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+  return fetch('status-data.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
     .then(function (r) { if (!r.ok) { throw new Error('read failed'); } return r.json(); })
+    .then(function (d) { if (timer) { clearTimeout(timer); } return d; })
+    .catch(function (e) { if (timer) { clearTimeout(timer); } throw e; });
+}
+function drawRecord(d) {
+  board.innerHTML = '';
+  zTop = 10;
+  layout = loadLayout();
+  drawBoard(d);
+  shownUpdated = d.updated || null;
+  datatimeEl.textContent = d.updated ? 'Data of: ' + d.updated : '';
+}
+function loadAndDraw() {
+  updateBtn.disabled = true;
+  readRecord()
     .then(function (d) {
-      if (timer) { clearTimeout(timer); }
-      board.innerHTML = '';
-      zTop = 10;
-      layout = loadLayout();
-      drawBoard(d);
-      datatimeEl.textContent = d.updated ? 'Data of: ' + d.updated : '';
+      drawRecord(d);
       updateBtn.disabled = false;
     })
     .catch(function () {
-      if (timer) { clearTimeout(timer); }
       updateBtn.disabled = false;
       if (board.children.length) {
         datatimeEl.textContent = 'The newest record could not be read. The boxes are as they were.';
@@ -751,7 +768,80 @@ function loadAndDraw() {
       board.appendChild(wrap);
     });
 }
-updateBtn.addEventListener('click', loadAndDraw);
+// The Update button (Clay's order, 2026-12-19, setting right what the
+// 2026-12-18 build did): the button is for the TAN boxes — the chat
+// boxes, Waiting for Clay, and Standing open. A tap sends a press
+// down the press road, the same road the choice buttons use: item
+// "update-tan", choice "Update". Muggy's side takes the press, makes
+// the tan boxes fresh from the standing record, sets the record's
+// time to the time of the press, and puts the record out as one
+// plain data send. The tap carries its own mark — a code made
+// here and sent with the press — and Muggy's side writes that
+// code into the fresh record it puts out. This page then reads
+// the record again every 20 seconds until the record carries
+// this tap's code — that, and nothing else, is the fresh record
+// landing — and draws every box again. Another send landing in
+// between does not end the wait early, and a tap made in the
+// same minute as the last record change is still seen, because
+// the code is new each tap. The wait gives up after about five
+// minutes: the line then says the update has not landed yet, and
+// that the tap stands sent for Muggy to work. The button does
+// nothing to the blue report boxes: they change only at the
+// 6 AM, noon, and 6 PM report runs, each with its own time in
+// its title.
+function askForUpdate() {
+  var code = 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36);
+  updateBtn.disabled = true;
+  datatimeEl.textContent = 'Update asked for. The tan boxes are being made fresh…';
+  var body = new URLSearchParams();
+  body.append(PRESS_ENTRY_ITEM, 'update-tan ' + code);
+  body.append(PRESS_ENTRY_CHOICE, 'Update');
+  var settled = false;
+  var timer = setTimeout(function () {
+    if (settled) { return; }
+    settled = true;
+    updateBtn.disabled = false;
+    datatimeEl.textContent = 'The tap is taking too long, so this page cannot say it went out. The boxes are as they were. You can try the tap again.';
+  }, 15000);
+  fetch(PRESS_FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
+    .then(function () {
+      if (settled) { return; }
+      settled = true;
+      clearTimeout(timer);
+      watchForFresh(code, 0);
+    })
+    .catch(function () {
+      if (settled) { return; }
+      settled = true;
+      clearTimeout(timer);
+      updateBtn.disabled = false;
+      datatimeEl.textContent = 'The tap did not go out. Nothing was sent. The boxes are as they were. You can try the tap again.';
+    });
+}
+function watchForFresh(code, tries) {
+  readRecord()
+    .then(function (d) {
+      if ((d.tanPress || '') === code) {
+        drawRecord(d);
+        updateBtn.disabled = false;
+        return;
+      }
+      waitMore(code, tries);
+    })
+    .catch(function () { waitMore(code, tries); });
+}
+function waitMore(code, tries) {
+  if (tries >= 14) {
+    updateBtn.disabled = false;
+    datatimeEl.textContent = 'The update has not landed yet. The boxes are as they were, and the tap stands sent for Muggy to work.'
+      + (shownUpdated ? ' Data of: ' + shownUpdated : '');
+    return;
+  }
+  datatimeEl.textContent = 'Update asked for. Waiting for the fresh tan boxes…'
+    + (shownUpdated ? ' Data of: ' + shownUpdated : '');
+  setTimeout(function () { watchForFresh(code, tries + 1); }, 20000);
+}
+updateBtn.addEventListener('click', askForUpdate);
 loadAndDraw();
 </script>
 </body>
