@@ -19,6 +19,8 @@ main section p{margin:.32rem 0}
 .tag{color:var(--gold)}.muted,small{color:var(--muted)}.field{margin-top:.45rem}label{display:block;font-weight:730;margin-bottom:.08rem}
 input,textarea,select{color:var(--ink);background:#fffdf4;border:1px solid var(--line);border-radius:6px;width:100%;font:inherit;padding:.38rem .55rem;min-height:42px}textarea{resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.untouched{background:rgba(201,162,39,.15);border-radius:8px;box-shadow:0 0 0 5px rgba(201,162,39,.15)}
+.stands-line{display:block;color:var(--gold);font-weight:700;margin-top:.18rem}
 button{border:2px solid #2f1a12;border-radius:9px;min-height:50px;padding:.5rem .8rem;font:inherit;font-weight:700;cursor:pointer;background:#542d1b;color:#fff}
 button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(.93)}
 #readMe.voiceready{border-color:#c9a227;box-shadow:0 0 0 2px #c9a227 inset}
@@ -150,8 +152,9 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
      rides in the character file. */
   .picklabel{display:block;font-weight:730;margin-bottom:.08rem}
   .pickrow{display:flex;flex-wrap:wrap;gap:.18rem .8rem;align-items:center}
-  .pickrow label{display:inline-flex;align-items:center;gap:.35rem;font-weight:400;margin-bottom:0;white-space:nowrap}
+  .pickrow label{display:inline-flex;align-items:center;gap:.35rem;font-weight:400;margin-bottom:0;white-space:nowrap;line-height:1.2}
   .pickrow input[type=radio]{width:1.15rem;height:1.15rem;min-height:0;padding:0;margin:0;accent-color:#30573c;box-shadow:none;flex:none}
+  .pickrow input[type=checkbox]{width:1.15rem;height:1.15rem;min-height:0;padding:0;margin:0;accent-color:#30573c;box-shadow:none;flex:none}
   /* THE NAME'S ROW AND THE LEANINGS BOX (the Admin's orders,
      2026-12-19): the Sex pick stands at the right of the
      character's name, on the name's own row; the age group
@@ -179,10 +182,10 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
   .picklist{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:40;max-height:14.5rem;overflow-y:auto;background:#fff8e2;border:1px solid #ad8b5a;border-radius:6px;box-shadow:0 .35rem .8rem rgba(30,41,29,.25);padding:.15rem 0}
   .picklist [role="option"]{padding:.14rem .55rem;line-height:1.2;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .picklist [role="option"]:hover,.picklist [role="option"].on{background:#e9d9ae}
-  .lean-box{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;padding:.45rem .6rem .55rem}
-  .lean-box .picklabel{margin-bottom:.15rem}
-  .lean-row{gap:.1rem .7rem;line-height:1.25}
-  .lean-box>label{margin-top:.35rem}
+  .lean-box{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;padding:.3rem .6rem .35rem;line-height:1.2}
+  .lean-box .picklabel{margin-bottom:.1rem}
+  .lean-row{gap:.1rem .7rem}
+  .lean-box>label{margin-top:.2rem}
 </style>
 </head>
 <body>
@@ -194,19 +197,19 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
 <p class="muted">Use a fictional name. Leave the other answers blank to be surprised.</p>
 <noscript><p>This page needs JavaScript to make a story.</p></noscript>
 <form id="form" autocomplete="off">
-<div class="field name-row"><div class="name-part"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div><div class="sex-part"><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div></div></div>
-<div class="field"><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small>Only the group is asked — never a birth date, never an exact age.</small></div>
-<div class="field"><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</small></div>
+<div class="field name-row"><div class="name-part"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div><div class="sex-part untouched" data-stands><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div><small class="stands-line">Stands as Female — change it if you wish.</small></div></div>
+<div class="field untouched" id="age-field" data-stands><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small class="stands-line">Stands as 30–39 — change it if you wish.</small><small>Only the group is asked — never a birth date, never an exact age.</small></div>
+<div class="field untouched" id="arrival-field" data-stands><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small class="stands-line">Blank means today at the Hearth.</small><small id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</small></div>
 <div class="two">
-<div class="field"><label for="work">What did they do before traveling?</label><div class="combo"><input id="work" maxlength="40" value="Surprise me"><div class="picklist" id="work-list" role="listbox" aria-label="Trades" hidden></div></div><small>Pick a trade from the list, type one of your own, or leave it at Surprise me and the story picks.</small></div>
-<div class="field"><label for="goal">Why did they set out?</label><select id="goal"><option value="">Give them a quest based on their trade</option><option value="promise">Keep a promise</option><option value="missing">Find someone</option><option value="start">Make a fresh start</option><option value="riddle">Solve a mystery</option><option value="belong">Find somewhere to belong</option></select></div>
+<div class="field untouched" id="work-field" data-stands><label for="work">What did they do before traveling?</label><div class="combo"><input id="work" maxlength="40" value="Surprise me"><div class="picklist" id="work-list" role="listbox" aria-label="Trades" hidden></div></div><small>Pick a trade from the list, type one of your own, or leave it at Surprise me and the story picks.</small><small class="stands-line">The story picks if you leave it.</small></div>
+<div class="field untouched" id="goal-field" data-stands><label for="goal">Why did they set out?</label><select id="goal"><option value="">Give them a quest based on their trade</option><option value="promise">Keep a promise</option><option value="missing">Find someone</option><option value="start">Make a fresh start</option><option value="riddle">Solve a mystery</option><option value="belong">Find somewhere to belong</option></select><small class="stands-line">Stands as a quest based on their trade — change it if you wish.</small></div>
 </div>
 <div class="two">
 <div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><div class="combo"><input id="fromPlace" maxlength="50" placeholder="Shor’s Stone"><div class="picklist" id="from-list" role="listbox" aria-label="Places" hidden></div></div></div>
 <div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><div class="combo"><input id="toPlace" maxlength="50" placeholder="Riften"><div class="picklist" id="to-list" role="listbox" aria-label="Places" hidden></div></div></div>
 </div>
-<div class="field"><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select></div>
-<div class="field"><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small>What the traveler does matters more than any title.</small></div>
+<div class="field untouched" id="experience-field" data-stands><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select><small class="stands-line">The story picks if you leave it.</small></div>
+<div class="field untouched" id="scale-field" data-stands><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small class="stands-line">Stands as Personal stakes — change it if you wish.</small><small>What the traveler does matters more than any title.</small></div>
 <div class="field"><label for="seen">What have they seen on this trip? <small>(Optional)</small></label><textarea id="seen" rows="2" maxlength="150" placeholder="Blue lanterns on an empty wagon"></textarea></div>
 <div class="field"><label for="look">What stands out about their appearance? <small>(Optional)</small></label><input id="look" maxlength="140" placeholder="A green cloak and a silver braid"></div>
 <div class="field"><label for="past">Is there one thing from their past to keep? <small>(Optional)</small></label><textarea id="past" rows="2" maxlength="220" placeholder="Their mother taught them to read the weather."></textarea></div>
@@ -454,7 +457,6 @@ const places=[
  ['Windhelm','the oldest city in Skyrim, capital of Eastmarch, standing in the snow where the White River meets the road east','ask the dockworkers what the cold has kept from sailing'],
  ['Winterhold','a small town in the far north, all that stands of a great city, with the College of mages on its cliff above the sea','ask the college gatekeeper what the mages are studying']
 ];
-const originDefaults=['Shor’s Stone','Riften','a settlement on the edge of the pine forest'];
 let version=0,draftNumber=1,generated=null,lastDraft='';
 const pick=(a,i)=>a[i%a.length];
 /* The special quests (the Admin's orders, 2026-12-19). The
@@ -748,6 +750,39 @@ function attachCombo(input,list,items,wholeWhen){
 attachCombo($('work'),$('work-list'),['Surprise me',...trades.map(t=>t[0])],'Surprise me');
 attachCombo($('fromPlace'),$('from-list'),places.map(p=>p[0]));
 attachCombo($('toPlace'),$('to-list'),places.map(p=>p[0]));
+/* THE UNTOUCHED MARK (the Admin's design, 2026-12-19): a pick
+   the page completes for the guest wears a soft gold wash and
+   one small line naming what stands, until the guest changes
+   that pick. Changing it clears its mark at once; setting the
+   pick back to the default by hand does not bring the mark
+   back — the mark means untouched, not equal to the default.
+   The clear-for-the-next-guest button restores every mark,
+   because a new guest's page is untouched again. The truly
+   optional fields (the two road fields, seen, appearance,
+   past, leanings) wear no mark: blank means left out there. */
+function clearUntouchedMark(box){
+ if(!box)return;
+ box.classList.remove('untouched');
+ const line=box.querySelector('.stands-line');if(line)line.hidden=true;
+}
+function watchUntouched(box,els){
+ const clear=()=>clearUntouchedMark(box);
+ els.forEach(el=>{el.addEventListener('input',clear);el.addEventListener('change',clear);});
+}
+function clearAllUntouchedMarks(){document.querySelectorAll('[data-stands]').forEach(clearUntouchedMark);}
+function restoreUntouchedMarks(){
+ document.querySelectorAll('[data-stands]').forEach(box=>{
+  box.classList.add('untouched');
+  const line=box.querySelector('.stands-line');if(line)line.hidden=false;
+ });
+}
+watchUntouched(document.querySelector('.sex-part'),[...document.querySelectorAll('input[name="sex"]')]);
+watchUntouched($('age-field'),[...document.querySelectorAll('input[name="agegroup"]')]);
+watchUntouched($('arrival-field'),[$('arrival')]);
+watchUntouched($('work-field'),[$('work')]);
+watchUntouched($('goal-field'),[$('goal')]);
+watchUntouched($('experience-field'),[$('experience')]);
+watchUntouched($('scale-field'),[$('scale')]);
 const brews=[
  ['frostleaf','Frostleaf Draught','Mint and lemon','reveals tracks hidden beneath frost','Keeping to a faint trail when the weather turns',['scout','adventurer','missing','winter','new'],'Steep one peppermint tea bag in 1 cup hot water for 5 minutes. Remove the bag and add ½ teaspoon lemon juice.'],
  ['ember-orchard','Ember Orchard','Apple and cinnamon','brings a forgotten promise to mind','Travelers carrying a promise home',['promise','trader','cook','inn','fall','winter'],'Steep one cinnamon-apple herbal tea bag in 1 cup hot water for 4–6 minutes. Remove the bag and add two thin apple slices.'],
@@ -807,7 +842,7 @@ const recipeIds={
  'roadrash-ipa':'B01','arizona-trail-ale':'B03','bruzzi-vidal-blanc':'W01'
 };
 function reasonForPick(id,x,i,f){
- const name=f.name, destination=f.destination, role=f.roleId, quest=f.quest.replace(/^./,c=>c.toLowerCase());
+ const name=f.name, destination=f.destWords||f.destination, role=f.roleId, quest=f.quest.replace(/^./,c=>c.toLowerCase());
  const motive=x.reasonForTravel||defaultMotive[role];
  const experience=x.experience||pick(Object.keys(ways),i);
  const newRoad=experience!=='return';
@@ -888,7 +923,7 @@ function showBrews(picks,x,i){
   link.setAttribute('aria-label',title+' recipe (opens in a new tab)');
   aside.append(link,')');card.append(aside);holder.append(card);
  }
- $('brew-summary').textContent='For '+facts.name+' on the road to '+facts.destination+'. Their goal: '+facts.quest+'. Two morning beverages, two teas, and two night drinks.';
+ $('brew-summary').textContent='For '+facts.name+' on the road to '+(facts.destWords||facts.destination)+'. Their goal: '+facts.quest+'. Two morning beverages, two teas, and two night drinks.';
  $('brews').hidden=false;holder.hidden=false;$('brew-reality').hidden=false;
 }
 const marks={
@@ -904,13 +939,16 @@ const marks={
 };
 function cardFacts(x,i){
  const role=getTrade(x.formerLife,i);
- const key=t=>t.toLowerCase().replace(/’/g,"'");
- const to=x.destination||(key(pick(places,i)[0])===key(x.origin)?pick(places,i+1)[0]:pick(places,i)[0]);
- let from=x.origin||pick(originDefaults,i);
- if(!x.origin&&key(from)===key(to))from=pick(originDefaults,i+1);
+ /* A blank road end carries general words here too (the
+    Admin's order, 2026-12-19): the card's route line names no
+    town the guest did not name, and the drink lines speak of
+    the town at the road's end. */
+ const to=x.destination||'Where the road takes them';
+ const from=x.origin||'The road they came by';
+ const destWords=x.destination||'the town at the road\u2019s end';
  const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
  const quest=chosen?chosen[1]:pick(missions[role],Math.floor(i/6))[1];
- return {name:x.characterName,role:tradeName(x,i),roleId:role,origin:from,destination:to,quest:quest[0].toUpperCase()+quest.slice(1),season:x.season,arrivalDate:x.arrivalDate};
+ return {name:x.characterName,role:tradeName(x,i),roleId:role,origin:from,destination:to,destWords:destWords,quest:quest[0].toUpperCase()+quest.slice(1),season:x.season,arrivalDate:x.arrivalDate};
 }
 function cardBundle(){
  if(!generated)return null;
@@ -958,11 +996,15 @@ function storyFor(x,i) {
  const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
  const quest=chosen?chosen[1]:mission[1];
  const key=t=>t.toLowerCase().replace(/\u2019/g,"'");
- const to=x.destination|| (key(pick(places,i)[0])===key(x.origin)?pick(places,i+1)[0]:pick(places,i)[0]);
- let origin=x.origin||pick(originDefaults,i);
- if(!x.origin&&key(origin)===key(to))origin=pick(originDefaults,i+1);
- const knownFrom=places.find(place=>key(place[0])===key(origin));
- const known=places.find(place=>key(place[0])===key(to));
+ /* A BLANK ROAD END STAYS UNNAMED (the Admin's order,
+    2026-12-19): a blank "where did this trip begin" or "where
+    are they headed" is written in general words — no town is
+    picked for the guest, and no place facts are woven for
+    that end. A named or picked town works as it always has. */
+ const to=x.destination||'';
+ const origin=x.origin||'';
+ const knownFrom=origin?places.find(place=>key(place[0])===key(origin)):null;
+ const known=to?places.find(place=>key(place[0])===key(to)):null;
  const quote=t=>'\u201c'+t.replace(/[.!?]+$/,'')+'\u201d';
  const visual=x.appearance?' Folk at home knew them by sight: '+quote(x.appearance)+'.':'';
  const homeTown=knownFrom?origin+' was '+knownFrom[1]+'.':'It was a small place, and everyone in it knew everyone else\u2019s business, for good and ill.';
@@ -976,15 +1018,23 @@ function storyFor(x,i) {
  const lead=chosen?'':' '+mission[2];
  const destKnow=known
   ? 'Of '+to+' they knew only a little: '+known[1]+'. The word that reached home of it said to '+known[2]+'.'
-  : 'Of '+to+' they knew nothing but travelers\u2019 tales, and no two tales agreed.';
+  : to
+   ? 'Of '+to+' they knew nothing but travelers\u2019 tales, and no two tales agreed.'
+   : 'Of where the road would take them they knew nothing but travelers\u2019 tales, and no two tales agreed.';
  const setOut=fill(pick(openings[x.season],i),'{name}',x.characterName);
- return [
-  pick([
+ const bornLine=origin?pick([
    x.characterName+' was born in '+origin+', and grew up there.',
    x.characterName+' came from '+origin+', and had lived there all their life.',
    'The whole of '+x.characterName+'\u2019s early life was spent in '+origin+'.',
    x.characterName+' was '+origin+' born and '+origin+' raised, as the saying goes.'
-  ],i)+' '+homeTown+visual,
+  ],i):pick([
+   x.characterName+' was born in a small place on the road they came by, and grew up there.',
+   x.characterName+' came out of a small place on the road they came by, and had lived there all their life.',
+   'The whole of '+x.characterName+'\u2019s early life was spent in a small place on the road they came by.',
+   x.characterName+' was born and raised in a small place on the road they came by, as the saying goes.'
+  ],i);
+ return [
+  bornLine+' '+homeTown+visual,
   pick(kinfolk,i)+lean.fire,
   'They made their living '+life[0]+'. The work had taught them '+life[1]+'; given a hard job, they could '+life[2]+'.',
   'The years at home had not all been of one kind. There was '+pick(hardYears,i)+' \u2014 and there were good years too: '+pick(goodYears,i+1)+'.',
@@ -1027,6 +1077,7 @@ $('sample').addEventListener('click',()=>{
  $('look').value='a pine-green cloak stitched with copper thread';
  $('past').value='Her older brother taught her to read the weather by the way pine needles moved.';
  document.querySelectorAll('input[name="lean"]').forEach(b=>b.checked=false);$('lean-own').value='';
+ clearAllUntouchedMarks();
  version=0;draftNumber=1;show(version,collect());
 });
 $('reroll').addEventListener('click',()=>{
@@ -1045,7 +1096,7 @@ $('reroll').addEventListener('click',()=>{
 });
 $('clear').addEventListener('click',()=>{
  if(!window.confirm('Clear these answers and the story for the next guest? Downloads and clipboard copies won’t be deleted.'))return;
- $('form').reset();$('name').setCustomValidity('');$('story').value='';generated=null;lastDraft='';offeredQuest=null;$('accept-quest').checked=false;$('quest-preview').hidden=true;voiceReset();$('result').hidden=true;$('empty').hidden=false;$('brews').hidden=true;$('brew-picks').replaceChildren();$('brew-picks').hidden=true;$('brew-reality').hidden=true;$('traveler-card').hidden=true;$('brew-summary').textContent='Create a backstory to see the Hearth’s recommendations.';status('Cleared for the next guest.');$('name').focus();
+ $('form').reset();restoreUntouchedMarks();$('name').setCustomValidity('');$('story').value='';generated=null;lastDraft='';offeredQuest=null;$('accept-quest').checked=false;$('quest-preview').hidden=true;voiceReset();$('result').hidden=true;$('empty').hidden=false;$('brews').hidden=true;$('brew-picks').replaceChildren();$('brew-picks').hidden=true;$('brew-reality').hidden=true;$('traveler-card').hidden=true;$('brew-summary').textContent='Create a backstory to see the Hearth’s recommendations.';status('Cleared for the next guest.');$('name').focus();
 });
 function currentStory(){const v=$('story').value.trim();if(!v){status('Enter a backstory first.');$('story').focus();}return v;}
 $('copy').addEventListener('click',async()=>{
