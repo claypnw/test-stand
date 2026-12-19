@@ -112,7 +112,7 @@
     <p class="kicker">Mogollon's Hearth</p>
     <h1>Quest Rules</h1>
     <hr class="rule" />
-    <p class="intro">The rules that say what a quest can be, and the leanings that shape a guest's backstory. This page stands on the Admin menu, and only you and Muggy change what stands here. Before the Hearth reads this page's record when it opens, and writes by it.</p>
+    <p class="intro">The rules that say what a quest can be, and the leanings that shape a guest's backstory. This page is on the Admin menu, and only you and Muggy change what is on it. Before the Hearth reads this page's record when it opens, and writes by it.</p>
 
     <div id="status" class="status" role="status" aria-live="polite">Reading the quest rules...</div>
 
@@ -127,9 +127,9 @@
 
     <section aria-labelledby="leanHeading">
       <h2 id="leanHeading">The leanings</h2>
-      <p class="small">A leaning is a thing a coming guest loves — fairies, hunting, whatever it may be. The backstory's background leans toward it, and a quest that names it is offered first. Light touches the story once; strong colors the background through; heavy colors the background and the talk by the fire. Take a leaning away when the guest it was set for has come and gone.</p>
+      <p class="small">A leaning is a thing a coming guest loves — fairies, hunting, whatever it may be. The backstory's background leans toward it, and when the leaning is strong or heavy, a quest that names it is offered first. Light touches the backstory's background once; strong colors the background through; heavy colors the background and the talk by the fire. Take a leaning away when the guest it was set for has come and gone.</p>
       <div id="leanList"></div>
-      <p id="leanEmpty" class="empty" hidden>No leanings stand here. The list opens empty, and a leaning stands only when you set one.</p>
+      <p id="leanEmpty" class="empty" hidden>No leanings are on the list. The list opens empty, and a leaning is on it only when you set one.</p>
       <div class="actions">
         <button id="addLeanBtn" type="button">Add a leaning</button>
       </div>
@@ -139,7 +139,7 @@
       <button id="saveBtn" type="button">Save the quest rules</button>
       <button id="reloadBtn" type="button">Read the record again</button>
     </div>
-    <p class="small">Saving writes the whole record — the rules and the leanings together — and the page reads the record back before it says the save stands.</p>
+    <p class="small">Saving writes the whole record — the rules and the leanings together — and the page reads the record back before it says the save is done.</p>
   </div>
 </main>
 <footer>Mogollon's Hearth — where the Rim touches the Sky</footer>
@@ -150,7 +150,7 @@
 
   var ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
   var WEIGHTS = ["light", "strong", "heavy"];
-  /* The rules as they stand in the build today. They open the page
+  /* The rules as the build holds them today. They open the page
      when the record cannot be read, so the keeper is never met by
      a blank page; the record itself is the copy that governs. */
   var BUILT_IN = {
@@ -159,7 +159,7 @@
     rules: [
       "A quest is a charge: one named task, given to the traveler in the Hearth's own words.",
       "Quests are drawn from Trails and Finds, and a quest sends the traveler to a real place from the Hearth's lists. A find picked as a quest is a quest.",
-      "The clues in a quest are made up only. Nothing in a quest is a real secret, and no real person's business stands in it.",
+      "The clues in a quest are made up only. Nothing in a quest is a real secret, and no real person's business is in it.",
       "Nothing is hidden at the stop. A quest never sends a guest to dig, to move anything, or to uncover anything.",
       "Capture, do not take: what the guest brings back is a picture taken with a phone, a sketch, or a few honest lines of writing. The place is left as it was found — no stem and no petal taken.",
       "The writing measure is the Hart of the Rim: the same flow in every quest, and never the same words twice."
@@ -319,7 +319,7 @@
       setStatus("The record is as it was last saved. Change anything, then save.", "good");
     }).catch(function (err) {
       draw(JSON.parse(JSON.stringify(BUILT_IN)));
-      setStatus("The record could not be read (" + err.message + "). The rules as they stand in the build are shown; a save can still be tried, and the page will read the record back before it says the save stands.", "bad");
+      setStatus("The record could not be read (" + err.message + "). The rules from the build are shown; a save can still be tried, and the page will read the record back before it says the save is done.", "bad");
     });
   }
 
@@ -362,7 +362,7 @@
       }
     }).catch(function (err) {
       saveBtn.disabled = false;
-      setStatus("The save did not stand: " + err.message, "bad");
+      setStatus("The save did not go through: " + err.message, "bad");
     });
   });
 
