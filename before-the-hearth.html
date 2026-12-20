@@ -30,6 +30,10 @@ button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disa
 #brews{margin-top:.5rem;scroll-margin-top:.75rem}
 .brew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.5rem}
 .brew{padding:.5rem .6rem;border:1px solid #b8a584;border-radius:8px;background:#fff8e7;min-width:0}
+.brew-pic{float:right;width:118px;height:118px;margin:0 0 .4rem .6rem;border:2px solid #967447;outline:1px solid #c9a86a;outline-offset:-7px;background:rgba(255,248,227,.4)}
+.brew-ingpic{clear:both;width:100%;height:118px;margin:.45rem 0 .2rem;border:2px solid #967447;outline:1px solid #c9a86a;outline-offset:-7px;background:rgba(255,248,227,.4)}
+.brew-pic img,.brew-ingpic img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.brew-pic{width:84px;height:84px}.brew-ingpic{height:84px}}
 .brew h3{font:700 1.3rem/1.15 Georgia,serif;margin:.1rem 0 .25rem;color:var(--green)}
 .brew p{margin:.28rem 0}.brew a,#brews a{color:#254a36}
 .brew p.recipe-aside{font-size:.88rem;color:#614f3a;margin-top:.4rem}.recipe-aside a{font-weight:normal;text-underline-offset:.18em}
@@ -1001,7 +1005,12 @@ function showBrews(picks,x,i){
  const holder=$('brew-picks');holder.replaceChildren();
  for(const [id,title,flavor,effect,best,tags,recipe,catchFlag] of picks){
   const card=textNode('article','','brew');card.dataset.potion=id;card.dataset.catch=!!catchFlag;
-  card.append(textNode('p',catchFlag?'◆ A little mischief':'◆ A help on the road','eyebrow tag'),textNode('h3',title),textNode('p','Why it fits: '+reasonForPick(id,x,i,facts)),textNode('p','In the story: It '+effect+'.','brew-rule'));
+  const code=recipeIds[id];
+  const pic=textNode('div','','brew-pic');pic.setAttribute('aria-hidden','true');
+  const pimg=document.createElement('img');pimg.src='drink-pics/'+code+'.jpg';pimg.alt='';pimg.onerror=function(){this.remove()};pic.append(pimg);
+  const ingpic=textNode('div','','brew-ingpic');ingpic.setAttribute('aria-hidden','true');
+  const iimg=document.createElement('img');iimg.src='drink-pics/'+code+'-ingredients.jpg';iimg.alt='';iimg.onerror=function(){this.remove()};ingpic.append(iimg);
+  card.append(pic,textNode('p',catchFlag?'◆ A little mischief':'◆ A help on the road','eyebrow tag'),textNode('h3',title),ingpic,textNode('p','Why it fits: '+reasonForPick(id,x,i,facts)),textNode('p','In the story: It '+effect+'.','brew-rule'));
   const aside=textNode('p','(','recipe-aside');
   const link=textNode('a',flavor+' recipe ↗');
   link.setAttribute('href',book+'#recipe-'+recipeIds[id]);
