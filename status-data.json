@@ -293,74 +293,90 @@
   }
  ],
  "hourlyReport": {
-  "cannotMoveEmptyLine": "No item stands blocked in this run.",
-  "cannotMoveItems": [],
+  "reportAtMs": 1797771600000,
   "counts": {
-   "cannotMove": 0,
    "mineToDo": 3,
    "runningNow": 1,
+   "waitingOnStep": 0,
    "waitingOnClay": 0,
-   "waitingOnStep": 0
+   "cannotMove": 0
   },
   "errors": [
    {
-    "lines": [
-     "The X Docs step stopped again on a Drive rate limit in the night's X post log runs (the December 18 nightly run and the December 19 second run, both naming the fault in full). The posts themselves were folded in and published — 44 posts in the nightly run and 43 posts in the second run — and only the X Docs step stands undone.",
-     "Solution: under the rate-limit rule there is no retry now; the next nightly run retries the step when Drive allows."
-    ],
     "number": 1,
-    "title": "X posts log step stopped on a Drive rate limit"
+    "title": "X posts log step stopped on a Drive rate limit",
+    "lines": [
+     "The X Docs step stopped on a Drive rate limit in the night's X post log runs (the December 18 nightly run and the December 19 second run, both naming the fault in full). The posts themselves were folded in and published — 44 posts in the nightly run and 43 posts in the second run — and only the X Docs step stands undone. No new X run stands on record since then in this run's check.",
+     "Solution: X downloads stand stopped at Clay's word of December 19, 2026, so there is no retry until Clay says to start them again; the step is retried when the runs start again and Drive allows."
+    ]
    },
    {
-    "lines": [
-     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece, and it was carried to the December 19 edition's line-up; the December 19 edition file was checked in this run and this piece does not stand in it as a titled piece either.",
-     "Solution: the piece stays on the story list for a coming edition; today's edition stands as published without it."
-    ],
     "number": 2,
-    "title": "One lined-up piece is missing as a titled piece in the Scroll"
+    "title": "One lined-up piece is missing as a titled piece in the Scroll",
+    "lines": [
+     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in this run in the December 19 edition file and does not stand there as a titled piece either (0 matches), and no December 20 edition was built (see the weather error below).",
+     "Solution: the piece stays on the story list for a coming edition; the December 19 edition stands as published without it."
+    ]
+   },
+   {
+    "number": 3,
+    "title": "The December 20 Morning Scroll was not built — weather pull stopped on a rate limit",
+    "lines": [
+     "The weather pull for the December 20 edition failed: Open-Meteo answered a rate limit (HTTP 429), no weather file was written, and the Morning agenda briefing run stopped at its step 5 with no edition built, staged, or published. Checked in this run: no December 20 edition folder stands in the editions record.",
+     "Solution: under the rate-limit rule there is no retry now; the next morning run builds the next edition when Open-Meteo allows, and the December 20 line-up pieces stand in line for it."
+    ]
+   },
+   {
+    "number": 4,
+    "title": "Gilded Pages data build stopped — the count line disagrees with the entries",
+    "lines": [
+     "build_gilded_data.py stopped on December 20 at 2:31 AM at its check-the-master step: the count line disagrees with the entries (error record ERR-20261220-023146-B9D4F0B3, standing OPEN in this run's check, with no fix record found). The caller stopped on the result and no partial work was cleaned up.",
+     "Solution: the count line in the master is corrected to match the entries before the next data build; until then the next build stops at the same check. The December 20 healthcare rollout's 7 entries staged on their own road with a PASS."
+    ]
+   }
+  ],
+  "cannotMoveItems": [],
+  "cannotMoveEmptyLine": "No item stands blocked in this run.",
+  "waitingOnClayItems": [],
+  "waitingOnClayEmptyLine": "No item waits on Clay in this run.",
+  "runningNowItems": [
+   {
+    "number": 5,
+    "title": "The morning hourly status report run is running",
+    "lines": [
+     "Checked live in this run: this report run is running at this minute.",
+     "Solution: it ends when this report stands in these boxes and reads back."
+    ]
    }
   ],
   "mineToDoItems": [
    {
+    "number": 6,
+    "title": "Build the 149 gates",
     "lines": [
      "This work comes first when nothing else is running. The counts stand in four groups:",
      "(a) Done in full — 21: the check stands inside a real production job, the job calls it on every run, and it can stop that job. Proven at a real run.",
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: gate 89's next proof point is the December 20 maker finds run at 4:00 AM, only if its step-5b runner call stands in the job text by then. Gates 113 and 114 were not run at the Hearth check-in today, Saturday, December 19 at 4:54 PM, because that run sent no items and made no publish; their next proof point is the December 22 Hearth check-in at 4:54 PM, only if that run adds items and publishes."
-    ],
-    "number": 4,
-    "title": "Build the 149 gates"
+     "Next step: the December 20 maker finds run at 4:00 AM ran and named only gate 91, so no proof landed for gate 89; its next proof point is the December 21 maker finds run at 4:00 AM. Gates 113 and 114 were not run at the December 19 Hearth check-in at 4:54 PM, because that run sent no items and made no publish; their next proof point is the December 22 Hearth check-in at 4:54 PM, only if that run adds items and publishes."
+    ]
    },
    {
+    "number": 7,
+    "title": "SQL refresher — parked for a later talk",
     "lines": [
      "Clay used to program in SQL. When he asks, Muggy shows him how a page like this one could be recreated with a SQL command, as a refresher. Not started; waits for Clay to raise it."
-    ],
-    "number": 5,
-    "title": "SQL refresher — parked for a later talk"
+    ]
    },
    {
+    "number": 8,
+    "title": "If-then-else with the journals, routes, and home devices — parked for a later talk",
     "lines": [
      "When a set event happens, a set action starts — music or a soundtrack playing is the example. For a different discussion, not tonight. Not started; waits for Clay to raise it."
-    ],
-    "number": 6,
-    "title": "If-then-else with the journals, routes, and home devices — parked for a later talk"
+    ]
    }
-  ],
-  "reportAtMs": 1797728400000,
-  "runningNowItems": [
-   {
-    "lines": [
-     "Checked live in this run through the scheduler run record: this report run is running at this minute.",
-     "Solution: it ends when this report stands in these boxes and reads back."
-    ],
-    "number": 3,
-    "title": "The evening hourly status report run is running"
-   }
-  ],
-  "waitingOnClayEmptyLine": "No item waits on Clay in this run.",
-  "waitingOnClayItems": []
+  ]
  },
  "open": [
   {
@@ -393,7 +409,7 @@
   }
  ],
  "tanPress": "pmxv6sg6jce9bkx",
- "updated": "Saturday, December 19, 2026, 6:48 PM Arizona time",
+ "updated": "Sunday, December 20, 2026, 6:00 AM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
