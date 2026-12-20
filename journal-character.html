@@ -222,8 +222,19 @@
   .backstory h3{color:#e8b34b;font-size:19px;margin:0 0 8px;font-variant:small-caps;letter-spacing:.5px}
   .backstory p{font-size:16px;line-height:1.5;margin:0 0 10px}
   .backstory .bqtitle{font-weight:bold;color:#e8b34b}
-  .backstory .bquest{border:1px solid #6b5320;border-radius:8px;padding:10px 12px;margin:0 0 10px}
-  .backstory .bquest p:last-child{margin-bottom:0}
+  /* THE SEALED CHARGE (the quest-box round, 2026-12-19): the
+     special quest stands on this page in the same dress the
+     Before the Hearth page gives it — a parchment fieldset with
+     the legend "◆ A Sealed Charge from the Hearth" — its colors
+     read on this page's dark card. */
+  .backstory .quest-choice{border:1px solid #ad8b5a;border-radius:8px;background:rgba(255,244,210,.94);color:#29251d;margin:0 0 10px;padding:.4rem .6rem;min-width:0}
+  .backstory .quest-choice legend{font:700 1.12rem Georgia,serif;color:#264634;padding:0 .45rem}
+  .backstory .quest-choice h3{font:700 1.3rem/1.15 Georgia,serif;color:#264634;margin:.1rem 0 .25rem;font-variant:normal;letter-spacing:0}
+  .backstory .quest-choice p{color:#29251d}
+  .backstory .quest-choice .qvisit{color:#575044}
+  .backstory .quest-choice .qvisit strong{color:#29251d}
+  .backstory .quest-choice .qhintlist p{margin:0 0 6px}
+  .backstory .quest-choice .qhintlist p:last-child{margin-bottom:0}
   .backstory ul{margin:0 0 4px;padding-left:20px;font-size:16px;line-height:1.45}
   .backstory .bvoice{margin:0 0 10px}
   .backstory .vnote{font-size:14px;line-height:1.45;margin:6px 0 0}
@@ -828,6 +839,57 @@
     return wrap;
   }
 
+  /* THE QUEST BOX ON THIS PAGE (the Admin's order, 2026-12-19):
+     the whole quest box moves forward into the character build.
+     Whenever the character standing on the page carries a
+     special quest, the box stands here at every opening of the
+     page — the quest's title, its story, and its "For your
+     visit" line, in the sealed-charge dress the Before the
+     Hearth page uses — so a guest with a question about their
+     quest can always come back to this page and see it. A
+     character with no quest shows no box.
+     THE HINT RESET (the Admin's word, the same day): the Hint
+     button stands with the box, working on the hints the
+     character file carries, one hint per press, in order. Every
+     opening of this page starts the hints again at NO hint
+     shown: the count of hints shown lives only in this box as
+     it is built, starts at none each time the box is built, and
+     is kept nowhere — not on the device, not anywhere else —
+     so the guest presses fresh each visit to the page. (Before
+     this round the same count likewise lived only in the box
+     as built and was kept nowhere; the rule now stands written
+     here and in the standing rules.) */
+  function questBox(c){
+    var q = c.backstoryQuest;
+    var fs = el("fieldset", "quest-choice");
+    fs.appendChild(el("legend", null, "\u25C6 A Sealed Charge from the Hearth"));
+    fs.appendChild(el("h3", null, q.title));
+    fs.appendChild(el("p", null, q.storyText));
+    var visit = el("p", "qvisit");
+    visit.appendChild(el("strong", null, "For your visit:"));
+    visit.appendChild(document.createTextNode(" " + q.journalPrompt +
+      " The clues are fictional. Nothing is hidden at the stop."));
+    fs.appendChild(visit);
+    if(q.hints && q.hints.length){
+      var questHints = q.hints.slice();
+      var hintShown = 0;
+      var btnWrap = el("p", null);
+      var hintBtn = el("button", "btn", "Hint");
+      hintBtn.type = "button";
+      var hintList = el("div", "qhintlist");
+      hintBtn.addEventListener("click", function(){
+        if(hintShown >= questHints.length) return;
+        hintList.appendChild(el("p", null, "Hint " + (hintShown + 1) + ": " + questHints[hintShown]));
+        hintShown++;
+        if(hintShown >= questHints.length){ hintBtn.textContent = "No more hints"; hintBtn.disabled = true; }
+      });
+      btnWrap.appendChild(hintBtn);
+      fs.appendChild(btnWrap);
+      fs.appendChild(hintList);
+    }
+    return fs;
+  }
+
   function backstoryBlock(c, idx){
     var box = el("div", "backstory");
     box.appendChild(el("h3", null, backstoryIsDefault(c)
@@ -839,26 +901,7 @@
     }
     box.appendChild(voiceBlock(c, idx));
     if(c.backstoryQuest){
-      var q = el("div", "bquest");
-      q.appendChild(el("p", "bqtitle", "Special quest: " + c.backstoryQuest.title));
-      q.appendChild(el("p", null, c.backstoryQuest.storyText));
-      q.appendChild(el("p", null, "For thy visit: " + c.backstoryQuest.journalPrompt));
-      if(c.backstoryQuest.hints && c.backstoryQuest.hints.length){
-        var hintBtn = el("button", "btn", "Hint");
-        hintBtn.type = "button";
-        var hintBox = el("div", null);
-        var hintShownC = 0;
-        var questHints = c.backstoryQuest.hints;
-        hintBtn.addEventListener("click", function(){
-          if(hintShownC >= questHints.length) return;
-          hintBox.appendChild(el("p", null, "Hint " + (hintShownC + 1) + ": " + questHints[hintShownC]));
-          hintShownC++;
-          if(hintShownC >= questHints.length){ hintBtn.textContent = "No more hints"; hintBtn.disabled = true; }
-        });
-        q.appendChild(hintBtn);
-        q.appendChild(hintBox);
-      }
-      box.appendChild(q);
+      box.appendChild(questBox(c));
     }
     if(c.leanings && c.leanings.length){
       box.appendChild(el("p", null, "Thy leanings: " + c.leanings.join(", ") + " — set Before the Hearth, and written here as thou picked them."));
