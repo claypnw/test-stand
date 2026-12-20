@@ -315,7 +315,7 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
 <div id="quest-preview" hidden>
 <h3 id="quest-title"></h3>
 <p id="quest-story"></p>
-<p class="muted"><strong>For your visit:</strong> <span id="quest-visit"></span> The clues are fictional. Nothing is hidden at the stop.</p>
+<p class="muted">The clues are fictional. Nothing is hidden at the stop.</p>
 <p><button type="button" id="quest-hint-btn">Hint</button></p>
 <div id="quest-hint-list"></div>
 </div>
@@ -552,10 +552,12 @@ const places=[
 ];
 let version=0,draftNumber=1,generated=null,lastDraft='';
 const pick=(a,i)=>a[i%a.length];
-/* The special quests (the Admin's orders, 2026-12-19). The
-   four standing charges stand here in their form; their
-   texts were reworked the same day to flow in the Hart of
-   the Rim's vein, each carrying the capture-don't-take form
+/* The special quests (the Admin's orders, 2026-12-19;
+   rebuilt 2026-12-20 at his word). The four standing
+   charges stand here in the eleven rules' form: each text
+   is a riddle carrying enough true detail from the stop
+   record to single out the one place, never naming it,
+   in the Hart of the Rim's vein, each carrying the capture-don't-take form
    in the Hearth's words: nothing is picked and nothing is
    taken away — what the guest brings back is a picture, a
    sketch, or a few honest lines. Where a charge's place is
@@ -575,43 +577,43 @@ const pick=(a,i)=>a[i%a.length];
    so a quest is never kept in a list apart from the finds. */
 const sideQuests={
  elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'',findCode:'A21',
-  storyText:'Before the guest rose from the hearthstone, Muggy slid a slip of ash bark across the table. “Where the painted hart keeps watch, look for the sort of shade a starflower would choose. Bring back no stem and no petal. A sketch or a few honest lines will serve; some secrets wilt when plucked.”',
+  storyText:'Before the guest rose from the hearthstone, Muggy slid a slip of ash bark across the table. “One of the painted elk of this town’s parade keeps watch where travelers first stop for word of the town — a beast that never moves and never eats, paid for by a neighbor’s coin and painted by an artist’s hand. Find the word written on that elk. Bring back no stem and no petal, and take nothing away: a picture of the word, a sketch, or a few honest lines will serve.”',
   hints:[
    'The hart in the charge is no living deer. Look for one that never moves and never eats.',
-   'It is painted, and it stands where travelers coming into Payson can see it \u2014 one of the painted elk of the Payson Elk Parade.',
-   'The parade\u2019s elk stand in public places about the town. This one keeps watch where visitors first stop for word of the town.',
-   'Go to the visitor area in Payson and look for the painted elk there. Look it over well: a word is written on it.',
-   'Go to the Payson visitor center and find the painted elk there. The word is written on the elk. Take a picture of the word \u2014 that picture is what you bring back. Leave the elk as it stands; take nothing from it.'
+   'It is one of the painted elk of the Payson Elk Parade — statues in public places about the town, each paid for by a local business, program, or neighbor, and painted by an artist.',
+   'This one keeps watch where visitors first stop for word of the town — the place a traveler goes for maps and word of the roads.',
+   'The elk stands at that visitor place in Payson. Look it over well: a word is written on it, and the word is what the charge asks for.',
+   'Go to the Payson visitor center and find the painted elk of the Payson Elk Parade that stands there (find A21 on Trails and Finds). The word is written on the elk. Take a picture of the word — that picture is what you bring back. Leave the elk as it stands; take nothing from it.'
   ],
   journalPrompt:'Visit the painted elk (find A21 on Trails and Finds). From the visitor area, sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
  attic:{id:'the-thing-with-two-names',title:'The Thing with Two Names',locationRef:'G00083',
-  storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “In the attic of curiosities, find a thing with two names: the one on its tag, and the one a bard would sing. Take it from no shelf. A picture, a sketch, or a few honest lines will serve — bring me the second name, and tell me what an old jarl might once have used it for.”',
+  storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “In Payson stands a house of old things that has kept its place on the highway for thirty years — room after room of antiques, records, and oddities, gathered booth by booth from a small army of dealers, with an attic over it all that guests may climb to. In that attic, find a thing with two names: the one on its tag, and the one a bard would sing. Take it from no shelf. A picture, a sketch, or a few honest lines will serve — bring me the second name, and tell me what an old jarl might once have used it for.”',
   hints:[
-   'The attic in the charge is a real one, over a real shop in Payson \u2014 not a loft in a tale.',
-   'The shop deals in old things: antiques. Its attic is open to guests when the shop is open; the stop is called Explore the Attic.',
-   'Look on the Hearth\u2019s lists for the stop numbered G00083. That is the shop the charge means.',
-   'The shop stands in Payson. Go up to its attic and choose a thing on display.',
-   'Go to the Carpenter\u2019s Wife Antiques in Payson (stop G00083) and go up to its attic. Pick one thing on display, take its picture or sketch it, and write the name on its tag and the second name you give it. Bring back the picture and the two names \u2014 leave the thing on its shelf; buy nothing.'
+   'The attic in the charge is a real one, over a real shop in Payson — not a loft in a tale.',
+   'The shop deals in old things: antiques, records, and oddities, in room after room of dealer booths. It has stood on the highway for thirty years.',
+   'Its attic is open to guests when the shop is open. No other antique shop in Payson joins a thirty-year stand, rooms of booths, and a guest attic in one.',
+   'Look on the Hearth’s lists for the stop numbered G00083. That is the shop the charge means, and its attic is the one to climb.',
+   'Go to the Carpenter’s Wife Antiques in Payson (stop G00083, Explore the Attic) and climb to its attic. Pick one thing on display, take its picture or sketch it, and write the name on its tag and the second name you give it. Bring back the picture and the two names — leave the thing on its shelf.'
   ],
   journalPrompt:'If Explore the Attic (G00083 in Guest Driving GPS) is open, choose something on display. Photograph it or sketch it, invent a Skyrim name and a past life for it, and write them in your journal. Leave the thing on its shelf; no purchase needed.'},
  cup:{id:'a-cup-for-the-road',title:'A Cup for the Road',locationRef:'G00221',
-  storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “At the coffee house, keep your coin in your pocket and your senses open. Bring back a scent, a sound, or the look of something fresh from the oven — take nothing away but what you noticed. A few honest lines will serve; give what you found a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
+  storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “In Payson there is a coffee house under the pines, a cozy place known for its lavender lattes and its homemade bakes, with a shaded patio out the back. Go there, keep your coin in your pocket and your senses open. Bring back a scent, a sound, or the look of something fresh from the oven — take nothing away but what you noticed. A few honest lines will serve; give what you found a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
   hints:[
    'The cup in the charge is not a cup you carry away. What you bring back is something you noticed.',
-   'The place is a coffee house in Payson, and the charge asks for a scent, a sound, or a sight inside it.',
-   'Look on the Hearth\u2019s lists for the stop numbered G00221. That is the coffee house the charge means.',
-   'The coffee house stands in Payson. Keep your coin in your pocket; you do not have to buy anything.',
-   'Go to the Common Grounds Coffee House in Payson (stop G00221). Notice one scent, one sound, or one sight, and write it in your journal with a name fit for a Skyrim inn. That writing is what you bring back \u2014 you buy nothing and take nothing away.'
+   'The place is a coffee house in Payson, under the pines, with a shaded patio out the back.',
+   'It is known for its lavender lattes and its homemade bakes — no other coffee house in Payson joins the pines, the patio, and those lattes in one.',
+   'Look on the Hearth’s lists for the stop numbered G00221. That is the coffee house the charge means.',
+   'Go to the Common Grounds Coffee House in Payson (stop G00221). Notice one scent, one sound, or one sight, and write it in your journal with a name fit for a Skyrim inn. That writing is what you bring back — you buy nothing and take nothing away.'
   ],
   journalPrompt:'If Common Grounds Coffee House (G00221 in Guest Driving GPS) is open, notice one scent, sound, or sight. Write it in your journal and turn it into a Skyrim inn’s special. Leave everything as you found it; you don’t have to buy anything.'},
  lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A09',findCode:'A09',
-  storyText:'Muggy turned the traveler’s map around and set one finger on the still water. “At the lake’s edge, choose a landmark worth trusting in a mist. Take no stone, and move no branch. A picture, a sketch, or a few honest lines will serve — give it a name a tired courier could remember, and leave the shore as you found it.”',
+  storyText:'Muggy turned the traveler’s map around and set one finger on the still water. “At the end of Payson’s main street lies the town’s great green — three lakes set in a wide stretch of grass, stocked for fishing, with a splash pad where the children play and room for your own kayak or canoe. At one lake’s edge, choose a landmark worth trusting in a mist. Take no stone, and move no branch. A picture, a sketch, or a few honest lines will serve — give it a name a tired courier could remember, and leave the shore as you found it.”',
   hints:[
-   'The waystone in the charge is a landmark you choose yourself \u2014 the charge does not name it.',
-   'The water is a lake in a Payson park, and the shore is reached from a public path.',
-   'Look on the Hearth\u2019s lists for the stop numbered A09. That is the park the charge means.',
-   'The park stands in Payson. Walk its public path to the lake\u2019s edge and pick a landmark worth trusting in a mist.',
-   'Go to Green Valley Park in Payson (stop A09) and walk the public path to the lake\u2019s edge. Pick one landmark, take its picture or sketch it, and give it a name a tired courier could remember. Bring back the picture and the name \u2014 take no stone, move no branch, and stay on the path.'
+   'The waystone in the charge is a landmark you choose yourself — the charge does not name it.',
+   'The water is a lake in a Payson park — one of three lakes in the town’s great green, reached from a public path.',
+   'The park is the town’s great green at the end of its main street: three lakes, fishing, a splash pad for the children, and room for kayaks and canoes.',
+   'Look on the Hearth’s lists for the stop numbered A09. That is the park the charge means.',
+   'Go to Green Valley Park in Payson (stop A09) and walk the public path to the lake’s edge. Pick one landmark, take its picture or sketch it, and give it a name a tired courier could remember. Bring back the picture and the name — take no stone, move no branch, and stay on the path.'
   ],
   journalPrompt:'From a public path at Green Valley Park (A09 in Guest Driving GPS; find A09 on Trails and Finds), pick a landmark. Photograph it or sketch it, give it a Skyrim name, and write it in your journal. Stay on the path, and leave the place as you found it.'}
 };
@@ -626,6 +628,13 @@ fetch(TRAILS_QUESTS_ROAD).then(function(r){return r.ok?r.json():null;}).then(fun
  if(!rec||!Array.isArray(rec.quests))return;
  rec.quests.forEach(function(e){
   if(!e||!e.quest||!e.quest.id||sideQuests['find-'+String(e.findCode||'').toLowerCase()])return;
+  /* PAYSON ONLY (the Admin's ruling, 2026-12-20): the one
+     special quest this page offers is always local to the
+     Hearth — a find joins the offer only when its place
+     stands in the Payson country (Payson, or Star Valley
+     beside it). A find in any other town is never offered
+     here, however fine a quest it would make. */
+  if(!/(^|\b)(Payson|Star Valley)(\b|$)/.test(String(e.place||'')))return;
   var q={id:e.quest.id,title:e.quest.title,locationRef:e.quest.locationRef||'',findCode:e.findCode,
    storyText:e.quest.storyText,journalPrompt:e.quest.journalPrompt,hints:(e.quest.hints instanceof Array)?e.quest.hints:null};
   sideQuests['find-'+String(e.findCode).toLowerCase()]=q;
@@ -753,7 +762,6 @@ function showQuestOffer(role,keepId,questKey){
  $('quest-offer').textContent=offeredQuest.title;
  $('quest-title').textContent=offeredQuest.title;
  $('quest-story').textContent=offeredQuest.storyText;
- $('quest-visit').textContent=offeredQuest.journalPrompt;
  $('quest-preview').hidden=!selectedQuest();
  hintShown=0;
  $('quest-hint-list').replaceChildren();
@@ -1418,7 +1426,7 @@ $('savePrintable').addEventListener('click',()=>{
  const story=d.createElement('section'),h=d.createElement('h1'),text=d.createElement('p');
  h.textContent=generated.characterName+' · The road through Skyrim';text.style.whiteSpace='pre-wrap';text.textContent=storyWithQuest(v);story.append(h,text);
  const quest=selectedQuest();
- if(quest){const note=d.createElement('p');note.textContent='For your visit: '+quest.journalPrompt+' The clues are fictional. Nothing is hidden at the stop.';story.append(note);}
+ if(quest){const note=d.createElement('p');note.textContent='The clues are fictional. Nothing is hidden at the stop.';story.append(note);}
  m.append(story);
  const picks=d.importNode($('brews'),true);m.append(picks);
  const card=d.importNode($('traveler-card'),true);m.append(card);
