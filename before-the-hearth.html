@@ -34,6 +34,12 @@ button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disa
 .brew p{margin:.28rem 0}.brew a,#brews a{color:#254a36}
 .brew p.recipe-aside{font-size:.88rem;color:#614f3a;margin-top:.4rem}.recipe-aside a{font-weight:normal;text-underline-offset:.18em}
 .quest-choice{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;margin:.45rem 0;padding:.4rem .6rem;min-width:0}
+.page-ask{position:fixed;inset:0;z-index:80;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.page-ask[hidden]{display:none}
+.page-ask-box{background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:16px;width:100%;max-width:520px;box-shadow:3px 4px 0 rgba(0,0,0,.35);color:#f3e5c3}
+.page-ask-box p{font-size:1.08rem;line-height:1.45;margin:0 0 .75rem}
+.page-ask-box .actions{margin-top:0}
+@media print{.page-ask{display:none}}
 .quest-choice legend{font:700 1.12rem Georgia,serif;color:var(--green);padding:0 .45rem}
 .quest-check{display:block;cursor:pointer;margin-bottom:.15rem}
 .quest-check input{width:1.15rem;min-height:0;height:1.15rem;vertical-align:middle;margin:0 .4rem .12rem 0;accent-color:#30573c;box-shadow:none}
@@ -366,6 +372,12 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
  </article></div>
 </section>
 </main>
+<div class="page-ask" id="pageAsk" hidden role="dialog" aria-modal="true" aria-labelledby="pageAskWords">
+ <div class="page-ask-box">
+  <p id="pageAskWords"></p>
+  <div class="actions"><button class="primary" id="pageAskYes" type="button"></button><button id="pageAskNo" type="button"></button></div>
+ </div>
+</div>
 <a class="mh-help-tab" href="https://claypnw.github.io/test-stand/help.html?from=before-the-hearth#before-the-hearth" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 <script>
 'use strict';
@@ -1113,6 +1125,25 @@ function storyFor(x,i) {
 }
 function status(msg){$('status').textContent=msg;}
 function changes(){return generated&&$('story').value!==lastDraft;}
+const startingAnswers=JSON.stringify(collect());
+function workToLose(){return !!generated||changes()||JSON.stringify(collect())!==startingAnswers;}
+let pageAskAction=null,pageAskReturnFocus=null;
+function closePageAsk(run){
+ const action=pageAskAction,returnFocus=pageAskReturnFocus;
+ pageAskAction=null;pageAskReturnFocus=null;$('pageAsk').hidden=true;
+ if(run&&action)action();
+ else if(returnFocus&&document.contains(returnFocus))returnFocus.focus();
+}
+function askInPage(words,yesWords,noWords,action){
+ pageAskAction=action;pageAskReturnFocus=document.activeElement;
+ $('pageAskWords').textContent=words;
+ $('pageAskYes').textContent=yesWords;
+ $('pageAskNo').textContent=noWords;
+ $('pageAsk').hidden=false;
+ $('pageAskYes').focus();
+}
+$('pageAskYes').addEventListener('click',()=>closePageAsk(true));
+$('pageAskNo').addEventListener('click',()=>closePageAsk(false));
 function show(i,a,move=true,keepQuestId=null,questKey=null){
  const arrivalDate=a.arrivalDate||todayAtHearth();
  generated={...a,arrivalDate,season:seasonFor(arrivalDate)};
@@ -1136,11 +1167,10 @@ $('form').addEventListener('submit',e=>{
  const a=collect();
  if(!a.characterName){$('name').setCustomValidity('Enter a character name.');$('name').reportValidity();return;}
  if(leaningsPickedCount()>3)status('Three is the most the story can lean on — the first three of thy loves stand.');
- if(changes()&&!window.confirm('Replace your edited backstory with a new draft?'))return;
+ if(changes()){askInPage('Your edited backstory will be replaced with a new draft.','Replace my backstory','Keep my backstory',()=>{version=roll();draftNumber=1;show(version,a);});return;}
  version=roll();draftNumber=1;show(version,a);
 });
-$('sample').addEventListener('click',()=>{
- if((generated||collect().characterName||['look','past','work','goal','fromPlace','toPlace','experience','seen'].some(id=>$(id).value))&&!window.confirm('Replace your current answers with the example?'))return;
+function fillExample(){
  $('name').setCustomValidity('');$('name').value='Tova Ashmantle';document.querySelector('input[name="sex"][value="female"]').checked=true;document.querySelector('input[name="agegroup"][value="30-39"]').checked=true;$('work').value='Herbalist';$('goal').value='';$('scale').value='grounded';
  $('fromPlace').value='Shor’s Stone';$('toPlace').value='Riften';$('experience').value='return';$('seen').value='blue lanterns on an empty wagon';
  $('look').value='a pine-green cloak stitched with copper thread';
@@ -1148,9 +1178,13 @@ $('sample').addEventListener('click',()=>{
  document.querySelectorAll('input[name="lean"]').forEach(b=>b.checked=false);$('lean-own').value='';
  clearAllUntouchedMarks();
  version=0;draftNumber=1;show(version,collect());
+}
+$('sample').addEventListener('click',()=>{
+ if(!workToLose()){fillExample();return;}
+ askInPage('The example will replace the answers and story you have here.','Replace my answers','Keep my answers',fillExample);
 });
-$('reroll').addEventListener('click',()=>{
- if(!generated||(changes()&&!window.confirm('Replace your edited backstory with another draft?')))return;
+function makeAnotherDraft(){
+ if(!generated)return;
  /* A NEW DRAFT BRINGS A NEW QUEST (the Admin's word, 2026-12-19):
     the quest offered turns to the next one in the round, so the
     quest and the story of the new draft go together. The guest's
@@ -1162,10 +1196,18 @@ $('reroll').addEventListener('click',()=>{
  const nextKey=questKeys[(questKeys.indexOf(curKey)+1)%questKeys.length];
  version++;draftNumber++;show(version,generated,false,wasChecked?sideQuests[nextKey].id:null,nextKey);
  status('New draft. Your answers stayed the same.');
+}
+$('reroll').addEventListener('click',()=>{
+ if(!generated)return;
+ if(!changes()){makeAnotherDraft();return;}
+ askInPage('Your edited backstory will be replaced with another draft.','Replace my backstory','Keep my backstory',makeAnotherDraft);
 });
-$('clear').addEventListener('click',()=>{
- if(!window.confirm('Clear these answers and the story for the next guest? Downloads and clipboard copies won’t be deleted.'))return;
+function clearForNextGuest(){
  $('form').reset();restoreUntouchedMarks();$('name').setCustomValidity('');$('story').value='';generated=null;lastDraft='';offeredQuest=null;$('accept-quest').checked=false;$('quest-preview').hidden=true;voiceReset();$('result').hidden=true;$('empty').hidden=false;$('brews').hidden=true;$('brew-picks').replaceChildren();$('brew-picks').hidden=true;$('brew-reality').hidden=true;$('traveler-card').hidden=true;$('brew-summary').textContent='Create a backstory to see the Hearth’s recommendations.';status('Cleared for the next guest.');$('name').focus();
+}
+$('clear').addEventListener('click',()=>{
+ if(!workToLose()){clearForNextGuest();return;}
+ askInPage('Clear these answers and the story for the next guest? Downloads and clipboard copies will not be deleted.','Clear for next guest','Keep what I have',clearForNextGuest);
 });
 function currentStory(){const v=$('story').value.trim();if(!v){status('Enter a backstory first.');$('story').focus();}return v;}
 $('copy').addEventListener('click',async()=>{
