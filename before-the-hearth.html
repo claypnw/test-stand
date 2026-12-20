@@ -521,14 +521,14 @@ const places=[
  ['Dawnstar','a harbor town on the northern coast, capital of the Pale, where ships tie up under cold stars','ask the sailors and miners what the last ship brought in'],
  ['Dragon Bridge','a milling town in Haafingar, named for the great stone bridge carved with dragon heads that spans the river','ask the millers who has crossed the bridge this week'],
  ['Falkreath','the capital of its hold in the pine forests of the south, a town known for its great graveyard','ask the graveyard keeper whose names the pines remember'],
- ['Helgen','a border town in the mountains of Falkreath Hold, on the road that climbs toward Cyrodiil','ask the innkeeper what word has come down the mountain road'],
+ ['Helgen','a border town in the mountains of Falkreath Hold, burned in the dragon’s return and standing in ruins, on the road that climbs toward Cyrodiil','ask whoever shelters by the ruin what word has come down the mountain road'],
  ['Ivarstead','a milling town at the foot of the Throat of the World, where pilgrims begin the climb of the seven thousand steps','ask the pilgrims what the mountain gave them on the way down'],
  ['Karthwasten','a mining town in the northern Reach, where the miners dig silver out of stubborn rock','ask the miners what the last cart of silver bought the town'],
  ['Kynesgrove','a small mining settlement east of Windhelm, where malachite is dug under the sacred trees of Kyne','ask the miners what the old trees have seen'],
  ['Markarth','a city of stone in the Reach, carved into the mountain by the Dwemer of old, with silver in its veins','ask the silversmiths who has come up from the mines'],
  ['Morthal','a quiet town in the marshes of Hjaalmarch, where the mist lies on the water','ask the ferryman what the marsh showed him at first light'],
  ['Old Hroldan','a lone inn in the Reach, named for the village where Tiber Septim himself once slept, by the tale','ask the innkeeper for the tale of the old emperor’s night there'],
- ['Riften','the market and the canals','ask the market traders who has come in off the road'],
+ ['Riften','a canal city in the Rift on Lake Honrich, where the market crowds the waterfront and the canals run beneath the boardwalks','ask the market traders who has come in off the road'],
  ['Riverwood','a lumber town on the White River in Whiterun Hold, where the mill saws the pine of the northern woods','ask the miller whose timber went down the river last'],
  ['Rorikstead','a farming town on the western plains of Whiterun Hold, where the wheat grows tall out of dry ground','ask the farmers how the crop stands this year'],
  ['Shor’s Stone','a small settlement north of Riften','ask who has recently come through with the supply wagons'],
@@ -1088,7 +1088,13 @@ function storyFor(x,i) {
  const known=to?places.find(place=>key(place[0])===key(to)):null;
  const quote=t=>'\u201c'+t.replace(/[.!?]+$/,'')+'\u201d';
  const visual=x.appearance?' Folk at home knew them by sight: '+quote(x.appearance)+'.':'';
- const homeTown=knownFrom?origin+' was '+knownFrom[1]+'.':'It was a small place, and everyone in it knew everyone else\u2019s business, for good and ill.';
+ /* A PLACE THAT STANDS IS WRITTEN AS STANDING (the Admin's
+    order, 2026-12-19): the home place is written in the
+    present tense — it goes on without the traveler; they are
+    the ones who left. The one exception is a place the game's
+    own record says was destroyed (Helgen), and its fact line
+    above carries the record. */
+ const homeTown=knownFrom?origin+' is '+knownFrom[1]+'.':'It is a small place, and everyone in it knows everyone else\u2019s business, for good and ill.';
  const lean=leaningBeats(x);
  const yearsText=(ways[x.experience]||pick(Object.values(ways),i)).years;
  const past=x.pastDetail?' They carried one memory from those years above the rest: '+quote(x.pastDetail)+'.':'';
