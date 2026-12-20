@@ -394,21 +394,21 @@ inn:['keeping a village inn','who needed a hot supper and who needed someone to 
  assassin:['taking secret contracts as an assassin','that a contract can turn on a word or a witness','memorize the seal on a letter without keeping the letter']
 };
 const goals={
-promise:[['An old friend once asked for a favor: return a sealed letter if the friend ever failed to come home. That winter, the friend’s horse came back alone.','find the person named on the letter'],['A dying traveler entrusted a plain iron key to them, with one request: put it back before the next full moon. The only directions were scratched into the bow.','find the lock before the next full moon']],
+promise:[['An old friend once asked for a favor: return a sealed letter if the friend ever failed to come home. That winter, the friend’s horse came back alone.','find the person named on the letter'],['A dying traveler entrusted a plain iron key to them, with one request: put it back before the next full moon. The only directions were scratched into the key’s round handle.','find the lock before the next full moon']],
 missing:[['Someone dear to them is missing. The last witness saw a familiar pack on the road into the mountains, but there was a stranger carrying it.','find the witness who last saw the missing traveler'],['The letters had always come with the spring caravans. This year there was only a folded scrap with the right handwriting and the words “don’t come alone.”','learn where the letters stopped']],
 start:[['One winter, they stood by a stranger when the village would not. The stranger got away safely, but it cost them their place at home.','earn a place without hiding why they left'],['After a hard winter left the village short of food, they gave away more than they could afford. By the thaw, it was time to leave and try again.','build a life that feels worth staying for']],
-riddle:[['A washed-out bridge exposed a carved stone with a mark that matched a keepsake from home. Locals had walked over it for years without knowing.','find who carved the mark'],['An old map shows a road that no living guide remembers. After a frost, the first stones of it were suddenly visible above the river.','learn why the road was forgotten']],
-belong:[['They had lived in rooms borrowed from other people long enough. When a traveler described a hearth where even strangers could trade a story for supper, they took the north road.','find a place that feels like home'],['After years of packing up at the season’s turn, they stayed once to help rebuild a neighbor’s roof. Leaving that spring felt different.','find people they want to stay for']]
+riddle:[['A washed-out bridge exposed a carved stone with a mark that matched a keepsake from home. Locals had walked over it for years without knowing it was there.','find who carved the mark'],['An old map showed a road that no living guide remembers. After a frost, the first stones of it were suddenly visible above the river.','learn why the road was forgotten']],
+belong:[['They had lived in rooms borrowed from other people long enough. When a traveler described a hearth where even strangers could trade a story for supper, they could not put the thought of it out of their mind.','find a place that feels like home'],['After years of packing up at the season’s turn, they stayed once to help rebuild a neighbor’s roof. Leaving that spring felt different.','find people they want to stay for']]
 };
 // Each mission: stakes at home, goal, a lead learned back home in the years before, bigger consequence if chosen.
 const missions={
  healer:[
- ['The miller back home had fallen ill with a strange fever. The local healer knew of a potion that might save her, but the page with its formula was missing from their book.','find a copy of the missing fever potion formula','An old herb-wife in the next village had once shown them the apothecary’s sign: a white starflower, painted over the stall that kept the red ledger.','A letter came just before they left: the same fever had appeared in two more settlements, each drawing water from the same watershed. Finding the formula could buy all three settlements time to find out what was making people sick.'],
- ['A child back home had been getting weaker. The last person to treat the illness successfully had moved away and taken their notes. Nothing the village had tried was helping.','find the healer’s notes and bring back what the village needs','The healer who had gone had left one thing behind: her seal, pressed into the wax of a letter the village still kept. A courier who carried that seal could be asked after, and the market herbalist would know the couriers.','Other healers had begun sending the same account from distant steadings. Getting one set of good notes into their hands could change who made it through the season.']
+ ['The miller back home had fallen ill with a strange fever. The local healer knew of a potion that might save the miller, but the page with its formula was missing from the healer’s book.','find a copy of the missing fever potion formula','An old herb-wife in the next village had once shown them the apothecary’s sign: a white starflower, painted over the stall where the red ledger was kept.','A letter came just before they left: the same fever had appeared in two more settlements, each drawing its water from the same river. Finding the formula could buy all three settlements time to find out what was making people sick.'],
+ ['A child back home had been getting weaker. The last person to treat the illness successfully had moved away and taken their notes. Nothing the village had tried was helping.','find the healer’s notes and bring back what the village needs','The healer who had gone had left one thing behind: her seal, pressed into the wax of a letter the village still kept. The couriers who had carried letters bearing that seal could be asked about her, and the market herbalist would know the couriers.','Other healers had begun sending the same account from distant steadings. Getting one set of good notes into their hands could change who made it through the season.']
  ],
  trader:[
- ['The baker who had once lent them money now needed a new millstone spindle. No shop at home carried one that fit, and the mill was sitting idle.','bring back a spindle that fits the baker’s mill','In their traveling years they had seen such a spindle once, in a curiosity shop, under a trader’s three-ring mark scratched into the counter.','Two outlying villages depend on that mill, too. If their stored grain can’t be ground before the cold sets in, a broken part will become a winter food shortage.'],
- ['A neighbor trusted them with the money for a load of sound seed barley. Everything for sale nearby came out of the same spoiled storehouse.','buy sound seed barley and arrange a wagon back','Years before, a grain seller two valleys over had let them inspect a sack before paying, and had written their name down as one to trust.','The spoilage had reached the seed stores of three villages. If they found a clean supply and brought word back in time to plant, families along the road could have a harvest after all.']
+ ['The baker who had once lent them money now needed a new millstone spindle. No shop at home carried one that fit, and the mill was sitting idle.','bring back a spindle that fits the baker’s mill','In their traveling years they had seen such a spindle once, in a curiosity shop, under a trader’s three-ring mark scratched into the counter.','Two outlying villages depended on that mill, too. If their stored grain can’t be ground before the cold sets in, a broken part will become a winter food shortage.'],
+ ['A neighbor trusted them with the money for a load of sound seed barley. Everything for sale nearby came out of the same spoiled storehouse.','buy sound seed barley and arrange a wagon back','Years before, a grain seller two valleys over had let them inspect a sack before paying, and had marked them down as one to trust.','The spoilage had reached the seed stores of three villages. If they found a clean supply and brought word back in time to plant, families along the road could have a harvest after all.']
  ],
  smith:[
  ['The ferryman’s winch broke, and nobody at home had iron thick enough to replace the pin. Without the crossing he couldn’t earn enough to look after his family.','get the right iron for the ferry winch and bring it home','They knew a smith two valleys away who saved heavy iron pulled from old wagons, and they kept a scrap of cloth bearing his forge mark.','The ferry was also the only practical way for relief wagons to cross after a bridge washed out. Fixing a single winch might get food and medicine to people cut off farther upriver.'],
@@ -416,28 +416,28 @@ const missions={
  ],
  scout:[
  ['A rockslide cut off the path a shepherd’s family used to bring its flock home. Nobody in the village had a reliable map of the ground beyond the slide.','find a surveyed route that will bring the shepherd’s flock home','The shepherd’s grandfather had known the high ground, and his survey marks, cut deep into the ridge stones, still stood above the slide.','The slide cut the mail and supply road too. Finding a safe pass could reconnect whole settlements before the next supply wagons turned back.'],
- ['A friend took work marking a new trail and never reached the next checkpoint. Their own village had no recent reports from that side of the ridge.','find out what happened to the missing trail marker','They had learned the survey crew’s marks as a child, cut deep and painted on the ridge stones, and could still read them.','The missing crew was scouting a way out for families trapped beyond the ridge. One person who could follow their marks might finish the route in time.']
+ ['A friend took work marking a new trail and never reached the next checkpoint. Their own village had no recent reports from that side of the ridge.','find out what happened to the friend who went to mark the trail','They had learned the survey crew’s marks as a child, cut deep and painted on the ridge stones, and could still read them.','Their friend had been scouting a way out for families trapped beyond the ridge. One person who could follow their marks might finish the route in time.']
  ],
  scribe:[
  ['The paper that proved a widow’s right to keep her home burned with the village records. The witness said a second copy had been sent away years ago.','recover the missing deed before the widow loses her home','The witness, before she died, had taught them the mark used on bundles of duplicate deeds, so they would know the right shelf and not just a name.','The same fire left several families unable to prove what land was theirs. A duplicate register could protect an entire village, not just one house.'],
- ['The family of a caravan guard had waited months to learn whether he was coming home. The local copies of the caravan rolls stopped before his last trip.','find the missing caravan roll and bring word to the family','An old courier who had carried the rolls in his youth still lived by the river, and his memory for those years was long.','A dozen families were waiting on that same roll. Finding it could end years of silence and show where to start looking for people everyone else had given up on.']
+ ['The family of a caravan guard had waited months to learn whether he was coming home. The local copies of the caravan rolls stopped before his last trip.','find the missing caravan roll and bring word to the family','An old courier who had carried the rolls in his youth still lived by the river, and his memory for those years was long.','A dozen families were waiting on that same roll. Finding it could end months of silence and show where to start looking for people everyone else had given up on.']
  ],
  inn:[
- ['A storm tore through their neighbor’s roof. No one at home had enough sound boards left to make it dry before the next rain.','buy roofing boards and find a wagon to carry them home','A sawyer on the far side of the ridge set aside short but sound boards at a fair price; they had bought from him before and knew the road to his yard.','The storm damaged the only covered lodging on that stretch of road. Getting it dry again could give stranded families a place to sleep until they could return home.'],
- ['An inn hand had saved for an oven of her own, but the only oven door nearby had cracked clean through. The traveler promised to find a sound one.','bring back a sound oven door for the new baker','An old bakehouse beyond the ridge had been taken down the year before, and its ironwork, folk said, was still for sale.','The nearest bread oven now served every household on her side of the ridge. Another working oven would let people keep baking even if the road closed.']
+ ['A storm tore through their neighbor’s roof. No one at home had enough sound boards left to make it dry before the next rain.','buy roofing boards and find a wagon to carry them home','A sawyer on the far side of the ridge set aside short but sound boards at a fair price; they had bought from him before and knew the road to his yard.','Getting that roof dry again could give stranded families a place to sleep until they could return home.'],
+ ['An inn hand had saved for an oven of her own, but the only oven door nearby had cracked clean through. The traveler promised to find a sound one.','bring back a sound oven door for the new baker','An old bakehouse beyond the ridge had been taken down the year before, and its ironwork, folk said, was still for sale.','The nearest bread oven served every household on her side of the ridge. Another working oven would let people keep baking even if the road closed.']
  ]
 };
 missions.cook=[
- ['The woman who taught them to cook had forgotten much, but still asked for the pepper bread she used to make. The pepper hadn’t come through in a season.','find the missing spice and bake the bread for their old teacher','A spice trader at the far market stored the old pepper in blue jars, behind a painted copper spoon; they had seen the sign once, years before.','The same caravan carried the salt the smokehouses needed. Finding a new supplier could keep several settlements fed through the winter.'],
+ ['The woman who taught them to cook had forgotten much, but still asked for the pepper bread she used to make. No pepper had come through for a whole season.','find the missing spice and bake the bread for their old teacher','A spice trader at the far market stored the old pepper in blue jars, behind a painted copper spoon; they had seen the sign once, years before.','The same caravan carried the salt the smokehouses needed. Finding a new supplier could keep several settlements fed through the winter.'],
  ['The village’s only cauldron cracked just before a feast promised to families coming down from the hills. A much smaller pot was all the village had left.','borrow or buy a cauldron big enough to feed the guests','A retired caravan cook in the next village kept an old cauldron under an awning, and had lent it before, for a share of the feast.','The feast was meant to bring two feuding villages to the same table. Feeding everyone might give neighbors a chance to talk before either side walked away.']
 ];
 missions.adventurer=[
- ['A shepherd asked them to find a bronze bell lost when a pack mule bolted. The bell was from her father and the only thing she had left of him.','recover the shepherd’s bronze bell','A drover on the old road by the lake swore he had heard a bell there on still nights, and the shelter on that road kept a lost-property board.','A road keeper recognized the description: the old bell’s tone carries far enough to warn three hamlets when floodwater comes down the ravine.'],
+ ['A shepherd asked them to find a bronze bell lost when a pack mule bolted. The bell was from her father and the only thing she had left of him.','recover the shepherd’s bronze bell','A drover on the old road by the lake swore he had heard a bell there on still nights, and the shelter on that road kept a lost-property board.','A road keeper recognized the description: the old bell’s tone carried far enough to warn three hamlets when floodwater came down the ravine.'],
  ['A retired guide gave them half a map and asked them to find the other half. Together, the pieces were said to show the way to a spring that never dried up.','find the missing half of the guide’s map','Behind the glass of an old picture frame in a curiosity shop, they had once seen a scrap of parchment with a matching mark — and thought nothing of it at the time.','The local wells were running low. If the map was sound, its spring might keep several settlements supplied through the dry months.']
 ];
 missions.assassin=[
- ['A courier had vanished with evidence that someone back home had been falsely accused. The contract called for a quiet handoff, not a death.','find the willing contact and bring the evidence home','The token for the handoff was a blank wax seal, agreed long before: the waiting contact would know it, and the signal — a single tap on the left shoulder.','The papers might clear every family whose name had been added to the false charges. Bringing them home unopened would give those families a chance to be heard.'],
- ['A client had commissioned a contract to be canceled before it reached the next hall. Only the contract keeper could mark it closed.','get the contract keeper’s seal of cancellation','The contract keeper’s stamp was one they had learned to know on sight, in the years when such papers crossed their hands.','A forged seal tied several contracts to the same person. Closing this one could give the keeper a reason to stop the others and look at who had signed them.']
+ ['A courier had vanished with evidence that someone back home had been falsely accused. The contract called for a quiet handoff, not a death.','find the contact waiting for the handoff and bring the evidence home','The token for the handoff was a blank wax seal, agreed long before: the waiting contact would know it, and the signal — a single tap on the left shoulder.','The evidence might clear every family whose name had been added to the false charges. Bringing them home unopened would give those families a chance to be heard.'],
+ ['A client had hired them to cancel a contract before it reached the next hall. Only the contract keeper could mark it closed.','get the contract keeper’s seal of cancellation','The contract keeper’s stamp was one they had learned to recognize on sight, in the years when such papers crossed their hands.','A forged seal tied several contracts to the same person. Closing this one could give the keeper a reason to stop the others and look at who had signed them.']
 ];
 const openings={
  winter:[
@@ -473,7 +473,7 @@ function seasonFor(date){
 }
 
 const ways={
- new:{years:'Until this road, their journeys had been short ones \u2014 to the next village and back by dark. Distances had meant the time to a familiar door, and a long road was a thing other people told of.'},
+ new:{years:'Until this road, their journeys had been short ones \u2014 to the next village and back by dark. Distances had meant the time to a familiar door, and a long road was a thing they knew only from other people’s tales.'},
  newroute:{years:'They had traveled for years, on many roads, though never this one. The habit of those years served them still: ask whoever came the other way, and trust the word of muddy boots over the word of a warm room.'},
  return:{years:'They had walked the long road once before, in younger years, and knew its feel underfoot \u2014 though a familiar road was never a promise that everything stood where they had left it.'}
 };
@@ -484,7 +484,7 @@ const ways={
    today. */
 const kinfolk=[
  'Their mother kept the house and the household books, and could make a thin stew taste like a feast. Their father mended what the village broke, and charged what folk could pay.',
- 'They were the middle child of three, and the one who asked questions. The eldest stayed to work the family plot; the youngest followed them everywhere, until they were old enough to be left behind.',
+ 'They were the middle child of three, and the one who asked questions. The eldest stayed to work the family plot; the youngest followed them everywhere, until the youngest was old enough to be left behind.',
  'Their closest friend was the miller\u2019s daughter, who could out-walk and out-argue anyone in the village. Half the scrapes of their childhood had been her idea, and the other half theirs.',
  'Their grandmother had come from over the mountains as a young woman and never lost the songs of her own country. On winter nights she told of the old roads, and the children listened as if the tales were maps.'
 ];
@@ -492,14 +492,14 @@ const hardYears=[
  'the winter the goblins came down from the hills, when the village barred its doors at dusk and the men took turns at the watch',
  'the year the river froze hard and the mill stood silent till spring, and flour was measured out by the cup',
  'the flood year, when the lower fields went under and the village rebuilt two bridges before planting',
- 'the year the harvest failed, and the storehouse shelves went thin long before midwinter',
- 'the year sickness took the two houses at the end of their street, and the lane stayed quiet for a season'
+ 'the year the harvest failed, and the storehouse shelves were nearly bare long before midwinter',
+ 'the year sickness took everyone in the two houses at the end of their street, and the lane stayed quiet for a season'
 ];
 const goodYears=[
  'the summer the wheat stood taller than anyone could remember, and the barns filled before the first frost',
  'the year the new bridge went up, and the wagons began coming through every week with news and goods',
- 'the autumn the orchards bent under apples, and every house on the street put up preserves',
- 'the year the road was mended end to end, and three weddings were danced in the square before the snows'
+ 'the autumn the orchards bent under apples, and every house on the street made and stored preserves',
+ 'the year the road was mended end to end, and three weddings were held, with dancing in the square, before the snows'
 ];
 /* The road places (the Admin's order, 2026-12-19): the two
    road questions offer every city and town in Skyrim, and
@@ -507,8 +507,9 @@ const goodYears=[
    villages, as the game's own record lists them (UESP Wiki,
    Skyrim:Cities and Skyrim:Settlements). Solstheim's towns
    stand on another island and are not in the list, and
-   neither are the orc strongholds, the lone inns, farms, and
-   mills. A guest may still type a place of their own in
+   neither are the orc strongholds, farms, and mills, nor
+   the lone inns — Old Hroldan the one standing exception,
+   kept in the list for its tale of the old emperor's night. A guest may still type a place of their own in
    either box, and a typed place rides as it always has. Each
    listed place carries one true word of itself — its hold,
    its river, its trade, its known sights — and when a listed
@@ -517,26 +518,26 @@ const goodYears=[
    a place they named as their start, a little of what they
    knew of home. A typed place gets no added word. */
 const places=[
- ['Darkwater Crossing','a small mining settlement in the hot springs country of Eastmarch, where the miners dig corundum','ask the miners what the warm ground gives up'],
+ ['Darkwater Crossing','a small mining settlement in the hot springs country of Eastmarch, where the miners dig corundum','ask the miners what the warm ground gives them'],
  ['Dawnstar','a harbor town on the northern coast, capital of the Pale, where ships tie up under cold stars','ask the sailors and miners what the last ship brought in'],
  ['Dragon Bridge','a milling town in Haafingar, named for the great stone bridge carved with dragon heads that spans the river','ask the millers who has crossed the bridge this week'],
- ['Falkreath','the capital of its hold in the pine forests of the south, a town known for its great graveyard','ask the graveyard keeper whose names the pines remember'],
+ ['Falkreath','the capital of its hold in the pine forests of the south, a town known for its great graveyard','ask the graveyard keeper for the names the pines remember'],
  ['Helgen','a border town in the mountains of Falkreath Hold, burned in the dragon’s return and standing in ruins, on the road that climbs toward Cyrodiil','ask whoever shelters by the ruin what word has come down the mountain road'],
  ['Ivarstead','a milling town at the foot of the Throat of the World, where pilgrims begin the climb of the seven thousand steps','ask the pilgrims what the mountain gave them on the way down'],
  ['Karthwasten','a mining town in the northern Reach, where the miners dig silver out of stubborn rock','ask the miners what the last cart of silver bought the town'],
- ['Kynesgrove','a small mining settlement east of Windhelm, where malachite is dug under the sacred trees of Kyne','ask the miners what the old trees have seen'],
+ ['Kynesgrove','a small mining settlement in Eastmarch, south of Windhelm, where malachite is dug under the sacred trees of Kyne','ask the miners what the old trees have seen'],
  ['Markarth','a city of stone in the Reach, carved into the mountain by the Dwemer of old, with silver in its veins','ask the silversmiths who has come up from the mines'],
  ['Morthal','a quiet town in the marshes of Hjaalmarch, where the mist lies on the water','ask the ferryman what the marsh showed him at first light'],
- ['Old Hroldan','a lone inn in the Reach, named for the village where Tiber Septim himself once slept, by the tale','ask the innkeeper for the tale of the old emperor’s night there'],
+ ['Old Hroldan','a lone inn in the Reach, named for the village where Tiber Septim himself once slept, as the tale tells it','ask the innkeeper for the tale of the old emperor’s night there'],
  ['Riften','a canal city in the Rift on Lake Honrich, where the market crowds the waterfront and the canals run beneath the boardwalks','ask the market traders who has come in off the road'],
  ['Riverwood','a lumber town on the White River in Whiterun Hold, where the mill saws the pine of the northern woods','ask the miller whose timber went down the river last'],
  ['Rorikstead','a farming town on the western plains of Whiterun Hold, where the wheat grows tall out of dry ground','ask the farmers how the crop stands this year'],
- ['Shor’s Stone','a small settlement north of Riften','ask who has recently come through with the supply wagons'],
+ ['Shor’s Stone','a small mining settlement in the Rift, north of Riften, where ebony is dug from the Redbelly Mine','ask who has recently come through with the supply wagons'],
  ['Solitude','the capital of Skyrim, seat of the High King, standing on a great stone arch over the sea in Haafingar','ask the bards at the college what song the court is singing'],
  ['Stonehills','a tiny mining settlement in Hjaalmarch — one house, an iron mine, and little else','ask the mine boss what the last load of iron weighed'],
- ['Whiterun','the great trading city at Skyrim’s heart, capital of its hold, where the sky-forge burns beside the jarl’s hall','ask the merchants in the market who has come in off the plains'],
- ['Windhelm','the oldest city in Skyrim, capital of Eastmarch, standing in the snow where the White River meets the road east','ask the dockworkers what the cold has kept from sailing'],
- ['Winterhold','a small town in the far north, all that stands of a great city, with the College of mages on its cliff above the sea','ask the college gatekeeper what the mages are studying']
+ ['Whiterun','the great trading city at Skyrim’s heart, capital of its hold, where the sky-forge burns beside the Companions’ hall','ask the merchants in the market who has come in off the plains'],
+ ['Windhelm','one of the oldest cities in Skyrim, capital of Eastmarch, standing in the snow where the White River meets the road east','ask the dockworkers what the cold has kept from sailing'],
+ ['Winterhold','a small town in the far north, all that stands of a great city — most of the old city fell into the sea long ago — with the College of mages on its cliff above the sea','ask the college gatekeeper what the mages are studying']
 ];
 let version=0,draftNumber=1,generated=null,lastDraft='';
 const pick=(a,i)=>a[i%a.length];
@@ -703,11 +704,15 @@ function leaningBeats(x){
  let bg='',fire='';
  const terms=(x&&x.leanings instanceof Array)?x.leanings:[];
  const weight=terms.length>=3?'heavy':terms.length===2?'strong':'light';
- terms.forEach((t,idx)=>{
-  if(weight==='light'){bg+=' Talk on the road behind them often turned to '+t+'.';}
-  else{bg+=' Talk on the road behind them often turned to '+t+', and more than once '+t+' had crossed their path in the old years; the memory stayed with them.';}
-  if(weight==='heavy'&&idx===0){fire+=' By the fire at home, the talk turned to '+t+' before it turned to sleep.';}
- });
+ if(terms.length===1){
+  bg+=terms[0]==='the road'
+   ?' Talk on the road behind them often turned to the roads they had not yet taken.'
+   :' Talk on the road behind them often turned to '+terms[0]+'.';
+ }else if(terms.length>=2){
+  const list=terms.length===2?terms[0]+' and '+terms[1]:terms[0]+', '+terms[1]+', and '+terms[2];
+  bg+=' Talk on the road behind them often turned to '+list+', and the love of '+(terms.length===2?'both':'all three')+' had been with them since the old years; the memory stayed with them.';
+ }
+ if(weight==='heavy'&&terms.length){fire+=' By the fire at home, the talk turned to '+terms[0]+' last of all before sleep.';}
  return {bg,fire};
 }
 const sideQuestByTrade={healer:'elk',scout:'elk',smith:'attic',trader:'attic',scribe:'attic',inn:'cup',cook:'cup',adventurer:'lake',assassin:'lake'};
@@ -883,8 +888,8 @@ const brews=[
  ['smugglers-passage','Smuggler’s Passage','Cuba Libre','shows a notch on the dock marking the passage at low tide','A smuggler planning a prisoner’s escape by water',['assassin','missing','summer','adventurer'],'Pour 2 ounces white rum over ice in a tall glass, add 4 ounces cola and a squeeze of lime, and stir once. Alcohol — adults only.',true],
  ['crimson-watchwing','Crimson Watchwing','Jungle Bird','sends a crimson bird over the watchtower, waiting for the message','A courier whose warning must reach the next watchtower',['scribe','missing','riddle','inn'],'Shake 1½ ounces dark rum, ¾ ounce bitter aperitivo, 1½ ounces pineapple juice, ½ ounce lime juice and ½ ounce simple syrup with ice; strain over fresh ice. Alcohol — adults only.',true],
  ['storm-over-honrich','Storm over Honrich','Dark and Stormy','shows a torn sail high in a lakeside pine','A captain searching for a ship after a squall',['adventurer','missing','summer'],'Pour 3½ ounces ginger beer over ice in a tall glass and float 2 ounces dark rum on top, dark as the storm. Alcohol — adults only.',true],
- ['roadrash-ipa','Rash of the Rim Road','RoadRash IPA — THAT Brewery, Pine','spells the name of the next trailhead in the foam','A scout with dust on their boots and a story to tell',['scout','adventurer','missing','summer'],'Pour cold into a clean tall glass and let the foam settle. Brewed up the road in Pine, at THAT Brewery & Pub on Highway 87 — an American-style IPA at 7%, bold with hops. Alcohol — adults only.',true],
- ['arizona-trail-ale','The Trail’s Own Ale','Arizona Trail Ale — THAT Brewery, Pine','makes the trail marker on the label glow faintly toward the next gate','A traveler who walked in off the Arizona Trail',['adventurer','new','newroute','promise'],'Pour cool into a stout glass. The flagship of THAT Brewery in Pine — an English-style pale ale, and the official beer of the Arizona National Scenic Trail. Alcohol — adults only.',true],
+ ['roadrash-ipa','Rash of the Rim Road','RoadRash IPA — THAT Brewery, Pine','spells out the next trailhead in the foam for the traveler','A scout with dust on their boots and a story to tell',['scout','adventurer','missing','summer'],'Pour cold into a clean tall glass and let the foam settle. Brewed up the road in Pine, at THAT Brewery & Pub on Highway 87 — an American-style IPA at 7%, bold with hops. Alcohol — adults only.',true],
+ ['arizona-trail-ale','The Trail’s Own Ale','Arizona Trail Ale — THAT Brewery, Pine','makes the trail marker on the label glow faintly and point toward the next gate','A traveler who walked in off the Arizona Trail',['adventurer','new','newroute','promise'],'Pour cool into a stout glass. The flagship of THAT Brewery in Pine — an English-style pale ale, and the official beer of the Arizona National Scenic Trail. Alcohol — adults only.',true],
  ['bruzzi-vidal-blanc','Young’s First White','Bruzzi Vineyard Vidal Blanc — Young, Arizona','fogs the glass with a tiny map of Pleasant Valley','A traveler resting at the valley’s edge',['adventurer','belong','return','summer'],'Pour chilled. From Bruzzi Vineyard in Young — the first vineyard in Gila County — and this white is its signature, grown on the estate: crisp, with Asian pear and bright acidity. Alcohol — adults only.',true]
 ];
 const defaultMotive={smith:'promise',scout:'missing',healer:'promise',scribe:'riddle',trader:'promise',inn:'belong',cook:'belong',adventurer:'riddle',assassin:'missing'};
@@ -937,7 +942,7 @@ function reasonForPick(id,x,i,f){
   case 'ember-orchard':
    return motive==='promise'
     ? 'When the road offers an easier way out, it reminds '+name+' who is counting on them to keep their promise.'
-    : 'If the road to '+destination+' distracts '+name+' from their errand, a remembered promise can point them back toward the person they set out to help.';
+    : 'If the road to '+destination+' distracts '+name+' from their errand, the memory of why they set out can point them back to it.';
   case 'sunspire':
    return newRoad
     ? 'On an unfamiliar road to '+destination+', a marker that shines until dusk gives '+name+' one reliable turn before nightfall.'
@@ -960,14 +965,14 @@ function reasonForPick(id,x,i,f){
     : 'At a crossing, '+name+' can check who passed through before deciding whether to follow the trail or double back.';
   case 'millers-copper':
    return role==='smith'
-    ? 'The ring points '+name+' toward a lost tool, but every pebble jingles. Better on an open road than when quiet matters.'
+    ? 'It points '+name+' toward a lost tool, but it jingles at every pebble. Better on an open road than when quiet matters.'
     : 'If a missing key, pin, or buckle stalls the trip, it gives '+name+' a direction to look. The jingling can give them away.';
   case 'night-watch':
    return 'If '+name+' reaches '+destination+' after sundown, they can spot a clue tucked in shadow. The catch: their own shadow might draw attention.';
   case 'guilds-cut':
    return 'If '+name+' needs someone in '+destination+' to hear them out, this buys them a fair hearing. They’ll want to skip the boasting unless they mean to rhyme.';
   case 'forgefire':
-   return 'At first light in '+destination+', the maker’s mark in the foam may name a second claimant — a name '+name+' will want before the bargaining starts.';
+   return 'At first light in '+destination+', a maker’s mark may name a second claimant — a name '+name+' will want before the bargaining starts.';
   case 'black-glass':
    return 'A strong, plain cup for a hard morning: somewhere on the road to '+destination+', a boot print on the wrong side of a locked gate may tell '+name+' which way the lost one went.';
   case 'velothi-snowcap':
@@ -975,7 +980,7 @@ function reasonForPick(id,x,i,f){
   case 'ebony-ingot':
    return 'Among the black stones on the way to '+destination+', one may bear a ring’s mark in reverse — worth '+name+' slowing down to look.';
   case 'blackbriar-ember':
-   return 'A night drink for grown travelers: at the inn in '+destination+', a blackened receipt may name the powerful name standing behind a debt. The catch: everybody at the bar will hear it named.';
+   return 'A night drink for grown travelers: at the inn in '+destination+', a blackened receipt may give the name of the powerful person standing behind a debt. The catch: everybody at the bar will hear it named.';
   case 'smugglers-passage':
    return 'A night drink for grown travelers: down by the water near '+destination+', a notch on the dock may show '+name+' the low-tide passage. The catch: the tide keeps its own hours, and so do the smugglers.';
   case 'crimson-watchwing':
@@ -1094,29 +1099,29 @@ function storyFor(x,i) {
     the ones who left. The one exception is a place the game's
     own record says was destroyed (Helgen), and its fact line
     above carries the record. */
- const homeTown=knownFrom?origin+' is '+knownFrom[1]+'.':'It is a small place, and everyone in it knows everyone else\u2019s business, for good and ill.';
+ const homeTown=knownFrom?origin+' is '+knownFrom[1]+'.':'Everyone there knows everyone else\u2019s business, for good and ill.';
  const lean=leaningBeats(x);
  const yearsText=(ways[x.experience]||pick(Object.values(ways),i)).years;
  const past=x.pastDetail?' They carried one memory from those years above the rest: '+quote(x.pastDetail)+'.':'';
  const sight=x.seen?' On the road out, one sight stayed with them \u2014 '+x.seen.replace(/[.!?]+$/,'')+'.':'';
  const reasonBeat=chosen
-  ? chosen[0]+(x.scale==='epic'?' And it was not their trouble alone: others farther off were caught in the same snare, and what they did could matter to people they had never met.':'')
+  ? chosen[0]+(x.scale==='epic'?' And it was not theirs to carry alone: the outcome could matter to people they had never met, in places far from home.':'')
   : mission[0]+(x.scale==='epic'?' '+mission[3]:'');
  const lead=chosen?'':' '+mission[2];
  const destKnow=known
-  ? 'Of '+to+' they knew only a little: '+known[1]+'. The word that reached home of it said to '+known[2]+'.'
+  ? 'Of '+to+' they knew only a little: '+known[1]+'. Travelers from there said to '+known[2]+'.'
   : to
    ? 'Of '+to+' they knew nothing but travelers\u2019 tales, and no two tales agreed.'
-   : 'Of where the road would take them they knew nothing but travelers\u2019 tales, and no two tales agreed.';
+   : 'Of where the road would take them, they knew nothing but travelers\u2019 tales, and no two tales agreed.';
  const setOut=fill(pick(openings[x.season],i),'{name}',x.characterName);
  const bornLine=origin?pick([
    x.characterName+' was born in '+origin+', and grew up there.',
-   x.characterName+' came from '+origin+', and had lived there all their life.',
+   x.characterName+' came from '+origin+', and lived there all their life.',
    'The whole of '+x.characterName+'\u2019s early life was spent in '+origin+'.',
    x.characterName+' was '+origin+' born and '+origin+' raised, as the saying goes.'
   ],i):pick([
    x.characterName+' was born in a small place on the road they came by, and grew up there.',
-   x.characterName+' came out of a small place on the road they came by, and had lived there all their life.',
+   x.characterName+' came out of a small place on the road they came by, and lived there all their life.',
    'The whole of '+x.characterName+'\u2019s early life was spent in a small place on the road they came by.',
    x.characterName+' was born and raised in a small place on the road they came by, as the saying goes.'
   ],i);
@@ -1126,7 +1131,7 @@ function storyFor(x,i) {
   'They made their living '+life[0]+'. The work had taught them '+life[1]+'; given a hard job, they could '+life[2]+'.',
   'The years at home had not all been of one kind. There was '+pick(hardYears,i)+' \u2014 and there were good years too: '+pick(goodYears,i+1)+'.',
   yearsText+past+lean.bg,
-  setOut+' '+reasonBeat+' That was why, in the end, they took the road: to '+quest+'.'+lead+' '+destKnow+sight
+  setOut+' '+reasonBeat+' That was why, in the end, their journey began: to '+quest+'.'+lead+' '+destKnow+sight
  ].join('\n\n');
 }
 function status(msg){$('status').textContent=msg;}
