@@ -293,7 +293,7 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1797771600000,
+  "reportAtMs": 1797793200000,
   "counts": {
    "mineToDo": 3,
    "runningNow": 1,
@@ -314,24 +314,24 @@
     "number": 2,
     "title": "One lined-up piece is missing as a titled piece in the Scroll",
     "lines": [
-     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in this run in the December 19 edition file and does not stand there as a titled piece either (0 matches), and no December 20 edition was built (see the weather error below).",
-     "Solution: the piece stays on the story list for a coming edition; the December 19 edition stands as published without it."
+     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in this run in the December 19 edition file and in the December 20 edition file and does not stand in either as a titled piece (0 matches in each).",
+     "Solution: the piece stays on the story list for a coming edition; the December 19 and December 20 editions stand as published without it."
     ]
    },
    {
     "number": 3,
-    "title": "The December 20 Morning Scroll was not built — weather pull stopped on a rate limit",
-    "lines": [
-     "The weather pull for the December 20 edition failed: Open-Meteo answered a rate limit (HTTP 429), no weather file was written, and the Morning agenda briefing run stopped at its step 5 with no edition built, staged, or published. Checked in this run: no December 20 edition folder stands in the editions record.",
-     "Solution: under the rate-limit rule there is no retry now; the next morning run builds the next edition when Open-Meteo allows, and the December 20 line-up pieces stand in line for it."
-    ]
-   },
-   {
-    "number": 4,
     "title": "Gilded Pages data build stopped — the count line disagrees with the entries",
     "lines": [
      "build_gilded_data.py stopped on December 20 at 2:31 AM at its check-the-master step: the count line disagrees with the entries (error record ERR-20261220-023146-B9D4F0B3, standing OPEN in this run's check, with no fix record found). The caller stopped on the result and no partial work was cleaned up.",
      "Solution: the count line in the master is corrected to match the entries before the next data build; until then the next build stops at the same check. The December 20 healthcare rollout's 7 entries staged on their own road with a PASS."
+    ]
+   },
+   {
+    "number": 4,
+    "title": "Gilded Pages check failed — 7 entries name no picture in the live data",
+    "lines": [
+     "gilded_verify.py failed on December 20 at 7:16 AM and again at 7:18 AM: 7 entries name no picture in the live data — Cottonwood Dental Laboratory, Red Rock Family Services, Every Kids Dentist, Cottonwood Kids Dental, Genoa Pharmacy (Show Low), Accord Hospice (White Mountains), and Summit Healthcare Pain Clinic (error records ERR-20261220-071614-0A3599D8 and ERR-20261220-071806-DA2525EA, both standing OPEN in this run's check, with no fix record found). The entries' picture files themselves were staged in the December 20 healthcare rollout.",
+     "Solution: each of the 7 entries is given its picture name in the live data, and the check is run again; until then the check fails on the same 7 entries."
     ]
    }
   ],
@@ -342,7 +342,7 @@
   "runningNowItems": [
    {
     "number": 5,
-    "title": "The morning hourly status report run is running",
+    "title": "The noon hourly status report run is running",
     "lines": [
      "Checked live in this run: this report run is running at this minute.",
      "Solution: it ends when this report stands in these boxes and reads back."
@@ -359,7 +359,7 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: the December 20 maker finds run at 4:00 AM ran and named only gate 91, so no proof landed for gate 89; its next proof point is the December 21 maker finds run at 4:00 AM. Gates 113 and 114 were not run at the December 19 Hearth check-in at 4:54 PM, because that run sent no items and made no publish; their next proof point is the December 22 Hearth check-in at 4:54 PM, only if that run adds items and publishes."
+     "Next step: gate 89's next proof point is the December 21 maker finds run at 4:00 AM (the December 20 run at 4:00 AM named only gate 91, so no proof landed for gate 89). Gates 113 and 114 were not run at the December 19 Hearth check-in at 4:54 PM, because that run sent no items and made no publish; their next proof point is the December 22 Hearth check-in at 4:54 PM, only if that run adds items and publishes."
     ]
    },
    {
@@ -409,7 +409,7 @@
   }
  ],
  "tanPress": "pmxw17a5zdv5mjk",
- "updated": "Sunday, December 20, 2026, 8:59 AM Arizona time",
+ "updated": "Sunday, December 20, 2026, 12:00 PM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
