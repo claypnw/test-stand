@@ -193,15 +193,29 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
      kept — the mark's part in the mark's gold bold, the
      field's own part in the muted small; when the mark clears,
      the field's own part is still there on that line. Each
-     field box on the form — the eleven boxes the Admin drew
-     on his marked picture of this page — has one of three
-     very light tints, tan, green, and blue in turn down the
-     form, all three at the same lightness as the light tan
-     tint the page used before, so he can tell at a glance
-     which box belongs to which area. The two-shade grouping
-     this replaces is out. The leanings box is the eleventh
-     box; its green tint is in its own rule above, with the
-     border it already had. */
+     field on the form has a box of its own — fourteen boxes
+     in all — and each box has one of three very light tints,
+     tan, green, and blue in turn down the form, all three at
+     the same lightness as the light tan tint the page used
+     before, so he can tell at a glance which box belongs to
+     which area. The paired fields are two boxes, not one
+     (the Admin's correction, 2026-12-19): the name and Sex
+     are two boxes on the name's row, what they did before
+     traveling and why they set out are two boxes, and where
+     the trip began and where they are headed are two boxes.
+     The rotation in page order: the name tan, Sex green, Age
+     group blue, Arrival tan, what they did before traveling
+     green, why they set out blue, where the trip began tan,
+     where they are headed green, how well they know the road
+     blue, the stakes tan, what they have seen green,
+     appearance blue, one thing from their past tan, and what
+     they love green — the last in the leanings box's own
+     rule above, with the border it already had. On the
+     name's row the row itself carries the top margin and the
+     two boxes none; in a two-up row the row carries the top
+     margin and each box none, and at the narrowest width,
+     where a two-up row stacks, the second box takes a
+     field's top margin so the two boxes do not touch. */
   .note-line{display:block}
   .note-line .stands-line{display:inline;margin-top:0}
   .fbox{border-radius:8px;padding:.3rem .55rem .45rem;margin-top:.5rem}
@@ -209,6 +223,13 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
   .tint-tan{background-color:rgba(255,248,232,.5)}
   .tint-green{background-color:rgba(238,250,237,.5)}
   .tint-blue{background-color:rgba(237,244,250,.5)}
+  .name-row{margin-top:.5rem}
+  .name-row>.fbox{margin-top:0}
+  .name-row .name-box{flex:1 1 auto;min-width:0}
+  .name-row .sex-box{flex:none}
+  form>.two{margin-top:.5rem}
+  .two>.fbox{margin-top:0}
+  @media(max-width:390px){.two>.fbox+.fbox{margin-top:.45rem}}
 </style>
 </head>
 <body>
@@ -220,22 +241,31 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
 <p class="muted">Use a fictional name. Leave the other answers blank to be surprised.</p>
 <noscript><p>This page needs JavaScript to make a story.</p></noscript>
 <form id="form" autocomplete="off">
-<div class="fbox tint-tan">
-<div class="field name-row"><div class="name-part"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div><div class="sex-part untouched" data-stands><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div><small class="stands-line">Stands as Female — change it if you wish.</small></div></div>
-</div>
-<div class="fbox tint-green">
-<div class="field untouched" id="age-field" data-stands><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small class="note-line"><span class="stands-line">Stands as 30–39 — change it if you wish.</span> <span>Only the group is asked — never a birth date, never an exact age.</span></small></div>
+<div class="name-row">
+<div class="fbox tint-tan name-box"><div class="field name-part"><label for="name">What’s your character’s name?</label><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"></div></div>
+<div class="fbox tint-green sex-box"><div class="sex-part untouched" data-stands><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div><small class="stands-line">Stands as Female — change it if you wish.</small></div></div>
 </div>
 <div class="fbox tint-blue">
+<div class="field untouched" id="age-field" data-stands><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small class="note-line"><span class="stands-line">Stands as 30–39 — change it if you wish.</span> <span>Only the group is asked — never a birth date, never an exact age.</span></small></div>
+</div>
+<div class="fbox tint-tan">
 <div class="field untouched" id="arrival-field" data-stands><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small class="note-line"><span class="stands-line">Blank means today at the Hearth.</span> <span id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</span></small></div>
 </div>
-<div class="two fbox tint-tan">
+<div class="two">
+<div class="fbox tint-green">
 <div class="field untouched" id="work-field" data-stands><label for="work">What did they do before traveling?</label><div class="combo"><input id="work" maxlength="40" value="Surprise me"><div class="picklist" id="work-list" role="listbox" aria-label="Trades" hidden></div></div><small class="note-line"><span class="stands-line">The story picks if you leave it.</span> <span>Pick a trade from the list, type one of your own, or leave it at Surprise me and the story picks.</span></small></div>
+</div>
+<div class="fbox tint-blue">
 <div class="field untouched" id="goal-field" data-stands><label for="goal">Why did they set out?</label><select id="goal"><option value="">Give them a quest based on their trade</option><option value="promise">Keep a promise</option><option value="missing">Find someone</option><option value="start">Make a fresh start</option><option value="riddle">Solve a mystery</option><option value="belong">Find somewhere to belong</option></select><small class="stands-line">Stands as a quest based on their trade — change it if you wish.</small></div>
 </div>
-<div class="two fbox tint-green">
+</div>
+<div class="two">
+<div class="fbox tint-tan">
 <div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><div class="combo"><input id="fromPlace" maxlength="50" placeholder="Shor’s Stone"><div class="picklist" id="from-list" role="listbox" aria-label="Places" hidden></div></div></div>
+</div>
+<div class="fbox tint-green">
 <div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><div class="combo"><input id="toPlace" maxlength="50" placeholder="Riften"><div class="picklist" id="to-list" role="listbox" aria-label="Places" hidden></div></div></div>
+</div>
 </div>
 <div class="fbox tint-blue">
 <div class="field untouched" id="experience-field" data-stands><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select><small class="stands-line">The story picks if you leave it.</small></div>
