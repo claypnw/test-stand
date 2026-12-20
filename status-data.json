@@ -64,6 +64,7 @@
      "lines": [
       "What it is: the guest book pages for the guest house.",
       "Where it stands: built and checked in the test place. Before the Hearth and the Hearthmist stand live.",
+      "The quest box stands whole on the Character Page at every opening, its hints starting over each time.",
       "What waits: your test of the updated pages, and your word to move the guest set live. The letter road stands tested by the test letter of December 17, 2026."
      ]
     },
@@ -118,7 +119,8 @@
         "Built and checked in the test place. Before the Hearth and the Hearthmist stand live.",
         "Today's work on it is done and read back: the backstory, the character build, the voices, the hints, and the leanings.",
         "The book sends by mail from Muggy's own address, with you copied.",
-        "Waits: your test of the updated pages, and your word to move the guest set live."
+        "Waits: your test of the updated pages, and your word to move the guest set live.",
+        "Latest round, done and read back: the whole quest box shows on the Character Page in its sealed-charge dress at every opening of the page, and its hints start over at every opening — no hint shown on return, the button pressed fresh each time."
        ],
        "name": "The Hearth's Door"
       },
@@ -389,7 +391,7 @@
   }
  ],
  "tanPress": "pmxuz4yaq1yzfmg",
- "updated": "Saturday, December 19, 2026, 5:42 PM Arizona time",
+ "updated": "Saturday, December 19, 2026, 5:47 PM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
