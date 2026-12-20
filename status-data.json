@@ -326,7 +326,7 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: gate 89's next proof point is the December 20 maker finds run at 4:00 AM, only if its step-5b runner call stands in the job text by then. Gates 113 and 114 are judged at the Hearth check-in today, Saturday, December 19 at 4:54 PM, only if that run adds items and publishes. The midday audit today moved no gate."
+     "Next step: gate 89's next proof point is the December 20 maker finds run at 4:00 AM, only if its step-5b runner call stands in the job text by then. Gates 113 and 114 were not run at the Hearth check-in today, Saturday, December 19 at 4:54 PM, because that run sent no items and made no publish; their next proof point is the December 22 Hearth check-in at 4:54 PM, only if that run adds items and publishes."
     ],
     "number": 4,
     "title": "Build the 149 gates"
@@ -346,7 +346,7 @@
     "title": "If-then-else with the journals, routes, and home devices — parked for a later talk"
    }
   ],
-  "reportAtMs": 1797706800000,
+  "reportAtMs": 1797728400000,
   "runningNowItems": [
    {
     "lines": [
@@ -354,7 +354,7 @@
      "Solution: it ends when this report stands in these boxes and reads back."
     ],
     "number": 3,
-    "title": "The noon hourly status report run is running"
+    "title": "The evening hourly status report run is running"
    }
   ],
   "waitingOnClayEmptyLine": "No item waits on Clay in this run.",
@@ -391,7 +391,7 @@
   }
  ],
  "tanPress": "pmxuz4yaq1yzfmg",
- "updated": "Saturday, December 19, 2026, 5:47 PM Arizona time",
+ "updated": "Saturday, December 19, 2026, 6:00 PM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
