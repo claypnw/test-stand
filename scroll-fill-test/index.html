@@ -279,30 +279,30 @@ footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0
 </style>
 
 <style>
-/* TEST COPY 2026-12-21 — the Admin's four page-form points */
-/* 1. the bottom advertisement centered within its box */
+/* TEST COPY 2026-12-21, revised — the Admin's settled points */
+/* the bottom advertisement centered within its box */
 .bottomband .fillerad{text-align:center}
 .bottomband .fillerad .fadart{float:none;display:block;margin:5px auto 7px;width:300px;max-width:80%;height:auto!important}
 .bottomband .fillerad .fadhead,.bottomband .fillerad .fadsub,.bottomband .fillerad .fadtag{display:block;text-align:center;margin-right:0}
 .bottomband .fillerad .fadcopy,.bottomband .fillerad .fadfoot{text-align:center;max-width:62ch}
-/* 2. the bottom band of small advertisements, newspaper-fashion */
-.bottomads{display:flex;gap:10px;align-items:stretch;margin:7px 0 3px}
-.bottomads .fillerad{flex:1;min-width:0;margin:0;text-align:center;padding:7px 9px}
-.bottomads .fadart{float:none;display:block;width:100%;max-width:none;height:118px;object-fit:cover;margin:4px 0 6px;border:1px solid #1a1a1a}
-.bottomads .fadhead{display:block;font-size:1.02em;margin:0 0 2px}
-.bottomads .fadsub{display:block;font-size:.9em}
-.bottomads .fadcopy{font-size:.86em;line-height:1.25;text-align:center}
-.bottomads .fadfoot{margin-top:4px}
-/* 3. filler pictures and small advertisements in the blank spaces */
+/* the rim band: a wide thin cut of the Rim under the masthead */
+.rimband{margin:3px 0 1px}
+.rimband img{width:100%;height:.42in;object-fit:cover;display:block;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+/* filler rows: a wide picture card and one small advertisement in the gap */
 .fillrow{display:flex;gap:10px;margin:8px 0 4px;break-inside:avoid}
 .fillcard{flex:1;min-width:0;border:2px solid #7a5c2e;background:#efe0bc;padding:6px 7px;text-align:center;break-inside:avoid}
+.fillcard.wide{flex:2.15}
 .fillcard img{width:100%;height:190px;object-fit:cover;display:block;border:1px solid #1a1a1a}
 .fillhead{font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:bold;font-size:12.5pt;margin:0 0 4px}
 .fillcap{font-style:italic;font-size:.85em;line-height:1.2;margin:4px 2px 1px;color:#333}
-.fillcard.adcard{border:3px double #7c2d1a;background:#f5e0d3}
-.fillcard.adcard .fadhead{font-size:1.05em;color:#7c2d1a}
-@media screen and (max-width:700px){.bottomads,.fillrow{flex-direction:column}.fillcard img{height:auto}}
-@media print{.fillcard img{height:110px}.bottomads .fadart{height:88px}.bottomband .fillerad .fadart{width:170px}}
+.fillcard.adcard{flex:1;border:3px double #7c2d1a;background:#f5e0d3;padding:6px 8px}
+.fillcard.adcard .fadtag{font-variant:small-caps;letter-spacing:1px;font-size:.78em;margin:0}
+.fillcard.adcard .fadhead{font-size:1.02em;color:#7c2d1a;margin:2px 0 4px}
+.fillcard.adcard img{height:108px}
+.fillcard.adcard .fadcopy{font-size:.84em;line-height:1.25;margin:4px 0 2px}
+.fillcard.adcard .fadfoot{font-size:.79em;font-style:italic;margin:2px 0 0}
+@media screen and (max-width:700px){.fillrow{flex-direction:column}.fillcard img{height:auto}.fillcard.adcard img{height:auto}}
+@media print{.fillcard img{height:110px}.fillcard.adcard img{height:64px}}
 </style>
 </head>
 <body>
@@ -327,6 +327,7 @@ footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0
   <p class="motto">&ldquo;All the news worth knowing before the mead hall opens.&rdquo;</p>
   <p class="publisher">The Greybeards of High Hrothgar &mdash; Publisher &amp; Proprietor</p>
 </div>
+<div class="rimband"><img src="images/rim-band.jpg" alt="The Mogollon Rim, a wide thin cut of the ridge line from Baker Butte above Payson"></div>
 <div class="dateline"><span class="sec">Payson, Arizona</span> &middot; <span class="sec">Morning Edition &mdash; Vol. 2612, No. 21</span> &middot; <span class="sec">Price: One Septim</span></div>
 <div class="listen whole-player" id="scroll-player">
     <div class="wp-bar">
@@ -541,7 +542,7 @@ footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0
   <li><b class="dat">Fri, Dec. 25</b><span class="subev">&mdash; <a href="https://www.prescottinsider.com/prescott-events-this-month/"><b>Don’t Spend Christmas Alone</b></a> — Friday, Dec. 25, 11:00 AM to 2:00 PM, at St. Luke’s Episcopal Church, 2000 Shepherds Lane, Prescott. A free community Christmas dinner with entertainment, open to everyone — no one in the Hold need sit alone at Christmas. The table is set, the welcome is warm, and the meal costs nothing but the trip. A kind piece of work by the parish and its helpers. Check with the church before you go, as times can change.</span></li>
   <li><b class="dat">Sat, Dec. 26</b><span class="subev">&mdash; <b>Doors of Deception with Paul Vigil</b> — Saturday, Dec. 26, 6:00 PM, at the Mary D. Fisher Theatre, 2030 W. State Route 89A, Sedona (one-line listing; the full write-up ran Dec. 20).</span><span class="subev">&mdash; <b>Cars and Coffee at Outlaw Donuts</b> — Saturday, Dec. 26, 6:00 AM to 9:00 AM, at Outlaw Donuts on Goodwin Street, Prescott (one-line listing; the full write-up ran Dec. 20).</span></li>
   </ul>
-</section><div class="fillrow"><div class="fillcard"><p class="fillhead">From the Hearth&rsquo;s Bar</p><img src="images/fill-ingredients.jpg" alt="The makings of a brew laid out on the Hearth's bar: a clay pitcher, an orange wedge, a cup of espresso and a bowl of ice"><p class="fillcap">The makings of an Amber Current, laid out on the bar in the order the recipe names them — pitcher, orange, espresso, ice. Find the leaf, bean and blend in the Gilded Pages, under Tea &amp; Coffee.</p></div><div class="fillcard"><p class="fillhead">The Hold at First Light</p><img src="images/fill-hold.jpg" alt="A mountain hold above its village at dawn, pine forest and river below"><p class="fillcap">Dawn over a hold of the Rim country — the village waking under the keep, woodsmoke rising, the river bright. As our guests see it from the Hearth&rsquo;s own hill.</p></div></div>
+</section><div class="fillrow"><div class="fillcard wide"><p class="fillhead">From the Hearth&rsquo;s Bar</p><img src="images/fill-ingredients.jpg" alt="The makings of a brew laid out on the Hearth's bar: a clay pitcher, an orange wedge, a cup of espresso and a bowl of ice"><p class="fillcap">The makings of an Amber Current, laid out on the bar in the order the recipe names them — pitcher, orange, espresso, ice. Find the leaf, bean and blend in the Gilded Pages, under Tea &amp; Coffee.</p></div><div class="fillcard adcard"><p class="fadtag">&mdash; Advertisement &mdash;</p><p class="fadhead">STOLEN SWEETROLL?</p><img src="images/ad-sweetroll.jpg" alt="A fresh sweetroll on a tavern table, steam rising"><p class="fadcopy">Let me guess — somebody stole your sweetroll. Common Grounds answers with homemade cranberry bread, chocolate chip muffins, and fresh-baked treats beside the Lavender Bee Latte.</p><p class="fadfoot">Common Grounds Coffee House · 219 S Colcord Rd, Payson</p></div></div>
 <section class="flow">
 <h3>Word from the Hold</h3>
 <p class="listen top"><a href="https://morning-scroll-53x.pages.dev/audio/morning-scroll-2026-12-21-featured.mp3" target="_blank" rel="noopener">Listen to this story</a></p>
@@ -561,7 +562,7 @@ footer{text-align:center;font-size:13px}footer br{display:none}footer a{margin:0
     <p class="mvisit">Town of Payson Professional Services Agreement, Exhibit A (payson.granicus.com), and ASU News, Why Payson is the perfect home for an outdoor education hub (news.asu.edu).</p>
     <p class="mwhy"><img class="writermark" src="images/scroll-img-68db0594a5.png" alt="Muggy"> <b>Why go:</b> Town money and a university course aimed at Payson’s own projects in the new year — what the $65,000 covers, when the course runs, and what it is meant to leave behind.</p>
     <div class="clear"></div>
-</section><div class="fillrow"><div class="fillcard"><p class="fillhead">The Rim, From Baker Butte</p><img src="images/fill-rim.jpg" alt="The Mogollon Rim seen from Baker Butte above Payson, a true photograph"><p class="fillcap">The Rim itself, photographed from Baker Butte above Payson — no engraver&rsquo;s fancy, the true cliff line our weather rides in over.</p></div><div class="fillcard"><p class="fillhead">Sweetrolls at First Light</p><img src="images/ad-sweetroll.jpg" alt="A fresh sweetroll and a tankard on a tavern table before the fire"><p class="fillcap">The Hungry Horker&rsquo;s first tray, still steaming, with a tankard beside it and the fire lit — the way breakfast looks in Payson Hold before the road wakes.</p></div></div>
+</section><div class="fillrow"><div class="fillcard wide"><p class="fillhead">The Hold at First Light</p><img src="images/fill-hold.jpg" alt="A mountain hold above its village at dawn, pine forest and river below"><p class="fillcap">Dawn over a hold of the Rim country — the village waking under the keep, woodsmoke rising, the river bright. As our guests see it from the Hearth&rsquo;s own hill.</p></div><div class="fillcard adcard"><p class="fadtag">&mdash; Advertisement &mdash;</p><p class="fadhead">DRAGON ATE YOUR SWORD?</p><img src="images/ad-forge.jpg" alt="A fresh-forged sword on an anvil before a lit forge"><p class="fadcopy">It happens more than you&rsquo;d think. Payson&rsquo;s own smithy cuts lumber and glass to size, services STIHL power equipment and small engines, and cuts keys while you wait.</p><p class="fadfoot">Paul&rsquo;s Ace Hardware &amp; Hearth Shoppe · 507 N Beeline Hwy, Payson</p></div></div>
 <section class="flow">
 <h3>Merchant of the Hold</h3>
 <p class="listen top"><a href="https://morning-scroll-53x.pages.dev/audio/morning-scroll-2026-12-21-merchant.mp3" target="_blank" rel="noopener">Listen to this story</a></p>
@@ -571,7 +572,7 @@ A small, family-run diner on Highway 87 in Pine serving honest American home coo
         <p class="mquote">&ldquo;“HB’s offers good basic food (we recommend their sweet potato fries), reasonable prices and friendly service.”&rdquo; <span class="msrc">&mdash; <a href="https://www.TripAdvisor.co.uk/Restaurant_Review-g31313-d1957074-Reviews-or45-HB_s_Place-Pine_Arizona.html">TripAdvisor review of HB’s Place, Pine</a></span></p>
 <p class="mvisit">3854 N. Highway 87, Pine, AZ. Hours as listed: Mon, Tue, Thu, Sat and Sun 7:00 AM–1:00 PM, Fri 7:00 AM–7:30 PM, closed Wed — older reviews list different hours, so check before you go. Phone (928) 476-4475. Prices are inexpensive ($). Good to know: cash only — no debit or credit cards, so bring septims in coin form.</p>
         <p class="mwhy"><b>Why the Hearth sends you:</b> A cash-only, family-run diner under the pines with a Friday fish fry worth the drive — the Hearth sends guests up the Beeline for a true small-town table.</p>
-</section>
+</section><div class="fillrow"><div class="fillcard wide"><p class="fillhead">The Rim, From Baker Butte</p><img src="images/fill-rim.jpg" alt="The Mogollon Rim seen from Baker Butte above Payson, a true photograph"><p class="fillcap">The Rim itself, photographed from Baker Butte above Payson — no engraver&rsquo;s fancy, the true cliff line our weather rides in over.</p></div><div class="fillcard adcard"><p class="fadtag">&mdash; Advertisement &mdash;</p><p class="fadhead">CURE DISEASE. RESIST FROST.</p><img src="images/ad-potion.jpg" alt="An alchemist's table of flasks, herbs and mushrooms"><p class="fadcopy">The keeper is a clinical herbalist, and her wares are made by hand in small batches, many from her own garden — hand-crafted loose leaf teas, cold drinks, and traditional remedies.</p><p class="fadfoot">Mother&rsquo;s Apothecary · 40 Soldiers Pass Rd, Sedona</p></div></div>
 <section class="flow">
 <h3>Tales from the Treeline</h3>
 <p class="listen top"><a href="https://morning-scroll-53x.pages.dev/audio/morning-scroll-2026-12-21-tale.mp3" target="_blank" rel="noopener">Listen to this story</a></p>
@@ -592,11 +593,6 @@ A small, family-run diner on Highway 87 in Pine serving honest American home coo
 <p class="totfun">Reindeer and caribou are one and the same kind — Rangifer tarandus; the name changes with the place, not the beast.</p>
 </div>
 </div>
-</div>
-<div class="bottomads">
-<div class="fillerad"><p class="fadtag">&mdash; Advertisement &mdash;</p><p class="fadhead">STOLEN SWEETROLL?</p><img class="fadart" src="images/ad-sweetroll.jpg" alt="A fresh sweetroll on a tavern table, steam rising"><p class="fadsub">We can help.</p><p class="fadcopy">Let me guess — somebody stole your sweetroll. Again. The Hungry Horker bakes two hundred fresh sweetrolls every morning. Replacement rolls are half price to any victim who swears a statement before a guard.</p><p class="fadfoot">The Hungry Horker Bakery · Market Row, Payson Hold · Open at first light</p></div>
-<div class="fillerad"><p class="fadtag">&mdash; Advertisement &mdash;</p><p class="fadhead">DRAGON ATE YOUR SWORD?</p><img class="fadart" src="images/ad-forge.jpg" alt="A fresh-forged sword on an anvil before a lit forge"><p class="fadsub">It happens more than you&rsquo;d think.</p><p class="fadcopy">Rimrock Forge re-forges, re-edges, and re-fits any blade a dragon, bandit, or butter knife has ruined. Sharpening while you wait. Mammoth-tusk handles fitted Thursdays.</p><p class="fadfoot">Rimrock Forge &amp; Smithy · Below the Rim, Payson Hold · Ask for Bryn</p></div>
-<div class="fillerad"><p class="fadtag">&mdash; Advertisement &mdash;</p><p class="fadhead">CURE DISEASE. RESIST FROST.</p><img class="fadart" src="images/ad-potion.jpg" alt="An alchemist's table of flasks, herbs and mushrooms"><p class="fadsub">Impress Nords.</p><p class="fadcopy">Elberta&rsquo;s Elixirs has a potion for every peril the Rim can pour: cure disease, resist frost, breathe water, and a courage tonic strong enough to make a skeever apologize.</p><p class="fadfoot">Elberta&rsquo;s Elixirs · Next to the apothecary, Payson Hold · Taste before you travel</p></div>
 </div>
 <footer><div class="notebox">
 <p class="notehead">Ask the Hearth</p>
