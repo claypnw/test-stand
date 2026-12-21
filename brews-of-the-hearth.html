@@ -31,8 +31,10 @@ html{background:#171008}body{background:radial-gradient(ellipse at top,#3a2c1c 0
    Georgia; the plain buttons in the settled dark-wood dress, the
    pressed state in the step green; the standing Back chip and the
    one Band-Aid mark of help, copied whole from the standing pages.
-   The Back chip goes to the Hearth menu, the guests' production
-   menu; the Band-Aid opens this book's part of the help. */
+   The Back chip returns to this book's own list from any inner
+   page (a drink, the tale, the appendix), and goes to the Hearth
+   menu, the guests' production menu, only from the list itself;
+   the Band-Aid opens this book's part of the help. */
   h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
   h3,small,.tag{font-family:Georgia,'Times New Roman',serif}
   button{background:#542d1b;color:#fff;border:2px solid #2f1a12;border-radius:9px;font-family:Georgia,'Times New Roman',serif;min-height:50px}
@@ -207,5 +209,6 @@ function openRecipeLink(){
  if(i>=0){cat=-1;filter=q='';index();read(i);}
 }
 window.addEventListener('hashchange',openRecipeLink);
+document.querySelector('.menu-back').addEventListener('click',e=>{if(current!==-1){e.preventDefault();index(true)}});
 index();openRecipeLink();
 </script><a class="mh-help-tab" href="https://claypnw.github.io/test-stand/help.html?from=hearthmist#hearthmist" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a></body></html>
