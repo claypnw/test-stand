@@ -293,7 +293,7 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1797858000000,
+  "reportAtMs": 1797879600000,
   "counts": {
    "mineToDo": 3,
    "runningNow": 1,
@@ -342,7 +342,7 @@
   "runningNowItems": [
    {
     "number": 5,
-    "title": "The morning hourly status report run is running",
+    "title": "The noon hourly status report run is running",
     "lines": [
      "Checked live in this run: this report run is running at this minute.",
      "Solution: it ends when this report stands in these boxes and reads back."
@@ -409,7 +409,7 @@
   }
  ],
  "tanPress": "pmxxeyi2j2ocry",
- "updated": "Monday, December 21, 2026, 8:12 AM Arizona time",
+ "updated": "Monday, December 21, 2026, 12:00 PM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
