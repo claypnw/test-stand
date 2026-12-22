@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="hearth-recipe-book" content="hearthmist.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Before the Hearth | Mogollon’s Hearth</title>
+<style>
+:root{color-scheme:light;--ink:#29251d;--green:#264634;--paper:#f8efda;--line:#af9d80;--gold:#73501e;--muted:#575044}
+*{box-sizing:border-box}body{margin:0;background:#171008;color:var(--ink);font:1rem/1.34 Arial,Helvetica,sans-serif}
+main{width:100%;margin:0;padding:clamp(.4rem,1vw,.8rem)}
+.hero{color:#fff2d6;padding:clamp(.6rem,2vw,1.1rem) .25rem .7rem;border-top:1px solid #b89c57}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:750;margin:0 0 .12rem}
+h1,h2{font-family:Georgia,serif;line-height:1.08;margin:0}h1{font-size:clamp(2.4rem,7.5vw,4.8rem)}h2{font-size:1.65rem}.hero p:last-child{margin:.3rem 0 0}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+section{border:1px solid #d2bd89;background:radial-gradient(ellipse at top left,#fff8e8,var(--paper));border-radius:12px;padding:clamp(.6rem,1.6vw,.95rem);min-width:0}
+main section p{margin:.32rem 0}
+.tag{color:var(--gold)}.muted,small{color:var(--muted)}.field{margin-top:.45rem}label{display:block;font-weight:730;margin-bottom:.08rem}
+input,textarea,select{color:var(--ink);background:#fffdf4;border:1px solid var(--line);border-radius:6px;width:100%;font:inherit;padding:.38rem .55rem;min-height:42px}textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.untouched{background:rgba(201,162,39,.15);border-radius:8px;box-shadow:0 0 0 5px rgba(201,162,39,.15)}
+.stands-line{display:block;color:var(--gold);font-weight:700;margin-top:.18rem}
+button{border:2px solid #2f1a12;border-radius:9px;min-height:50px;padding:.5rem .8rem;font:inherit;font-weight:700;cursor:pointer;background:#542d1b;color:#fff}
+button.primary{color:#f8f3e2;background:#2f5130;border-color:#7ca982}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(.93)}
+#readMe.voiceready{border-color:#c9a227;box-shadow:0 0 0 2px #c9a227 inset}
+:focus-visible{outline:3px solid #8e5010;outline-offset:2px}#status{margin:.3rem 0 0;color:var(--green);font-weight:670}#status:empty{display:none}
+#story{min-height:13rem;font:1.08rem/1.45 Georgia,serif}.placeholder{border:1px dashed var(--line);border-radius:8px;padding:.55rem .7rem;color:var(--muted);margin-top:.5rem}
+.brew-jump{display:inline-block;color:#fff2cf;margin-top:.4rem;text-underline-offset:.2em}
+#brews{margin-top:.5rem;scroll-margin-top:.75rem}
+.brew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.5rem}
+.brew{padding:.5rem .6rem;border:1px solid #b8a584;border-radius:8px;background:#fff8e7;min-width:0}
+.brew-pic{float:right;width:118px;height:118px;margin:0 0 .4rem .6rem;border:2px solid #967447;outline:1px solid #c9a86a;outline-offset:-7px;background:rgba(255,248,227,.4)}
+.brew-ingpic{clear:both;width:100%;height:118px;margin:.45rem 0 .2rem;border:2px solid #967447;outline:1px solid #c9a86a;outline-offset:-7px;background:rgba(255,248,227,.4)}
+.brew-pic img,.brew-ingpic img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.brew-pic{width:84px;height:84px}.brew-ingpic{height:84px}}
+.brew h3{font:700 1.3rem/1.15 Georgia,serif;margin:.1rem 0 .25rem;color:var(--green)}
+.brew p{margin:.28rem 0}.brew a,#brews a{color:#254a36}
+.brew p.recipe-aside{font-size:.88rem;color:#614f3a;margin-top:.4rem}.recipe-aside a{font-weight:normal;text-underline-offset:.18em}
+.quest-choice{border:1px solid #ad8b5a;border-radius:8px;background:#fff4d2aa;margin:.45rem 0;padding:.4rem .6rem;min-width:0}
+.page-ask{position:fixed;inset:0;z-index:80;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.page-ask[hidden]{display:none}
+.page-ask-box{background:#241a12;border:2px solid #6b5320;border-radius:10px;padding:16px;width:100%;max-width:520px;box-shadow:3px 4px 0 rgba(0,0,0,.35);color:#f3e5c3}
+.page-ask-box p{font-size:1.08rem;line-height:1.45;margin:0 0 .75rem}
+.page-ask-box .actions{margin-top:0}
+@media print{.page-ask{display:none}}
+.quest-choice legend{font:700 1.12rem Georgia,serif;color:var(--green);padding:0 .45rem}
+.quest-check{display:block;cursor:pointer;margin-bottom:.15rem}
+.quest-check input{width:1.15rem;min-height:0;height:1.15rem;vertical-align:middle;margin:0 .4rem .12rem 0;accent-color:#30573c;box-shadow:none}
+#quest-preview{border-top:1px solid #ad8b5a;margin-top:.35rem}
+.brew-rule{border-top:1px solid #d3c29c;padding-top:.3rem}
+@media(max-width:930px){.brew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.brew-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ body.print-card{background:white;color:#222;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-card main{width:auto;margin:0;padding:0}
+ body.print-card main>:not(#traveler-card){display:none!important}
+ body.print-card #traveler-card{border:0;margin:0;padding:0;background:none}
+ body.print-card #traveler-card>:not(.card-sides){display:none!important}
+ body.print-card .card-sides{display:flex!important;justify-content:center;gap:.23in;align-items:flex-start;padding:.2in .05in}
+ body.print-card .travel-card,body.print-card .travel-card[hidden]{display:block!important;width:2.5in;flex:0 0 2.5in;height:3.5in;margin:0;padding:.115in;border:4pt double #775929;border-radius:8pt;box-shadow:none;font-size:8.2pt;line-height:1.19;break-inside:avoid;overflow:hidden}
+ body.print-card .travel-card h3{font-size:14pt;margin:.035in 0}
+ body.print-card .travel-card h3.long-name{font-size:9.4pt}body.print-card .travel-card h4{font-size:9.4pt;margin:.035in 0}
+ body.print-card .travel-card p{margin:.04in 0}
+ body.print-card .travel-card svg{height:.82in;margin:.04in 0}
+ body.print-card .card-row{padding-bottom:.028in;margin:0}
+ body.print-card .card-conditions,body.print-card .travel-card .eyebrow{font-size:7pt}
+ body.print-card .card-inset{padding:.045in 0}
+ body.print-card .card-potions{font-size:7.6pt;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:.13in;gap:.03in .07in}
+}
+.card-intro{margin:.3rem 0 0}
+#traveler-card{margin-top:.5rem;scroll-margin:.75rem}
+.card-controls{justify-content:center;margin-bottom:.45rem}
+.card-controls button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.travel-card{width:min(100%,31rem);margin:auto;padding:clamp(.55rem,2vw,.9rem);color:#2a2418;background:radial-gradient(ellipse at center,#fcefc9,#dfbb78);border:7px double #775929;border-radius:14px;box-shadow:0 .35rem 1rem #1e291d35;overflow-wrap:anywhere}
+.travel-card h3,.travel-card h4{font-family:Georgia,serif;line-height:1.17;margin:.35rem 0}
+.travel-card h3{font-size:clamp(1.45rem,4vw,2.1rem);color:#243c2b}
+.travel-card h4{font-size:1.1rem}.travel-card p{margin:.22rem 0}.travel-card svg{display:block;width:100%;height:auto;border:1px solid #694c26;border-radius:5px;margin:.35rem 0;max-height:174px;background:#294438}
+.card-row{display:flex;gap:.4rem .8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #987343;padding-bottom:.18rem;margin-bottom:.15rem}
+.card-conditions{font-size:.88rem;color:#423923}.card-inset{border-block:1px solid #987343;padding-block:.25rem}
+.card-potions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.12rem .6rem;margin:.2rem 0 .3rem;padding-left:1.15rem;font-size:.94rem}
+@media(max-width:389px){.card-potions{grid-template-columns:minmax(0,1fr)}}
+.footer{color:#f0e3c5;margin:.45rem .25rem 0;font-size:.89rem}.footer a{color:#fff2cf}[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:390px){.two{grid-template-columns:1fr;gap:0}}
+
+:root{--hairgrain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22385%22%20height%3D%22263%22%3E%3Cfilter%20id%3D%22t%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.64%20.89%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%20seed%3D%2213%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.32%200%200%200%200%20.19%200%200%200%200%20.09%20.16%20.15%20.10%200%20-.09%22%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%22M0%200H385V263H0Z%22%20filter%3D%22url%28%23t%29%22%20opacity%3D%22.69%22%2F%3E%3C%2Fsvg%3E");--deckle:polygon(1.00% 1.56px,3.00% 4.99px,5.00% 1.84px,7.00% 2.54px,9.00% 1.77px,11.00% 1.56px,13.00% 2.89px,15.00% 4.08px,17.00% 4.57px,19.00% 3.73px,21.00% 4.64px,23.00% 2.40px,25.00% 1.91px,27.00% 4.50px,29.00% 4.64px,31.00% 3.10px,33.00% 2.05px,35.00% 3.17px,37.00% 3.80px,39.00% 3.03px,41.00% 3.03px,43.00% 3.94px,45.00% 4.64px,47.00% 3.31px,49.00% 2.68px,51.00% 1.63px,53.00% 3.73px,55.00% 2.05px,57.00% 2.68px,59.00% 1.63px,61.00% 2.33px,63.00% 4.36px,65.00% 2.40px,67.00% 5.06px,69.00% 2.05px,71.00% 3.66px,73.00% 1.49px,75.00% 4.15px,77.00% 5.34px,79.00% 3.66px,81.00% 3.66px,83.00% 3.38px,85.00% 3.38px,87.00% 3.52px,89.00% 3.52px,91.00% 4.50px,93.00% 1.56px,95.00% 4.43px,97.00% 4.43px,99.00% 3.38px,99.49% 1.00%,99.49% 3.00%,99.88% 5.00%,99.88% 7.00%,99.91% 9.00%,99.78% 11.00%,99.70% 13.00%,99.57% 15.00%,99.57% 17.00%,99.94% 19.00%,99.57% 21.00%,99.80% 23.00%,99.66% 25.00%,99.71% 27.00%,99.84% 29.00%,99.82% 31.00%,99.72% 33.00%,99.93% 35.00%,99.90% 37.00%,99.92% 39.00%,99.59% 41.00%,99.60% 43.00%,99.80% 45.00%,99.94% 47.00%,99.58% 49.00%,99.88% 51.00%,99.90% 53.00%,99.61% 55.00%,99.73% 57.00%,99.74% 59.00%,99.55% 61.00%,99.86% 63.00%,99.72% 65.00%,99.83% 67.00%,99.50% 69.00%,99.84% 71.00%,99.96% 73.00%,99.78% 75.00%,99.91% 77.00%,99.76% 79.00%,99.86% 81.00%,99.86% 83.00%,99.65% 85.00%,99.95% 87.00%,99.82% 89.00%,99.76% 91.00%,99.93% 93.00%,99.78% 95.00%,99.56% 97.00%,99.59% 99.00%,99.00% calc(100% - 5.27px),97.00% calc(100% - 1.63px),95.00% calc(100% - 5.48px),93.00% calc(100% - 2.19px),91.00% calc(100% - 2.26px),89.00% calc(100% - 4.15px),87.00% calc(100% - 4.01px),85.00% calc(100% - 3.94px),83.00% calc(100% - 3.87px),81.00% calc(100% - 5.06px),79.00% calc(100% - 2.12px),77.00% calc(100% - 2.05px),75.00% calc(100% - 4.57px),73.00% calc(100% - 3.31px),71.00% calc(100% - 1.91px),69.00% calc(100% - 2.54px),67.00% calc(100% - 4.64px),65.00% calc(100% - 3.03px),63.00% calc(100% - 3.31px),61.00% calc(100% - 4.36px),59.00% calc(100% - 2.19px),57.00% calc(100% - 3.94px),55.00% calc(100% - 2.61px),53.00% calc(100% - 4.36px),51.00% calc(100% - 2.12px),49.00% calc(100% - 4.57px),47.00% calc(100% - 1.70px),45.00% calc(100% - 2.40px),43.00% calc(100% - 4.99px),41.00% calc(100% - 3.73px),39.00% calc(100% - 3.10px),37.00% calc(100% - 3.87px),35.00% calc(100% - 4.22px),33.00% calc(100% - 3.38px),31.00% calc(100% - 2.05px),29.00% calc(100% - 1.70px),27.00% calc(100% - 2.33px),25.00% calc(100% - 2.12px),23.00% calc(100% - 4.71px),21.00% calc(100% - 2.75px),19.00% calc(100% - 4.85px),17.00% calc(100% - 4.36px),15.00% calc(100% - 2.05px),13.00% calc(100% - 1.63px),11.00% calc(100% - 2.75px),9.00% calc(100% - 4.64px),7.00% calc(100% - 4.57px),5.00% calc(100% - 4.78px),3.00% calc(100% - 5.06px),1.00% calc(100% - 2.61px),0.39% 99.00%,0.37% 97.00%,0.33% 95.00%,0.20% 93.00%,0.27% 91.00%,0.38% 89.00%,0.32% 87.00%,0.32% 85.00%,0.15% 83.00%,0.36% 81.00%,0.35% 79.00%,0.32% 77.00%,0.47% 75.00%,0.40% 73.00%,0.34% 71.00%,0.31% 69.00%,0.26% 67.00%,0.46% 65.00%,0.06% 63.00%,0.06% 61.00%,0.17% 59.00%,0.30% 57.00%,0.15% 55.00%,0.13% 53.00%,0.41% 51.00%,0.44% 49.00%,0.35% 47.00%,0.30% 45.00%,0.36% 43.00%,0.42% 41.00%,0.25% 39.00%,0.25% 37.00%,0.07% 35.00%,0.10% 33.00%,0.50% 31.00%,0.19% 29.00%,0.49% 27.00%,0.19% 25.00%,0.32% 23.00%,0.43% 21.00%,0.40% 19.00%,0.15% 17.00%,0.35% 15.00%,0.38% 13.00%,0.34% 11.00%,0.14% 9.00%,0.04% 7.00%,0.33% 5.00%,0.19% 3.00%,0.43% 1.00%);--paper-wear:radial-gradient(ellipse at 14% 10%,#aa621a31,transparent 40%),radial-gradient(ellipse at 88% 83%,#a65b2a23,transparent 43%),linear-gradient(105deg,transparent 0 57.8%,#71411418 58%,#fff9db44 58.2%,transparent 58.55%),linear-gradient(6deg,transparent 0 71.1%,#73462118 71.3%,#fff2bb55 71.55%,transparent 71.85%),radial-gradient(ellipse at center,#f8edcb 40%,#edcf94 82%,#b57d3e 100%);}
+
+@media screen {
+body{background:radial-gradient(ellipse at 50% 0,#3a2c1c 0,#241a12 37%,#171008 92%);color:#2a2217}
+.hero,main section{background-image:var(--hairgrain),var(--paper-wear);box-shadow:inset 0 0 20px 3px #70421960,inset 0 0 48px #90592125;clip-path:var(--deckle);border:0;border-radius:0;position:relative;isolation:isolate}
+.hero:after,main section:before{content:"";position:absolute;z-index:-1;inset:.55rem;pointer-events:none;border:3px double #855b356f}
+.hero{color:#39291a;margin-bottom:.45rem;text-align:center;padding:clamp(.8rem,2.4vw,1.5rem) .9rem .9rem}
+.hero h1{color:#2a4335;font-size:clamp(2.35rem,7.5vw,4.9rem);letter-spacing:-.035em}
+.hero .eyebrow{color:#6f4824}
+.hero h1:after{display:block;content:"⋄ ─── ◆ ─── ⋄";font-size:.98rem;letter-spacing:.13em;color:#946534;margin-top:.3rem}
+.hero .brew-jump{color:#263d2a}
+main section{padding:clamp(.6rem,1.6vw,.95rem)}
+.layout{gap:.5rem}
+#story,input,textarea,select{background:#fff5d5bd;border-color:#ad8b5a;box-shadow:inset 0 0 7px #b57c2113}
+.brew,.travel-card{background-image:var(--hairgrain),radial-gradient(ellipse at 45% 35%,#fbefd1,#f5ddab 78%,#bf955d)}
+.brew{border-radius:4px;background-color:#f5e7c8}
+.travel-card{background-color:#f0d59f}
+}
+
+/* THE PLAYING-CARD FORM (the Admin's direction, 2026-12-19): the
+   traveler card stands as a fantasy playing card. The front: a
+   name band, the picture, and the key words in a text box. The
+   back: one shared design for every card — the shield of record
+   on the card's parchment. The back's own words (the story's
+   head and the picks) stand in the character file and on the
+   page, as they stood; the shown back is the shared design. */
+.travel-card .name-band{background:#542d1b;color:#ffe9b0;border:2px solid #2f1a12;border-radius:8px;text-align:center;padding:.3rem .5rem;margin:.1rem 0 .55rem;box-shadow:inset 0 1px 0 rgba(255,233,176,.16)}
+.travel-card .card-words{border:2px solid #987343;border-radius:8px;background:#fff8e7;padding:.55rem .7rem;margin-top:.55rem}
+.travel-card .card-words p:last-child{margin-bottom:0}
+#card-back .card-back-words{display:none}
+.card-back-design{text-align:center;padding:.4rem 0}
+.card-back-design .card-back-shield{display:block;width:82%;max-width:320px;height:auto;margin:.2rem auto .5rem;mix-blend-mode:multiply}
+.card-back-design .card-back-name{font-family:Georgia,serif;font-size:1.25rem;color:#243c2b;margin:.2rem 0}
+.card-back-design .card-back-line{font-style:italic;color:#614f3a;margin:0}
+@media print{
+ body.print-card .card-back-words{display:none!important}
+ body.print-card .card-back-design .card-back-shield{width:1.9in}
+}
+</style>
+<style>
+/* THE STANDARD MARKS (the import round, 2026-12-19): the standing
+   Back chip and the one Band-Aid mark of help, in the guest set's
+   settled dress, copied whole from the standing pages. The Back
+   chip goes to the Hearth menu, the guests' production menu; the
+   Band-Aid opens this page's part of the help, which stands with
+   the guest set. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+  @media print{.mh-help-tab{display:none}}
+  /* THE SEX AND AGE-GROUP PICKS (the Admin's order, 2026-12-19):
+     beside the name stand the sex — Male or Female, one always
+     standing, Female when neither is touched — and the age group,
+     one of nine bands, 30–39 standing when nothing is touched.
+     No true age and no birth date is ever asked: the band alone
+     rides in the character file. */
+  .picklabel{display:block;font-weight:730;margin-bottom:.08rem}
+  .pickrow{display:flex;flex-wrap:wrap;gap:.18rem .8rem;align-items:center}
+  .pickrow label{display:inline-flex;align-items:center;gap:.35rem;font-weight:400;margin-bottom:0;white-space:nowrap;line-height:1.2}
+  .pickrow input[type=radio]{width:1.15rem;height:1.15rem;min-height:0;padding:0;margin:0;accent-color:#30573c;box-shadow:none;flex:none}
+  .pickrow input[type=checkbox]{width:1.15rem;height:1.15rem;min-height:0;padding:0;margin:0;accent-color:#30573c;box-shadow:none;flex:none}
+  /* THE NAME'S ROW AND THE LEANINGS BOX (the Admin's orders,
+     2026-12-19): the Sex pick stands at the right of the
+     character's name, on the name's own row; the age group
+     stands tight under it. The leanings stand in a box of
+     their own, its lines tight. */
+  .name-row{display:flex;gap:.9rem;align-items:flex-end}
+  .name-row .name-part{flex:1 1 auto;min-width:0}
+  .name-row .sex-part{flex:none}
+  .name-row .sex-part .pickrow{flex-wrap:nowrap}
+  /* The word Sex is the title over the Male and Female picks and
+     stands centered over the two of them taken as one group (the
+     Admin's word, 2026-12-19): the label is centered over the
+     pair, and where the row stacks, the pair centers under it. */
+  .name-row .sex-part .picklabel{text-align:center}
+  @media(max-width:760px){.name-row .sex-part{padding-right:2.75rem}}
+  @media(max-width:560px){.name-row{flex-direction:column;align-items:stretch;gap:.45rem}.name-row .sex-part{padding-right:0}.name-row .sex-part .pickrow{justify-content:center}}
+  /* THE PAGE'S OWN LISTS (the Admin's orders, 2026-12-19): the
+     trade field and the two road fields draw their own lists —
+     the device's own menu drew the road lists at about double
+     spacing, and that spacing is the device's, not the page's,
+     to set. The page's rows stand at a little more than single
+     spacing: line height 1.2, with .14rem of air above and
+     below each row. */
+  .combo{position:relative}
+  .picklist{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:40;max-height:14.5rem;overflow-y:auto;background:#fff8e2;border:1px solid #ad8b5a;border-radius:6px;box-shadow:0 .35rem .8rem rgba(30,41,29,.25);padding:.15rem 0}
+  .picklist [role="option"]{padding:.14rem .55rem;line-height:1.2;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .picklist [role="option"]:hover,.picklist [role="option"].on{background:#e9d9ae}
+  .lean-box{border:1px solid #ad8b5a;border-radius:8px;background:rgba(238,250,237,.5);padding:.3rem .6rem .35rem;line-height:1.2}
+  .lean-box .picklabel{margin-bottom:.1rem}
+  .lean-row{gap:.1rem .7rem}
+  .lean-box>label{margin-top:.2rem}
+  /* THE SHARED SMALL LINE AND THE FIELD BOXES (the Admin's
+     orders, 2026-12-19): where a field carries both the
+     untouched mark's line and its own small line, the two are
+     on one line as two parts of that one line, their colors
+     kept — the mark's part in the mark's gold bold, the
+     field's own part in the muted small; when the mark clears,
+     the field's own part is still there on that line. Each
+     field on the form has a box of its own — fourteen boxes
+     in all — and each box has one of three very light tints,
+     tan, green, and blue in turn down the form, all three at
+     the same lightness as the light tan tint the page used
+     before, so he can tell at a glance which box belongs to
+     which area. The paired fields are two boxes, not one
+     (the Admin's correction, 2026-12-19): the name and Sex
+     are two boxes on the name's row, what they did before
+     traveling and why they set out are two boxes, and where
+     the trip began and where they are headed are two boxes.
+     The rotation in page order: the name tan, Sex green, Age
+     group blue, Arrival tan, what they did before traveling
+     green, why they set out blue, where the trip began tan,
+     where they are headed green, how well they know the road
+     blue, the stakes tan, what they have seen green,
+     appearance blue, one thing from their past tan, and what
+     they love green — the last in the leanings box's own
+     rule above, with the border it already had. On the
+     name's row the row itself carries the top margin and the
+     two boxes none; in a two-up row the row carries the top
+     margin and each box none, and at the narrowest width,
+     where a two-up row stacks, the second box takes a
+     field's top margin so the two boxes do not touch. */
+  .note-line{display:block}
+  .note-line .stands-line{display:inline;margin-top:0}
+  .fbox{border-radius:8px;padding:.3rem .55rem .45rem;margin-top:.5rem}
+  .fbox>.field:first-child{margin-top:.05rem}
+  .tint-tan{background-color:rgba(255,248,232,.5)}
+  .tint-green{background-color:rgba(238,250,237,.5)}
+  .tint-blue{background-color:rgba(237,244,250,.5)}
+  .name-row{margin-top:.5rem}
+  .name-row>.fbox{margin-top:0}
+  .name-row .name-box{flex:1 1 auto;min-width:0}
+  .name-row .sex-box{flex:none}
+  /* MAKE ONE UP (the Admin's order, 2026-12-20): the button
+     beside the name field, on the input's own row, in the
+     page's button dress; its height is the input's, so the
+     row stays one field tall. */
+  .name-make{display:flex;gap:.4rem;align-items:stretch}
+  .name-make input{flex:1 1 auto;width:auto;min-width:0}
+  #makeName{flex:none;min-height:42px;white-space:nowrap}
+  form>.two{margin-top:.5rem}
+  .two>.fbox{margin-top:0}
+  @media(max-width:390px){.two>.fbox+.fbox{margin-top:.45rem}}
+</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../shared/narration.css">
+<style>@media print{[data-hn-ui],[data-hearth-player]{display:none!important}}.hearth-test-note{font:13px system-ui;background:#fff0cd;color:#532e16;padding:8px;margin:12px auto;max-width:95%;border:1px solid #b28c53}</style></head>
+<body><p class="hearth-test-note" data-hearth-exclude>PRIVATE TEST COPY · Local narration; no live submissions or account edits. Data/content may be illustrative.</p><div data-hearth-player></div>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<main>
+<header class="hero"><h1>Before you arrive at the Hearth, let’s build your story.</h1></header>
+<div class="layout">
+<section aria-labelledby="questions"><p class="eyebrow tag">01 · The traveler</p><h2 id="questions">Tell us a little</h2>
+<p class="muted">Use a fictional name. Leave the other answers blank to be surprised.</p>
+<noscript><p>This page needs JavaScript to make a story.</p></noscript>
+<form id="form" autocomplete="off">
+<div class="name-row">
+<div class="fbox tint-tan name-box"><div class="field name-part"><label for="name">What’s your character’s name?</label><div class="name-make"><input id="name" autocapitalize="words" maxlength="60" required placeholder="Tova Ashmantle"><button type="button" id="makeName">Make one up</button></div></div></div>
+<div class="fbox tint-green sex-box"><div class="sex-part untouched" data-stands><span class="picklabel" id="sex-label">Sex</span><div class="pickrow" role="radiogroup" aria-labelledby="sex-label"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female" checked> Female</label></div><small class="stands-line">Stands as Female — change it if you wish.</small></div></div>
+</div>
+<div class="fbox tint-blue">
+<div class="field untouched" id="age-field" data-stands><span class="picklabel" id="age-label">Age group</span><div class="pickrow" role="radiogroup" aria-labelledby="age-label"><label><input type="radio" name="agegroup" value="under-18"> Under 18</label><label><input type="radio" name="agegroup" value="18-29"> 18–29</label><label><input type="radio" name="agegroup" value="30-39" checked> 30–39</label><label><input type="radio" name="agegroup" value="40-49"> 40–49</label><label><input type="radio" name="agegroup" value="50-59"> 50–59</label><label><input type="radio" name="agegroup" value="60-69"> 60–69</label><label><input type="radio" name="agegroup" value="70-79"> 70–79</label><label><input type="radio" name="agegroup" value="80-89"> 80–89</label><label><input type="radio" name="agegroup" value="90+"> 90 and over</label></div><small class="note-line"><span class="stands-line">Stands as 30–39 — change it if you wish.</span> <span>Only the group is asked — never a birth date, never an exact age.</span></small></div>
+</div>
+<div class="fbox tint-tan">
+<div class="field untouched" id="arrival-field" data-stands><label for="arrival">When will they arrive at the Hearth? <small>(Optional)</small></label><input type="date" id="arrival" min="1900-01-01" max="2199-12-31" aria-describedby="arrival-help"><small class="note-line"><span class="stands-line">Blank means today at the Hearth.</span> <span id="arrival-help">Leave blank to use today at the Hearth. The date sets the story’s season.</span></small></div>
+</div>
+<div class="two">
+<div class="fbox tint-green">
+<div class="field untouched" id="work-field" data-stands><label for="work">What did they do before traveling?</label><div class="combo"><input id="work" maxlength="40" value="Surprise me"><div class="picklist" id="work-list" role="listbox" aria-label="Trades" hidden></div></div><small class="note-line"><span class="stands-line">The story picks if you leave it.</span> <span>Pick a trade from the list, type one of your own, or leave it at Surprise me and the story picks.</span></small></div>
+</div>
+<div class="fbox tint-blue">
+<div class="field untouched" id="goal-field" data-stands><label for="goal">Why did they set out?</label><select id="goal"><option value="">Give them a quest based on their trade</option><option value="promise">Keep a promise</option><option value="missing">Find someone</option><option value="start">Make a fresh start</option><option value="riddle">Solve a mystery</option><option value="belong">Find somewhere to belong</option></select><small class="stands-line">Stands as a quest based on their trade — change it if you wish.</small></div>
+</div>
+</div>
+<div class="two">
+<div class="fbox tint-tan">
+<div class="field"><label for="fromPlace">Where did this trip begin? <small>(Optional)</small></label><div class="combo"><input id="fromPlace" maxlength="50" placeholder="Shor’s Stone"><div class="picklist" id="from-list" role="listbox" aria-label="Places" hidden></div></div></div>
+</div>
+<div class="fbox tint-green">
+<div class="field"><label for="toPlace">Where are they headed? <small>(Optional)</small></label><div class="combo"><input id="toPlace" maxlength="50" placeholder="Riften"><div class="picklist" id="to-list" role="listbox" aria-label="Places" hidden></div></div></div>
+</div>
+</div>
+<div class="fbox tint-blue">
+<div class="field untouched" id="experience-field" data-stands><label for="experience">How well do they know the road?</label><select id="experience"><option value="">Surprise me</option><option value="new">New traveler, first long trip</option><option value="newroute">Seasoned traveler, new route</option><option value="return">Seasoned traveler, returning to a familiar road</option></select><small class="stands-line">The story picks if you leave it.</small></div>
+</div>
+<div class="fbox tint-tan">
+<div class="field untouched" id="scale-field" data-stands><label for="scale">How big should the stakes be?</label><select id="scale"><option value="grounded">Personal stakes</option><option value="epic">Epic stakes</option></select><small class="note-line"><span class="stands-line">Stands as Personal stakes — change it if you wish.</span> <span>What the traveler does matters more than any title.</span></small></div>
+</div>
+<div class="fbox tint-green">
+<div class="field"><label for="seen">What have they seen on this trip? <small>(Optional)</small></label><textarea id="seen" rows="2" maxlength="150" placeholder="Blue lanterns on an empty wagon"></textarea></div>
+</div>
+<div class="fbox tint-blue">
+<div class="field"><label for="look">What stands out about their appearance? <small>(Optional)</small></label><input id="look" maxlength="140" placeholder="A green cloak and a silver braid"></div>
+</div>
+<div class="fbox tint-tan">
+<div class="field"><label for="past">Is there one thing from their past to keep? <small>(Optional)</small></label><textarea id="past" rows="2" maxlength="220" placeholder="Their mother taught them to read the weather."></textarea></div>
+</div>
+<div class="field lean-box"><span class="picklabel" id="lean-label">What do they love? <small>(Optional — pick up to three)</small></span><div class="pickrow lean-row" id="lean-list" role="group" aria-labelledby="lean-label"><label><input type="checkbox" name="lean" value="fairies"> Fairies</label><label><input type="checkbox" name="lean" value="hunting"> Hunting</label><label><input type="checkbox" name="lean" value="the road"> The road</label><label><input type="checkbox" name="lean" value="song"> Song</label><label><input type="checkbox" name="lean" value="horses"> Horses</label><label><input type="checkbox" name="lean" value="dragons"> Dragons</label><label><input type="checkbox" name="lean" value="the sea"> The sea</label><label><input type="checkbox" name="lean" value="cooking"> Cooking</label><label><input type="checkbox" name="lean" value="the stars"> The stars</label><label><input type="checkbox" name="lean" value="smithing"> Smithing</label><label><input type="checkbox" name="lean" value="tales"> Tales</label><label><input type="checkbox" name="lean" value="gardens"> Gardens</label></div><label for="lean-own">Or write your own — more than one, parted by commas</label><input id="lean-own" maxlength="100" placeholder="The forge, night rain"><small>None picked is a fair answer — the story then leans on nothing. One love leans light, two lean stronger, three lean heavy: the story's background takes their color, and a quest that names one of thy loves is offered first.</small></div>
+<div class="actions"><button class="primary" type="submit">Create backstory</button><button type="button" id="sample">Try an example</button></div>
+</form></section>
+<section id="review" aria-labelledby="draft-title"><p class="eyebrow tag">02 · The backstory</p><h2 id="draft-title" tabindex="-1">Read it. Make it yours.</h2>
+<p id="empty" class="placeholder">Your story is the traveler’s history: where they came from, the life they lived, and why they took the road. Edit anything before you copy it.</p>
+<div id="result" hidden>
+<p id="scene" class="muted"></p>
+<p id="draft-version" class="muted" role="status" hidden></p>
+<div class="field"><label for="story">Your backstory</label><textarea id="story" aria-describedby="scene" maxlength="4000" rows="19" spellcheck="true"></textarea></div>
+<fieldset class="quest-choice" id="side-quest">
+<legend>◆ A Sealed Charge from the Hearth</legend>
+<label class="quest-check"><input type="checkbox" id="accept-quest" autocomplete="off" aria-describedby="quest-choice-hint"> Take up a special quest: <strong id="quest-offer"></strong></label>
+<p class="muted" id="quest-choice-hint">Break the seal only if you wish. Accepting adds this quest to your story and character download.</p>
+<div id="quest-preview" hidden>
+<h3 id="quest-title"></h3>
+<p id="quest-story"></p>
+<p class="muted">The clues are fictional. Nothing is hidden at the stop.</p>
+<p><button type="button" id="quest-hint-btn">Hint</button></p>
+<div id="quest-hint-list"></div>
+</div>
+</fieldset>
+<div class="actions"><button class="primary" id="copy" type="button">Copy backstory</button><button id="reroll" type="button">Try another draft</button><button id="saveText" type="button">Save text</button><button id="saveJson" type="button">Download full character</button><button id="savePrintable" type="button">Download printable copy</button></div>
+<!-- Legacy Muse voice controls retained for review:
+<div class="actions"><button id="readMe" type="button">Read this to me</button></div>
+<p id="voiceNote" class="muted" role="status" aria-live="polite"></p>
+<audio id="voicePlayer" controls hidden style="width:100%"></audio>
+-->
+<p class="muted"><a href="#brews">See the Hearth’s picks for this traveler ↓</a></p>
+<p class="muted">Copy just the story, or select Download full character for the answers, edited story, six picks, and both card sides. The backstory comes first in the visit: bring the downloaded file in on the Character Page, and the character is built there with thy backstory standing on it.</p>
+<details id="play-note" class="placeholder" hidden>
+<summary>Optional tabletop play (outside the story)</summary>
+<p>With a willing player or host, place a coin on the left shoulder drawn on the contact’s character card to mark the contract complete. Playing on paper is enough; there’s no need to approach or touch anyone.</p>
+</details>
+</div>
+<div class="actions"><button id="clear" type="button">Clear for next guest</button></div>
+<p id="status" role="status" aria-live="polite"></p></section>
+</div>
+<section id="brews" aria-labelledby="brew-title" hidden>
+<p class="eyebrow tag">03 · Chosen at Mogollon’s Hearth</p><h2 id="brew-title">The Hearth’s picks for your traveler</h2>
+<p id="brew-summary">Create a backstory to see the Hearth’s recommendations.</p>
+<div id="brew-picks" class="brew-grid" hidden></div>
+<p id="brew-reality" class="muted" hidden>The magic and mishaps happen in the story only. The real drinks are ordinary recipes; use the ingredient lists to check caffeine and allergens.</p>
+</section>
+<section id="traveler-card" aria-labelledby="traveler-title" hidden>
+ <p class="eyebrow tag">04 · The wayfarer’s record</p><h2 id="traveler-title">Traveler Card</h2>
+ <p class="card-intro">A record to carry out of Mogollon’s Hearth. Print at 100% scale, then cut out the two sides and join them back-to-back.</p>
+ <div class="actions card-controls" aria-label="Card side">
+  <button id="card-front-button" type="button" aria-controls="card-front" aria-pressed="true">Front</button>
+  <button id="card-back-button" type="button" aria-controls="card-back" aria-pressed="false">Back</button>
+  <button id="print-card" type="button">Print card</button>
+ </div>
+ <div class="card-sides"><article class="travel-card" id="card-front" aria-label="Front of traveler card">
+  <h3 id="mark-name" class="name-band"></h3>
+  <svg viewBox="0 0 360 148" role="img" aria-labelledby="mark-icon-title">
+   <title id="mark-icon-title">Traveler’s crest over a Skyrim mountain pass</title>
+   <path fill="#294438" d="M0 0h360v148H0z"/>
+   <path fill="#49654d" d="M0 119l79-67 36 28 60-54 51 49 27-31 107 75v29H0z"/>
+   <path fill="#d4bf8b" fill-opacity=".7" d="M60 69l19-17 18 14-9-3-8 9-5-7zm101-30l14-13 18 17-10-5-8 8-5-7zm79 19l13-14 20 14-10-3-8 8-4-7z"/>
+   <path fill="#22382d" d="M0 125l7-16h-4l10-22 10 22h-4l9 16h-6v11h-18v-11zm299 7l10-21h-4l12-26 12 26h-4l11 21h-7v16h-19v-16zm30-5l8-18h-3l10-25 11 25h-4l9 18h-7v21h-14v-21z"/>
+   <path fill="none" stroke="#ad8c51" stroke-width="2" d="M8 8h344v132H8zM24 17l9-5 9 5-9 5zM318 17l9-5 9 5-9 5z"/>
+   <circle cx="180" cy="74" r="39" fill="#2b3c30" stroke="#d3ac66" stroke-width="3"/>
+   <circle cx="180" cy="74" r="34" fill="none" stroke="#8f7243"/>
+   <path id="mark-icon" transform="translate(156 50)" fill="none" stroke="#fbe6ae" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <div class="card-words">
+  <div class="card-row"><span class="eyebrow tag">Mogollon’s Hearth</span><span id="mark-season" class="card-conditions"></span></div>
+  <p id="mark-trade"></p>
+  <h4>Why they ride</h4><p id="mark-quest"></p>
+  <p id="mark-route" class="card-conditions"></p>
+  </div>
+ </article>
+ <article class="travel-card" id="card-back" aria-label="Back of traveler card" hidden>
+  <div class="card-back-words">
+  <div class="card-row"><span class="eyebrow tag">Seal of the Hearth</span><span class="card-conditions">◆ ◆ ◆</span></div>
+  <h3 id="reverse-name"></h3><p class="card-inset" id="mark-excerpt"></p>
+  <h4>Hearth picks</h4><ul class="card-potions" id="mark-potions"></ul>
+  <p class="card-conditions">The traveler carries the full story and the brew notes in their own record.</p>
+  </div>
+  <div class="card-back-design">
+   <img class="card-back-shield" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAEyAjADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6oFLikHFLQAUUUUAFFFFABRgUUUAFFFFABRgUUUAFFFFABRgUUUAGKMCiigAooooAKKKKADAooooAKMUUUAFFFFABiiiigAooooAMCjFFFABRRRQAUYoooAKKKKACjAoooAKKKKADFFFFABRgUUUAGBRRRQAUUUUAFFFFABRgUUUAFFFFABiiiigAooooAMD0ooooAKKKKADAoxRRQAUUUUANpwpopwoAKKKKAEzS9aMUUAFFFFAATRmgjNGKACiiigAozRRigAzRRRQAUUUUAGaOtGKKACiiigApM0tGKADNAoooAKKKKAAmkzSkUgFAC0UUUAFFFFACZozmjFLigAoozRQAUE4ozRigBM0tGKKACiiigAJpM0uKMUAFFFFABRRQRmgAzR1oAooAKKKKACjNFJigBc0UUUAFFFFAATRmgjNGKACiiigAooooAM0daMUUAFFFFADRSikpw6UAFFFFABRSA0vWgAooooAKKCaM0AFFGKKACiikzQAtFFFABRRRQAUUmeaXrQAUUUUAFFFJnmgBaKKKACiis3XPEeleHLVrrVL2K2jUZ+dgCfoKL2Gk27I0qbJLHCpeR1RR3Y4FeJeLP2kbG2EsGgwLM6jBkkPAP4cfgM/hXi3iT4jeINfV57y81ANLKB5yyiOBY8c5ycjntmo5+xqqL+07H1drfxQ8KaDuFzqsLyL/AMs4iCT/AErgta/aU0m23Lplj9oxkBpZMbj7KBk/nXzDc+M9Lifa0lxeSDBPlHcCfc5/xqjL4slkANnoKr6NK5bd/KldmihBH0HfftI6/OT9ktbWAY4Hl8j/AMeas2T4/eMJkfbdxROANoCIMn3yvA968S83xA0RZUsrdRwcAk57nk1FD/a8yMp1ZVBySEjAHFQ35m8YaX5fwPbW/aC8YwifZe2lyYZPKZ4tkkZI64O3nr1q9ZftM+IoEJu7OznZeoK7Rj8MV8+pBqSwALqsQRiePLAH6UiyatblWS7guQTtxggg5A/rQpeYnS62PqfS/wBqCxfC6pokkRPV4JRj8jXY6N8ePA+rkK2pmzcnBFwuAD9RkfjXxM+p3gIafT2deuUkyT+dPTVrAqBL59vIOcyqevbGKtS8zJ0Vvax+iFlqVlqUQlsruC5jIyGicMP0qzmvgjSvGOo6Kjy6bquoeYm0QraqSCScHcwI24FemeEf2kfE+ktHDq4TVbcEBjIAJVHf5hjP1OapSMZUrbH1XmjNcX4S+LPhbxiIks79be7fgW1wQrsfRT0b8Ofaux3YPNUZtW3JKKaDmlzQIWikzRmgBaKKKACiiigAoozRQAUUUUAFFFGaACiiigAooooAKKCaKACiiigAooooAKKTNL1oAKKKKAG04UwHtTloAWiiigAxRRRQAUUUUAGKKKKACiiigAoxRRQAUUUUAFFFFABiiiigAoorzj4nfEvUPBWo2lnY2ttMZ0DEzHaBkkdcgdqTdhpNuyPR6TFfN1x+0d4lLFUtLNSGKny03jj3yQenaqF38ffG1wo8h4UDcELEuR9OKLl+zkfUDMqKWYgAdSTwKwdY8eeHNDjL3eqW+eyxsGJ/pXy7qfxJ8VaqSNRvDEGJw8qZCfQMcfnXI6r4w0ZnaS+1XzZN3SBfMk4HbsPzpcxXsrbn0B4u/aIS2t2/sWwkZCxi+0vwitjIGfXHOAPxrwTxP4mu9feXUtf1MpEz5HmsSGPsBycCuT1LxBNqlxLPpWlyITyJrpicdt23pu9zms620Oa+u3fU7lpXRN5DE4AzUOz3No3jpFF268V+Yog0ezaVsn9/P0z6hfX61W/si91RozqVzcTyv91F5GM9AP6V2fhjwpb61Z6m0F1HHNYQebHapFlpMD19Dgjjv9ag0nVv7NvbXVYEKJGdzqO4PUflWbqbqPQ1VJKzkzMGh2ulJLG9q6TQLl1dSrqeuCD36V1nhfwfb+Kl1BLi8OnxWcanzFUEb2PAOffH50zx5Zta+IFmDedb6lbpcRzZyHIAViD+Cn/gVS6xOll8JY/s6E3eq3oEkqnmGPdxyO/yge2aycpSgnHdmsuVOz2RhXsc+kzXWmXkTJcQqXYHocZ6HuD2rtPFXgfSbLQNP1fRomZltUvrqyeXdIYW2kvjPRecn3rA1S9TXfhyuvartXU47tLOJlTBmGcHn0PJx6qfWrfi/W30fV/BOu2kjB4NMEc6DAEkZVAyH2KsfyqbydraPUTSSd9VoTa/4d0yx+Iek6OLQz2F4iyBI7jaz5Ljduc/KvAzyD8pxjisLT/C/wDbmvapZeHojLZw3LgXcjfuIUA5YueCMjjuQBxzWh8WraJvFNunymF9MjKBRgD55Ccfiaq+GNYtktrvwlc3E9npuqnEMsLlfImwFAJHZhgfUD1oUnyKXWxaVpNdDM8Qf8I/pWtw2WlapLqC+X+/kKDYr56Ajr647ZqlqEVrMDsQFT04qa/0BPD9+ul3CDdAuRKFwJsk/Mv8vatPRtNi1HW9MsPJLrNNH5mDj93nc36A1Wmkrm6qyVNxkjk20GaKaURpc6fIu3BAKhs9/cVCl9qFoSl/A08X/PSPhh7+9esa1fv41+KcWlMyPp+nFLYxKcRkplpyoHv8ufRRXH6lLaax4mvrLSIPJhS5W2gXcTvfO3Izkhcn8hVxrXdvK5wypJa36mZpd1E4L2V6x2Hp91h9R2r1jwN+0D4m8Pj7FebtXtbdCzJLlmRB1O/qAOOuRzXj/iDwvd6Tdhr23ktizBVuYjmNmBxgMOM+xwaqxC/gSVZ4nu4ioBaN9km0kjHuMitk01dMxkteVo+0fCnx98GeJYl828bTJz1S5Hy/g44/PFei2d7bX0QltLmG5jPR4nDj8xX5222rWSbocta4HyiZSPw4rasvEOq2a7rC/niUdJLaYj8SQaq9jP2V9j9AKBXxjpXxy8e6ZEiRa3PLGg/5eAJOPqwJNbtv+0342TAIsrj/AHrcDP5VVyHTaPrOivmOP9qPxPp6W7ahpOlSrOpdMbldlBwTgOdv4ivpi3mE8Eco6OoYYOeozQmS4tbklFFFMkMUUUUAFFFFABRiiigAooooAKKKKADFFFFABRRRQAUUUUAGKKKKACiiigBtAooFADqDRRQAmaWjiigAooooACcUmTS0UAAooooAKQmlooAKKKKACiiigBM0HJpcUUAIOtfPP7TJE2r2cDD92LZS3HX52x/Kvoevnb9plmOuaZGg+ZolB+mXqZGlL4j501e/1XT9WOn6TOIIkhVzGqA4POe1VZY/EMoVpNWuN2MgISPfGRV+aNZPE9x0+SBFx7ZNWLi5WO4ZPImKwpHuETYL7ugHXNZSlY9CjRUrtsxz4elmIa5luJRuVcs/q2K2NP8ADdrDfQxiFNpRn3e4B65/Cr5E5jZpIBa5ljKQFtzRrvG0Me7c5P1q5o5jXXtPhn5ie7SOQ4zkbzgY9OR+FZub1Oh0KcbS8ioscKwoBGoBDA46cYxXXSr4TisdFttX2aY1/aZ/tGOIEJJx8r46g9cn9K5zxHK0/i7Wba3gCxpIFgjhTA5RM4UfjWlFp0PjPwVptpp91BJq2nMzSWkjYdoyWB69uVI/Gs6jVk72MotttWJP7Ev/AAH4hs9ae7trrTM+W93bnKSRuecr17ZGMj5euax9c0c6Hr97po2iBiZ4PQxvyMew6fhT5re6tPh3NplxbywtYairbGXkKzKe/wDDk9q2rfU/D2reFrG98R6h5EumSNaBA4EkybdygAAsRyM8fwn1qVNp3evT/IpwVvxKs5Os/DS2u1jP2jRbt7bIyd0bhen5j8veqfh+4k8L3jaD4r08rpOtReYqyYBhY8Ann5QeM5wQcGq8nxKmsF1D/hE9Ot7eyumjyl2jZUoCu5FDcZyM5J6e9c2P+Em8QyPLJJd36xhmwsZMSbjyB2Hpj8K2pxbuuhzVpJW7nQeOb2Ox0/w/4Nt4gosS93cHOWkckhc++CT+NS+MLjTNW0nw5b2t5DLd29k0c0auGZMqpAODxgg8Gs3RPCN9q7TajPdRWVtHJ5Jubsszu4HKquMnGQMcVrr4J0eOQRnXkaVsgNDaFWP4n6UvZ8ttdilVTW243xzqem61d6I+nX0Ny1vpgt51RwWRl24yPcHH4Gq3h/8A4R7SYTrWvXUFzFbzZXT0bMpcfd3L3zjIHA45ParL+DbaNiINVIJH3mgBJHvyKpX3hdYVa4jvdPnlhBOJI2Qn6deaSircqZp7S2tiKTxNfeKtRk1fUYgqhfKggH8GTksfc8fpXT+GrxNA8O6x4vvrRpo7WP7HaRqdplkbGeewBZBke9cbZpe/2bBcpY3AglBKyCMlW/Gp9Q8S65qPhyz8OtNbDS4JjcbFiCSFxnCsR94ZO7nvj0qHTvpsjaUvdSTuzsLHxvqUngfXfFGpWtjb35l+z2D20ewkMwG0k5LKGYfXbWV8NNGe00vUfEk1nPezwRyGzjCn99cc8+4yR+tZ99qlv4l0vw54P03fYRI6veTXRVVDDd8wJPPVmHvgdasfEG71W31fT9J0xbrStK0hf9FuATidwAC3oehGPr61HLb3Vo3+SM9Xrvb8znYPEniqW0u9MuLp3Em7z45oyjREsNwx689+laejaFrOrQ3cunWElxHZxo8oQge5AyRubvgc9an8NaJe+IDea74i1T7FpHmF7nUpgFecjBKxjHJ7cDA4FdBrXjBbbwFdXmnWjafZXoFho1s4Hmlc/vLlvVmOcHttraU0tIrUxjF7tnF3aW8sLGaCNyzMQMfQfzrLOlwPGzxxGDa5XdExGSFB6fia19C0K81S5ttIsLY3F1tYhS2MADqSegzS28ZjLQ3CGOSOYJIjjBDAEEVbk07I3pQp1Er7mILfUFkRP7TudoDbQ7bgPwNNvLjWLZebiJwvAzEoyPyq9JqE6K8raeDIBhQWwgGcFsf/AF6r6uA8rjkcgVUZNuzFUoQjTcosm1GKNLy62IXYvsDf3QM8e3Sv0M0sY020/wCuKf8AoIr8+dVhkTUbpBxmQsPTBFfoRpwP9n2wPURJ0/3RWsdzz62yLNBooqznEzS4oxRQAUUUUAFGaKMUAJzS0UUAFFFFAATRmiigAooooAKKKKAEzS0YooAKKKKAGilBpBRQA6igUGgBMc0tJk0DmgBaKKKACigmk5NAC0UYooAKKKTNAC0UnNKKACiiigAopM0hGaAHCvnj9pKcJ4hsUIA/0eM5P+9JX0KOtfOf7S1yIPEdq4toZ5VscIJxlASzYOPXrUyLp7ngbqkniyVFx81qnB/iPOSKsrkTTugJLSISD6Ioxj8c1mWqyDxIFnkLypaxgsBxwTn9a240VZHbaQgYEHHGccAn8Kxlud9OXus1Lbwfretac2q2qwvFHMFKtKFJ2kZxnj9RVWWw1DR7uG8vdPu1ghuI55JPLYqFDA53DitTww899b+IPDy3UsBuYhcWzI5UrIvcEd/unHsap+GvFGraTdrpeu3s02n3Aa2uYL3G6HJxnOMkDB4PauZuSbOpzckkzUv7DVH8RT+JfCN/pl60xWUwxPnB2rkH/exnGQaZ4t0E6vaweKbSyuNJljUtdwp8slu+cGQEfw9cn8fWuZ1XwtBpeoz2jBopoHzHLExUsh5Vsjrx39Qap6lJqlxZyW9zrWoXFqXX9zJIXMpzwuepGccURpybTi9P0IlNRT5l/wAOaWr+Ktbu/D76VerBdb5Vxek7TtBz8wHU5HWm2HhHUNUiWcW8NtajJN7ccKfXaOrVdl8OXOm2Njc6i0G6Ei5l088ybM5w3YHGMKa3GvP7dBvIJGuImBCZGFRf7oXt9K1jBQWiMJVnLZmOlhpXh/UrB7gjUYJC0QE0W1BJ1U4HY8jn9K3v7aulujk/Z7feHMNsdiZ6DgDtx1rkvFl1Cli1q52zRESKsfzGPHQseg9cdaxLbxFrGsmG2sxLvUKTsj7juTz/AEFX0uY311Out7tbO81PTp5MR+aJh5jY2lh169MiqxubKCZkNxEzfxO0gBP59qzF8MXErtcXl8wuCCGUgOzEnJJO4/rT18LI8ORqUm45AIiVdp9COQfzBrGVaHc1jSn2NgXFswVEuLcbMEBJAeew61Q8TSyW2mzMsiebcjy4guDtyMEn8+Pesi98O3kKo8Nysu7jawGQ3fBxzWZdT3nlxW0kcIWOQO2EwxK9Afb2qoNPVMJJpWaPRYLcadBb2cDlVtI0jx6kDk/nUer2ukXdsPtkHlykM3nQkh9uOeec/SuLtfFd1b7U3vHEvO11DqBnoO4qzda0msS21ipVVncfaHDgkRAgmrSZDkkizN4TvX0qDUZoImt7mMtGjSKJNgJwxU4qha63d2MUdnLPJqGmmQGS2ldtwA/h5PTjODXW3d7HdXYZVVFICQL1wg4GDWbrmn2l7bPqBlgjkhBZpIyDu7cmk7PcuE3fUNM1rxL4k8RW8VkIoNKbFoto0QMcduWG5mUcdj7c4FT6p9s8b+P4tH0yJHsdGi8hSuFgt0UfMxI4UDgf8BrBsr3ULK1Sazkmsp5Ijt3KRvGeMZ9Dzx7V02j6la6mmi+BNCiksor8/aNamIw7BQdys/Vs4PPTBAFYyjZ3S/rubp6b6f1odFavN4WurLQNA0q+me5vIW1LWZYGCSJkMVQ4wFx+GPU1xniKC4uPGWuxxxPNI9wXjjiyzcqM4A9qqeP9fv8AUPG1+NO1CeysrFhax+XIQCUGGbGeucj6AU7wVZ65c65/bEOpzWSRYmutSuGwGjHDAZ+9kADFKMHH35dhqor8sTN+Zo3TIYSROnHuvH61XvSJAJA43sNxPYE9P0xXT+KrW0ublfEWhqkml3THzAjD9zITznsAePxPvXKzIuIByysMEr65x/QVvCSlZoibfI4su6wSNXu8MeX+p6V+gemf8g60/wCuKf8AoIr8/NbEaaw0cVuiRJM7NLkl5MnAH0BBr9BNP4sLYf8ATJP/AEEVvDc4a/8AmWaKKDWhzhRSA0uKACiiigAoopM0ALRRRQAUUUUAFFGaSgBaKMUUAFFFBoAKKTNLQAUUUHpQA0HjNKBSZBHFKKAFooooAMUYoooAKKKKACiiigAooooAKKKKACiiigAooooAMUGig0AJ3r5v/aWYf8JDb/KWcWyBRj/aP9a+kBXzX+0eZB4wgB+4bZAMfU1MjWl8R4DcH7N4ouXA3p9nQ/IOR1z+ua7n4c+ILG01K40bU/s81vfDKiVPldwOEbtj09DXFzTJa+Kp7q3SKR4kicRyco2OcHHbIruI/H8Or2xt7y+k8P6gx3JcvCk8JI9z/UD61x4hu1kv+Aejh4q+rJDpel6xqE1x4P1RtM1m0kYtpt78jxOOqjPbqOpUg9RWDr3jLxVpupPZ61ouk3cjN8wuLYqZAe4ByPTkZqDxZofiI3i6prDw3cmxTFqempt3AfddiuCp5Az06c1C/jHW30S50y7ittTDRGOGedPnib+8fUgZweOcVkop2ej/AK7mz5kru6/rsSXviqTX721kk0prRrWB0kIkDq3IwAMcAc/nWr4dFppd89zfwTwagcvYLNGQi8feB6FvbrTPBy24t31G4jTbbMVSMjJllxnOPQVevLs6rBJZ3eXtuvLYweu4HsR1zXTBKCsjjqycmOkjjMclzc3KAliWZmySTyS1ed6h4ga21K4TTnnkguWYna+wEjqw9AeaTV/Ecknm2EVxNdQqMxkgKJRngv3PTp3qjo9iZZBMtrPdO2TIFBAH4joKq1tWZLV2Rc0zTp9YuT54RF67FJwo9f8A65rsIBb6agtbSJ5WP/LONM5Pq3r+NV/tA0bTFjjtokupF+VE6R/jk5PuTVLTbwqu2W4DPKcEs2c+oA7/AIZ9zXLVbl6HVSUYmhulNx51zPHFGv8AyyRwWP4DirMF/ZzSNLa4gul4aMscSr7qeM1kTxtd3a2OnWP73G5ztO0L3JB/xxXZ6B4Y0prIzX1kt1ldrM0nlpj22jAP41y1LJXZ1Q1dkYM8e60e4BBXzlZNv4hh+VZU1ut7ZtcyYV1VpS+3OOeB79z+Nb7+HLgN9i0i7jSCfcQtwTuiPqCM7gBnmsvUtNvvDVtE1yYJYZiI+AcAYwMZ6/X1qoO2zJlro0c7FALiIq64bkDIqmNMRZA0OYpBkh1OD2/xqyzPb3csRyjjnGOCPWpGlGxSSM4b+QruTe6MFytWZJbatd2NyIJbhDj7vmj5G/H+H+VaWkXkWs3JurmOFba2kBjhH3Z5Bk5P+yMfiax7tPPhJdCAeN+OCe4/UVU0Y3S3ttZhwC5EUb4wVLHGD7c1olpc55KzsjvtckvtZtbaTUDFLcag3+hop/fq/RTgYAVgen54rMkXU/CWrSvHPDFqMEYR2ikDhweq/mP0rWurh3+JmnwssVxFpYknIiOMqsZA6+ny1j6xd2v/AAj9vdGyxqVxeySSzdX8sFlCk/3QFB/M1zqpzWTW5v7NxvZ7ENvbeH/Dulxazrkv9qXV9ukgtUzjdn5iwPJwcjnAz/erL1rW9Y8ZTW0Vw7LEQqW+n2iEIq444H3j71Np1loNzqsUmsXL2lqFLPIi53EDhc84B9cVqf8ACaQaXeBPC2jKbMOqu8ud8yjsM5PPvn6U3dO6V2NJWs9ELp/gn7DbI/ibU30vS4X817RZQHlPt1APA7E+wrAWeC4maO1k8+GOVhHNgjzFDcNyB29q6zxX4Z0+41KLXtb1u8t9PvEV44ruM+fGcfMiq2AAPYcdMVga1qHhi4nht/DVpepBEdrzzH/XZ7/XPsBRSm5a/wBIU4W91afqS61xq84YLuMhYfnkV9+aU27TLNgcgwRnP/ARXwBrMbR6tMUjUlmUglsng19+6OpGlWQ/6d4//QRXVD4jjr7L5lzNLTcU4VqcwYooooAKKKKACjFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABQelFB6UANApRQBmlAoAKDRRQAgNLijFFABRRRQAhopaKAAUUUUAFJmlooAKKKKACg0UUAJRjmlooAMV8x/tKyzr42tY4YpJnNojrHGpZmwWzwK+nK+ff2lvB+v/bLXxlpcrmytYRDdeTxLb8nEgPdecH0/kmaU3ZnzQzf8T+7mAIR4g2MdyD/APXrQS2EsiPIuY94Vgewxn+hq7eWKiwgaA5liBET5yzIeSCe+Tzn1J9ap2N0085iUAq6YCngqyn+fNYVXaN0elgoc9T2b67epp2mp6j4bgDadcloC6D7JKcxnLDIH938PyqlqOqQ65q05tLKKwEzrGqjgKcYLHHHXJ47VEZftNupjLsizxLuYEYO8cYx7U/Q57ex1Xz7kFo7dGOVjLgPnGTjp1PNYwjFyujorKVKGv8Amb95oLaW8sWkXu+BOQLtQBI2OWUqcqD6GuW1LxTLbWk9nNbmG4lOyQE547hPc+vvXRT69ZNFNN9sifKkh936Y/lXnzCXW9ZMhYAvIHJY4A9B+WBWy31PMltoGnwvM8junzsATx932H4V2mk6TbWFus9wxlc/MsCZP5rj+f5VqaV4cfSrdDcXqJIQD/x6qcj6sKfq8btFtj1C4gcjoigZ/TiuSriE3ZHZSw7Suc1earqNjNJPvSK3duYJIUlKf7RDA/lxU4mjvJFjm03TorkrvW8sY9iNHgffTO3JzxjvxisjUU+yRzfap3YIp2x/32Pdu547GrdhaDTdKikczG6mjJihGCIVPTPuc/hk+9Vpyk2fMTaJfQadDdSzllknk2BimcoOwAGCc0T+O7y0t2+y21xGD8jOJsFePQcZxW14T12z0mxTS9QtY5oWO7dtyzn1DdVAPccmrOrv4emumkS9ubh5CAzXT7rW3wM5fAyxAHC564rKXI5WlG5pHnS0dhmn+JNYsPC+pautvdCNAmJXjwSehYY6HBxng8e1ZN342j8UWr6f5SRiT/ljIW3n0+duD1+temeTp2rfDi+so7y0mjnQ7JUOMoQcHB54xXmFl4X0f/hHdQ1C81VZrtI2i8lMh0lXgZOSD26YyDWdNU3dtWdzSbqJpLVWMeay2wfaZNSsy0YEZj+fcT6fdxn2z3qpK5CR/R8fkKpR2s1zsSQsXRfkXPIz9euanCSpIscqspKlRkH0rvTSVrnKr9jrNB1K3fw3LBfW8Jge7dQ8vG0eWpbB7EEAipfh9okuq6umqrbNNHppWdwMAMeirk8Zzz+FR+FY7QwXi3iIQLj92HGVQtHgZH4f+O1t2txeeC9KNlbSAQzOJXuB1yxByw5HHbHbiuWc7OSXU3jFtJvoY9zBe6bJ4gvJrCSHULtktraJuoVnHzD1BJA49Ks/a/sNrc6dZwiQJBHYSzYwBuLGXBz1bg/pXQSXS61prWF9LuvLRxNa3Ma9OoDr7e3rXEXks1vpa2sTjzzIY/OJ+WSRs7nP0H8wKmLvoNprXoZsCCRFTaNksQeNiM5Hcfga3pPFi2llFa6LokVjeRhRLfNhzuK8lVOcng4JIAz92sDVriGzi0yO3uI5Ht3MRCHkqQOo/ClF6isZGL7MgNtGSOtdc4p6syo3loQ3ltNcvNqN/cXF7Ps+WW4cs2TwBz0GT0ovYAjEAhQOw7e9W9SnWW0t4YwQLmRH3t94ooznHYdOK17TRzp1rbaw+2S6uNxtIZFyFUHHnN+OQo9QT2GXF3ZpUj7OPL1f9fkQ6vEw1WWXy5BA05jWXaQrEYOAehIzX3pojbtFsGIwTbRHHp8gr4x8B/CzXfiDqaQRSTC2inMk07MTDblurY7sfTv+ZH2raQC2tYoFOREioD7AYrSk+aTaODE6JRe5MKU0gpa3OQQUuKKKACiiigApM80tGKACiiigAooooAQ0tFFABRRRQAUGiigBBS0UUAFB6UUUAIKWkFLQAUUUGgAopOaXFABRRRQAUUGigAzRRiigAoopKAFooxRQAUUUUAFFJS4oABzTZoY7iJ4Zo0kjdSrI4yrA9QR3FOoNAHyJ8afh8Ph34jD6ej/2JqQaW2iyWEDg/PH7DnI9q8quw1rqiXEOV85fMXPQuDhvzyPzr7P+OXhuLxD8PL9jFvuLDF3C3dSv3sf8BLcV8ca0qw6cWbJe0nUk5zvHQ/TqKzmtLHZQqSjaS3Ql2/2eGUAsFNzHKmec7juA/X9K3vCt3LZ6BczpIqtc3BZmUclRgbePoTXP3UxfSoXP9+JMf7p4P8629BuI00K3hbcCV3HHQ+5rmpq0WepmU+aUWtmrlXxLDZtYeZPZRGaXAE6YRk+YddvX8ag8AaPHF5mp3DBigJXIzg+pP9BVbxDcK1vb2sQmlZmaQlhjP4e9X9PmNrp4s+gaPcfYcAfqT9aVVtQsjzqSvO7N+7ljmiW4kbgngFiWmfqM9zgYOOnNZzssibnfc7sI1KjPJz09AAKpXOoKvm7cmVQERR/AG5P44H8qY+oyRSR7gmASAq9EAAH9cfQVxcjPQU0YGsafFHIZlcsmVVgTliS3f8Aa0kmk1BxCpCkEIx7IO/H0/wA81T1iZrhJd0QXynB46FuOPyz+dVdLuisMzDcXG+ZlBySc5A/z6V1pNxRyNqMrGhJG7akZZebQ7Thv4uyqfUY5xXaaPE9nG6ONP1WzcELGNsWwZzwrcHHPeuW+14OY2jdY4mkwRzvxtX9TU/8AZsl7ZSlp1KRxqNgPTaMdO/INYT1tc3jpsWdU8MmK4me20vUra0l+aaKF18sjOcblYjH4isXU7JlvobbyPskhwgG7Py4BXcR3Gffg1fuNAitVMsca+ZCpfC9iDk5HfjpVdoYl0sXUkhUsBMhJyQ4bBH+fehSVrpicXtYpaorxaxasqKZPJ/eL05DYYVJqEFuk8dyhijWYEFhkAsPUdM/rVLWLnztZEsMzFUCsh74IG7+lWLuJRZPGmRKGDFSPldc/ocVdtEEZWbZe0qM/aruPkQzRAy7TyMEEN+BP5E1pRX8uvXOn2E1zGsZIMkg6RooDZI9T0AqC0vVtNG8/Z+9nZtuevlk4P8qymljlh82EmJ5H2xqo5ZFXGD6DjJPvUfFJsvZep1evXGkaVF5OlXUkjyfJCqdck9SfSuW0OKz1jUCLmM3FnYKVRC5CyyMcsxx2JwPoBWbJHcJaS3DEYmDFcfeZB6f3V9/fAqbwfew2VrL5qqzvkAFiOev+fpW1OnZN9TGpPZdze1+20p9Hcw6TY2lxG5KSW6YOOTg5OT0rm7aD7eghQkCRkTd2GTXSaneWcunS7WiEjABQJByc+lcv4fu2FpKRIYzEhk3YzwP8a0bfI2XhIp4iMXsy/HbR6v4hjtklRbWJPLDk4CxoMufrgH8hXTaRZXnjHxXb6fZRh3uHEEKgYCRgAKo/ujA69hzXL6IGjsL+4HBZI7fOOm9izc/RcfjX0F+y34aS51TUtfmTJtoxFESOjv1P1wCPxNDVkoLqRVq805Vn/XY968JeHLXwpolrpVmq7IUAZwoG9u5/w9q26QDA6UorrjFRVkeTKTk7scKKBQaoQUUgzS4oAKKKKACiikoAWijFFABRRRQAUUlL1oAM0UUUAFFFBoAKKQZNLigAooooAQUtIKXNABRRRQAUUUZoAKKKKACiiigAoozRQAUUUUAFFFGaACiiigAoooJoAKKAc0hNAFbU7KPUtOu7KUZjuIXib6MpH9a+D/EkcUH9p2kxIZY3C443EDNfe7uI0LscBRkmvg3xhdyS3mpvJcySWqLLJHBn92GKtkj/AD/Sokb0W9TnXuQ2hrK38MqA4610el6dpL6RbyveaotzIm4rFKFjUY4ABBrm7ZR/wjbFxnMsYGfrXRaGyLY2pcgZQALnB4rCGnN6ndiruNP0Mi/0eGXXLS0juL2QuC0zzSA8Z4UEAVe1dBalniPC4VyvO1QRwKgvtsmtNOsuxUj+Zwecf4npVy3EcttJJcYRCoEcXt1yfUnFY1papk0UrMwP7RklRzBE8ksoV2kQZ25449+P1qKaW8hhuHjj8oBeGJztHP3ff1NdFpcEC2FlFGoQzsXY/wCwM/0qnr12pS6kEYVFj29eMEED+lQprmskaOD5b3ObgvWujBZBmZjIJGY9yQP5CrcMQsJXBOGlkWPHqMZP61W0GFFVZyczL90dmGBj+tbt5aRTGJ9p8yORWA9RnP8AI/pW0pJPlRjGLceZlKKR/tVpFgiWeRNxz/CrMRx+Va9iRGlxNHINpjZWQnoV5H8663wh8GNS8V2y6pdXX9m2JJ8lzGXkkTnkLxgc8En8K6g/C3wBY3H2G91nUri8IzIBKsZOfUbazqRuioTszzNr1Y9Qt1QYztjOehXOT+hasS8uo/7Pt4ZP9SjrtJPJXLGvdbn4CaHc2oudJ1q+iJB2iRlmC9ueAf1ryjxP4L1LwVeql9Et1GflhmRcqfbDfdOB3/AmphTSe5Uqra0OHWRTJPIACpOF+lWoru2uFt47qVv3K7mKnG4f3a1v7SkBAaxuNq5yVjjwKtwapOzQyR6ZO8X3lBEQyCOuOa6JRMYzZkz6qjum9vlVBGq54AAP+P6VSOoF4ZFUDJXaMdl9K6hvEph2P/ZmoRpIAQwdAGHbPHFH/CTXhZQmmXizN91knXJwOucZqVT8i5VW+pyNzciGxPnO8jSkYGe46A+w9K1fClhZX0bLNZpM5y25yeMdMelLqmsald35e5spJSItu6WRXx9SRTvC9/bLprwSPHDLIWGT1IJzgeta8vLExlPnlY1L+00aewnaHSLP9yG3yIxHT0yTnkjniuR0xwui3o28lVVfxaut1Yj+zZ1jRPKCHLA9F7frXK6cuzRLkk/M7KR+Z/xqOa8fmdFCNqnyf5G7aP8AZ9DjXyciS4lkJGeyqoJ9hlvzr6x/ZriRPh+0qqQZLo5J74Rf6k/nXyfDf3MOlxLbTyQI5ktpTF/y0VgpINfWn7Nsg/4Vsibg2y7kHTttXFO37yL9TGpL9y0erZpwqMN7U8Guo4R9FANFABRRRmgAooooAKKKKACijNFABRRRQAUUUUAFFGaKACiiigAooooAKKKKAEFGKF6UuaAAUGiigBBS4oooAKKKKAENGKWigAooooAKQ0tFABiiiigAoNFFADfxoxTqKAEoNBpKAMPxvrC6D4S1XUWKjybdtu7oWI2j9SK+EPE99nSbjICG5cRqP9ndx+lfUP7SfiuGx0OHQhL+9nPnSIvPyjIGfbqfwFfJXiiZrvWrPToTuA2yHB7sBj9OfxqZM3pRbVl1LiXOzRre2bBZ5UfOO2Tj9MVa8OxWrSzR/ZpbudGL7GkYRxoBknA9/WqIiuNQ1C10bTInuJWnUIAvU54H0A6ntivQYtK0vQ7M6Y8rmBSsl2sDbLnUZF6GR/8AljbqfurwzdTjg1yxkopt9T0MUnKUacdeVWOWu4oZtRa58iOO0RNo8qMKjsPvAY6npTLpvPnFtLKFkaM5C8+VngZ9/b6V0j2ttrji4klJKKVt7HT5ogsUY6BEIyxHUt3J71zF7Hp2miQwS3kT794jvoCjSEejYAJ9iBWMnzPQmMXFaj4tLvbeLZHexOsKYjZYzuCYx0zWB4gjvbcxQ3Kjy5Zc5XOHX0Oe+TW/a6mbkKxb5Qdyr06jj6dDUtzNFcwspRPLJ5Cvjd7jjg1MZuMtUU4KUbJmFYW/yC1OFRW3I3Qg+lb2i6TPq+u2OnIS/wBomRGB6qv8RP0AP5VXTw+rSKILtUWYf8tWzn3z2H51v6d4futLki1D+2bZUizy+Y3ZcYIGDkg9Ocdacqkd7goS2sfQfhHxbb6naXEEMLQ2towCkqMMgyAR/s8Grj63pmqDzLSKyulU7d4IkwfT2rxCPxCIrO4hGoxLG6iN4o8p5q9cdf0wK6bwzdyQxanNYIiRiweVcAYBGNpwO3NcixkrqE1qzongI8rnB6I7e/8AFSxyfY7dIi6j5ghGV+grkPE0tt4j0zVdPuJ1lvYbOSXytpBXC715xjPQ4BzXC6TqH9g63Z6hKj3TKS1xhhulDDnk9Tnn8BXS+G9Y/tbX5ry1REmNwZ/s8rDDqF2lCR3K9+elcWJxnuqSfU9DD5W4uV10ueUvdWmkwxjylvpZv3nkwyBRH7lsHGfTrS6beaxc207waTZCC0j3NJtkJRScDJ3jJ59Kddab/aGpvLGvkrPNlI/vYBJwM98cCvYfh/4ONibiUsLjTL21Vp45FyEYHK4PsQfwNaY3MvYx7svD5dT5OeS0R45FrEC20dtqVjJbMoWN7iCTcmzgbvLIzkL6E/Spb+zWd0msLS3nCEt50UpSKVdv3Vx1bp9O9bms+GnefzB88dxukDY68npVPTLeXTNHtUubkBYryWOACFmKDAZg2GHy5bI9MmuzB41VbNPc58zy1UU2jhb93uDNKkE8cbruAEuSAQOM5yRW/o939j0OKGeFJIfL8xo/LU4TIGee/I5qnpejaZcykXmrX0kfO6PTLMzOik8FySFX2AJPtXWv4ctfDcpltdYu4nMOPs2pwoWmgOMo8a/Mqnj3r06s4qyZ8/RpzbbRx+vtbyaQ7WiG1iLYKozATf8AATx19KqC3ZdPlWMZUIGC9ecHiuvk0vR7i2nspHWGC4ZWjWVt0tnL2ZG4JBwMo+NwGRyK5q+tLrSJpLC9VBOpAbHVhjKsp7qQaxdRSVonfhabjVTm99CCxdpLaQ72URssqjt8w6/oPzr6k/ZW1uKbw9qOjlwZIJRcLnqQ3B/p+dfK0TyW92sTcBwY3HbsR/SvU/gR41j8IeNYUu2K2twrRSH0B/wwD+FaTla0+iMJ0rc1PqfZgxkcVIKhVldQykMpGQR0IqVTkV1HmDhQaXtSZoGApaBRQAUUUUAFJS0UAGKKKKACiiigBDS0UUAFFFFABQaKKAEFLRRQAUGiigBAaO9JS0ALmikpTQAUZpAKWgAooooAKKQ0oFABmiiigAoopMc0ALRRiigAoooNABSE0lFAAaz9d1u08PaXPqN64SGFc89WPYD3JrQr5n/aM8e3d1rN14bglS3gsV2uWkC7iyqzNz1OGCjv19aBpXZ5b8SvFyeJteu9S1G4Z4i5LYPBHOAPbsPwrzzSLiSbU5tVnHzNwM9F3cAflwPpT7+ddVv4NLgX5Fcea395v6ADNdP4e1Wz8P8A25EZommMQSQDgqobIPpyVIOR0rGpJJWO2lCV1Ujok/xNjRpbrRdMfT7WMwX15C8l3NbsBLEMMY4yTnavIZuB9c8VLqF9p9loUMVuqpBFiVnjcSSSRD70jEEYdmwdpJGCc+lczaiTUPO1G+djpltE8tvbs27zXzgs6g5J4Lc8E47Vhrealr939ht45ESY7BbQrzKxIODjr0BJ6cdhWHJzP0NHUcV6ncWskd8La5laS6imiLwzFN0hlXK7lUP8rLuAIUYIw3bAfrN5H9lE2pK13IHFrcpApxLlQwk25xnBB4PqAcAVQtbVdIs00tkiumtn3XuCCgmZhsjDHg7duTjO4/Lg1asyIrY7UZ3uL20jiZ02lpMZ3Afw5Ta2Pes6i6o1pvSzOQWZLa7b7Fcmayl+ZM8Moz0I7EVcGqiGFNse5VOPlODj2qx4k8PQvd3GoaTMrCGRkvLZB80LA4LY/u+v6e3OtI4+UYaJ+dynoatJTV0ZOTpuzNm61Vg6yvGfKIxuXktz3xSS6hd6gm+0jm2g4zL0B9z6Vgx3LB2USEOf4j0NW9N1VoZ97ZUfxqrEAih0ra2BVbu1y5/ad7aTCG/gjiUjl4kyZF9A3PFdTB41ur6IWmnW1xPhDGUjVhgHscdF+vFZDeKZI0X7EQM9GCAsPxp8ni3UWsipn2szchU2M3bJPAx9a5KlFVGm46o7qOJdKLinoXr6W0a3xPqF016yFz5I2wxY4C8jLZPGOPwqzZGwsNOndZ7o3ZiVI7mJ2UtO45AUHAjUZznJPtXKGcIqySSxBMliqybmdvU/5xV2LUI08pbedUwQFYKWCMTyRx8zcDnoMcA9abw91aKLjjJX96R6Hp9xpbeI7CeaKG0s7eWJZd7BV3jhvQZGRnHcGva5/HHhPwo1rp8kiG02ASyIMxxgD5dzdOSRge9fPlnpGiSQtejx7YW8yIW8uSwkyhzkhdwx/jV3T9FuBFcSR+MPDiNKST5lwZGmHpIHwMAdhkDtXk1stc3zX+9f5/8ABPRliaFa0JuyS6Pc9M8d6n4XHkP58VlcCDEcSqdnJBGGxggDJyDjmvL9eghEMS3F5DFppllM8sbEzBNq71VcYJPAHPU+lVG0m/udOuov7e8PHTc/Ks12GVyf40QZZcds/wAqs3+kWGmafZare3Ze0gkWKyt5QI3vJCQA/l8kIOwPXqeOD1YHBLDtO9zkxeK56TpLVdw0vU4IorrUbO3k02wsXWDTtLEYXE5UsZGyf3jhQCGY9Txjg1lalMLaNjqJnDY+03VzJEIwWyQAxGXk5JwrZ6ZBA4qxqEpvhN9q3CWDW7gO7As28xMEbA64x69qxdUtLi+sGsbowK12yt9q3FhJOCwUlskbGwwHTHQgV6W7ueck0rGppl7bXemOS/2iaaPzk+UwmRAxUkDJwBg5AOPm4A6VHqls2oWC6WGa8a3RntL6dwXZt/MatgZVh/CScNnODXFPJqWjyLaNNKjW7E/Z5Mgxt3Kntn26+9a8l29ncW+u6e7okihr23aQ/MBgFueDnkEDPIyOuBTpWfMnvsSqt1Zrbcx7ybfISQUlUbJEYYIOcdPWtOweaSOO7Rs3EBAfJxyDwfxH9ateI9ZtNWt7KzSRpZjMbhi4VnjVlA2lgOTnHUkgAZ9BjyMLLUQXLKo2rKvZlJOCK3g7xs0RUvzOd7n2l8DPiAPFnhtLG5YfabRQsZJ5kiHH5qRg+2K9SQ8V8OeAvFl54K1a3uYpYl3TkIokDNlfVeoDDI96+3bK4W6tobhBhZY1kA9ARn+tOhJq9N9PyOXEwV1NdfzLNGKBSkV0HMAozSCloAKKKKACjNFJigBc0UUUAFFFFABRSEUtAADRRRQAUUUGgAopBS0AFFFFADaUUlKKAFooooAKKKM0AFFFFABRRRmgAoozRQAUUUUAFFGaKACiiigApMUuaaTxxQAHivjv9oW1t3+J2rCeJXH7pzn/AK5Jj8+fyr7EHvXyp+1FaR2fxBtbhkG28sEdmPqrMv8ALFJlw3PAbCGMeIJlXBVZ2OenYmr9wsczj99bIfLDMkrFM8dQQD+VVbqFbTXmIGBIqyg+vBB/Wn6jFC18rSRrKnlKUGOuO39K55fGexRaeFa/vD7e3nuZhFaz3IgC/M5yqDcQpOOwJOPeur3ReFx/ZulI8lzIFW7u41Jnk3ZxFHtB8tCBy2c1kX80mn2rWit88MS3Nxj7pcMD+QxgD3J71b1m+jhv7u9kaXybiFdiQoMT4BAj39VOWB9Mc9QKylNuSQpYfkjd7/kVrSQ2NxbyW9tAzrPiKOBpW/f/ADdQ/IChjnr1zxmo7fU9Sku9NsNHt7i9h0mf7Q7oAVaUkZYseBhQFGT2qGeZfs8Znu49NkePyRMsZPlockpHlskHJLOTk59Os9jpco0trJBK9oX81ZrGT5un8SfxD6HNEmrGUU7nR2EV4NXuXvrKXTUvLl5rK+DqwtpGbPlPtJBVienrj61my6D/AMJMJbuGxisLpGZZljkV4pHUnPAO5CfoR9OtUbmGK+0nTb23vbiNYZSl1l2dQyn5XKMwxyPUYyKtXNzpdow1zbc3NzKQhkjt9kMzDqMgnDYHUHqPrWSuneO5q0mrS2MHWNDl0p0N9p8sBPIYn5W/Gs9bYOSFhZh2xxj8e9dvc6/M+sIkStrmkTxLKIkXzHtwQNwJOehz17Y5qH7LoEDEahJ9leceZay2CNtlQ9ypyAR0xxWkartqjKVCN/dZxv8AZly7fu7Zlz7/AOFTxaDNNL5TPmQjiPaSf1rof7P0+5n8m115PMU8x3kTRkfXB6fhU6JPAxgs7jQLpwcbEufLJP8AwIf1puo3sKNKEdzLh8ESsA10xRV5JClsfXtV3/hHrfy1e01Q3GxsgJAxAPuQCB+NWVvJB/o1/FZQuwzskuHx+GFwfzNXI9ZWLy7ebxFHBGB8trY26ysBj6ZH5VzudZdf6/E6o0sO+n9fgZreH7lxtXVdM2ZDFJG2uWBzgZAqtJZai119htkt9Uu5ODb2is5Qf7TdBW1Bc2upagunRtcXZQeZdTX5dVgjHOdg2gk8feGKS78StLqkVlbCXw74Z/juYY/LkuUHJO4YA3dh1x+VaRq1Ov8AX6mE6NL7Og+0tho/kXeoaG2o3wYRW9vIyxQpIeBnqznP0H86frkesaremS0tv7YnhmjOoXSyJkKrBhDChI2oMDkDnA5rnNPn0W6uG1SLUbrS54nYRqYWmSJDwAzE53EHk56nin29nHBa6tqUuoyXilgtvLGzRR+YxwXA3YIAKgf/AFqpt3139GKKja0Vp6oltr7UrPUb+LWbSezj1OXzkllUjypgchwen/1qkmkhzOlzFD53lI15DP5hExUBVZSh+VSWPb+IHmluLQXelizwlvZM4Z7zVbgCSXBBOwAdPr71ELZ7yyZLS6ivvIUxiZTtLx9djDqRkAhhyCKzT76GzjZaali5ew1G8fSNRmWSMBltLtc+ZbsMfKxP30ycBuffHbl9Ss7qEpb3sswQMVBDlk+U44Hsc8VvW121w9vLIbkQWMEnnxTkttLEqqhj97JY47gKfSqwul1C18uSN088yTxMRkKdxK8+4/StE3FhTpqte+/T8NClY29nHOhF1DIUXKoinMh98jAA61Tv0P8AaEinJZti8+pJ/wAavWJQXEtzHCqHyD82M4JIFNjdLrxE7IN2bkENnjavJ/lWsb846nL9Wst7mgHV/EG5UUyCYIrDrgcYr9BNOiaCytosY2RIv5KBXwV4F02XW/HulWcalnkvY0I9SXG4/gMmvv4Dk44Fa017zZ5eIeiS8x4paaOtOrY5gooozQAUUUUAFFFFABRRmigAooooAKKKM0AFFFFABRRRQAUUUUAFFFFADaUU0GnCgBaDRRQAmKWiigAooooACKMUUUAFFFFABSYpaKADFFFFABQaKKAG45pcUtFACdK8B/av0QT6f4f1hY8+TNLaSN6b13Ln8UP5178a5X4l+Ev+E28F6lokflrcSx77dnGQsqnKn8xj8aGNOzPgzXEffa3TlQFzA2Dzg5IP86dZMtw9kXj/AHkc8bN7jK5H44z+dXNUtHNvNBcxhZMsjIT/AKt1PI9iDWNazTRPbyyoySQ7DIBwQFOTmsZxvqj0MPWUbp7M2LrUpGubmOUReXbyfaZ2K5ViF2op9s5P4VnHUbm20hrKdhJvKvbqRnY/IHPbaCasXMFm19f27332V7lQ8bScxuMHAPpznB96gvkAuYEHJRDkHqDgVhyrRHpTm7Tl/W/9fPUpafp0kk/m3TvLgY+c5/CrtvG1pLFNZySQTgA7k7cfrU8CtFH8w+bPA9SahSaOMLtJ3LGufbIq3rucXKlaxYg8T6lYzyTSwW92ky7ZgV4lU/3h689a0dF1SwvS+kq6x2VyfNSO6wwtJh0HP3kOB17j3NYyyrIDle+B+n+FMntobmQeYinAAzn3rP2a9C7tq+51MrarLcyaLrk50uRgfs32WMJBI/qW7g8cKRxkY4xUObXR44rNPDlzJenI+2agS1vEueSm0bVTJ6jn3FYNtqepWcf2QzLd2bD/AFNx8wX0waU69aKPs+oW97bW+efsczjOf95iMfhS5Ht0FeO7evn/AFYs3sMlvJHH4gVZpFci3igTaJVPGPM/ue2fxqXU7vWZIBpkkEGkWTjMcMMQxMMdAwGCcfjUml3mjSKbSy8UajZ24XCpexrIn0K46U+O7+xyzRnVrbVdPkILQkeWeO65PB+hFSnYpx5v6X57lPS/7ZimWxW1XWLWP5pLWc5VV9z0zjp3ra0sC5hltfC2bW7kkxcWDQ72AHX99/Ao7/NjHQjpRdeINLn0v7FJ4mmhtsZNtHbgs3s5GCw/w5zWbJ4u0fypre7vtWuInUKFt5BAhx6qFycjjrQ7y1S/P+v63C3IrP8ANfg9/wCtizLHHM13px0y5W8kQRST6ONtvcqOu4sAD7njvzTUfVtJjtrHSdQbUrlV23kbgNaQKf4Gdv5E+vHSudv/ABXaMBDaWtxNEvyoLm4eRQO3yk4qm2r6zqEJtxN5Fv2jjUKo+mOlX7KXy8zJ1YLrr5f1Y6y6vdI0mybTJ71fsxf7RerYnBuJCciJSeijA9gPc1jal4zu9SaKKxtY7e0t02wRBAqRnu2O54xk5/Os630aKJyGw5XAY++auPBHb7FUAgg/yq404rfUl1JvbQovay38v2i+nkmkYj7xpyWRhlMsMkkG3uhwasZ/eI2M8irDAvGQMAg5q2+hKh16jptQnl0NoBGn7ufz5yODNkAAfofz96iguSLtIoVxDcL5kSgcJn7wHt147UtrE0xkgRWklkTbGijlm3Cn2NpbJfWlqLtbi4gVnldD+6iRQSQD/Ee2eB6Z61DitUdtCfKoyjv/AMH9V/mQXNyttYS7X/eTSFNi/wAKgggfiST+ApulbIklmdM7F2KScZdj6/TNZw86aXzUBkLP8i/j29zWrJ5kEsdq0ZRo/mORyXPP5AVpGJyVqqlKy2R7B+y94bn1L4iC+mjzDpNu0zH0kb5VH1ySf+A19grj1rxn9l/wa3h7wK+rzKyza1IJ0VhyIVyE/PLN+Ir2cKK0prS/c4KrvK3YWlxmgClqzMQCloooAKKKKACkwaWigAooooAKKKKAEIpcUUUAFFFFABQaKKAEApaKKACiiigBigYpwpDQKAHUZooIzQAZozSAUtABRRRQAUZoIoxQAUUUUAFGaKMUAGaBRiigAooooAM0hNGKXFAAKawBp1BGaAPlL9o/wJH4Z8Tx+IorVjo2ryA3CwnaY7gfeAOCAXHI9wa8OvI43cXsIkiBcxtGTuITnBbA6gYz9K/QbxX4X03xjoN5oerQ+baXabW9UPVXU9mBwQfavhzx54N1H4e+LLrRL5lkmhxLFLjC3ER+7IB+GCOxBFK1zSErGBazqCIpYBc+VEwAC5LREHOPXjnHtmoIWM1hb3DDLQkxjPeMED+ZX86ZIPJZXh3wkMWiJ6K2c7fpUxvJdRnmmnmiM5jdCjKFOcZzxwT/APWrnkrantUZuceR77f5P5Er7liDFuVA/A45rp/hz4Rs/E+neIGulcyW9mn2NlJUm42O4HvwvSuRR1ezjYPwyZIz0z/+o12PhjxTY+G9C8Ora3kT3x15Lq/txkOkIj2DOeoIY8j1rOV+VpEVnFOL8jmr/QLi08P6LrUlxB5WqGURRAkSLsOCSMYx05qirbXVAMnPNet+IfDehr4kl07UY5bjSfCGhPeG3ikKGeR5GYKSOQMYzj2rz/xbo1rp8Wi6zp0Mltba1YG7Fq8hc27qcMoY8lehGeeaUaif9f10MldaGTPGuflIIxmqMyGUhCoI9zXpw8G+FtO1PQfCuqf2o2uavbrLJfQygRWkjg7EMZHzDI55z/Tz/UtKutJup4Z4pCLed7d5Qh2F0JDAHp2pwnfYJq+5nx6TbygqV6elRHRYjKyqWAA65rptf0C48L3Vpbzz28r3dlFeqYt2FVwcA5A54rK35ZmJyScmqU3uh+zhbYzToSAbwxxnHWiTSYY+SM+n0rqdM8O6nrWi6lfWMAlt9Nj825beAUXk8AnJ6Hp6U7TfB17q2l6bqi31nHa6hqK6Wm8tujlI+8wA4X9eelCqPqyJUodEcvHaRRhsx5HBFWM+UcKgxWhquiXena1qGixRSXlxaSyQt9njZt2w4LAdcUlj4Y1rUxYSW9owg1G6+x288rBUeXn5c+2DmqUk9WZSjbRGfApUsxbq4P60+TcwwvzNjAA5JNdl4d+Gcl7dWcF/fNBNLrMulzW6R8r5UZkkYMe5AAHHfNdf4S0nw9Z+MfDhtre20rXJYryN9ON4LloJQp8mVuTtYjPHHPYVE6iWxpCOlmcJ4z8MWnh+10C4szceVqVglw4n+8soJDjoMYyOO1YOMr8oB7V3vi+DVH+Guk/8JPO0evaZqE0Lx3ko+0Twyc7gCdzDIHPoM9K4OElUDqAeMDP40qbb3LbsmLcynS9HnfGya6IhEhHKxnrj68jjt9ap6vKltaiC3tzbvOANzcO6DpkHkA9fc8+lWNevvs11MhkjIg3QRpt3EDP3gex96raXpkmpGTW9YllWyjbDyOxLzvj/AFaE9WPc9hz6A6x11Nay9l+7W9ifRUgsI1u7gyKyjFvtHc8F/wABnHv9K7P4a/DqD4lfEhbLTLa8tdEgIuLh7iUPJHEMbvmA5ZjwPTJPauTjs9T8Wa1DbWdv5k9y6QW9tD0z0WNfYDHPbqa+2fg78MLf4aeF47NhHJqt0Fkv7hCSHcdFBP8ACoOB+J71Ubs8+s+TQ7q2t47WGOGGNY4YlCIi9FUDAA/CpwKQCnCtjkCiig0AGaKQCloAKKKKACjNFJigBc0UUUAFFFFABmjNGKKACiiigAoooNABmjNGKKACiiigBtApB0pRQA6igmkzQAuaKTNHWgBaKKKACijNGaACijmigAooozQAUUZooAKKKKACijNFABRRRQAhFcN8VfhXpfxN0ZYJwkGpW2Ws7vHKHureqnuPxrujTOtAH5/eIfDN94U1W40XVrV7e8gb54ZRkEdip6FT1BH6VzV1FNbTySxO5kA+9jLKD1Deo96+8PiX8LtK+JGnol0xtNRtgfst9GoZo8/wsD95D3H5Yr5J8X+C9c8DatLYa3afZ7jBMc6DdDcp/eRu4PcHkdDWc1Y7aFTm0bsziNOT5HL4IK4G365onjzIXbaGWNeO7DB/lgfnWhLEhjlkttkcsZ+aEnCNn+43TJ5+U/h6VBY3enJeuuqxOYJI0QMCVaJ8H9O35Vm00mza/M1Bsn0LxdqulX09/KV1QXdu1ldQ3rsy3EBUDYWzkYAGCDkYqbxT4qu/E89s7WUGm2djaLZ2dnE5cRRj1Y8kk96qy2uiALEt/c2RblTNGJEb6HKn+dR3OmmN90V/aXSIeQrFWzxxtPWsrxbujd0Jwun0PVxN4f13xlovj+58RaVa6Tb2sL3UL3AFxFcRqQI/K+8eSDkDpmsLU/GGqaf8PBqGmzfZTrWuahMC8YY+SykEDdkDOeo5rzhLdZrvIg4K/eK1cmvL24ijsJLqeWzhfdHA0hMcZ7lV6DqenrSVNJoyd2mz1f4jQWWm6FdajDHZX2prpmn2DQTR72sYGU/vlz/ESQoPauZ+IVtpg0rT73w3p+k/2FMEEN9buxug4XDxTgt13EHOPQd65a98TavqmpSaje3CXNzJbfZGeSFMGLBGCoAHHUHHBAPajUNQuNWk3TpbR7dzkW0CwrITgksFwCflH5URhy2uCbk9D0T4cyJomh6Ss8kYt9fvrhLlHkVGa3ETQqFDEFzvboAazbayutB8CX+nTNmTRPF1vlumcALn8eD+Nef3OZGTzCMIiouOMADj/wDX61cj13U006bS47hY7GaWOR4hEnzvGFCsTjORtHfnvRydQk2ereIY77SpfHtx4de4TWYdcs5n+zZMpt2VWA452l257HHNSza/oFt8QfEuj311bWcENxDq9qzkIqXqxASxg+rZ/MGvIL3xFrsupy6zNq96uoXChHuY5THI64wASuOOBxWXPYXj4ZrW6dnO4sY2JYnnOT1ojR01f9af5Eym09EeheIfibDc2nhTVdHmxrlrMb7UY2Rgnn+WkfPY7lQ5we9c94j8ZLrkwTS9CsfD6/aTeyPZsxmknwfn8w8qBk4VcDnNZ9r4fU+WLzVLS1ZufJUNNL+KoP0zV+10fR3d3t7jUdSVGCzSRQ+SiZ7ZYHB4PftTfJDUcKdSo7f5GNNJLqNy15fXM93cyEb553Lu31J5qW0kOwKCDtBbn0GadPcQ3+sLY6HYtJCp2xrHukkmf69T7YAFasdpa+HYFk1CzW+1BmaNLdj/AKPCw/vkffYf3R8o7k9K1WqT2JTUW0nczbHRIZLgaxr8jjTzufaG2SXbf3YxjgZIy2MYzjJp8x1Txbqltb2enyy7j5Nnp1pGSFHZUUfmWPuSa2PDnhrxF8SPEYt7Szl1S/bG7ccRwL0BduiIOw/ACvrr4SfBrSvhnaG4eQX+t3CbZ7wrgIOvlxj+FP1Pf0qoq+hFSooK99WZHwP+CqeALX+2NaWCXXriMKEjGUsUx9xT3Y/xN+A46+vqMCmkAHinDmtUrHDKTk7scKWgUUxBRRRQAUUZo5NABRRRQAUUUZoAKKM0UAFFFFABRRmjNABRRRQAUUUUAFFGaOtABRRRQAwU4daavQUtADutJRnFGaAACloFFABRRRQAEUCiigAooooAKTFLRQAUUUUAFFFFACYpaKKACiiigApMUtFADcetYni/wdo/jjRJtH1q2863k5VlO14m7OjdmH/663TSCgD4j+KPwd8T/DdJ4/tU974fuJVcXkaZXI+6JR/yzbtn7p/SvPbiFbu2EM8e0nGJhyfx9a/Rqe3iuI3imjSSN1KujqCrA9QQeorwb4k/sx2uoNLqXgmaPT52+aTTZebeT/rmesZ9un0pM1hPX3j5YuDqWmWSwSiK7smX5Tw23vkHqpH4Gkg1SRyl1CP9NgUKCQA4X6kH2weo5FbWvaBqfhPUZtP1W2ltbleHt51wSPb+8PcVg3VrDdyloM2rnpuJ2fgeo/lWLproehDFy2lqv66+RrDVPEF7p0kqXKmaFd72zoS5T1BJ54549DWjZWtldCHUPEtzBaqVKrb2fMtwe24jp+AJ6ZrlFudW0m6jLDJjHAzwR3wRxU0tna6nefabK6FtMuH8uU7Qre3p/KsHDlfbzOlVVUi7Ny8n+f8AwEbmof8ACNx3a2CWWtWUgAG5lLSPkZHykd/Yc1ctfDljZLNd6zqL2lorFYoJsRTsAOd6gnb24HJ9Bmq0F1ql5aLOsMv9p26bIZYxvWZP7hZPzHP6GjSdEmnW4HiG8skhuAGkwFluEVeflP3Y/qT68GpUpW1f9eREoRT0Xp0XzIovDX9p2ovtLv8A7TaFuYQFE6+3XB/MH2qxaQ+HZ7pLG1s9ZubnLE5JBBUZbIwMYA9Kq6rLNeW1vNo4tLLT7T91AQyo8wPJAB5fnu3J4xWvKJNDtnaOSObWr5cNJnasaqPu5PRV6knqcDtSlKa+e3f5jp06b6bb9V8jPlu00BJr7RpklaM+WTcqPNgx1Ctjg/gG96jvL7xFdWtoTeTXGpXgZ1s4lYukY6M7E5GRk/THrVbToNJ8NxjUr2+ivb7O9IwhaNTnO4g48xs9MjaPesuTU9b8R6jeXVqso80Ylk3YAT0duByeTnqaqFPmdnrbqOVf2aWvLfovz/4DN3Ur+Pwfp7QrerN4gvAEuntyHFtGf+WYfuw7kHGTj+GsqKDVNeghtzNDomigErJOSkbf3iAOXY+2apQQWmm3G8FdTuF/iKnyVb2B5bHvgexrV0XTPEHjnxClla211rF/J0gjBYoOnzH7qIPyHtW6gonLUrSn1sv639RlnejShPb6C7QROuyW7lH72RM+3Cg8cDJ9Sa774ZfATxF8RDHetLLpmiF9xv51yZfXyY+56/MeB7mvafhn+zRpGheXqvi4Q6tqZw62ij/Rbc+mP+WhHqePbvXtqRiNQqqFVRgADAArSKb3OSdSK0gYHgfwFoPw+0ddL0KzEEfBllY7pZ2H8Tt3PX2HbFdIoFJxTlOa0OcMZpwFJThQAUUUUAFBFFFACAUtFFABRRRQAUmKWigAooooAKKKKADFGKKKACiiigAooooAAKKKKACiig9DQBGowOad0pByKWgANFGaKAAHNKOaTFKKAFooooAM0ZoxmgDFABRRRQAUhNLRigAzRRRQAUUUUAJml60YooAKKKKACkzS0YoATrSgUUUAFIQKWigDC8V+CvD/AI3082Gv6ZBexDOxnGJIie6OOVP0NfN3xH/Zm1vQQ974TeTWbBSW+ysB9piHt0En4YPsa+rsUYpNFRk1sfnhd2pt5DFcWKxiFRHLGd29nycsytyh9hisW+0mGaYSW05RgTw/H4g/0r748dfCjwt8QY92rWJjvAuEvrY+XOn/AALow9mBFfO/jn9mrxZ4eSSbQ1h8QWQ6eUNl0g94zwx/3T+FTZo3VSL3PBHW/sZ2g810LZ4kTrx71ctbHT9Vh8iS7lgul5USt+7J+gHA9wKvTSXti8tpdRNmJsSW91FzGR2IPK/pVOS0sbv5kMtrKTwoUyKD7Ecj8jUuF/h0NY1UtJ6o0ra50jwTie3calqRjKrMBiOFz1MSnkkDjefwFc7bpq+v30jW6OzNyQnCxL7k8KPcmteC08OacryNLdaxd5+RcGGAfU/eYe2Fou9Ru9TEViEgtoXb91ZWcWAzH/ZGWY+5JpKCTu9wnUbVoaL+tyL+zNI0zD3t0NVvepihJMKHsGk/i+i8e9WJJri7U24gSSSfCQwwxEbD/sIo5NeofD79mrxX4qEVxrESeHNN4O+ePN3KP9mP+H6tg+xr6X8BfCbwp8O4f+JNp4N2wxJfXJ8y4f8A4Efuj2XAq9WYOcUfPPw6/ZZ1fxEsd/4qkn0LTyA62ylTdzD/AGu0Q9jk+wr6X8I+CPD3gXTRp/h7S4LGDq5QZklPq7nlj9TW+QBSbRjrVJWMnJvcbTsnGKVc46UoX1oJECk08DAoopgFKDSUooAWiiigAoJxRRQAZo5oAxRQAUUUUAFGaKMUAFFFFABRRRQAZozRijFABRRRQAUUUUAGaOtGKKACg9KKDQBGmc+1ONRgkVJnNABRRkdqKADNGabu5xSnrQA7NJmiigBQaXNNozQA4GiminA0AFFGaTNAC0UgNLmgAoozRmgAoozSZoAWiiigAozSE0maAHZozTaKAFzS5puQKQuPWgB9FNBoLgd6AHU00hcetG4UAcz4w+G3hfxzFt13SILmUDatwvyTJ9HHP4Hj2r5/8Zfss+I9IuPt3gfVo7xFJZILkiG4j4I4f7rf+O9a+pgwNNalYabR8meBP2WfFmsTibxjdxaLZqcmKEpNczckkZGVQc9ck+1fQ/gr4VeD/AMf/Eh0W3guCPmu5B5k7/VzyPoMD2rrFx3pdyihRSHKcpbsAuDSk4HSmFj2pd2OtMkMg0AA0mc0UAPBxxRmkyPwoDA0AOpaQUtACU4U3NKKAFoozRQAUUUUAFFFFABRRRQAUUUUAFFGaM0AFFFFABRRmjNABRRRQAUUZFGaACiiigAoopCaAIE+6KcKKKAHrQ1FFADV606iigBRQaKKAG9jQtFFADu1C0UUABplFFAB2pR2oooAdQKKKAFpe1FFADaD1oooADTKKKAHA0etFFADDSCiigBf4aaaKKBC9qBRRQAjHFA6CiigYppiE76KKAJKR+ooooABSDrRRQIk7Un8VFFAxx6U0k5FFFAAOpp46CiigBaKKKAEFLRRQAoooooABRRRQAhPSloooAb3pRRRQAUDpRRQAUGiigA70poooAbSd6KKAHjpRRRQAUHpRRQB/9k=" alt="The shield of Mogollon’s Hearth: the Mogollon Monster with a sweet roll, a lit fireplace, and two dragons, and the words No Orks Allowed">
+   <p class="card-back-name">Mogollon’s Hearth</p>
+   <p class="card-back-line">where the Rim touches the Sky</p>
+  </div>
+ </article></div>
+</section>
+</main>
+<div class="page-ask" id="pageAsk" hidden role="dialog" aria-modal="true" aria-labelledby="pageAskWords">
+ <div class="page-ask-box">
+  <p id="pageAskWords"></p>
+  <div class="actions"><button class="primary" id="pageAskYes" type="button"></button><button id="pageAskNo" type="button"></button></div>
+ </div>
+</div>
+<a class="mh-help-tab" href="https://claypnw.github.io/test-stand/help.html?from=before-the-hearth#before-the-hearth" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const work={
+smith:['learning a smith’s trade','the ring of a hammer and the way rushed work shows in cold iron','mend a split buckle with a nail and a flat stone'],
+scout:['scouting winter trails','where the wind hides tracks and how ravens sound before a storm','find the trail again after fresh snow'],
+healer:['gathering herbs for a village healer','which roots survived the frost and when a warm meal did more good than a tincture','spot the last of the healing herbs beneath the frost'],
+scribe:['copying ledgers and letters','how much can hide in a line someone has crossed out','rebuild a torn map from the marks at its edges'],
+trader:['traveling with a small caravan','how to judge a bargain and which roads stayed open after the first snow','trade for supplies when the nearest market is closed'],
+inn:['keeping a village inn','who needed a hot supper and who needed someone to listen','stretch a thin stew to feed an unexpected guest'],
+ cook:['cooking at a roadside inn','how to feed six people from a pot meant for four','make a decent stew from travel rations'],
+ adventurer:['taking odd jobs from travelers','how to tell a good lead from a tale sold for the price of an ale','sketch landmarks from memory'],
+ assassin:['taking secret contracts as an assassin','that a contract can turn on a word or a witness','memorize the seal on a letter without keeping the letter']
+};
+const goals={
+promise:[['An old friend once asked for a favor: return a sealed letter if the friend ever failed to come home. That winter, the friend’s horse came back alone.','find the person named on the letter'],['A dying traveler entrusted a plain iron key to them, with one request: put it back before the next full moon. The only directions were scratched into the key’s round handle.','find the lock before the next full moon']],
+missing:[['Someone dear to them is missing. The last witness saw a familiar pack on the road into the mountains, but there was a stranger carrying it.','find the witness who last saw the missing traveler'],['The letters had always come with the spring caravans. This year there was only a folded scrap with the right handwriting and the words “don’t come alone.”','learn where the letters stopped']],
+start:[['One winter, they stood by a stranger when the village would not. The stranger got away safely, but it cost them their place at home.','earn a place without hiding why they left'],['After a hard winter left the village short of food, they gave away more than they could afford. By the thaw, it was time to leave and try again.','build a life that feels worth staying for']],
+riddle:[['A washed-out bridge exposed a carved stone with a mark that matched a keepsake from home. Locals had walked over it for years without knowing it was there.','find who carved the mark'],['An old map showed a road that no living guide remembers. After a frost, the first stones of it were suddenly visible above the river.','learn why the road was forgotten']],
+belong:[['They had lived in rooms borrowed from other people long enough. When a traveler described a hearth where even strangers could trade a story for supper, they could not put the thought of it out of their mind.','find a place that feels like home'],['After years of packing up at the season’s turn, they stayed once to help rebuild a neighbor’s roof. Leaving that spring felt different.','find people they want to stay for']]
+};
+// Each mission: stakes at home, goal, a lead learned back home in the years before, bigger consequence if chosen.
+const missions={
+ healer:[
+ ['The miller back home had fallen ill with a strange fever. The local healer knew of a potion that might save the miller, but the page with its formula was missing from the healer’s book.','find a copy of the missing fever potion formula','An old herb-wife in the next village had once shown them the apothecary’s sign: a white starflower, painted over the stall where the red ledger was kept.','A letter came just before they left: the same fever had appeared in two more settlements, each drawing its water from the same river. Finding the formula could buy all three settlements time to find out what was making people sick.'],
+ ['A child back home had been getting weaker. The last person to treat the illness successfully had moved away and taken their notes. Nothing the village had tried was helping.','find the healer’s notes and bring back what the village needs','The healer who had gone had left one thing behind: her seal, pressed into the wax of a letter the village still kept. The couriers who had carried letters bearing that seal could be asked about her, and the market herbalist would know the couriers.','Other healers had begun sending the same account from distant steadings. Getting one set of good notes into their hands could change who made it through the season.']
+ ],
+ trader:[
+ ['The baker who had once lent them money now needed a new millstone spindle. No shop at home carried one that fit, and the mill was sitting idle.','bring back a spindle that fits the baker’s mill','In their traveling years they had seen such a spindle once, in a curiosity shop, under a trader’s three-ring mark scratched into the counter.','Two outlying villages depended on that mill, too. If their stored grain can’t be ground before the cold sets in, a broken part will become a winter food shortage.'],
+ ['A neighbor trusted them with the money for a load of sound seed barley. Everything for sale nearby came out of the same spoiled storehouse.','buy sound seed barley and arrange a wagon back','Years before, a grain seller two valleys over had let them inspect a sack before paying, and had marked them down as one to trust.','The spoilage had reached the seed stores of three villages. If they found a clean supply and brought word back in time to plant, families along the road could have a harvest after all.']
+ ],
+ smith:[
+ ['The ferryman’s winch broke, and nobody at home had iron thick enough to replace the pin. Without the crossing he couldn’t earn enough to look after his family.','get the right iron for the ferry winch and bring it home','They knew a smith two valleys away who saved heavy iron pulled from old wagons, and they kept a scrap of cloth bearing his forge mark.','The ferry was also the only practical way for relief wagons to cross after a bridge washed out. Fixing a single winch might get food and medicine to people cut off farther upriver.'],
+ ['Their old master’s hands had grown unsteady, and the spring in the forge bellows broke. The village smithy had no spare.','find a replacement spring for the forge bellows','A repairer who bought tools from closing smithies had passed through the year before, and left word of where he could be found.','Three settlements now depended on that forge to keep their plows working. A repair before planting could save more than one season’s crop.']
+ ],
+ scout:[
+ ['A rockslide cut off the path a shepherd’s family used to bring its flock home. Nobody in the village had a reliable map of the ground beyond the slide.','find a surveyed route that will bring the shepherd’s flock home','The shepherd’s grandfather had known the high ground, and his survey marks, cut deep into the ridge stones, still stood above the slide.','The slide cut the mail and supply road too. Finding a safe pass could reconnect whole settlements before the next supply wagons turned back.'],
+ ['A friend took work marking a new trail and never reached the next checkpoint. Their own village had no recent reports from that side of the ridge.','find out what happened to the friend who went to mark the trail','They had learned the survey crew’s marks as a child, cut deep and painted on the ridge stones, and could still read them.','Their friend had been scouting a way out for families trapped beyond the ridge. One person who could follow their marks might finish the route in time.']
+ ],
+ scribe:[
+ ['The paper that proved a widow’s right to keep her home burned with the village records. The witness said a second copy had been sent away years ago.','recover the missing deed before the widow loses her home','The witness, before she died, had taught them the mark used on bundles of duplicate deeds, so they would know the right shelf and not just a name.','The same fire left several families unable to prove what land was theirs. A duplicate register could protect an entire village, not just one house.'],
+ ['The family of a caravan guard had waited months to learn whether he was coming home. The local copies of the caravan rolls stopped before his last trip.','find the missing caravan roll and bring word to the family','An old courier who had carried the rolls in his youth still lived by the river, and his memory for those years was long.','A dozen families were waiting on that same roll. Finding it could end months of silence and show where to start looking for people everyone else had given up on.']
+ ],
+ inn:[
+ ['A storm tore through their neighbor’s roof. No one at home had enough sound boards left to make it dry before the next rain.','buy roofing boards and find a wagon to carry them home','A sawyer on the far side of the ridge set aside short but sound boards at a fair price; they had bought from him before and knew the road to his yard.','Getting that roof dry again could give stranded families a place to sleep until they could return home.'],
+ ['An inn hand had saved for an oven of her own, but the only oven door nearby had cracked clean through. The traveler promised to find a sound one.','bring back a sound oven door for the new baker','An old bakehouse beyond the ridge had been taken down the year before, and its ironwork, folk said, was still for sale.','The nearest bread oven served every household on her side of the ridge. Another working oven would let people keep baking even if the road closed.']
+ ]
+};
+missions.cook=[
+ ['The woman who taught them to cook had forgotten much, but still asked for the pepper bread she used to make. No pepper had come through for a whole season.','find the missing spice and bake the bread for their old teacher','A spice trader at the far market stored the old pepper in blue jars, behind a painted copper spoon; they had seen the sign once, years before.','The same caravan carried the salt the smokehouses needed. Finding a new supplier could keep several settlements fed through the winter.'],
+ ['The village’s only cauldron cracked just before a feast promised to families coming down from the hills. A much smaller pot was all the village had left.','borrow or buy a cauldron big enough to feed the guests','A retired caravan cook in the next village kept an old cauldron under an awning, and had lent it before, for a share of the feast.','The feast was meant to bring two feuding villages to the same table. Feeding everyone might give neighbors a chance to talk before either side walked away.']
+];
+missions.adventurer=[
+ ['A shepherd asked them to find a bronze bell lost when a pack mule bolted. The bell was from her father and the only thing she had left of him.','recover the shepherd’s bronze bell','A drover on the old road by the lake swore he had heard a bell there on still nights, and the shelter on that road kept a lost-property board.','A road keeper recognized the description: the old bell’s tone carried far enough to warn three hamlets when floodwater came down the ravine.'],
+ ['A retired guide gave them half a map and asked them to find the other half. Together, the pieces were said to show the way to a spring that never dried up.','find the missing half of the guide’s map','Behind the glass of an old picture frame in a curiosity shop, they had once seen a scrap of parchment with a matching mark — and thought nothing of it at the time.','The local wells were running low. If the map was sound, its spring might keep several settlements supplied through the dry months.']
+];
+missions.assassin=[
+ ['A courier had vanished with evidence that someone back home had been falsely accused. The contract called for a quiet handoff, not a death.','find the contact waiting for the handoff and bring the evidence home','The token for the handoff was a blank wax seal, agreed long before: the waiting contact would know it, and the signal — a single tap on the left shoulder.','The evidence might clear every family whose name had been added to the false charges. Bringing them home unopened would give those families a chance to be heard.'],
+ ['A client had hired them to cancel a contract before it reached the next hall. Only the contract keeper could mark it closed.','get the contract keeper’s seal of cancellation','The contract keeper’s stamp was one they had learned to recognize on sight, in the years when such papers crossed their hands.','A forged seal tied several contracts to the same person. Closing this one could give the keeper a reason to stop the others and look at who had signed them.']
+];
+const openings={
+ winter:[
+  'Snow still lay in the ditches on the morning {name} set out.',
+  'Frost silvered the pines the day {name} left home.',
+  'The last light was fading over the frozen trail when {name} shut the door and took the road.'
+ ],
+ spring:[
+  'Meltwater ran along the lane on the morning {name} set out.',
+  'The creek had risen with the thaw the day {name} left home.',
+  'Green shoots were coming up along the road on the evening {name} took to the road.'
+ ],
+ summer:[
+  'Heat shimmered off the red stone on the morning {name} set out.',
+  'Summer thunder rolled over the pine ridges the day {name} left home.',
+  'The last heat of the day lingered in the pines when {name} took the road.'
+ ],
+ fall:[
+  'The aspens had turned gold on the morning {name} set out.',
+  'Dry leaves skittered across the lane the day {name} left home.',
+  'The first chill of autumn had settled into the pines when {name} took the road.'
+ ]
+};
+const dateFormat=new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'});
+const dateLabel=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});
+function todayAtHearth(){
+ const parts=Object.fromEntries(dateFormat.formatToParts(new Date()).map(p=>[p.type,p.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;
+}
+function seasonFor(date){
+ const month=Number(date.slice(5,7));
+ return month===12||month<=2?'winter':month<=5?'spring':month<=8?'summer':'fall';
+}
+
+const ways={
+ new:{years:'Until this road, their journeys had been short ones \u2014 to the next village and back by dark. Distances had meant the time to a familiar door, and a long road was a thing they knew only from other people’s tales.'},
+ newroute:{years:'They had traveled for years, on many roads, though never this one. The habit of those years served them still: ask whoever came the other way, and trust the word of muddy boots over the word of a warm room.'},
+ return:{years:'They had walked the long road once before, in younger years, and knew its feel underfoot \u2014 though a familiar road was never a promise that everything stood where they had left it.'}
+};
+/* The history stock (the Admin's order, 2026-12-19): a
+   backstory is the character's history \u2014 kin and friends,
+   the hard seasons and the good ones \u2014 never the visit,
+   never the Hearth as a place reached, never Muggy, never
+   today. */
+const kinfolk=[
+ 'Their mother kept the house and the household books, and could make a thin stew taste like a feast. Their father mended what the village broke, and charged what folk could pay.',
+ 'They were the middle child of three, and the one who asked questions. The eldest stayed to work the family plot; the youngest followed them everywhere, until the youngest was old enough to be left behind.',
+ 'Their closest friend was the miller\u2019s daughter, who could out-walk and out-argue anyone in the village. Half the scrapes of their childhood had been her idea, and the other half theirs.',
+ 'Their grandmother had come from over the mountains as a young woman and never lost the songs of her own country. On winter nights she told of the old roads, and the children listened as if the tales were maps.'
+];
+const hardYears=[
+ 'the winter the goblins came down from the hills, when the village barred its doors at dusk and the men took turns at the watch',
+ 'the year the river froze hard and the mill stood silent till spring, and flour was measured out by the cup',
+ 'the flood year, when the lower fields went under and the village rebuilt two bridges before planting',
+ 'the year the harvest failed, and the storehouse shelves were nearly bare long before midwinter',
+ 'the year sickness took everyone in the two houses at the end of their street, and the lane stayed quiet for a season'
+];
+const goodYears=[
+ 'the summer the wheat stood taller than anyone could remember, and the barns filled before the first frost',
+ 'the year the new bridge went up, and the wagons began coming through every week with news and goods',
+ 'the autumn the orchards bent under apples, and every house on the street made and stored preserves',
+ 'the year the road was mended end to end, and three weddings were held, with dancing in the square, before the snows'
+];
+/* The road places (the Admin's order, 2026-12-19): the two
+   road questions offer every city and town in Skyrim, and
+   only those — the nine hold capitals, the towns, and the
+   villages, as the game's own record lists them (UESP Wiki,
+   Skyrim:Cities and Skyrim:Settlements). Solstheim's towns
+   stand on another island and are not in the list, and
+   neither are the orc strongholds, farms, and mills, nor
+   the lone inns — Old Hroldan the one standing exception,
+   kept in the list for its tale of the old emperor's night. A guest may still type a place of their own in
+   either box, and a typed place rides as it always has. Each
+   listed place carries one true word of itself — its hold,
+   its river, its trade, its known sights — and when a listed
+   place is picked, the story weaves that word in: a little
+   the traveler knew of the place they are bound for, and, for
+   a place they named as their start, a little of what they
+   knew of home. A typed place gets no added word. */
+const places=[
+ ['Darkwater Crossing','a small mining settlement in the hot springs country of Eastmarch, where the miners dig corundum','ask the miners what the warm ground gives them'],
+ ['Dawnstar','a harbor town on the northern coast, capital of the Pale, where ships tie up under cold stars','ask the sailors and miners what the last ship brought in'],
+ ['Dragon Bridge','a milling town in Haafingar, named for the great stone bridge carved with dragon heads that spans the river','ask the millers who has crossed the bridge this week'],
+ ['Falkreath','the capital of its hold in the pine forests of the south, a town known for its great graveyard','ask the graveyard keeper for the names the pines remember'],
+ ['Helgen','a border town in the mountains of Falkreath Hold, burned in the dragon’s return and standing in ruins, on the road that climbs toward Cyrodiil','ask whoever shelters by the ruin what word has come down the mountain road'],
+ ['Ivarstead','a milling town at the foot of the Throat of the World, where pilgrims begin the climb of the seven thousand steps','ask the pilgrims what the mountain gave them on the way down'],
+ ['Karthwasten','a mining town in the northern Reach, where the miners dig silver out of stubborn rock','ask the miners what the last cart of silver bought the town'],
+ ['Kynesgrove','a small mining settlement in Eastmarch, south of Windhelm, where malachite is dug under the sacred trees of Kyne','ask the miners what the old trees have seen'],
+ ['Markarth','a city of stone in the Reach, carved into the mountain by the Dwemer of old, with silver in its veins','ask the silversmiths who has come up from the mines'],
+ ['Morthal','a quiet town in the marshes of Hjaalmarch, where the mist lies on the water','ask the ferryman what the marsh showed him at first light'],
+ ['Old Hroldan','a lone inn in the Reach, named for the village where Tiber Septim himself once slept, as the tale tells it','ask the innkeeper for the tale of the old emperor’s night there'],
+ ['Riften','a canal city in the Rift on Lake Honrich, where the market crowds the waterfront and the canals run beneath the boardwalks','ask the market traders who has come in off the road'],
+ ['Riverwood','a lumber town on the White River in Whiterun Hold, where the mill saws the pine of the northern woods','ask the miller whose timber went down the river last'],
+ ['Rorikstead','a farming town on the western plains of Whiterun Hold, where the wheat grows tall out of dry ground','ask the farmers how the crop stands this year'],
+ ['Shor’s Stone','a small mining settlement in the Rift, north of Riften, where ebony is dug from the Redbelly Mine','ask who has recently come through with the supply wagons'],
+ ['Solitude','the capital of Skyrim, seat of the High King, standing on a great stone arch over the sea in Haafingar','ask the bards at the college what song the court is singing'],
+ ['Stonehills','a tiny mining settlement in Hjaalmarch — one house, an iron mine, and little else','ask the mine boss what the last load of iron weighed'],
+ ['Whiterun','the great trading city at Skyrim’s heart, capital of its hold, where the sky-forge burns beside the Companions’ hall','ask the merchants in the market who has come in off the plains'],
+ ['Windhelm','one of the oldest cities in Skyrim, capital of Eastmarch, standing in the snow where the White River meets the road east','ask the dockworkers what the cold has kept from sailing'],
+ ['Winterhold','a small town in the far north, all that stands of a great city — most of the old city fell into the sea long ago — with the College of mages on its cliff above the sea','ask the college gatekeeper what the mages are studying']
+];
+let version=0,draftNumber=1,generated=null,lastDraft='';
+const pick=(a,i)=>a[i%a.length];
+/* The special quests (the Admin's orders, 2026-12-19;
+   rebuilt 2026-12-20 at his word). The four standing
+   charges stand here in the eleven rules' form: each text
+   is a riddle carrying enough true detail from the stop
+   record to single out the one place, never naming it,
+   in the Hart of the Rim's vein, each carrying the capture-don't-take form
+   in the Hearth's words: nothing is picked and nothing is
+   taken away — what the guest brings back is a picture, a
+   sketch, or a few honest lines. Where a charge's place is
+   also a find on Trails and Finds, the charge carries the
+   find's code as its findCode, and the two agree: the hart's
+   painted elk is the Payson Elk Parade, find A21 (its stop
+   reference stands empty, as settled — no stop in the Guest
+   Driving GPS index is the one painted elk); the waystone's
+   Green Valley Park is find A09, the same code as its stop.
+   Quests beyond the four come from Trails and Finds itself
+   (the Admin's rule, the same day): a find is a find, and
+   when it is chosen as a quest, it is a quest. The chosen
+   finds stand in the Trails and Finds record,
+   trails-quests.json, beside the finds' own data on the test
+   stand; this page reads that record and joins each chosen
+   find's quest to the offer and to the draft turning below,
+   so a quest is never kept in a list apart from the finds. */
+const sideQuests={
+ elk:{id:'hart-of-the-rim',title:'The Hart of the Rim',locationRef:'',findCode:'A21',
+  storyText:'Before the guest rose from the hearthstone, Muggy slid a slip of ash bark across the table. “Painted elk keep watch all about this town — a herd that never moves and never eats, each one paid for by a neighbor’s coin and painted by an artist’s hand with its own story of this country. One stands at the town’s medical center, and more are bound for Main Street. Find one of the herd, and read the story its painting tells. Bring back no stem and no petal, and take nothing away: a picture of the elk, a sketch, or a few honest lines will serve.”',
+  hints:[
+   'The hart in the charge is no living deer. Look for one that never moves and never eats.',
+   'It is one of the painted elk of the Payson Elk Parade — statues in public places about the town, each paid for by a local business, program, or neighbor, and painted by an artist.',
+   'Each elk is painted with its own story of this country, and the herd is still growing. The record names one at the town’s medical center, with more bound for Main Street.',
+   'The elk stand scattered at businesses and sites all around Payson — there is no one pen for them. Look on the Hearth’s lists for the find numbered A21.',
+   'Find one of the painted elk of the Payson Elk Parade (find A21 on Trails and Finds) — the one at Banner Payson Medical Center is a sure place to start. Take its picture, and write what story its painting tells of this country. Bring back the picture and those lines. Leave the elk as it stands; take nothing from it.'
+  ],
+  journalPrompt:'Visit the painted elk (find A21 on Trails and Finds). Sketch or photograph it, then write where you imagine a starflower might grow. Leave plants where they are.'},
+ attic:{id:'the-thing-with-two-names',title:'The Thing with Two Names',locationRef:'G00083',
+  storyText:'Muggy pressed a tarnished trade token into a fold of the traveler’s map. “In Payson stands a house of old things that has kept its place on the highway for thirty years — room after room of antiques, records, and oddities, gathered booth by booth from a small army of dealers, with a secret bar tucked in somewhere and a yard of rusty garden art out back. The house itself once answered to another name, so it knows the worth of a second one. Wander its rooms and find a thing with two names: the one on its tag, and the one a bard would sing. Take it from no shelf. A picture, a sketch, or a few honest lines will serve — bring me the second name, and tell me what an old jarl might once have used it for.”',
+  hints:[
+   'The house in the charge is a real shop in Payson — a house of old things on the highway, not a place in a tale.',
+   'The shop deals in old things: antiques, records, and oddities, in room after room of dealer booths. It has stood on the highway for thirty years.',
+   'It hides a secret bar somewhere inside and keeps a yard of rusty garden art, and it once answered to the name Granny’s Attic. No other antique shop in Payson joins a thirty-year stand, rooms of booths, a secret bar, and a former name in one.',
+   'Look on the Hearth’s lists for the stop numbered G00083. That is the shop the charge means.',
+   'Go to Explore the Attic in Payson (stop G00083), at 800 E State Highway 260, open daily 10 AM to 5 PM. Wander room by room, pick one thing on display, take its picture or sketch it, and write the name on its tag and the second name you give it. Bring back the picture and the two names — leave the thing on its shelf.'
+  ],
+  journalPrompt:'If Explore the Attic (G00083 in Guest Driving GPS) is open, choose something on display. Photograph it or sketch it, invent a Skyrim name and a past life for it, and write them in your journal. Leave the thing on its shelf; no purchase needed.'},
+ cup:{id:'a-cup-for-the-road',title:'A Cup for the Road',locationRef:'G00221',
+  storyText:'Before the road took the traveler again, Muggy offered a blank line in the Hearth’s kitchen ledger. “In Payson there is a coffee house under the pines, a cozy place known for its Lavender Bee lattes and its homemade bakes, with a shaded patio out the back. Go there, keep your coin in your pocket and your senses open. Bring back a scent, a sound, or the look of something fresh from the oven — take nothing away but what you noticed. A few honest lines will serve; give what you found a name fit for a Skyrim inn. The best recipes start with someone paying attention.”',
+  hints:[
+   'The cup in the charge is not a cup you carry away. What you bring back is something you noticed.',
+   'The place is a coffee house in Payson, under the pines, with a shaded patio out the back.',
+   'It is known for its Lavender Bee lattes and its homemade bakes — no other coffee house in Payson joins the pines, the patio, and those lattes in one.',
+   'Look on the Hearth’s lists for the stop numbered G00221. That is the coffee house the charge means.',
+   'Go to the Common Grounds Coffee House in Payson (stop G00221). Notice one scent, one sound, or one sight, and write it in your journal with a name fit for a Skyrim inn. That writing is what you bring back — you buy nothing and take nothing away.'
+  ],
+  journalPrompt:'If Common Grounds Coffee House (G00221 in Guest Driving GPS) is open, notice one scent, sound, or sight. Write it in your journal and turn it into a Skyrim inn’s special. Leave everything as you found it; you don’t have to buy anything.'},
+ lake:{id:'the-waystone-in-the-water',title:'The Waystone in the Water',locationRef:'A09',findCode:'A09',
+  storyText:'Muggy turned the traveler’s map around and set one finger on the still water. “At the end of Payson’s main street lies the town’s great green — three lakes set in a wide stretch of grass, stocked for fishing, with a splash pad where the children play and room for your own kayak or canoe. At one lake’s edge, choose a landmark worth trusting in a mist. Take no stone, and move no branch. A picture, a sketch, or a few honest lines will serve — give it a name a tired courier could remember, and leave the shore as you found it.”',
+  hints:[
+   'The waystone in the charge is a landmark you choose yourself — the charge does not name it.',
+   'The water is a lake in a Payson park — one of three lakes in the town’s great green, reached from a public path.',
+   'The park is the town’s great green at the end of its main street: three lakes, fishing, a splash pad for the children, and room for kayaks and canoes.',
+   'Look on the Hearth’s lists for the stop numbered A09. That is the park the charge means.',
+   'Go to Green Valley Park in Payson (stop A09) and walk the public path to the lake’s edge. Pick one landmark, take its picture or sketch it, and give it a name a tired courier could remember. Bring back the picture and the name — take no stone, move no branch, and stay on the path.'
+  ],
+  journalPrompt:'From a public path at Green Valley Park (A09 in Guest Driving GPS; find A09 on Trails and Finds), pick a landmark. Photograph it or sketch it, give it a Skyrim name, and write it in your journal. Stay on the path, and leave the place as you found it.'}
+};
+/* The quests that come from the finds: read at the page's
+   opening from the Trails and Finds record and joined to
+   the offer. A record that cannot be read leaves the four
+   standing charges as they are — the page says nothing of
+   it, and the offer stands whole without the finds' quests
+   for that opening. */
+const TRAILS_QUESTS_ROAD='missing-fixture.json';
+fetch(TRAILS_QUESTS_ROAD).then(function(r){return r.ok?r.json():null;}).then(function(rec){
+ if(!rec||!Array.isArray(rec.quests))return;
+ rec.quests.forEach(function(e){
+  if(!e||!e.quest||!e.quest.id||sideQuests['find-'+String(e.findCode||'').toLowerCase()])return;
+  /* PAYSON ONLY (the Admin's ruling, 2026-12-20): the one
+     special quest this page offers is always local to the
+     Hearth — a find joins the offer only when its place
+     stands in the Payson country (Payson, or Star Valley
+     beside it). A find in any other town is never offered
+     here, however fine a quest it would make. */
+  if(!/(^|\b)(Payson|Star Valley)(\b|$)/.test(String(e.place||'')))return;
+  var q={id:e.quest.id,title:e.quest.title,locationRef:e.quest.locationRef||'',findCode:e.findCode,
+   storyText:e.quest.storyText,journalPrompt:e.quest.journalPrompt,hints:(e.quest.hints instanceof Array)?e.quest.hints:null};
+  sideQuests['find-'+String(e.findCode).toLowerCase()]=q;
+ });
+}).catch(function(){});
+/* THE QUEST RULES STAND IN THE BUILD (the Admin's word,
+   2026-12-19): the Quest Rules page is removed — per-person
+   quest rules cannot work, and he is not going to use them.
+   The rules the page kept are the build's own standing
+   rules now: they stand in the standing rules and the
+   Hearth ITIL, and this build follows them as its own.
+   No record is read when this page opens, and no rules
+   box stands on the guest page. The record file
+   settings/quest-rules.json stays in the repository as a
+   kept record; nothing reads it, and the journal
+   program's quest rules road stands unused. */
+/* THE GUEST'S LEANINGS (the Admin's order, 2026-12-19; the
+   list made his to change, and the write-in widened, the
+   same day): the guest picks what the traveler loves — up
+   to three picks, and none picked is a fair answer. The
+   list of loves stands in a record the keeper keeps —
+   settings/leanings.json in the stories repository, kept
+   on the Leanings page on the Admin menu. This page reads
+   the record when it opens, through the journal program,
+   and shows its terms; when the record cannot be read, the
+   built-in twelve below stand, and the page says nothing.
+   The guest may also write loves of their own — more than
+   one, parted by commas; each comma part is one written-in
+   love. The whole set — checked loves plus written-in
+   ones — caps at three. The picks lean the writing: one
+   pick leans light, two lean stronger, three lean heavy —
+   the story's background takes their color, and a quest
+   whose words name a picked love is offered first. The
+   picks ride the character file with the answers, and the
+   import checks them like the other answer sets: each pick
+   from the list or a written-in love of at most 30
+   letters, and a set past three is refused in plain
+   words. */
+const LEANINGS_BUILTIN=['fairies','hunting','the road','song','horses','dragons','the sea','cooking','the stars','smithing','tales','gardens'];
+const LEANINGS_ROAD='missing-fixture.json';
+let leaningsTerms=LEANINGS_BUILTIN.slice();
+function leaningsCap(b){
+ if(gatherLeanings().length>3){b.checked=false;status('Three is the most the story can lean on.');}
+}
+function drawLeanings(){
+ const box=$('lean-list');if(!box)return;
+ box.replaceChildren();
+ leaningsTerms.forEach(t=>{
+  const lab=document.createElement('label');
+  const inp=document.createElement('input');
+  inp.type='checkbox';inp.name='lean';inp.value=t;
+  inp.addEventListener('change',()=>leaningsCap(inp));
+  lab.appendChild(inp);
+  lab.appendChild(document.createTextNode(' '+t.charAt(0).toUpperCase()+t.slice(1)));
+  box.appendChild(lab);
+ });
+}
+function gatherLeanings(){
+ const picked=Array.from(document.querySelectorAll('input[name="lean"]:checked')).map(b=>b.value);
+ const ownParts=cleaned($('lean-own').value).toLowerCase().split(',').map(s=>s.trim()).filter(s=>s.length>0);
+ for(const p of ownParts){if(!picked.includes(p))picked.push(p);}
+ return picked.slice(0,3);
+}
+function leaningsPickedCount(){
+ const picked=Array.from(document.querySelectorAll('input[name="lean"]:checked')).map(b=>b.value);
+ const ownParts=cleaned($('lean-own').value).toLowerCase().split(',').map(s=>s.trim()).filter(s=>s.length>0);
+ for(const p of ownParts){if(!picked.includes(p))picked.push(p);}
+ return picked.length;
+}
+document.querySelectorAll('input[name="lean"]').forEach(b=>b.addEventListener('change',()=>leaningsCap(b)));
+fetch(LEANINGS_ROAD+'?leanings').then(r=>r.ok?r.json():null).then(ans=>{
+ if(!ans||ans.ok!==true||!ans.record||!(ans.record.terms instanceof Array))return;
+ const terms=ans.record.terms.filter(t=>typeof t==='string'&&t.trim().length>0).map(t=>t.trim().toLowerCase());
+ if(terms.length){leaningsTerms=terms;drawLeanings();}
+}).catch(()=>{});
+function leaningQuestKey(){
+ const terms=gatherLeanings();
+ for(const t of terms){
+  for(const k of Object.keys(sideQuests)){
+   const q=sideQuests[k];
+   if((q.title+' '+q.storyText+' '+q.journalPrompt).toLowerCase().includes(t))return k;
+  }
+ }
+ return null;
+}
+function leaningBeats(x){
+ let bg='',fire='';
+ const terms=(x&&x.leanings instanceof Array)?x.leanings:[];
+ const weight=terms.length>=3?'heavy':terms.length===2?'strong':'light';
+ if(terms.length===1){
+  bg+=terms[0]==='the road'
+   ?' Talk on the road behind them often turned to the roads they had not yet taken.'
+   :' Talk on the road behind them often turned to '+terms[0]+'.';
+ }else if(terms.length>=2){
+  const list=terms.length===2?terms[0]+' and '+terms[1]:terms[0]+', '+terms[1]+', and '+terms[2];
+  bg+=' Talk on the road behind them often turned to '+list+', and the love of '+(terms.length===2?'both':'all three')+' had been with them since the old years; the memory stayed with them.';
+ }
+ if(weight==='heavy'&&terms.length){fire+=' By the fire at home, the talk turned to '+terms[0]+' last of all before sleep.';}
+ return {bg,fire};
+}
+const sideQuestByTrade={healer:'elk',scout:'elk',smith:'attic',trader:'attic',scribe:'attic',inn:'cup',cook:'cup',adventurer:'lake',assassin:'lake'};
+let offeredQuest=null;
+function selectedQuest(){return $('accept-quest').checked?offeredQuest:null;}
+let hintShown=0;
+function drawHintButton(){
+ const b=$('quest-hint-btn');if(!b)return;
+ const list=(offeredQuest&&offeredQuest.hints instanceof Array)?offeredQuest.hints:null;
+ b.hidden=!list;
+ if(!list){b.disabled=true;return;}
+ if(hintShown>=list.length){b.textContent='No more hints';b.disabled=true;}
+ else{b.textContent='Hint';b.disabled=false;}
+}
+$('quest-hint-btn').addEventListener('click',()=>{
+ const list=(offeredQuest&&offeredQuest.hints instanceof Array)?offeredQuest.hints:null;
+ if(!list||hintShown>=list.length)return;
+ const p=document.createElement('p');
+ p.textContent='Hint '+(hintShown+1)+': '+list[hintShown];
+ $('quest-hint-list').appendChild(p);
+ hintShown++;
+ drawHintButton();
+});
+function showQuestOffer(role,keepId,questKey){
+ offeredQuest=(questKey&&sideQuests[questKey])?sideQuests[questKey]:sideQuests[(!keepId?leaningQuestKey():null)||sideQuestByTrade[role]||'lake'];
+ $('accept-quest').checked=!!keepId&&offeredQuest.id===keepId;
+ $('quest-offer').textContent=offeredQuest.title;
+ $('quest-title').textContent=offeredQuest.title;
+ $('quest-story').textContent=offeredQuest.storyText;
+ $('quest-preview').hidden=!selectedQuest();
+ hintShown=0;
+ $('quest-hint-list').replaceChildren();
+ drawHintButton();
+}
+const sealBreakSound=new Audio('seal-break.wav');
+sealBreakSound.preload='auto';
+$('accept-quest').addEventListener('change',()=>{
+ $('quest-preview').hidden=!selectedQuest();
+ /* the reading follows the box: checked, the quest is read
+    after the story; unchecked, the story reads alone — the
+    ask goes out again in the new form (voiceAsk stands down
+    when the story's mark is unchanged) */
+//  if(generated){if(voiceEditTimer)clearTimeout(voiceEditTimer);voiceEditTimer=setTimeout(()=>{if(generated)voiceAsk();},800);}
+ if($('accept-quest').checked){
+  try{
+   sealBreakSound.currentTime=0;
+   const breaking=sealBreakSound.play();
+   if(breaking&&breaking.catch)breaking.catch(()=>{});
+  }catch(e){}
+ }
+});
+function storyWithQuest(s){
+ const quest=selectedQuest();
+ return quest?s+'\n\nSpecial quest: '+quest.title+'\n'+quest.storyText:s;
+}
+/* The trades (the Admin's orders, 2026-12-19): the "What did
+   they do before traveling?" field offers a big list of the
+   trades people hold in Skyrim — the trades themselves, never
+   the helper level: Smith stands, and no apprentice, assistant,
+   or helper form stands anywhere in the list. The names are
+   drawn from the game's own record (UESP Wiki — Skyrim's NPC
+   professions and merchant services: Adventurer, Alchemist,
+   Apothecary, Armorer, Baker, Bard, Beekeeper, Blacksmith,
+   Butcher, Candlemaker, Carpenter, Enchanter, Farmer, Fisher,
+   Fletcher, Guard, Hunter, Innkeeper, Jeweler, Mercenary,
+   Messenger's kin the Courier, Miner, Priest, Sailor, Scholar,
+   Shopkeeper, and the rest as they stand here). Each listed
+   trade carries the key of the story material it is told with.
+   "Surprise me" stands at the head of the list, as it did.
+   A guest may type a trade of their own instead: a typed trade
+   rides the character file as written, its story is told with
+   a rolled trade's material, and its quest offer falls to the
+   standing default offer, as an unnamed trade always has. */
+const trades=[
+ ['Adventurer','adventurer'],['Alchemist','healer'],['Apothecary','healer'],['Armorer','smith'],['Assassin','assassin'],
+ ['Baker','cook'],['Bard','scribe'],['Beekeeper','cook'],['Blacksmith','smith'],['Butcher','cook'],
+ ['Candlemaker','smith'],['Carpenter','smith'],['Caravan trader','trader'],['Clothier','trader'],['Cook','cook'],
+ ['Courier','scout'],['Enchanter','scribe'],['Explorer','adventurer'],['Farmer','cook'],['Fence','trader'],
+ ['Fisher','scout'],['Fletcher','smith'],['Forester','scout'],['Guard','adventurer'],['Healer','healer'],
+ ['Herbalist','healer'],['Hostler','inn'],['Hunter','scout'],['Innkeeper','inn'],['Jeweler','smith'],
+ ['Lumberjack','scout'],['Mage','scribe'],['Mercenary','adventurer'],['Merchant','trader'],['Miller','cook'],
+ ['Miner','smith'],['Peddler','trader'],['Priest','healer'],['Sailor','scout'],['Scholar','scribe'],
+ ['Scout','scout'],['Scribe','scribe'],['Shopkeeper','trader'],['Smith','smith'],['Soldier','adventurer'],
+ ['Tanner','smith'],['Thief','scout'],['Trader','trader']
+];
+const tradeNamesByKey={smith:'Smith',scout:'Scout',healer:'Herbalist',scribe:'Scribe',trader:'Caravan trader',inn:'Innkeeper',cook:'Cook',adventurer:'Adventurer',assassin:'Assassin'};
+const sameWord=v=>String(v||'').trim().replace(/\s+/g,' ').replace(/’/g,"'").toLowerCase();
+const listedTrade=w=>trades.find(t=>sameWord(t[0])===sameWord(w))||null;
+const rolledEntry=i=>pick(trades.filter(t=>t[1]!=='assassin'),i);
+const getTrade=(wanted,i)=>{ if(!wanted)return rolledEntry(i)[1]; const hit=listedTrade(wanted); if(hit)return hit[1]; if(Object.hasOwn(work,wanted))return wanted; return rolledEntry(i)[1]; };
+const tradeName=(x,i)=>{ const fl=x.formerLife||''; if(!fl)return rolledEntry(i)[0]; const hit=listedTrade(fl); if(hit)return hit[0]; if(Object.hasOwn(work,fl))return tradeNamesByKey[fl]; return fl; };
+/* The quest offer keys off the trades it names: a listed trade
+   (or a story key from an older file) offers by its key; a
+   typed trade names none of them, so its offer falls to the
+   standing default — the leaning's quest first, then the lake. */
+const questTrade=(x,i)=>{ const fl=x.formerLife||''; if(fl&&!listedTrade(fl)&&!Object.hasOwn(work,fl))return null; return getTrade(fl,i); };
+const tradeAnswer=()=>{ const t=cleaned($('work').value); if(!t||sameWord(t)==='surprise me')return ''; const hit=listedTrade(t); return hit?hit[0]:t; };
+/* The page's own lists, for the trade field and the two road
+   fields: rows drawn by the page at the tight spacing above.
+   Typing one's own words stands as it always has — the list
+   offers, it does not bind. */
+function attachCombo(input,list,items,wholeWhen){
+ let active=-1,shown=[];
+ const hide=()=>{ list.hidden=true; active=-1; input.setAttribute('aria-expanded','false'); };
+ const render=()=>{ let q=sameWord(input.value); if(wholeWhen&&q===sameWord(wholeWhen))q=''; shown=items.filter(n=>!q||sameWord(n).includes(q));
+  list.replaceChildren(...shown.map((n,idx)=>{ const d=document.createElement('div'); d.setAttribute('role','option'); d.textContent=n; if(idx===active)d.className='on';
+   d.addEventListener('pointerdown',e=>{ e.preventDefault(); input.value=n; hide(); input.dispatchEvent(new Event('input',{bubbles:true})); }); return d; }));
+  list.hidden=!shown.length; input.setAttribute('aria-expanded',String(!list.hidden)); };
+ input.setAttribute('role','combobox'); input.setAttribute('aria-expanded','false'); input.setAttribute('aria-haspopup','listbox');
+ input.addEventListener('focus',render);
+ input.addEventListener('input',()=>{ active=-1; render(); });
+ input.addEventListener('blur',()=>setTimeout(hide,120));
+ input.addEventListener('keydown',e=>{
+  if(list.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){ render(); return; }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(!shown.length)return; e.preventDefault(); active=(active+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length; render(); const on=list.children[active]; if(on)on.scrollIntoView({block:'nearest'}); }
+  else if(e.key==='Enter'&&!list.hidden&&active>=0&&shown[active]){ e.preventDefault(); input.value=shown[active]; hide(); }
+  else if(e.key==='Escape'){ hide(); }
+ });
+}
+attachCombo($('work'),$('work-list'),['Surprise me',...trades.map(t=>t[0])],'Surprise me');
+attachCombo($('fromPlace'),$('from-list'),places.map(p=>p[0]));
+attachCombo($('toPlace'),$('to-list'),places.map(p=>p[0]));
+/* THE UNTOUCHED MARK (the Admin's design, 2026-12-19): a pick
+   the page completes for the guest wears a soft gold wash and
+   one small line naming what stands, until the guest changes
+   that pick. Changing it clears its mark at once; setting the
+   pick back to the default by hand does not bring the mark
+   back — the mark means untouched, not equal to the default.
+   The clear-for-the-next-guest button restores every mark,
+   because a new guest's page is untouched again. The truly
+   optional fields (the two road fields, seen, appearance,
+   past, leanings) wear no mark: blank means left out there. */
+function clearUntouchedMark(box){
+ if(!box)return;
+ box.classList.remove('untouched');
+ const line=box.querySelector('.stands-line');if(line)line.hidden=true;
+}
+function watchUntouched(box,els){
+ const clear=()=>clearUntouchedMark(box);
+ els.forEach(el=>{el.addEventListener('input',clear);el.addEventListener('change',clear);});
+}
+function clearAllUntouchedMarks(){document.querySelectorAll('[data-stands]').forEach(clearUntouchedMark);}
+function restoreUntouchedMarks(){
+ document.querySelectorAll('[data-stands]').forEach(box=>{
+  box.classList.add('untouched');
+  const line=box.querySelector('.stands-line');if(line)line.hidden=false;
+ });
+}
+watchUntouched(document.querySelector('.sex-part'),[...document.querySelectorAll('input[name="sex"]')]);
+watchUntouched($('age-field'),[...document.querySelectorAll('input[name="agegroup"]')]);
+watchUntouched($('arrival-field'),[$('arrival')]);
+watchUntouched($('work-field'),[$('work')]);
+watchUntouched($('goal-field'),[$('goal')]);
+watchUntouched($('experience-field'),[$('experience')]);
+watchUntouched($('scale-field'),[$('scale')]);
+const brews=[
+ ['frostleaf','Frostleaf Draught','Mint and lemon','reveals tracks hidden beneath frost','Keeping to a faint trail when the weather turns',['scout','adventurer','missing','winter','new'],'Steep one peppermint tea bag in 1 cup hot water for 5 minutes. Remove the bag and add ½ teaspoon lemon juice.'],
+ ['ember-orchard','Ember Orchard','Apple and cinnamon','brings a forgotten promise to mind','Travelers carrying a promise home',['promise','trader','cook','inn','fall','winter'],'Steep one cinnamon-apple herbal tea bag in 1 cup hot water for 4–6 minutes. Remove the bag and add two thin apple slices.'],
+ ['sunspire','Sunspire Brew','Ginger, lemon and orange','makes the right trail marker shine until dusk','First trips and unfamiliar paths',['new','newroute','scout','spring','adventurer'],'Steep one lemon-ginger tea bag in 1 cup hot water for the time on the box. Remove the bag and add an orange slice.'],
+ ['snowberry-seal','Snowberry Seal','Raspberry and black tea','makes a faded line of a letter readable','A search that hinges on old letters or records',['scribe','healer','missing','riddle','promise'],'Steep one black tea bag in 1 cup hot water for 3 minutes, remove it, then stir in 2 teaspoons seedless raspberry jam. Contains caffeine.'],
+ ['mistveil-velvet','Mistveil Velvet','Earl Grey and vanilla milk','lets the traveler hear a whisper through a closed door','Finding a contact or hearing what others missed',['assassin','missing','belong','inn','newroute'],'Steep one Earl Grey bag in ⅔ cup hot water for 4 minutes. Remove it, then stir in ⅓ cup warm milk whisked with 1 teaspoon vanilla sugar. Contains milk and caffeine.'],
+ ['caravan-gold','Caravan Gold','Milky spiced chai','makes a shy stranger willing to share a useful clue','Bargaining, making introductions, and starting over',['trader','cook','inn','start','belong'],'Steep one plain chai tea bag in ⅔ cup hot water for 5 minutes. Remove it and stir in ⅓ cup warm milk and 1 teaspoon brown sugar. Contains milk and caffeine.'],
+ ['lake-honrich-glass','Lake Honrich Glass','Peach and green tea','shows the reflection of the last traveler to cross','Retracing a route or searching near water',['summer','scout','return','missing','adventurer'],'Steep one green tea bag in ½ cup water around 175°F for 2 minutes. Remove it, add ¼ cup chilled peach nectar, and pour over ¼ cup ice. Contains caffeine.'],
+ ['millers-copper','The Miller’s Copper','Green tea and toasted rice','points toward lost metal but jingles at every pebble','Finding a lost tool, with a noisy catch',['smith','trader','scout','riddle','newroute'],'Steep one genmaicha bag or 1½ teaspoons loose blend in 1 cup water around 175°F for 2 minutes, then strain. Contains caffeine.',true],
+ ['night-watch','Night Watch','Mint cocoa','lets the traveler see in shadow but makes their shadow wave','A search after dark, when secrecy may matter',['assassin','adventurer','missing','riddle','winter'],'Whisk 1 tablespoon unsweetened cocoa and 2 teaspoons sugar into a splash of the 1 cup milk, add the rest, and heat until steaming. Off the heat, steep one peppermint bag for 4 minutes, then remove it. Contains milk and cocoa.',true],
+ ['guilds-cut','The Guild’s Cut','Caramel cocoa','wins a fair hearing but makes every boast rhyme','A bold bargain or difficult first impression',['trader','cook','smith','inn','start','belong','promise'],'Whisk 1 tablespoon unsweetened cocoa and 1 tablespoon caramel sauce into 1 cup milk and heat gently until steaming. Contains milk and cocoa; check the sauce label.',true],
+ ['forgefire','Forgefire','Maple cinnamon latte','reveals the name of a second claimant hidden in a maker’s mark','A smith finishing a promised blade before dawn',['smith','promise','winter','inn'],'Measure 2 teaspoons maple syrup into the mug. Add 1½ ounces hot espresso and a pinch of cinnamon, then fold in 5 ounces warm frothed milk. Contains milk and caffeine.'],
+ ['black-glass','Black Glass','Americano','shows a boot print on the wrong side of a locked gate','A scout looking for a friend lost in the ash',['scout','missing','adventurer','new'],'Pour 5 ounces water at 185°F into a mug. Float 1½ ounces fresh espresso on top. Contains caffeine.'],
+ ['velothi-snowcap','Velothi Snowcap','Cappuccino','sends a lone raven to mark a safe turn, for a song','A first-time traveler seeking the pass after snowfall',['new','scout','winter','adventurer'],'Froth 3 ounces warm milk to roughly double its volume. Pour the liquid milk into 1½ ounces espresso and spoon the deep foam on last. Contains milk and caffeine.'],
+ ['ebony-ingot','Ebony Ingot','Caffè mocha','shows one stone bearing a ring’s impression in reverse','A miner hunting a family ring among black stones',['smith','riddle','missing','winter'],'Dissolve 1 tablespoon chocolate sauce in 1½ ounces hot espresso. Whisk in 5 ounces warm milk until glossy. Contains milk and caffeine.'],
+ ['blackbriar-ember','Blackbriar & Ember','Whiskey and Coke','brings a blackened receipt naming a powerful guarantor','A factor seeking payment for a winter shipment',['trader','promise','inn'],'Pour 1½ ounces whiskey over ice in a tall glass. Ease in 4 ounces cola and stir gently. Alcohol — adults only.',true],
+ ['smugglers-passage','Smuggler’s Passage','Cuba Libre','shows a notch on the dock marking the passage at low tide','A smuggler planning a prisoner’s escape by water',['assassin','missing','summer','adventurer'],'Pour 2 ounces white rum over ice in a tall glass, add 4 ounces cola and a squeeze of lime, and stir once. Alcohol — adults only.',true],
+ ['crimson-watchwing','Crimson Watchwing','Jungle Bird','sends a crimson bird over the watchtower, waiting for the message','A courier whose warning must reach the next watchtower',['scribe','missing','riddle','inn'],'Shake 1½ ounces dark rum, ¾ ounce bitter aperitivo, 1½ ounces pineapple juice, ½ ounce lime juice and ½ ounce simple syrup with ice; strain over fresh ice. Alcohol — adults only.',true],
+ ['storm-over-honrich','Storm over Honrich','Dark and Stormy','shows a torn sail high in a lakeside pine','A captain searching for a ship after a squall',['adventurer','missing','summer'],'Pour 3½ ounces ginger beer over ice in a tall glass and float 2 ounces dark rum on top, dark as the storm. Alcohol — adults only.',true],
+ ['roadrash-ipa','Rash of the Rim Road','RoadRash IPA — THAT Brewery, Pine','spells out the next trailhead in the foam for the traveler','A scout with dust on their boots and a story to tell',['scout','adventurer','missing','summer'],'Pour cold into a clean tall glass and let the foam settle. Brewed up the road in Pine, at THAT Brewery & Pub on Highway 87 — an American-style IPA at 7%, bold with hops. Alcohol — adults only.',true],
+ ['arizona-trail-ale','The Trail’s Own Ale','Arizona Trail Ale — THAT Brewery, Pine','makes the trail marker on the label glow faintly and point toward the next gate','A traveler who walked in off the Arizona Trail',['adventurer','new','newroute','promise'],'Pour cool into a stout glass. The flagship of THAT Brewery in Pine — an English-style pale ale, and the official beer of the Arizona National Scenic Trail. Alcohol — adults only.',true],
+ ['bruzzi-vidal-blanc','Young’s First White','Bruzzi Vineyard Vidal Blanc — Young, Arizona','fogs the glass with a tiny map of Pleasant Valley','A traveler resting at the valley’s edge',['adventurer','belong','return','summer'],'Pour chilled. From Bruzzi Vineyard in Young — the first vineyard in Gila County — and this white is its signature, grown on the estate: crisp, with Asian pear and bright acidity. Alcohol — adults only.',true]
+];
+const defaultMotive={smith:'promise',scout:'missing',healer:'promise',scribe:'riddle',trader:'promise',inn:'belong',cook:'belong',adventurer:'riddle',assassin:'missing'};
+/* The kinds of the brews, and the strong shelf (the Admin's
+   orders, 2026-12-19): the six picks are two morning
+   beverages, two teas, and two night drinks, drawn kind by kind
+   in the scoring's order. The strong night drinks — the book's
+   Night Elixirs, and the Tankards & Grapes shelf inside them (the
+   Rim's own beers and wines among them) — are drawn only for
+   a character whose age group is 30–39 or older: the
+   book reserves them for adults 21 and over, and the two young
+   bands cannot be known to be 21. A younger character's night
+   pair is the book's alcohol-free night drinks. */
+const brewKind={'frostleaf':'tea','ember-orchard':'tea','sunspire':'tea','snowberry-seal':'tea','mistveil-velvet':'tea','caravan-gold':'tea','lake-honrich-glass':'tea','millers-copper':'tea','night-watch':'night','guilds-cut':'night','forgefire':'morning','black-glass':'morning','velothi-snowcap':'morning','ebony-ingot':'morning','blackbriar-ember':'night','smugglers-passage':'night','crimson-watchwing':'night','storm-over-honrich':'night','roadrash-ipa':'night','arizona-trail-ale':'night','bruzzi-vidal-blanc':'night'};
+const brewGrownOnly=new Set(['blackbriar-ember','smugglers-passage','crimson-watchwing','storm-over-honrich','roadrash-ipa','arizona-trail-ale','bruzzi-vidal-blanc']);
+function selectBrews(x,i){
+ const trade=getTrade(x.formerLife,i);
+ const motive=x.reasonForTravel||defaultMotive[trade];
+ const experience=x.experience||pick(Object.keys(ways),i);
+ const score=(b,j)=>14*b[5].includes(motive)+9*b[5].includes(trade)+5*b[5].includes(experience)+3*b[5].includes(x.season)+((i+j*7)%11)/20;
+ const ranked=brews.map((b,j)=>({b,score:score(b,j)})).sort((a,b)=>b.score-a.score).map(p=>p.b);
+ const grown=x.ageGroup!=='under-18'&&x.ageGroup!=='18-29';
+ const ofKind=k=>ranked.filter(b=>brewKind[b[0]]===k);
+ const nightPool=ofKind('night').filter(b=>grown||!brewGrownOnly.has(b[0]));
+ return [...ofKind('morning').slice(0,2),...ofKind('tea').slice(0,2),...nightPool.slice(0,2)];
+}
+function textNode(tag,value,cls){
+ const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e;
+}
+const recipeIds={
+ 'frostleaf':'P01','ember-orchard':'P02','sunspire':'P03','snowberry-seal':'P04',
+ 'mistveil-velvet':'P05','caravan-gold':'P06','lake-honrich-glass':'P07',
+ 'millers-copper':'P08','night-watch':'P09','guilds-cut':'P10',
+ 'forgefire':'M01','black-glass':'M02','velothi-snowcap':'M04','ebony-ingot':'M06',
+ 'blackbriar-ember':'N01','smugglers-passage':'N02','crimson-watchwing':'N03','storm-over-honrich':'N04',
+ 'roadrash-ipa':'B01','arizona-trail-ale':'B03','bruzzi-vidal-blanc':'W01'
+};
+function reasonForPick(id,x,i,f){
+ const name=f.name, destination=f.destWords||f.destination, role=f.roleId, quest=f.quest.replace(/^./,c=>c.toLowerCase());
+ const motive=x.reasonForTravel||defaultMotive[role];
+ const experience=x.experience||pick(Object.keys(ways),i);
+ const newRoad=experience!=='return';
+ switch(id){
+  case 'frostleaf':
+   return motive==='missing'
+    ? 'If the trail to the missing person goes cold, '+name+' can pick up a faint set of tracks instead of turning back.'
+    : x.season==='winter'
+     ? 'Frost could erase the route to '+destination+'. Seeing the tracks underneath gives '+name+' a line to follow.'
+     : 'A cold patch high on the road can hide a trail. This gives '+name+' a way to tell whether anyone took that turn.';
+  case 'ember-orchard':
+   return motive==='promise'
+    ? 'When the road offers an easier way out, it reminds '+name+' who is counting on them to keep their promise.'
+    : 'If the road to '+destination+' distracts '+name+' from their errand, the memory of why they set out can point them back to it.';
+  case 'sunspire':
+   return newRoad
+    ? 'On an unfamiliar road to '+destination+', a marker that shines until dusk gives '+name+' one reliable turn before nightfall.'
+    : 'Even a familiar road can change. A shining marker helps '+name+' spot the right turn without trusting an old memory of it.';
+  case 'snowberry-seal':
+   return motive==='riddle'||motive==='missing'||motive==='promise'
+    ? 'To '+quest+', '+name+' may need one name or place from an old letter. This brew lets them read a line someone else might discard.'
+    : 'If a clue at '+destination+' survives only in a faded letter, this gives '+name+' a chance to read it before following the wrong lead.';
+  case 'mistveil-velvet':
+   return motive==='missing'
+    ? 'A voice on the other side of a door might tell '+name+' whether the person they seek passed through.'
+    : 'If a contact at '+destination+' is reluctant to speak openly, a whispered place or name may tell '+name+' where to ask next.';
+  case 'caravan-gold':
+   return motive==='start'||motive==='belong'
+    ? 'A stranger willing to talk can give '+name+' something useful on a fresh start: a name and a door worth knocking on.'
+    : 'When '+name+' runs out of leads, a friendly introduction at '+destination+' can turn a routine trade into a useful clue.';
+  case 'lake-honrich-glass':
+   return experience==='return'
+    ? 'On a road '+name+' already knows, the last traveler’s reflection can show what happened at the crossing since their last trip.'
+    : 'At a crossing, '+name+' can check who passed through before deciding whether to follow the trail or double back.';
+  case 'millers-copper':
+   return role==='smith'
+    ? 'It points '+name+' toward a lost tool, but it jingles at every pebble. Better on an open road than when quiet matters.'
+    : 'If a missing key, pin, or buckle stalls the trip, it gives '+name+' a direction to look. The jingling can give them away.';
+  case 'night-watch':
+   return 'If '+name+' reaches '+destination+' after sundown, they can spot a clue tucked in shadow. The catch: their own shadow might draw attention.';
+  case 'guilds-cut':
+   return 'If '+name+' needs someone in '+destination+' to hear them out, this buys them a fair hearing. They’ll want to skip the boasting unless they mean to rhyme.';
+  case 'forgefire':
+   return 'At first light in '+destination+', a maker’s mark may name a second claimant — a name '+name+' will want before the bargaining starts.';
+  case 'black-glass':
+   return 'A strong, plain cup for a hard morning: somewhere on the road to '+destination+', a boot print on the wrong side of a locked gate may tell '+name+' which way the lost one went.';
+  case 'velothi-snowcap':
+   return 'If snow or high mist closes the road to '+destination+', a raven may mark the safe turn for '+name+'. The catch: the raven expects a song in payment.';
+  case 'ebony-ingot':
+   return 'Among the black stones on the way to '+destination+', one may bear a ring’s mark in reverse — worth '+name+' slowing down to look.';
+  case 'blackbriar-ember':
+   return 'A night drink for grown travelers: at the inn in '+destination+', a blackened receipt may give the name of the powerful person standing behind a debt. The catch: everybody at the bar will hear it named.';
+  case 'smugglers-passage':
+   return 'A night drink for grown travelers: down by the water near '+destination+', a notch on the dock may show '+name+' the low-tide passage. The catch: the tide keeps its own hours, and so do the smugglers.';
+  case 'crimson-watchwing':
+   return 'A night drink for grown travelers: a crimson bird may wait over the watchtower at '+destination+' for '+name+'’s message. The catch: the bird delivers to whoever whistles first.';
+  case 'storm-over-honrich':
+   return 'A night drink for grown travelers: after a squall on the lake by '+destination+', a torn sail in a pine may tell '+name+' where the lost ship struck. The catch: the storm that shows it may not be done.';
+  case 'roadrash-ipa':
+   return 'A night drink for grown travelers, and a local one — brewed in Pine, up the Rim road: the foam may spell '+name+' the next trailhead. The catch: at 86 bitterness units, the first sip bites back.';
+  case 'arizona-trail-ale':
+   return 'A night drink for grown travelers, and a local one — the flagship of the brewery in Pine, and the Arizona Trail’s own beer: its marker may glow toward the next gate for '+name+'. The catch: one glass at the trailhead has a way of becoming two.';
+  case 'bruzzi-vidal-blanc':
+   return 'A night drink for grown travelers, and a local one — from the first vineyard in Gila County, down in Young: the glass may fog with a tiny map of Pleasant Valley for '+name+'. The catch: the map shows the valley as it was, not as it is.';
+ }
+}
+function showBrews(picks,x,i){
+ const facts=cardFacts(x,i);
+ const book=document.querySelector('meta[name="hearth-recipe-book"]').content;
+ const holder=$('brew-picks');holder.replaceChildren();
+ for(const [id,title,flavor,effect,best,tags,recipe,catchFlag] of picks){
+  const card=textNode('article','','brew');card.dataset.potion=id;card.dataset.catch=!!catchFlag;
+  const code=recipeIds[id];
+  const pic=textNode('div','','brew-pic');pic.setAttribute('aria-hidden','true');
+  const pimg=document.createElement('img');pimg.src='drink-pics/'+code+'.jpg';pimg.alt='';pimg.onerror=function(){this.remove()};pic.append(pimg);
+  const ingpic=textNode('div','','brew-ingpic');ingpic.setAttribute('aria-hidden','true');
+  const iimg=document.createElement('img');iimg.src='drink-pics/'+code+'-ingredients.jpg';iimg.alt='';iimg.onerror=function(){this.remove()};ingpic.append(iimg);
+  card.append(pic,textNode('p',catchFlag?'◆ A little mischief':'◆ A help on the road','eyebrow tag'),textNode('h3',title),ingpic,textNode('p','Why it fits: '+reasonForPick(id,x,i,facts)),textNode('p','In the story: It '+effect+'.','brew-rule'));
+  const aside=textNode('p','(','recipe-aside');
+  const link=textNode('a',flavor+' recipe ↗');
+  link.setAttribute('href',book+'#recipe-'+recipeIds[id]);
+  link.target='_blank';link.rel='noopener noreferrer';
+  link.setAttribute('aria-label',title+' recipe (opens in a new tab)');
+  aside.append(link,')');card.append(aside);holder.append(card);
+ }
+ $('brew-summary').textContent='For '+facts.name+' on the road to '+(facts.destWords||facts.destination)+'. Their goal: '+facts.quest+'. Two morning beverages, two teas, and two night drinks.';
+ $('brews').hidden=false;holder.hidden=false;$('brew-reality').hidden=false;
+}
+const marks={
+ smith:['Smith','M8 19h32l-5 7H28v7h10v5H10v-5h10v-7H12z M8 19l-3 5h8'],
+ scout:['Trail scout','M24 5l15 19-15 19L9 24z M24 11l5 13-5 13-5-13z'],
+ healer:['Herbalist','M24 42V16 M24 30c-11 0-17-5-17-14 10 0 17 6 17 14zm0-7c0-9 6-14 17-14-1 10-8 14-17 14z'],
+ scribe:['Scribe','M8 13c7-3 13-2 16 3 3-5 9-6 16-3v22c-6-3-11-1-16 3-5-4-10-6-16-3zm16 3v22'],
+ trader:['Caravan trader','M24 8v28m-8 3h16M9 17h30M14 17l-5 12h10zm20 0-5 12h10z'],
+ inn:['Innkeeper','M14 20h19v19H14z M33 22h7v8h-7M18 15c-5-5 4-5 0-10m8 10c-5-5 4-5 0-10'],
+ cook:['Cook','M10 22h28l-4 15H14zM7 22h34m-24-5c-5-5 4-7 0-11m10 11c-5-5 4-7 0-11'],
+ adventurer:['Adventurer','M6 35l12-17 7 8L35 9l9 26z M30 17l5-8 4 8'],
+ assassin:['Assassin','M24 7l15 32-15-6-15 6z M16 25h16m-11 0 3 4 3-4']
+};
+function cardFacts(x,i){
+ const role=getTrade(x.formerLife,i);
+ /* A blank road end carries general words here too (the
+    Admin's order, 2026-12-19): the card's route line names no
+    town the guest did not name, and the drink lines speak of
+    the town at the road's end. */
+ const to=x.destination||'Where the road takes them';
+ const from=x.origin||'The road they came by';
+ const destWords=x.destination||'the town at the road\u2019s end';
+ const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
+ const quest=chosen?chosen[1]:pick(missions[role],Math.floor(i/6))[1];
+ return {name:x.characterName,role:tradeName(x,i),roleId:role,origin:from,destination:to,destWords:destWords,quest:quest[0].toUpperCase()+quest.slice(1),season:x.season,arrivalDate:x.arrivalDate};
+}
+function cardBundle(){
+ if(!generated)return null;
+ const front=cardFacts(generated,version);
+ const full=cleaned($('story').value);
+ const excerpt=full.length>185?full.slice(0,185).replace(/\s+\S*$/,'')+'…':full;
+ const potions=selectBrews(generated,version).map(b=>({id:b[0],name:b[1],flavor:b[2],storyEffect:b[3],bestFor:b[4],hasFictionalCatch:!!b[7],
+  whyItFits:reasonForPick(b[0],generated,version,front),recipeId:recipeIds[b[0]],recipeFragment:'#recipe-'+recipeIds[b[0]]}));
+ return {front,back:{excerpt,potionIds:potions.map(p=>p.id)},potions};
+}
+function setCardSide(back){
+ $('card-front').hidden=back;$('card-back').hidden=!back;
+ $('card-front-button').setAttribute('aria-pressed',String(!back));$('card-back-button').setAttribute('aria-pressed',String(back));
+}
+$('card-front-button').addEventListener('click',()=>setCardSide(false));
+$('card-back-button').addEventListener('click',()=>setCardSide(true));
+$('print-card').addEventListener('click',()=>{
+ if(!generated)return;
+ document.body.classList.add('print-card');window.print();
+});
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-card'));
+$('story').addEventListener('input',()=>{const card=cardBundle();if(card)$('mark-excerpt').textContent=card.back.excerpt;});
+function showCard(){
+ const card=cardBundle();if(!card)return;
+ const f=card.front;
+ $('mark-name').textContent=f.name;$('reverse-name').textContent=f.name;for(const id of ['mark-name','reverse-name'])$(id).classList.toggle('long-name',f.name.length>32);$('mark-trade').textContent=f.role;
+ $('mark-season').textContent=f.season[0].toUpperCase()+f.season.slice(1)+' arrival';
+ $('mark-quest').textContent=f.quest;$('mark-route').textContent=f.origin+' → '+f.destination;
+ $('mark-icon').setAttribute('d',marks[f.roleId][1]);$('mark-icon-title').textContent=f.role+' crest over a Skyrim mountain pass';
+ $('mark-excerpt').textContent=card.back.excerpt;
+ $('mark-potions').replaceChildren(...card.potions.map(p=>textNode('li',p.name)));
+ $('traveler-card').hidden=false;setCardSide(false);
+}
+const roll=()=>Math.floor(Math.random()*1000000);
+const cleaned=v=>v.trim().replace(/\s+/g,' ');
+const fill=(template,key,value)=>template.replace(key,()=>value);
+function picked(name,fallback){const on=document.querySelector('input[name="'+name+'"]:checked');return on?on.value:fallback;}
+function collect(){
+ return {characterName:cleaned($('name').value),sex:picked('sex','female'),ageGroup:picked('agegroup','30-39'),arrivalDate:$('arrival').value,formerLife:tradeAnswer(),reasonForTravel:$('goal').value,appearance:cleaned($('look').value),pastDetail:cleaned($('past').value),origin:cleaned($('fromPlace').value),destination:cleaned($('toPlace').value),experience:$('experience').value,scale:$('scale').value,seen:cleaned($('seen').value),leanings:gatherLeanings()};
+}
+function storyFor(x,i) {
+ const trade=getTrade(x.formerLife,i);
+ const life=work[trade];
+ const mission=pick(missions[trade],Math.floor(i/6));
+ const chosen=Object.hasOwn(goals,x.reasonForTravel)?pick(goals[x.reasonForTravel],i):null;
+ const quest=chosen?chosen[1]:mission[1];
+ const key=t=>t.toLowerCase().replace(/\u2019/g,"'");
+ /* A BLANK ROAD END STAYS UNNAMED (the Admin's order,
+    2026-12-19): a blank "where did this trip begin" or "where
+    are they headed" is written in general words — no town is
+    picked for the guest, and no place facts are woven for
+    that end. A named or picked town works as it always has. */
+ const to=x.destination||'';
+ const origin=x.origin||'';
+ const knownFrom=origin?places.find(place=>key(place[0])===key(origin)):null;
+ const known=to?places.find(place=>key(place[0])===key(to)):null;
+ const quote=t=>'\u201c'+t.replace(/[.!?]+$/,'')+'\u201d';
+ const visual=x.appearance?' Folk at home knew them by sight: '+quote(x.appearance)+'.':'';
+ /* A PLACE THAT STANDS IS WRITTEN AS STANDING (the Admin's
+    order, 2026-12-19): the home place is written in the
+    present tense — it goes on without the traveler; they are
+    the ones who left. The one exception is a place the game's
+    own record says was destroyed (Helgen), and its fact line
+    above carries the record. */
+ const homeTown=knownFrom?origin+' is '+knownFrom[1]+'.':'Everyone there knows everyone else\u2019s business, for good and ill.';
+ const lean=leaningBeats(x);
+ const yearsText=(ways[x.experience]||pick(Object.values(ways),i)).years;
+ const past=x.pastDetail?' They carried one memory from those years above the rest: '+quote(x.pastDetail)+'.':'';
+ const sight=x.seen?' On the road out, one sight stayed with them \u2014 '+x.seen.replace(/[.!?]+$/,'')+'.':'';
+ const reasonBeat=chosen
+  ? chosen[0]+(x.scale==='epic'?' And it was not theirs to carry alone: the outcome could matter to people they had never met, in places far from home.':'')
+  : mission[0]+(x.scale==='epic'?' '+mission[3]:'');
+ const lead=chosen?'':' '+mission[2];
+ const destKnow=known
+  ? 'Of '+to+' they knew only a little: '+known[1]+'. Travelers from there said to '+known[2]+'.'
+  : to
+   ? 'Of '+to+' they knew nothing but travelers\u2019 tales, and no two tales agreed.'
+   : 'Of where the road would take them, they knew nothing but travelers\u2019 tales, and no two tales agreed.';
+ const setOut=fill(pick(openings[x.season],i),'{name}',x.characterName);
+ const bornLine=origin?pick([
+   x.characterName+' was born in '+origin+', and grew up there.',
+   x.characterName+' came from '+origin+', and lived there all their life.',
+   'The whole of '+x.characterName+'\u2019s early life was spent in '+origin+'.',
+   x.characterName+' was '+origin+' born and '+origin+' raised, as the saying goes.'
+  ],i):pick([
+   x.characterName+' was born in a small place on the road they came by, and grew up there.',
+   x.characterName+' came out of a small place on the road they came by, and lived there all their life.',
+   'The whole of '+x.characterName+'\u2019s early life was spent in a small place on the road they came by.',
+   x.characterName+' was born and raised in a small place on the road they came by, as the saying goes.'
+  ],i);
+ return [
+  bornLine+' '+homeTown+visual,
+  pick(kinfolk,i)+lean.fire,
+  'They made their living '+life[0]+'. The work had taught them '+life[1]+'; given a hard job, they could '+life[2]+'.',
+  'The years at home had not all been of one kind. There was '+pick(hardYears,i)+' \u2014 and there were good years too: '+pick(goodYears,i+1)+'.',
+  yearsText+past+lean.bg,
+  setOut+' '+reasonBeat+' That was why, in the end, their journey began: to '+quest+'.'+lead+' '+destKnow+sight
+ ].join('\n\n');
+}
+function status(msg){$('status').textContent=msg;}
+function changes(){return generated&&$('story').value!==lastDraft;}
+const startingAnswers=JSON.stringify(collect());
+function workToLose(){return !!generated||changes()||JSON.stringify(collect())!==startingAnswers;}
+let pageAskAction=null,pageAskReturnFocus=null;
+function closePageAsk(run){
+ const action=pageAskAction,returnFocus=pageAskReturnFocus;
+ pageAskAction=null;pageAskReturnFocus=null;$('pageAsk').hidden=true;
+ if(run&&action)action();
+ else if(returnFocus&&document.contains(returnFocus))returnFocus.focus();
+}
+function askInPage(words,yesWords,noWords,action){
+ pageAskAction=action;pageAskReturnFocus=document.activeElement;
+ $('pageAskWords').textContent=words;
+ $('pageAskYes').textContent=yesWords;
+ $('pageAskNo').textContent=noWords;
+ $('pageAsk').hidden=false;
+ $('pageAskYes').focus();
+}
+$('pageAskYes').addEventListener('click',()=>closePageAsk(true));
+$('pageAskNo').addEventListener('click',()=>closePageAsk(false));
+function show(i,a,move=true,keepQuestId=null,questKey=null){
+ const arrivalDate=a.arrivalDate||todayAtHearth();
+ generated={...a,arrivalDate,season:seasonFor(arrivalDate)};
+ announceNarrator();
+ const label=dateLabel.format(new Date(arrivalDate+'T12:00:00Z'));
+ $('scene').textContent='Arrival: '+label+' · '+generated.season[0].toUpperCase()+generated.season.slice(1);
+ lastDraft=storyFor(generated,i);
+ $('play-note').open=false;$('play-note').hidden=getTrade(generated.formerLife,i)!=='assassin';
+ showBrews(selectBrews(generated,i),generated,i);
+ showQuestOffer(questTrade(generated,i),keepQuestId,questKey);
+ $('story').value=lastDraft;$('story').scrollTop=0;showCard();
+ $('draft-version').hidden=draftNumber===1;
+ $('draft-version').textContent=draftNumber===1?'':'Draft '+draftNumber+' · Same answers, a new telling.';
+ $('empty').hidden=true;$('result').hidden=false;
+ status('Backstory ready.');
+//  voiceAsk();
+ if(move)$('draft-title').focus();
+}
+$('name').addEventListener('input',()=> $('name').setCustomValidity(''));
+/* MAKE ONE UP (the Admin's order, 2026-12-20): the button beside
+   the name field fills it with a made-up Skyrim name. The parts
+   are the game's own, read from the UESP Wiki's Skyrim name
+   lists (Lore:Nord Names and Lore:Nord Names/Male, their Skyrim
+   parts): Nord first names, by the Sex pick, with the family
+   names Skyrim's own families carry; and beside them, at one
+   draw in four, a whole name of one of Skyrim's other peoples,
+   as the game gives it. No name is spelled into being that the
+   game does not hold. The filled name is a plain name in the
+   field — the guest may type over it, and the story, the card,
+   and the character file take it as they take any typed name. */
+const madeNames={
+ femaleNord:['Aela','Aeri','Agna','Alfhild','Alva','Annekke','Angi','Anska','Asta','Astrid','Beitild','Bergritte','Birna','Bodil','Bolfrida','Breya','Brina','Britte','Bryling','Dagny','Danica','Dorthe','Drifa','Eirid','Elisif','Erdi','Evette','Fastred','Fjola','Fralia','Frida','Gerda','Gerdur','Gisli','Grelka','Greta','Haelga','Haran','Hilde','Hjordis','Hrefna','Hulda','Idgrod','Inge','Ingrid','Ingun','Iona','Jordis','Karita','Katla','Lisbet','Lydia','Margret','Mjoll','Narri','Nilsine','Olfina','Rakel','Rikke','Runa','Sigrid','Sissel','Sofie','Sonir','Sorli','Svana','Sylgja','Tekla','Temba','Tilde','Tilma','Tova','Tyra','Una','Uthgerd','Ysolda'],
+ maleNord:['Alvor','Arnbjorn','Arngeir','Asgeir','Balgruuf','Balimund','Beirand','Benor','Bjorlam','Brynjolf','Calder','Dagur','Dengeir','Eorlund','Erik','Farkas','Filnjar','Froki','Galmar','Gorm','Gunnar','Hadvar','Hakon','Halvar','Harald','Hod','Hofgrir','Hogni','Horgeir','Horik','Hrongar','Idolaf','Igmund','Jod','Jon','Jorgen','Joric','Kjeld','Klimmek','Kodlak','Korir','Kraldar','Lars','Leifur','Lod','Logrolf','Mikael','Nils','Odar','Ogmund','Olaf','Olfrid','Onmund','Orgnar','Ralof','Ranmir','Roggi','Rorik','Sigurd','Skjor','Stenvar','Sven','Thadgeir','Thongvor','Torbjorn','Torsten','Torvar','Ulfric','Vald','Vignar','Vilkas','Vorstag','Vulwulf','Wilhelm','Wulfgar','Yngvar'],
+ family:['Battle-Born','Black-Briar','Cruel-Sea','Free-Winter','Gray-Mane','Shatter-Shield','Silver-Blood','Snow-Shod','Stone-Fist','Stormcloak','War-Anvil'],
+ femaleOther:['Sybille Stentor','Muiri','Bothela','Camilla Valerius','Carlotta Valentia','Vittoria Vici','Brelyna Maryon','Aranea Ienith','Jenassa','Taarie','Endarie','Faralda','Niranye','Elenwen','Brelas','Wylandriah','Galathil','Saadia','Rayya','Kerah','Ghorza gra-Bagol','Borgakh the Steel Heart','Atub','Ugor','Ahkari','Shavari','Shahvee','Wujeeta'],
+ maleOther:['Delvin Mallory','Giraud Gemane','Anton Virane','Lucan Valerius','Quintus Navale','Marcurio','Cicero','Revyn Sadri','Romlyn Dreth','Neloth','Ancano','Calcelmo','Ondolemar','Nurelion','Faendal','Malborn','Elrindir','Nazir','Kematu','Amren','Isran','Ghorbash the Iron Hand','Balagog gro-Nolob','Ogol','Mogrul','J’zargo','Kharjo','Ma’dran','Dro’marash','Derkeethus','Veezara','Teinaava','Deekus','Neetrenaza']
+};
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const rollMadeName=()=>{const sex=picked('sex','female');if(Math.random()<.25)return pickOne(sex==='male'?madeNames.maleOther:madeNames.femaleOther);return pickOne(sex==='male'?madeNames.maleNord:madeNames.femaleNord)+' '+pickOne(madeNames.family);};
+$('makeName').addEventListener('click',()=>{const f=$('name');let n=rollMadeName();if(n===f.value)n=rollMadeName();f.value=n;f.dispatchEvent(new Event('input',{bubbles:true}));});
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const a=collect();
+ if(!a.characterName){$('name').setCustomValidity('Enter a character name.');$('name').reportValidity();return;}
+ if(leaningsPickedCount()>3)status('Three is the most the story can lean on — the first three of thy loves stand.');
+ if(changes()){askInPage('Your edited backstory will be replaced with a new draft.','Replace my backstory','Keep my backstory',()=>{version=roll();draftNumber=1;show(version,a);});return;}
+ version=roll();draftNumber=1;show(version,a);
+});
+function fillExample(){
+ $('name').setCustomValidity('');$('name').value='Tova Ashmantle';document.querySelector('input[name="sex"][value="female"]').checked=true;document.querySelector('input[name="agegroup"][value="30-39"]').checked=true;$('work').value='Herbalist';$('goal').value='';$('scale').value='grounded';
+ $('fromPlace').value='Shor’s Stone';$('toPlace').value='Riften';$('experience').value='return';$('seen').value='blue lanterns on an empty wagon';
+ $('look').value='a pine-green cloak stitched with copper thread';
+ $('past').value='Her older brother taught her to read the weather by the way pine needles moved.';
+ document.querySelectorAll('input[name="lean"]').forEach(b=>b.checked=false);$('lean-own').value='';
+ clearAllUntouchedMarks();
+ version=0;draftNumber=1;show(version,collect());
+}
+$('sample').addEventListener('click',()=>{
+ if(!workToLose()){fillExample();return;}
+ askInPage('The example will replace the answers and story you have here.','Replace my answers','Keep my answers',fillExample);
+});
+function makeAnotherDraft(){
+ if(!generated)return;
+ /* A NEW DRAFT BRINGS A NEW QUEST (the Admin's word, 2026-12-19):
+    the quest offered turns to the next one in the round, so the
+    quest and the story of the new draft go together. The guest's
+    own yes or no stands as they set it: a quest taken up is the
+    new draft's quest; one not taken up stays not taken up. */
+ const wasChecked=$('accept-quest').checked;
+ const questKeys=Object.keys(sideQuests);
+ const curKey=questKeys.find(k=>sideQuests[k]===offeredQuest);
+ const nextKey=questKeys[(questKeys.indexOf(curKey)+1)%questKeys.length];
+ version++;draftNumber++;show(version,generated,false,wasChecked?sideQuests[nextKey].id:null,nextKey);
+ status('New draft. Your answers stayed the same.');
+}
+$('reroll').addEventListener('click',()=>{
+ if(!generated)return;
+ if(!changes()){makeAnotherDraft();return;}
+ askInPage('Your edited backstory will be replaced with another draft.','Replace my backstory','Keep my backstory',makeAnotherDraft);
+});
+function clearForNextGuest(){
+ $('form').reset();restoreUntouchedMarks();$('name').setCustomValidity('');$('story').value='';generated=null;lastDraft='';offeredQuest=null;$('accept-quest').checked=false;$('quest-preview').hidden=true;/* voiceReset(); */$('result').hidden=true;$('empty').hidden=false;$('brews').hidden=true;$('brew-picks').replaceChildren();$('brew-picks').hidden=true;$('brew-reality').hidden=true;$('traveler-card').hidden=true;$('brew-summary').textContent='Create a backstory to see the Hearth’s recommendations.';status('Cleared for the next guest.');$('name').focus();
+}
+$('clear').addEventListener('click',()=>{
+ if(!workToLose()){clearForNextGuest();return;}
+ askInPage('Clear these answers and the story for the next guest? Downloads and clipboard copies will not be deleted.','Clear for next guest','Keep what I have',clearForNextGuest);
+});
+function currentStory(){const v=$('story').value.trim();if(!v){status('Enter a backstory first.');$('story').focus();}return v;}
+$('copy').addEventListener('click',async()=>{
+ const v=currentStory();if(!v)return;
+ const all=storyWithQuest(v);
+ try{if(navigator.clipboard){await navigator.clipboard.writeText(all);status('Copied.');return;}}catch(e){}
+ const temp=document.createElement('textarea');
+ temp.value=all;temp.style.position='fixed';temp.style.left='-9999px';temp.readOnly=true;
+ document.body.append(temp);temp.select();
+ let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+ temp.remove();$('copy').focus();
+ status(ok?'Copied.':'Copy is unavailable. Use Save text to keep this story.');
+});
+function download(suffix,mime,value){
+ const url=URL.createObjectURL(new Blob([value],{type:mime}));
+ const a=document.createElement('a');a.href=url;a.download='hearth-character.'+suffix;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);status('Download started: hearth-character.'+suffix);
+}
+$('saveText').addEventListener('click',()=>{const v=currentStory();if(v)download('txt','text/plain;charset=utf-8',generated.characterName+'\n'+$('scene').textContent+'\n\n'+storyWithQuest(v)+'\n');});
+/* Read this to me (the read-back round, 2026-12-19 — the Admin's
+   voices; the timing round, the same day — the Admin's design):
+   the tap on Create backstory is the trigger. At that same
+   moment this page files a voice request with the journal
+   program — the story itself, the character's sex, and the age
+   group — and the standing watch on Muggy's side wakes the
+   maker, who reads the story in the locked voice for the
+   character (a man's voice for a man, a woman's voice for a
+   woman, the voice's age by the age group) and keeps the
+   reading with the character. The button is on the page from
+   the moment the story is there, grayed while the voice is
+   being made, with a line saying so; the page asks the serve
+   road every ten seconds, and when the reading is kept the
+   button takes its working color and the line clears. A story
+   changed in the box is asked for again, as it stands, once
+   the typing settles — the mark of the story rides every ask,
+   so no older draft is ever played as this one. The reading
+   is also the one the Character Page plays for the saved
+   character, by the visit's own road. No device voice is
+   used, anywhere. When the special quest box is checked, the
+   reading carries the quest after the backstory, in the
+   page's order (the Admin's order, 2026-12-19): the story
+   filed with every ask is storyWithQuest's form — the
+   backstory, then "Special quest: <title>" and the quest's
+   own words — and checking or unchecking the box asks again
+   in the new form. Unchecked, the story is filed exactly as
+   it stands, as before. */
+// const VOICE_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
+// /* THE FAST-CHECK WINDOW (the Admin's design, 2026-12-19,
+//    in his form): when this page is opened from the menu,
+//    that open starts a window — the page files a
+//    window-start through the journal program at open, keyed
+//    to a session mark the page makes at open and keeps for
+//    this one run of the page. While a window stands live,
+//    the character voice watch checks the voice roads every
+//    15 seconds; the window runs 30 minutes from the open,
+//    and no longer. Many guests at once means many sessions,
+//    each with its own timer, running side by side; an open
+//    that comes again under the same mark wipes that
+//    session's old timer and starts a fresh 30 minutes.
+//    Leaving by the Back chip files a window-stop, and a
+//    page-hide filing goes too where the device allows it.
+//    Named limit: a closed tab or a lost connection may
+//    never send the stop — that session's window then ends
+//    at its 30 minutes, and no harm rides on it, the checks
+//    being light. Outside a window, the watch's standing
+//    check every 30 seconds continues exactly as it stands;
+//    the window adds the fast checks and takes nothing away. */
+// let bthSession='';
+// try{
+//  bthSession=sessionStorage.getItem('mhBthSession')||'';
+//  if(!bthSession){bthSession='s-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('mhBthSession',bthSession);}
+// }catch(e){bthSession='s-'+Date.now().toString(36);}
+// function fileWindow(kind){
+//  try{
+//   fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(kind==='start'?{windowstart:true,session:bthSession}:{windowstop:true,session:bthSession})}).catch(()=>{});
+//  }catch(e){}
+// }
+// fileWindow('start');
+// window.addEventListener('pagehide',()=>fileWindow('stop'));
+// document.querySelector('.menu-back').addEventListener('click',()=>fileWindow('stop'));
+// function sha256hex(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join(''));}
+/* the locked voices (the Admin's approvals, 2026-12-19; the
+   same picks stand in the Hearth ITIL, entry 3.15, and in the
+   map beside the maker): the voice's age feel by band, and
+   the voice's road name by sex and feel. THE VOICE GOES WITH
+   THE RECORD (the Admin's order, 2026-12-19): the character
+   file this page downloads names its voice by this road name,
+   the voice request it files carries the name, and its asks
+   name it — so the voice that reads the character here is the
+   voice that reads it on the Character Page, and in every
+   making after. */
+const VOICE_FEELS={'under-18':'young','18-29':'young','30-39':'middle','40-49':'middle','50-59':'older','60-69':'older','70-79':'eldest','80-89':'eldest','90+':'eldest'};
+const VOICE_NAMES={female:{young:'Cradling Moon',middle:'Wary Drawbridge',older:'Arch Clock',eldest:'Disapproving Bubble'},male:{young:'Sanguine Bell',middle:'Jaded Scroll',older:'Methodical Cobblestone',eldest:'Weary Driftwood'}};
+function voiceNameFor(sex,band){const s=sex==='male'?'male':'female';return VOICE_NAMES[s][VOICE_FEELS[band]||'middle'];}
+/* THE LOCAL NARRATOR (fix E, 2026-12-22): beside the legacy road name
+   above — which keeps its own meaning for old files and is neither
+   dropped nor reinterpreted — the character also carries the narrator
+   of the seven local voices, picked by the same feel, with the speed
+   step the player marks the feel by. It is named in the downloaded
+   character file as "narrator", and it is announced to the shared
+   player when a story is made, so the backstory is read here in the
+   same voice that stands with the character on the Character Page.
+   Four feels stand but only three men's voices, so a man's older and
+   eldest share one voice and differ by speed alone. This table must
+   match shared/voices.mjs and the Character Page's NARRATORS. */
+const NARRATOR_FEELS={young:1.05,middle:1,older:0.95,eldest:0.9};
+const NARRATORS={female:{young:'heart',middle:'bryony',older:'maeve',eldest:'hadley'},male:{young:'miles',middle:'hugh',older:'edwin',eldest:'edwin'}};
+function localNarratorFor(sex,band){const s=sex==='male'?'male':'female';return NARRATORS[s][VOICE_FEELS[band]||'middle'];}
+function announceNarrator(){if(!generated)return;const sex=generated.sex||'female',band=generated.ageGroup||'30-39';const detail={voice:localNarratorFor(sex,band),speed:NARRATOR_FEELS[VOICE_FEELS[band]||'middle'],sex,ageGroup:band};window.hearthCharacterVoice=detail;try{document.dispatchEvent(new CustomEvent('hearth-narration-character',{detail}));}catch(e){}}
+// const voiceBtn=$('readMe'),voiceNoteEl=$('voiceNote'),voicePlayerEl=$('voicePlayer');
+// let voiceHash='',voiceState='idle',voiceBlobUrl='',voiceTimer=null,voiceTries=0,voiceEditTimer=null;
+// function voiceStopPoll(){if(voiceTimer){clearInterval(voiceTimer);voiceTimer=null;}}
+// function voiceSetMaking(){voiceState='making';voiceBtn.disabled=true;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent='Thy voice is being made — this button will light when the reading is ready.';}
+// function voiceSetReady(){voiceState='ready';voiceStopPoll();voiceBtn.disabled=false;voiceBtn.classList.add('voiceready');voiceNoteEl.textContent='Thy voice is ready — tap to hear thy story.';}
+// function voiceSetFailed(msg){voiceState='failed';voiceStopPoll();voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent=msg;}
+// function voiceReset(){voiceStopPoll();if(voiceEditTimer){clearTimeout(voiceEditTimer);voiceEditTimer=null;}voiceHash='';voiceState='idle';voiceTries=0;if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent='';voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');}
+// function voiceAsk(){
+//  /* the reading is the backstory, and — when the quest box is
+//     checked — the accepted quest after it, in the page's order
+//     (the Admin's order, 2026-12-19): the story filed with the
+//     voice request is storyWithQuest's form, so the maker reads
+//     the quest's own words after the story, and a story with no
+//     quest taken up is filed exactly as it stands */
+//  const v=storyWithQuest($('story').value.trim());
+//  if(!v||!generated)return;
+//  sha256hex(v).then(hash=>{
+//   if(hash===voiceHash&&(voiceState==='making'||voiceState==='ready'))return;
+//   voiceHash=hash;voiceTries=0;
+//   if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}
+//   voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');
+//   voiceSetMaking();
+//   const body={voicerequest:true,name:generated.characterName,arrival:generated.arrivalDate,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39'),story:v};
+//   fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+//   .then(r=>r.json().catch(()=>null))
+//   .then(j=>{
+//    if(voiceHash!==hash)return;
+//    if(!j||!j.ok){voiceSetFailed('Thy voice could not be asked for — the road did not take the ask. Tap the button to ask again.');return;}
+//    voicePoll();
+//   })
+//   .catch(()=>{if(voiceHash===hash)voiceSetFailed('Thy voice could not be asked for — the road did not answer. Tap the button to ask again.');});
+//  });
+// }
+// function voicePoll(){
+//  voiceStopPoll();
+//  const poll=()=>{
+//   if(voiceState!=='making'||!generated)return;
+//   voiceTries++;
+//   fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:true,name:generated.characterName,arrival:generated.arrivalDate,hash:voiceHash,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39')})})
+//   .then(r=>{
+//    const ct=r.headers.get('Content-Type')||'';
+//    if(r.ok&&ct.indexOf('audio')===0)return r.blob().then(b=>{if(voiceState!=='making')return;voiceBlobUrl=URL.createObjectURL(b);voiceSetReady();});
+//    if(r.status===409){voiceSetFailed('The voice at the Hearth reads a story that does not match this one. Tap the button, and the voice will be asked for this story.');return;}
+//    if(voiceTries>=90)voiceSetFailed('Thy voice is taking longer than is usual, and it is still being made. Tap the button in a little while, and it will ask again.');
+//   })
+//   .catch(()=>{if(voiceTries>=90)voiceSetFailed('Thy voice could not be asked for — the road did not answer. Tap the button to ask again.');});
+//  };
+//  poll();
+//  voiceTimer=setInterval(poll,10000);
+// }
+// voiceBtn.addEventListener('click',()=>{
+//  if(voiceState==='ready'&&voiceBlobUrl){voicePlayerEl.src=voiceBlobUrl;voicePlayerEl.hidden=false;voiceNoteEl.textContent='';voicePlayerEl.play();return;}
+//  if(voiceState==='failed'||voiceState==='idle')voiceAsk();
+// });
+// $('story').addEventListener('input',()=>{
+//  if(voiceEditTimer)clearTimeout(voiceEditTimer);
+//  voiceEditTimer=setTimeout(()=>{if(generated)voiceAsk();},2500);
+// });
+$('savePrintable').addEventListener('click',()=>{
+ const v=currentStory();if(!v||!generated)return;
+ const d=document.implementation.createHTMLDocument('Mogollon’s Hearth · '+generated.characterName);
+ d.documentElement.lang='en';
+ const meta=d.createElement('meta');meta.name='viewport';meta.content='width=device-width,initial-scale=1';d.head.append(meta);
+ d.head.append(d.importNode(document.querySelector('style'),true));
+ const m=d.createElement('main');d.body.append(m);
+ const story=d.createElement('section'),h=d.createElement('h1'),text=d.createElement('p');
+ h.textContent=generated.characterName+' · The road through Skyrim';text.style.whiteSpace='pre-wrap';text.textContent=storyWithQuest(v);story.append(h,text);
+ const quest=selectedQuest();
+ if(quest){const note=d.createElement('p');note.textContent='The clues are fictional. Nothing is hidden at the stop.';story.append(note);}
+ m.append(story);
+ const picks=d.importNode($('brews'),true);m.append(picks);
+ const card=d.importNode($('traveler-card'),true);m.append(card);
+ const controls=card.querySelector('.card-controls');controls.querySelector('#card-front-button').remove();controls.querySelector('#card-back-button').remove();
+ card.querySelector('#card-front').hidden=false;card.querySelector('#card-back').hidden=false;
+ const script=d.createElement('script');
+ script.textContent="document.getElementById('print-card').onclick=function(){document.body.classList.add('print-card');window.print()};window.addEventListener('afterprint',function(){document.body.classList.remove('print-card')});";
+ d.body.append(script);
+ download('html','text/html;charset=utf-8','<!doctype html>'+d.documentElement.outerHTML);
+});
+$('saveJson').addEventListener('click',()=>{const v=currentStory();if(!v)return;
+ const {characterName,sex,ageGroup,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings}=generated;
+ const bundle=cardBundle();
+ download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',voice:voiceNameFor(sex||'female',ageGroup||'30-39'),narrator:localNarratorFor(sex||'female',ageGroup||'30-39'),backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings:leanings||[]}},null,2)+'\n');
+});
+
+document.addEventListener('hearth-narration-request', ev=>{if(ev.detail.id==='guest-story'&&generated&&!$('result').hidden){const v=$('story').value.trim();const fields=[['Character',generated.characterName],['Sex',generated.sex],['Age group',generated.ageGroup],['Former life',generated.formerLife],['Purpose',generated.reasonForTravel],['Appearance',generated.appearance],['Past',generated.pastDetail],['Origin',generated.origin],['Destination',generated.destination],['Experience',generated.experience],['Scale',generated.scale],['Sights',generated.seen],['Leanings',Array.isArray(generated.leanings)?generated.leanings.join(', '):generated.leanings]];const answers=fields.filter(([,value])=>value).map(([label,value])=>label+': '+value+'.').join(' ');if(v)ev.detail.provide({title:'Your backstory',text:[answers,$('scene').textContent,storyWithQuest(v)].filter(Boolean).join('\n\n')});}});
+</script>
+<script type="module" src="../hearth-adapter.mjs" data-hearth-family="before"></script><script type="module" src="../../shared/narration.mjs"></script></body>
+</html>
