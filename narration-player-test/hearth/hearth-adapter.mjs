@@ -1,6 +1,11 @@
 // Muse handoff: import after the original page script; no global overrides or remote requests.
 // Assign page family in the script tag: data-hearth-family="menu|help|before|gilded|brews|build|prop|inventory|buildhelp|gildedhelp|testhelp".
 const family=[...document.querySelectorAll('script[data-hearth-family]')].find(x=>x.src===import.meta.url)?.dataset.hearthFamily;
+// Toolbar wording while this page has no reading section standing yet
+// (fix J, 2026-12-22): the shared player shows this line on its toolbar in
+// place of its standing hint. Only the Before the Hearth family has a
+// sharper reason; every other family leaves the player's generic line.
+if(family==='before')window.hearthEmptyHint='Make a backstory first — then Listen reads it to you.';
 const qs=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
 const title=(el,fallback='Section')=>txt(el?.querySelector('h1,h2,h3,h4'))||fallback;
 const providers=new Map();

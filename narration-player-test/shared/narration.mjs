@@ -4,6 +4,8 @@ import {VOICES, narratorFor} from './voices.mjs';
 const MARK='[data-hearth-narrate]';
 const EXCLUDE='[data-hearth-exclude],[data-hearth-private],[data-hn-ui],form,input,textarea,select,option,button,script,style,template,noscript,nav,header,footer,aside,[role="navigation"],[role="menu"],[role="dialog"],[hidden],[inert],[aria-hidden="true"],[contenteditable]:not([contenteditable="false"]),svg,canvas,iframe,video,audio';
 const BLOCK='address,article,blockquote,dd,details,div,dl,dt,figcaption,h1,h2,h3,h4,h5,h6,li,main,ol,p,pre,section,summary,table,td,th,tr,ul';
+const STANDING_HINT='Speech is generated on this device. A newly selected voice may take a moment to load.';
+const EMPTY_HINT='Nothing to read on this page yet.';
 const cleanText=t=>t.replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{2,}/g,'\n').trim();
 function visible(el){
  if(!el||el.closest(EXCLUDE))return false;
@@ -122,15 +124,21 @@ function boot(){
  function btn(name,icon,fn,aria=name){const b=make('button',{type:'button','class':'hn-control','aria-label':aria});const sym=make('span',{'class':'hn-symbol'});sym.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="currentColor">'+icons[icon]+'</svg>';b.append(sym,make('span',{'class':'hn-word'},name));b.addEventListener('click',fn);mainControls.append(b);return b;}
  const show=()=>player.classList.add('hn-open');const hide=()=>player.classList.remove('hn-open');
  let ctx,worker,src,srcAt=0,sourceBase=0,queue=[],ti=0,pi=0,request=0,epoch=0,voice='hugh',full=false,playing=false,complete=false,begun=false,first=0,loadAt=0,stalled=false,buffers=[],duration=0,pos=0;
- let trackCount=0,wholeCount=0,idleWorkerTimer;
+ let trackCount=0,wholeCount=0,idleWorkerTimer,loadTimer;
  let speed=1,characterVoice='';
  const state=make('p',{'class':'hn-status','role':'status','aria-live':'polite'},'Choose a narrator, then select a section or listen to the whole page.');
  const detail=make('p',{'class':'hn-detail'},'No audio generated yet.');
- const hint=make('span',{'class':'hn-hint'},'Speech is generated on this device. A newly selected voice may take a moment to load.');
+ const hint=make('span',{'class':'hn-hint'},STANDING_HINT);
  function displayVoice(){return VOICES[voice].name;}
  function elapsed(){return src?Math.min(duration,sourceBase+ctx.currentTime-srcAt):pos;}
  function refreshStatus(){
   allButton.disabled=!wholeCount;
+  // While no reading section stands on the page, the hint line carries the
+  // reason instead of the standing hint (fix J, 2026-12-22): a page family
+  // may supply its own wording through window.hearthEmptyHint (the hearth
+  // adapter does for the Before the Hearth page); otherwise the generic
+  // line stands. Once a section stands, the standing hint returns.
+  hint.textContent=wholeCount?STANDING_HINT:((typeof window.hearthEmptyHint==='string'&&window.hearthEmptyHint)||EMPTY_HINT);
   resumeButton.disabled=playing||!queue.length;
   pauseButton.disabled=!playing;
   stopButton.disabled=!begun&&!queue.length;
@@ -143,10 +151,15 @@ function boot(){
  }
  function stopSource(){if(src){pos=elapsed();src.onended=null;try{src.stop()}catch{}src=null;}}
  function clearAudio(){stopSource();buffers=[];duration=0;pos=0;}
- function killWorker(){clearTimeout(idleWorkerTimer);worker?.terminate();worker=null;request++;}
+ function killWorker(){clearTimeout(idleWorkerTimer);clearTimeout(loadTimer);worker?.terminate();worker=null;request++;}
+ // Load limit for one part (fix J, 2026-12-22): once a reading part is
+ // posted to the worker, a status, chunk, or error must arrive within 30
+ // seconds; each arrival re-arms the limit. A worker that never answers
+ // ends in the standing error path instead of a silent wait.
+ function armLoadTimer(){clearTimeout(loadTimer);loadTimer=setTimeout(()=>fail('The voice did not answer on this device.'),30000);}
  function stop(){epoch++;playing=false;begun=false;clearAudio();killWorker();complete=false;queue=[];ti=pi=0;state.textContent='Stopped.';refreshStatus();hide();}
  function fail(msg){epoch++;playing=false;begun=false;clearAudio();killWorker();complete=false;state.textContent='Narration unavailable: '+String(msg).slice(0,250);refreshStatus();}
- function finish(){playing=false;begun=false;pos=duration;buffers=[];clearTimeout(idleWorkerTimer);idleWorkerTimer=setTimeout(killWorker,120000);state.textContent=full?'Finished reading the whole page. Select Play to replay.':'Finished reading this section. Select Play to replay.';refreshStatus();}
+ function finish(){playing=false;begun=false;pos=duration;buffers=[];clearTimeout(idleWorkerTimer);clearTimeout(loadTimer);idleWorkerTimer=setTimeout(killWorker,120000);state.textContent=full?'Finished reading the whole page. Select Play to replay.':'Finished reading this section. Select Play to replay.';refreshStatus();}
  function pump(){
   if(!playing||!ctx||src||!begun)return;
   const b=buffers.find(x=>x.start+x.buffer.duration>pos+.005);
@@ -164,11 +177,12 @@ function boot(){
  function getWorker(){
   const w=new Worker(new URL('./reader-worker.mjs',import.meta.url),{type:'module',credentials:'omit'});w.onmessage=({data:d})=>{
    if(worker!==w||d.id!==request||!begun)return;
-   if(d.type==='status'){if(playing)state.textContent=d.message;}
+   if(d.type==='status'){armLoadTimer();if(playing)state.textContent=d.message;}
    else if(d.type==='chunk'){
     if(!(d.wave instanceof Float32Array)||!d.wave.length||d.wave.length>24000*120||duration+d.wave.length/24000>1800){fail('Invalid audio chunk');return;}
+    armLoadTimer();
     const b=ctx.createBuffer(1,d.wave.length,24000);b.copyToChannel(d.wave,0);buffers.push({start:duration,buffer:b});duration+=b.duration;pump();refreshStatus();
-   }else if(d.type==='done'){complete=true;pump();refreshStatus();}
+   }else if(d.type==='done'){clearTimeout(loadTimer);complete=true;pump();refreshStatus();}
    else if(d.type==='error')fail(d.message);
   };
   w.onerror=e=>{if(worker===w)fail(e.message||'Local worker could not start.');};return w;
@@ -180,7 +194,7 @@ function boot(){
    if(worker&&!complete)killWorker();clearAudio();
    ti=i;pi=p;complete=false;first=0;loadAt=performance.now();stalled=false;playing=true;begun=true;request++;
    state.textContent='Preparing '+displayVoice()+' on this device…';refreshStatus();
-   worker??=getWorker();worker.postMessage({type:'read',id:request,voice,speed,text:queue[ti].parts[pi]});
+   worker??=getWorker();worker.postMessage({type:'read',id:request,voice,speed,text:queue[ti].parts[pi]});armLoadTimer();
   }catch(e){fail(e.message);}
  }
  async function start(tracks,readAll){
