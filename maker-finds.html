@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-hearth-secondary="maker" lang="en">
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="hammer-icon-32.png">
@@ -66,6 +66,7 @@ p { line-height: 1.55; }
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="shared/narration.css">
 </head>
 <body>
   <a class="mh-help-tab" href="help-makerfinds.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
@@ -181,5 +182,6 @@ fetch('maker-finds-data.json').then(function (r) { if (!r.ok) throw new Error('r
   }
 })();
 </script>
+<script type="module" src="secondary-adapter.mjs"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-hearth-secondary="status" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,6 +75,7 @@
   .legendrow { font-size: 14px; line-height: 1.3; margin: 0 0 3px; text-align: left; }
   .chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
 </style>
+<link rel="stylesheet" href="shared/narration.css">
 </head>
 <body>
 <!-- The Update button (Clay's order, 2026-12-18; what it does set
@@ -897,5 +898,6 @@ function waitMore(code, tries) {
 updateBtn.addEventListener('click', askForUpdate);
 loadAndDraw();
 </script>
+<script type="module" src="secondary-adapter.mjs"></script>
 </body>
 </html>
