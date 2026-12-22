@@ -93,12 +93,15 @@ a.mh-addbtn.mh-added{background:#33240d !important;color:#e8b34b !important;bord
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="./shared/narration.css">
 </head><body id="top">
+<div data-hearth-player></div>
 <p><a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a></p>
-<h1>Trails and Finds in the Holds</h1>
+<section data-hearth-narrate="trails-introduction" data-hearth-title="Trails and Finds in the Holds"><h1>Trails and Finds in the Holds</h1>
 <p class="flavor">Trails, parks, and sights — in the high country and beyond it, each with its code and its road.</p>
-<p><strong>Version 2.6</strong></p><p style="border:1px solid #6b5320;border-radius:8px;padding:10px 14px">Traveler, this page is new — the first of its kind made for the Hearth, and its maker is new to the making of trail pages. Some things here can surely be made better. If you see a thing that could be better, tell the Hearth and name the place, or give the short code that stands right after the place’s name — like C31. Every place on this page carries its own code. The Suggest a Trail or an Outlook box below is one road for word to reach us. Walk soft, and leave each gate as you found it.</p>
+<p data-hearth-exclude><strong>Version 2.6</strong></p><p data-hearth-exclude style="border:1px solid #6b5320;border-radius:8px;padding:10px 14px">Traveler, this page is new — the first of its kind made for the Hearth, and its maker is new to the making of trail pages. Some things here can surely be made better. If you see a thing that could be better, tell the Hearth and name the place, or give the short code that stands right after the place’s name — like C31. Every place on this page carries its own code. The Suggest a Trail or an Outlook box below is one road for word to reach us. Walk soft, and leave each gate as you found it.</p>
 <p>Traveler, the Holds' country lies open before you — 176 roads and wonders, each with its ride from the Hearth's own door, told true where it is measured.</p>
+</section>
 <h2>Choose Your Path</h2>
 <div id="finder"></div>
 <p class="ownword">Or write a word of your own — for this visit only; your word is not saved to the page: <input id="ownword" type="text" placeholder="your word"> <button id="addword" type="button">Add it</button> <span id="ownchips"></span></p>
@@ -109,12 +112,12 @@ a.mh-addbtn.mh-added{background:#33240d !important;color:#e8b34b !important;bord
 <div class="suggest"><h3>Suggest a Trail or an Outlook</h3>
 <p>Know a road or a wonder that should stand on this page? Write its name, and the button will run a Google search for it in a new tab, so you may see what the world says of it.</p>
 <input id="sug" type="text" placeholder="Name the trail or place"> <button id="sugbtn" type="button">Search Google for it</button></div>
-<main id="trails-root"><p class="reader-loading" id="trails-loading">The trails are on their way — the ledger is a heavy book, and its pages are brought in a few at a time.</p></main>
+<p id="narration-ledger-status" data-hearth-exclude role="status">Loading destination descriptions. Whole-page narration includes only destinations already loaded and visible.</p><main id="trails-root"><p class="reader-loading" id="trails-loading">The trails are on their way — the ledger is a heavy book, and its pages are brought in a few at a time.</p></main>
 
-<section><h2>The Law of the Holds — Leave No Trace</h2>
+<section data-hearth-narrate="trails-leave-no-trace" data-hearth-title="The Law of the Holds — Leave No Trace"><h2>The Law of the Holds — Leave No Trace</h2>
 <p>Look all you like. Take all the pictures you like. Carry the tale home and tell it well. Then leave each place as you found it, whole and clean.</p></section>
 
-<dialog id="talebox">
+<dialog id="talebox" data-hearth-private>
 <h3>Leave a tale</h3>
 <p>Your name comes from your character page — there is no name to type here. Just tell your tale.</p>
 <label>Your tale, in your own words<textarea id="taletext" rows="5"></textarea></label>
@@ -329,6 +332,7 @@ window.mhFetchRetry = mhFetchRetry;
   var PAGE_SIZE = 50;
   var root = document.getElementById('trails-root');
   function showReadError() {
+    document.getElementById('narration-ledger-status').textContent = 'Destination records unavailable. Only introductory material can be read.';
     root.innerHTML = '<p class="reader-error">' + "The ledger can't be reached just now — a flash flood blocks the road ahead. Try again in a little while." + '</p>';
   }
   function dropLoading() {
@@ -356,6 +360,22 @@ window.mhFetchRetry = mhFetchRetry;
       var grid = gridFor(part);
       while (i < stop) {
         grid.insertAdjacentHTML('beforeend', queue[i]);
+        /* BEGIN Hearth local narration adapter: annotate public description as soon as it loads. */
+        var addedCard = grid.lastElementChild;
+        var body = addedCard && addedCard.querySelector('.cardbody');
+        var heading = body && body.querySelector('h3');
+        var code = heading && heading.querySelector('.trailcode');
+        if (body && heading && code) {
+          var id = code.textContent.trim().replace(/[^A-Za-z0-9-]/g, '');
+          if (id) {
+            body.setAttribute('data-hearth-narrate', 'trail-' + id);
+            body.setAttribute('data-hearth-title', heading.textContent.trim());
+            body.querySelectorAll('.links,.mapline,.talebtn,.mh-addstack,.mh-addbtn,.mh-noroad').forEach(function (node) {
+              node.setAttribute('data-hearth-exclude','');
+            });
+          }
+        }
+        /* END Hearth local narration adapter */
         i++;
       }
       /* pictures below the fold need not be worked out by the
@@ -403,6 +423,7 @@ window.mhFetchRetry = mhFetchRetry;
     });
     chain.then(function () {
       if (!landed) { showReadError(); return; }
+      document.getElementById('narration-ledger-status').textContent = landed === names.length ? 'All destination records loaded. Whole-page narration includes the visible destinations only.' : 'Some destination records could not be loaded. Whole-page narration includes only the visible records that loaded.';
       if (window.startTrails) { window.startTrails(); }
     });
   }).catch(function (err) { mhErrLog('reading the ledger index (trails-data-index.json)', err, 'the data could not be reached; the page shows its standing words and goes on'); showReadError(); });
@@ -411,4 +432,21 @@ window.mhFetchRetry = mhFetchRetry;
   <!-- THE HELP TAB: the band-aid door to the help page, opening
        it at this page's own part (the help round, 2026-12-13). -->
   <a class="mh-help-tab" href="help.html?from=trails#picking" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<script>
+/* Hearth narration: journal controls are injected after a card arrives.
+   They remain visible and functional, but never become words in a narration. */
+(function(){
+  var root=document.getElementById('trails-root');
+  function markJournalControls(){
+    root.querySelectorAll('.mh-addstack,.mh-addbtn,.mh-noroad').forEach(function(el){
+      if(!el.hasAttribute('data-hearth-exclude')) el.setAttribute('data-hearth-exclude','');
+    });
+  }
+  if(root){
+    markJournalControls();
+    new MutationObserver(markJournalControls).observe(root,{childList:true,subtree:true});
+  }
+})();
+</script>
+<script type="module" src="./shared/narration.mjs"></script>
 </body></html>

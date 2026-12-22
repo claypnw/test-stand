@@ -244,6 +244,7 @@
   .importshow p{margin:0 0 8px;font-size:16px;line-height:1.45}
   .importshow .btn{margin-top:4px}
 </style>
+  <link rel="stylesheet" href="./shared/narration.css">
 </head>
 <body>
   <a class="menu-back" id="backBtn" href="journal-menu.html">&larr; Back</a>
@@ -259,6 +260,7 @@
   <button type="button" id="codeChip" hidden></button>
   <h1>The Character Page</h1>
   <p class="sub">Tell it true — these are the names the story will know you by.</p>
+  <div data-hearth-player></div>
 
   <div class="note">No lock stands upon this page. You may change it at any hour, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this device — and at the Hearth too, when you save it there with the button below, so it can be fetched on any device you open.</div>
 
@@ -451,7 +453,7 @@
     return { name:"", byname:"", from:"", going:"", portrait:"",
              book:false, govname:"", email:"",
              sex:"female", ageGroup:"30-39",
-             voice:"Wary Drawbridge",
+             voice:"Wary Drawbridge", narrator:"bryony",
              backstory:"", backstoryQuest:null, backstoryPicks:[], extraQuests:[] };
   }
   function read(){
@@ -613,6 +615,7 @@
     settleShape();
     if(partyShape !== shapeBefore) save();
     if(settleBook()) save();
+    if(settleNarrator()) save();
     saveLines = [];
     cardsEl.innerHTML = "";
     /* one card stands: the page's one character (the first
@@ -698,11 +701,11 @@
      Before the Hearth — the carried reading itself, fetched
      by the story's own mark, never a new making in another
      voice. */
-  function sha256hex(text){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text))).then(function(buf){
-      return Array.from(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
-    });
-  }
+//   function sha256hex(text){
+//     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text))).then(function(buf){
+//       return Array.from(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+//     });
+//   }
   /* the story the voice reads for a character (the Admin's
      order, 2026-12-19): the backstory, and — when the character
      carries a special quest taken up Before the Hearth — the
@@ -712,133 +715,133 @@
      alone, exactly as before. Every ask, mark, and request on
      this page is made over this form, so the reading kept at
      the Hearth is the reading this page asks for. */
-  function voiceStoryOf(c){
-    var s = String(c.backstory || "");
-    var q = c.backstoryQuest;
-    if(q && q.title && q.storyText) s += "\n\nSpecial quest: " + q.title + "\n" + q.storyText;
-    return s;
-  }
+//   function voiceStoryOf(c){
+//     var s = String(c.backstory || "");
+//     var q = c.backstoryQuest;
+//     if(q && q.title && q.storyText) s += "\n\nSpecial quest: " + q.title + "\n" + q.storyText;
+//     return s;
+//   }
   /* the story whose voice the bring-in tap asked for, and its
      place; set by applyImport before the card is drawn again */
-  var voiceMakingStory = null;
-  var voiceMakingIndex = -1;
-  var voiceTimers = {};
-  function voiceBlock(c, idx){
-    var wrap = el("div", "bvoice");
-    var btn = el("button", null, "Read this to me");
-    btn.type = "button";
-    var note = el("p", "vnote", "");
-    var player = null;
-    var blobUrl = "";
-    var mode = (voiceMakingStory !== null && idx === voiceMakingIndex &&
-                voiceStoryOf(c) === voiceMakingStory) ? "making" : "ask";
-    function playBlob(){
-      if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
-      player.src = blobUrl;
-      note.textContent = "";
-      player.play();
-    }
-    function askNow(){
-      var key = visitKey();
-      var code = loadCode();
-      if(key.missing || !code){
-        note.textContent = "Save thy visit at the Hearth first \u2014 thy voice is made from the story as it is saved there.";
-        return;
-      }
-      note.textContent = "Asking the Hearth for thy voice\u2026";
-      sha256hex(voiceStoryOf(c)).then(function(hash){
-        return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice }) });
-      }).then(function(r){
-        var ct = r.headers.get("Content-Type") || "";
-        if(r.ok && ct.indexOf("audio") === 0){
-          return r.blob().then(function(b){
-            if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
-            player.src = URL.createObjectURL(b);
-            note.textContent = "";
-            player.play();
-          });
-        }
-        return r.json().then(function(j){
-          if(r.status === 404) note.textContent = "Thy voice is not made yet. The ask for it goes out at the bring-in, and for a story set here, when the visit is saved \u2014 and the making takes a little while. Try again soon.";
-          else if(r.status === 409) note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
-          else note.textContent = (j && j.error) || "Thy voice could not be asked for. Try again in a little while.";
-        }, function(){ note.textContent = "Thy voice could not be asked for. Try again in a little while."; });
-      }).catch(function(e){
-        mhErrLog("asking for the character's voice", e, "the ask was answered in plain words on the page and the page went on");
-        note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Try again in a little while.";
-      });
-    }
-    btn.addEventListener("click", function(){
-      if(mode === "ready"){ playBlob(); return; }
-      if(mode === "ask"){ askNow(); }
-    });
-    if(mode === "making"){
-      btn.disabled = true;
-      note.textContent = "Thy voice is being made \u2014 this button will light when the reading is ready.";
-      if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
-      var tries = 0;
-      var poll = function(){
-        if(mode !== "making") return;
-        tries++;
-        sha256hex(voiceStoryOf(c)).then(function(hash){
-          var key = visitKey();
-          var code = loadCode();
-          var body;
-          if(!key.missing && key.pin && code){
-            body = { voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice };
-          } else {
-            var ar = "";
-            try { ar = localStorage.getItem(START_KEY) || ""; } catch(e){ ar = ""; }
-            body = { voice: true, name: c.name, arrival: ar, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice };
-          }
-          return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body) });
-        }).then(function(r){
-          if(mode !== "making") return;
-          var ct = r.headers.get("Content-Type") || "";
-          if(r.ok && ct.indexOf("audio") === 0){
-            return r.blob().then(function(b){
-              if(mode !== "making") return;
-              blobUrl = URL.createObjectURL(b);
-              mode = "ready";
-              if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
-              if(voiceMakingStory === voiceStoryOf(c)){ voiceMakingStory = null; voiceMakingIndex = -1; }
-              btn.disabled = false;
-              btn.classList.add("voiceready");
-              note.textContent = "Thy voice is ready \u2014 tap to hear thy story.";
-            });
-          }
-          if(r.status === 409){
-            mode = "ask";
-            if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
-            btn.disabled = false;
-            note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
-            return;
-          }
-          if(tries >= 90){
-            mode = "ask";
-            if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
-            btn.disabled = false;
-            note.textContent = "Thy voice is taking longer than is usual, and it is still being made. Tap the button in a little while, and it will ask again.";
-          }
-        }).catch(function(){
-          if(tries >= 90 && mode === "making"){
-            mode = "ask";
-            if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
-            btn.disabled = false;
-            note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Tap the button to ask again.";
-          }
-        });
-      };
-      poll();
-      voiceTimers[idx] = setInterval(poll, 10000);
-    }
-    wrap.appendChild(btn);
-    wrap.appendChild(note);
-    return wrap;
-  }
-
+//   var voiceMakingStory = null;
+//   var voiceMakingIndex = -1;
+//   var voiceTimers = {};
+//   function voiceBlock(c, idx){
+//     var wrap = el("div", "bvoice");
+//     var btn = el("button", null, "Read this to me");
+//     btn.type = "button";
+//     var note = el("p", "vnote", "");
+//     var player = null;
+//     var blobUrl = "";
+//     var mode = (voiceMakingStory !== null && idx === voiceMakingIndex &&
+//                 voiceStoryOf(c) === voiceMakingStory) ? "making" : "ask";
+//     function playBlob(){
+//       if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
+//       player.src = blobUrl;
+//       note.textContent = "";
+//       player.play();
+//     }
+//     function askNow(){
+//       var key = visitKey();
+//       var code = loadCode();
+//       if(key.missing || !code){
+//         note.textContent = "Save thy visit at the Hearth first \u2014 thy voice is made from the story as it is saved there.";
+//         return;
+//       }
+//       note.textContent = "Asking the Hearth for thy voice\u2026";
+//       sha256hex(voiceStoryOf(c)).then(function(hash){
+//         return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+//           body: JSON.stringify({ voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice }) });
+//       }).then(function(r){
+//         var ct = r.headers.get("Content-Type") || "";
+//         if(r.ok && ct.indexOf("audio") === 0){
+//           return r.blob().then(function(b){
+//             if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
+//             player.src = URL.createObjectURL(b);
+//             note.textContent = "";
+//             player.play();
+//           });
+//         }
+//         return r.json().then(function(j){
+//           if(r.status === 404) note.textContent = "Thy voice is not made yet. The ask for it goes out at the bring-in, and for a story set here, when the visit is saved \u2014 and the making takes a little while. Try again soon.";
+//           else if(r.status === 409) note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
+//           else note.textContent = (j && j.error) || "Thy voice could not be asked for. Try again in a little while.";
+//         }, function(){ note.textContent = "Thy voice could not be asked for. Try again in a little while."; });
+//       }).catch(function(e){
+//         mhErrLog("asking for the character's voice", e, "the ask was answered in plain words on the page and the page went on");
+//         note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Try again in a little while.";
+//       });
+//     }
+//     btn.addEventListener("click", function(){
+//       if(mode === "ready"){ playBlob(); return; }
+//       if(mode === "ask"){ askNow(); }
+//     });
+//     if(mode === "making"){
+//       btn.disabled = true;
+//       note.textContent = "Thy voice is being made \u2014 this button will light when the reading is ready.";
+//       if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//       var tries = 0;
+//       var poll = function(){
+//         if(mode !== "making") return;
+//         tries++;
+//         sha256hex(voiceStoryOf(c)).then(function(hash){
+//           var key = visitKey();
+//           var code = loadCode();
+//           var body;
+//           if(!key.missing && key.pin && code){
+//             body = { voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice };
+//           } else {
+//             var ar = "";
+//             try { ar = localStorage.getItem(START_KEY) || ""; } catch(e){ ar = ""; }
+//             body = { voice: true, name: c.name, arrival: ar, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice };
+//           }
+//           return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+//             body: JSON.stringify(body) });
+//         }).then(function(r){
+//           if(mode !== "making") return;
+//           var ct = r.headers.get("Content-Type") || "";
+//           if(r.ok && ct.indexOf("audio") === 0){
+//             return r.blob().then(function(b){
+//               if(mode !== "making") return;
+//               blobUrl = URL.createObjectURL(b);
+//               mode = "ready";
+//               if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//               if(voiceMakingStory === voiceStoryOf(c)){ voiceMakingStory = null; voiceMakingIndex = -1; }
+//               btn.disabled = false;
+//               btn.classList.add("voiceready");
+//               note.textContent = "Thy voice is ready \u2014 tap to hear thy story.";
+//             });
+//           }
+//           if(r.status === 409){
+//             mode = "ask";
+//             if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//             btn.disabled = false;
+//             note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
+//             return;
+//           }
+//           if(tries >= 90){
+//             mode = "ask";
+//             if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//             btn.disabled = false;
+//             note.textContent = "Thy voice is taking longer than is usual, and it is still being made. Tap the button in a little while, and it will ask again.";
+//           }
+//         }).catch(function(){
+//           if(tries >= 90 && mode === "making"){
+//             mode = "ask";
+//             if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//             btn.disabled = false;
+//             note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Tap the button to ask again.";
+//           }
+//         });
+//       };
+//       poll();
+//       voiceTimers[idx] = setInterval(poll, 10000);
+//     }
+//     wrap.appendChild(btn);
+//     wrap.appendChild(note);
+//     return wrap;
+//   }
+// 
   /* THE QUEST BOX ON THIS PAGE (the Admin's order, 2026-12-19):
      the whole quest box moves forward into the character build.
      Whenever the character standing on the page carries a
@@ -983,7 +986,14 @@
     for(var i=0;i<parts.length;i++){
       if(parts[i]) box.appendChild(el("p", null, parts[i]));
     }
-    box.appendChild(voiceBlock(c, idx));
+    // box.appendChild(voiceBlock(c, idx)); // Legacy Muse remote playback, retained for review.
+    // Approved local scope: the visible default Mysterious Stranger or imported fictional story and its accepted original special quest.
+    // No identity/PIN/code, contact fields, linked traveler names, extras, potion cards or raw storage.
+    if(typeof c.backstory === "string" && c.backstory.trim()){
+      box.setAttribute("data-hearth-narrate", "character-backstory-" + idx);
+      box.setAttribute("data-hearth-title", "Thy backstory");
+      box.setAttribute("data-hearth-provider", "");
+    }
     if(c.backstoryQuest){
       box.appendChild(questBox(c));
     }
@@ -2058,6 +2068,41 @@
       if(VOICE_NAMES[s][f] === name) return true; } }
     return false;
   }
+  /* THE LOCAL NARRATOR (fix E, 2026-12-22): the narrator for the seven
+     local voices of the shared player, picked by the same feel the road
+     names use, and a small speed step in the player marks the feel
+     (young a little faster, eldest a little slower). THE NARRATOR GOES
+     WITH THE RECORD, as the voice always has (the Admin's order,
+     2026-12-19): it is kept on the character as "narrator", rides the
+     visit file at the save, and is announced to the shared player on
+     every render, so this page and Before the Hearth read the
+     character in the same voice all through the visit. */
+  var NARRATOR_FEELS = { young:1.05, middle:1, older:0.95, eldest:0.9 };
+  var NARRATORS = {
+    female: { young:"heart", middle:"bryony", older:"maeve", eldest:"hadley" },
+    male: { young:"miles", middle:"hugh", older:"edwin", eldest:"edwin" } };
+  function narratorFor(sex, band){
+    var s = (sex === "male") ? "male" : "female";
+    return NARRATORS[s][VOICE_FEELS[band] || "middle"];
+  }
+  function narratorKnown(key){
+    for(var s in NARRATORS){ for(var f in NARRATORS[s]){
+      if(NARRATORS[s][f] === key) return true; } }
+    return false;
+  }
+  function settleNarrator(){
+    var c = chars && chars[0];
+    if(!c) return false;
+    var want = narratorFor(c.sex, c.ageGroup);
+    var changed = false;
+    if(c.narrator !== want){ c.narrator = want; changed = true; }
+    var detail = { voice: c.narrator,
+      speed: NARRATOR_FEELS[VOICE_FEELS[c.ageGroup] || "middle"],
+      sex: c.sex, ageGroup: c.ageGroup };
+    window.hearthCharacterVoice = detail;
+    try{ document.dispatchEvent(new CustomEvent("hearth-narration-character", { detail: detail })); }catch(e){}
+    return changed;
+  }
   var IMPORT_POTIONS = { "frostleaf":"P01", "ember-orchard":"P02", "sunspire":"P03",
     "snowberry-seal":"P04", "mistveil-velvet":"P05", "caravan-gold":"P06",
     "lake-honrich-glass":"P07", "millers-copper":"P08", "night-watch":"P09",
@@ -2160,6 +2205,15 @@
         need(v.voice === voiceNameFor(effSex, effBand),
           "the voice in the file is not the voice for its sex and age group.");
       }
+    }
+    /* the local narrator (fix E, 2026-12-22): a file may name the
+       narrator of the seven local voices that stands with its
+       character; when it names one, it must be a narrator this
+       page knows. A file that names none is read as the narrator
+       for its sex and age group, and the settle keeps it so. */
+    if(v.narrator !== undefined && v.narrator !== null){
+      need(typeof v.narrator === "string" && narratorKnown(v.narrator),
+        "the narrator in the file is not one of the local voices this page knows.");
     }
     var dayOk = typeof v.arrivalDate === "string" && importDayOk(v.arrivalDate);
     need(dayOk, "the arrival day does not stand as a true day, in the form year-month-day.");
@@ -2358,11 +2412,13 @@
         show.appendChild(el("p", null, "The file names no age group, so the band stands as 30\u201339."));
       }
       if(typeof v.voice === "string" && voiceKnown(v.voice)){
-        show.appendChild(el("p", null, "Voice: " + v.voice + " \u2014 the voice that read this story Before the Hearth, and the voice that reads it here."));
+        // show.appendChild(el("p", null, "Voice: " + v.voice + " \u2014 the voice that read this story Before the Hearth, and the voice that reads it here."));
+        show.appendChild(el("p", null, "Legacy voice saved in the file: " + v.voice + ". On this page the story is read in the local voice that stands with the character for its sex and age group."));
       } else {
         var showSex = (v.sex === "male" || v.sex === "female") ? v.sex : "female";
         var showBand = AGE_GROUPS.indexOf(v.ageGroup) >= 0 ? v.ageGroup : "30-39";
-        show.appendChild(el("p", null, "The file names no voice, so its voice is read as " + voiceNameFor(showSex, showBand) + " \u2014 the voice for its sex and age group."));
+        // show.appendChild(el("p", null, "The file names no voice, so its voice is read as " + voiceNameFor(showSex, showBand) + " \u2014 the voice for its sex and age group."));
+        show.appendChild(el("p", null, "The file names no legacy voice. The older record will keep its compatible default, " + voiceNameFor(showSex, showBand) + ". On this page the story is read in the local voice for its sex and age group."));
       }
       show.appendChild(el("p", null, "Arrival: " + dateWords(v.arrivalDate) + " \u2014 " + v.season + ". The story stands at " + v.backstory.length + " letters."));
       show.appendChild(el("p", null, "\u201c" + v.backstory.slice(0, 140).replace(/\s+/g, " ") + (v.backstory.length > 140 ? "\u2026" : "") + "\u201d"));
@@ -2412,6 +2468,11 @@
        from here on, and written into the visit file at the
        save. */
     c.voice = (typeof v.voice === "string" && voiceKnown(v.voice)) ? v.voice : voiceNameFor(c.sex, c.ageGroup);
+    /* the local narrator comes in with the character too (fix E,
+       2026-12-22): the file's own narrator when it names a known
+       local voice, and the narrator for its sex and age group when
+       it names none. */
+    c.narrator = (typeof v.narrator === "string" && narratorKnown(v.narrator)) ? v.narrator : narratorFor(c.sex, c.ageGroup);
     c.backstory = String(v.backstory).replace(/^\s+|\s+$/g, "");
     c.leanings = (v.answers && v.answers.leanings instanceof Array) ? v.answers.leanings.slice() : [];
     c.backstoryQuest = v.specialQuest ? {
@@ -2454,18 +2515,18 @@
        not the end of the road: the visit's own voice check
        names the character once the visit is saved, and the
        voice is made from the saved visit. */
-    voiceMakingStory = voiceStoryOf(c);
-    voiceMakingIndex = 0;
-    (function(){
-      var key = visitKey();
-      var code = loadCode();
-      var body = { voicerequest: true, name: c.name, arrival: v.arrivalDate,
-        sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice, story: voiceStoryOf(c), index: 0 };
-      if(key && !key.missing && key.pin && code){ body.pin = key.pin; body.code = seenOf(code); }
-      fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body) })
-      .catch(function(e){ mhErrLog("filing the voice request at the bring-in", e, "the visit's own voice check still names the character once the visit is saved"); });
-    })();
+//     voiceMakingStory = voiceStoryOf(c);
+//     voiceMakingIndex = 0;
+//     (function(){
+//       var key = visitKey();
+//       var code = loadCode();
+//       var body = { voicerequest: true, name: c.name, arrival: v.arrivalDate,
+//         sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice, story: voiceStoryOf(c), index: 0 };
+//       if(key && !key.missing && key.pin && code){ body.pin = key.pin; body.code = seenOf(code); }
+//       fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(body) })
+//       .catch(function(e){ mhErrLog("filing the voice request at the bring-in", e, "the visit's own voice check still names the character once the visit is saved"); });
+//     })();
     save();
     render();
     showArrival();
@@ -2474,6 +2535,24 @@
     importNote.className = "kept yes";
   }
 
+  // Local narration is requested only by the common player's explicit user action.
+  // Read the visible/current character record, not arbitrary DOM, forms or storage.
+  document.addEventListener("hearth-narration-request", function(event){
+    var detail = event.detail || {};
+    if(detail.id !== "character-backstory-0" || typeof detail.provide !== "function") return;
+    var visibleCard = document.querySelector('#cards [data-hearth-narrate="character-backstory-0"]');
+    if(!visibleCard || visibleCard.hidden || !visibleCard.isConnected) return;
+    var c = chars[0];
+    if(!c || typeof c.backstory !== "string") return;
+    var story = c.backstory.trim().slice(0, 4000);
+    if(!story) return;
+    // Preserve only the original accepted quest that arrived in the validated import.
+    var q = c.backstoryQuest;
+    if(!backstoryIsDefault(c) && q && typeof q.title === "string" && typeof q.storyText === "string" && q.title.trim() && q.storyText.trim()){
+      story += "\n\nSpecial quest: " + q.title.slice(0, 200) + "\n" + q.storyText.slice(0, 4000);
+    }
+    detail.provide({title:"Thy backstory", text:story});
+  });
   render();
 
   /* ---------- THE LEAVE ASK (the Admin's word, 2026-12-16) ----------
@@ -2516,5 +2595,6 @@
   <!-- THE HELP TAB: the band-aid door to the help page, opening
        it at this page's own part (the help round, 2026-12-13). -->
   <a class="mh-help-tab" href="help.html?from=character#character" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+  <script type="module" src="./shared/narration.mjs"></script>
 </body>
 </html>
