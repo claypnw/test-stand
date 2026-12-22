@@ -293,7 +293,7 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1797901200000,
+  "reportAtMs": 1797944400000,
   "counts": {
    "mineToDo": 3,
    "runningNow": 1,
@@ -314,16 +314,16 @@
     "number": 2,
     "title": "One lined-up piece is missing as a titled piece in the Scroll",
     "lines": [
-     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in this run in the December 19 edition file, the December 20 edition file, and the December 21 edition file and does not stand in any of them as a titled piece (0 matches in each).",
-     "Solution: the piece stays on the story list for a coming edition; the December 19, December 20, and December 21 editions stand as published without it."
+     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in this run in the December 19 edition file, the December 20 edition file, the December 21 edition file, and the December 22 edition file and does not stand in any of them as a titled piece (0 matches in each).",
+     "Solution: the piece stays on the story list for a coming edition; the December 19, December 20, December 21, and December 22 editions stand as published without it."
     ]
    },
    {
     "number": 3,
-    "title": "Gilded Pages data build stopped — the count line disagrees with the entries",
+    "title": "Gilded Pages data build stopped — the count line disagrees with the entries, and entries stand out of display order",
     "lines": [
-     "build_gilded_data.py stopped on December 20 at 2:31 AM at its check-the-master step: the count line disagrees with the entries (error record ERR-20261220-023146-B9D4F0B3, standing OPEN in this run's check, with no fix record found). Its December 21 runs also stopped at the same check step, on entries standing out of display order (error records ERR-20261221-022933-2C254278 and ERR-20261221-022937-4ADFE79F, both standing OPEN). No partial work was cleaned up on the December 20 stop.",
-     "Solution: the master is corrected — its count line and its entry order — to match the entries before the next data build; until then the next build stops at the same check. The December 20 healthcare rollout's 7 entries staged on their own road with a PASS."
+     "build_gilded_data.py stopped on December 20 at 2:31 AM at its check-the-master step: the count line disagrees with the entries (error record ERR-20261220-023146-B9D4F0B3, standing OPEN in this run's check, with no fix record found). Its December 21 runs also stopped at the same check step, on entries standing out of display order (error records ERR-20261221-022933-2C254278 and ERR-20261221-022937-4ADFE79F, both standing OPEN). Its December 22 runs stopped again at the same check step, on entries standing out of display order — at 2:29 AM at the four liquor entries (error records ERR-20261222-022935-8C51B3DE and ERR-20261222-022938-D45CF2A8, both standing OPEN) and at 3:33 AM at 23 pharmacy entries (error records ERR-20261222-033339-C4BF522D and ERR-20261222-033341-8B7FFF72, both standing OPEN). No partial work was cleaned up on these stops.",
+     "Solution: the master is corrected — its count line and its entry order — to match the entries before the next data build; until then the next build stops at the same check. The December 22 healthcare rollout's 7 entries staged on their own road with a PASS."
     ]
    },
    {
@@ -342,7 +342,7 @@
   "runningNowItems": [
    {
     "number": 5,
-    "title": "The evening hourly status report run is running",
+    "title": "The morning hourly status report run is running",
     "lines": [
      "Checked live in this run: this report run is running at this minute.",
      "Solution: it ends when this report stands in these boxes and reads back."
@@ -359,7 +359,7 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: gate 89's next proof point is the December 22 maker finds run at 4:00 AM (the December 21 run at 4:00 AM named only gate 91, so no proof landed for gate 89). Gates 113 and 114 were not run at the December 19 Hearth check-in at 4:54 PM, because that run sent no items and made no publish; their next proof point is the December 22 Hearth check-in at 4:54 PM, only if that run adds items and publishes."
+     "Next step: gate 89's next proof point is the December 23 maker finds run at 4:00 AM (the December 22 run at 4:00 AM named only gate 91, so no proof landed for gate 89). Gates 113 and 114's next proof point is today's December 22 Hearth check-in at 4:54 PM, only if that run adds items and publishes."
     ]
    },
    {
@@ -409,7 +409,7 @@
   }
  ],
  "tanPress": "pmxxxnbk2amo4g",
- "updated": "Monday, December 21, 2026, 6:00 PM Arizona time",
+ "updated": "Tuesday, December 22, 2026, 6:00 AM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
