@@ -248,8 +248,10 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
   .two>.fbox{margin-top:0}
   @media(max-width:390px){.two>.fbox+.fbox{margin-top:.45rem}}
 </style>
+<link rel="stylesheet" href="./shared/narration.css">
 </head>
 <body>
+<div data-hearth-player></div>
 <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
 <main>
 <header class="hero"><h1>Before you arrive at the Hearth, let’s build your story.</h1></header>
@@ -321,9 +323,11 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
 </div>
 </fieldset>
 <div class="actions"><button class="primary" id="copy" type="button">Copy backstory</button><button id="reroll" type="button">Try another draft</button><button id="saveText" type="button">Save text</button><button id="saveJson" type="button">Download full character</button><button id="savePrintable" type="button">Download printable copy</button></div>
+<!-- Legacy Muse voice controls retained for review:
 <div class="actions"><button id="readMe" type="button">Read this to me</button></div>
 <p id="voiceNote" class="muted" role="status" aria-live="polite"></p>
 <audio id="voicePlayer" controls hidden style="width:100%"></audio>
+-->
 <p class="muted"><a href="#brews">See the Hearth’s picks for this traveler ↓</a></p>
 <p class="muted">Copy just the story, or select Download full character for the answers, edited story, six picks, and both card sides. The backstory comes first in the visit: bring the downloaded file in on the Character Page, and the character is built there with thy backstory standing on it.</p>
 <details id="play-note" class="placeholder" hidden>
@@ -775,7 +779,7 @@ $('accept-quest').addEventListener('change',()=>{
     after the story; unchecked, the story reads alone — the
     ask goes out again in the new form (voiceAsk stands down
     when the story's mark is unchanged) */
- if(generated){if(voiceEditTimer)clearTimeout(voiceEditTimer);voiceEditTimer=setTimeout(()=>{if(generated)voiceAsk();},800);}
+//  if(generated){if(voiceEditTimer)clearTimeout(voiceEditTimer);voiceEditTimer=setTimeout(()=>{if(generated)voiceAsk();},800);}
  if($('accept-quest').checked){
   try{
    sealBreakSound.currentTime=0;
@@ -1182,6 +1186,7 @@ $('pageAskNo').addEventListener('click',()=>closePageAsk(false));
 function show(i,a,move=true,keepQuestId=null,questKey=null){
  const arrivalDate=a.arrivalDate||todayAtHearth();
  generated={...a,arrivalDate,season:seasonFor(arrivalDate)};
+ announceNarrator();
  const label=dateLabel.format(new Date(arrivalDate+'T12:00:00Z'));
  $('scene').textContent='Arrival: '+label+' · '+generated.season[0].toUpperCase()+generated.season.slice(1);
  lastDraft=storyFor(generated,i);
@@ -1193,7 +1198,7 @@ function show(i,a,move=true,keepQuestId=null,questKey=null){
  $('draft-version').textContent=draftNumber===1?'':'Draft '+draftNumber+' · Same answers, a new telling.';
  $('empty').hidden=true;$('result').hidden=false;
  status('Backstory ready.');
- voiceAsk();
+//  voiceAsk();
  if(move)$('draft-title').focus();
 }
 $('name').addEventListener('input',()=> $('name').setCustomValidity(''));
@@ -1259,7 +1264,7 @@ $('reroll').addEventListener('click',()=>{
  askInPage('Your edited backstory will be replaced with another draft.','Replace my backstory','Keep my backstory',makeAnotherDraft);
 });
 function clearForNextGuest(){
- $('form').reset();restoreUntouchedMarks();$('name').setCustomValidity('');$('story').value='';generated=null;lastDraft='';offeredQuest=null;$('accept-quest').checked=false;$('quest-preview').hidden=true;voiceReset();$('result').hidden=true;$('empty').hidden=false;$('brews').hidden=true;$('brew-picks').replaceChildren();$('brew-picks').hidden=true;$('brew-reality').hidden=true;$('traveler-card').hidden=true;$('brew-summary').textContent='Create a backstory to see the Hearth’s recommendations.';status('Cleared for the next guest.');$('name').focus();
+ $('form').reset();restoreUntouchedMarks();$('name').setCustomValidity('');$('story').value='';generated=null;lastDraft='';offeredQuest=null;$('accept-quest').checked=false;$('quest-preview').hidden=true;/* voiceReset(); */$('result').hidden=true;$('empty').hidden=false;$('brews').hidden=true;$('brew-picks').replaceChildren();$('brew-picks').hidden=true;$('brew-reality').hidden=true;$('traveler-card').hidden=true;$('brew-summary').textContent='Create a backstory to see the Hearth’s recommendations.';status('Cleared for the next guest.');$('name').focus();
 }
 $('clear').addEventListener('click',()=>{
  if(!workToLose()){clearForNextGuest();return;}
@@ -1310,41 +1315,41 @@ $('saveText').addEventListener('click',()=>{const v=currentStory();if(v)download
    own words — and checking or unchecking the box asks again
    in the new form. Unchecked, the story is filed exactly as
    it stands, as before. */
-const VOICE_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
-/* THE FAST-CHECK WINDOW (the Admin's design, 2026-12-19,
-   in his form): when this page is opened from the menu,
-   that open starts a window — the page files a
-   window-start through the journal program at open, keyed
-   to a session mark the page makes at open and keeps for
-   this one run of the page. While a window stands live,
-   the character voice watch checks the voice roads every
-   15 seconds; the window runs 30 minutes from the open,
-   and no longer. Many guests at once means many sessions,
-   each with its own timer, running side by side; an open
-   that comes again under the same mark wipes that
-   session's old timer and starts a fresh 30 minutes.
-   Leaving by the Back chip files a window-stop, and a
-   page-hide filing goes too where the device allows it.
-   Named limit: a closed tab or a lost connection may
-   never send the stop — that session's window then ends
-   at its 30 minutes, and no harm rides on it, the checks
-   being light. Outside a window, the watch's standing
-   check every 30 seconds continues exactly as it stands;
-   the window adds the fast checks and takes nothing away. */
-let bthSession='';
-try{
- bthSession=sessionStorage.getItem('mhBthSession')||'';
- if(!bthSession){bthSession='s-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('mhBthSession',bthSession);}
-}catch(e){bthSession='s-'+Date.now().toString(36);}
-function fileWindow(kind){
- try{
-  fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(kind==='start'?{windowstart:true,session:bthSession}:{windowstop:true,session:bthSession})}).catch(()=>{});
- }catch(e){}
-}
-fileWindow('start');
-window.addEventListener('pagehide',()=>fileWindow('stop'));
-document.querySelector('.menu-back').addEventListener('click',()=>fileWindow('stop'));
-function sha256hex(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join(''));}
+// const VOICE_ROAD='https://mogollons-journal-send.claypnw.workers.dev/';
+// /* THE FAST-CHECK WINDOW (the Admin's design, 2026-12-19,
+//    in his form): when this page is opened from the menu,
+//    that open starts a window — the page files a
+//    window-start through the journal program at open, keyed
+//    to a session mark the page makes at open and keeps for
+//    this one run of the page. While a window stands live,
+//    the character voice watch checks the voice roads every
+//    15 seconds; the window runs 30 minutes from the open,
+//    and no longer. Many guests at once means many sessions,
+//    each with its own timer, running side by side; an open
+//    that comes again under the same mark wipes that
+//    session's old timer and starts a fresh 30 minutes.
+//    Leaving by the Back chip files a window-stop, and a
+//    page-hide filing goes too where the device allows it.
+//    Named limit: a closed tab or a lost connection may
+//    never send the stop — that session's window then ends
+//    at its 30 minutes, and no harm rides on it, the checks
+//    being light. Outside a window, the watch's standing
+//    check every 30 seconds continues exactly as it stands;
+//    the window adds the fast checks and takes nothing away. */
+// let bthSession='';
+// try{
+//  bthSession=sessionStorage.getItem('mhBthSession')||'';
+//  if(!bthSession){bthSession='s-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('mhBthSession',bthSession);}
+// }catch(e){bthSession='s-'+Date.now().toString(36);}
+// function fileWindow(kind){
+//  try{
+//   fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(kind==='start'?{windowstart:true,session:bthSession}:{windowstop:true,session:bthSession})}).catch(()=>{});
+//  }catch(e){}
+// }
+// fileWindow('start');
+// window.addEventListener('pagehide',()=>fileWindow('stop'));
+// document.querySelector('.menu-back').addEventListener('click',()=>fileWindow('stop'));
+// function sha256hex(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join(''));}
 /* the locked voices (the Admin's approvals, 2026-12-19; the
    same picks stand in the Hearth ITIL, entry 3.15, and in the
    map beside the maker): the voice's age feel by band, and
@@ -1358,64 +1363,79 @@ function sha256hex(text){return crypto.subtle.digest('SHA-256',new TextEncoder()
 const VOICE_FEELS={'under-18':'young','18-29':'young','30-39':'middle','40-49':'middle','50-59':'older','60-69':'older','70-79':'eldest','80-89':'eldest','90+':'eldest'};
 const VOICE_NAMES={female:{young:'Cradling Moon',middle:'Wary Drawbridge',older:'Arch Clock',eldest:'Disapproving Bubble'},male:{young:'Sanguine Bell',middle:'Jaded Scroll',older:'Methodical Cobblestone',eldest:'Weary Driftwood'}};
 function voiceNameFor(sex,band){const s=sex==='male'?'male':'female';return VOICE_NAMES[s][VOICE_FEELS[band]||'middle'];}
-const voiceBtn=$('readMe'),voiceNoteEl=$('voiceNote'),voicePlayerEl=$('voicePlayer');
-let voiceHash='',voiceState='idle',voiceBlobUrl='',voiceTimer=null,voiceTries=0,voiceEditTimer=null;
-function voiceStopPoll(){if(voiceTimer){clearInterval(voiceTimer);voiceTimer=null;}}
-function voiceSetMaking(){voiceState='making';voiceBtn.disabled=true;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent='Thy voice is being made — this button will light when the reading is ready.';}
-function voiceSetReady(){voiceState='ready';voiceStopPoll();voiceBtn.disabled=false;voiceBtn.classList.add('voiceready');voiceNoteEl.textContent='Thy voice is ready — tap to hear thy story.';}
-function voiceSetFailed(msg){voiceState='failed';voiceStopPoll();voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent=msg;}
-function voiceReset(){voiceStopPoll();if(voiceEditTimer){clearTimeout(voiceEditTimer);voiceEditTimer=null;}voiceHash='';voiceState='idle';voiceTries=0;if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent='';voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');}
-function voiceAsk(){
- /* the reading is the backstory, and — when the quest box is
-    checked — the accepted quest after it, in the page's order
-    (the Admin's order, 2026-12-19): the story filed with the
-    voice request is storyWithQuest's form, so the maker reads
-    the quest's own words after the story, and a story with no
-    quest taken up is filed exactly as it stands */
- const v=storyWithQuest($('story').value.trim());
- if(!v||!generated)return;
- sha256hex(v).then(hash=>{
-  if(hash===voiceHash&&(voiceState==='making'||voiceState==='ready'))return;
-  voiceHash=hash;voiceTries=0;
-  if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}
-  voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');
-  voiceSetMaking();
-  const body={voicerequest:true,name:generated.characterName,arrival:generated.arrivalDate,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39'),story:v};
-  fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-  .then(r=>r.json().catch(()=>null))
-  .then(j=>{
-   if(voiceHash!==hash)return;
-   if(!j||!j.ok){voiceSetFailed('Thy voice could not be asked for — the road did not take the ask. Tap the button to ask again.');return;}
-   voicePoll();
-  })
-  .catch(()=>{if(voiceHash===hash)voiceSetFailed('Thy voice could not be asked for — the road did not answer. Tap the button to ask again.');});
- });
-}
-function voicePoll(){
- voiceStopPoll();
- const poll=()=>{
-  if(voiceState!=='making'||!generated)return;
-  voiceTries++;
-  fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:true,name:generated.characterName,arrival:generated.arrivalDate,hash:voiceHash,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39')})})
-  .then(r=>{
-   const ct=r.headers.get('Content-Type')||'';
-   if(r.ok&&ct.indexOf('audio')===0)return r.blob().then(b=>{if(voiceState!=='making')return;voiceBlobUrl=URL.createObjectURL(b);voiceSetReady();});
-   if(r.status===409){voiceSetFailed('The voice at the Hearth reads a story that does not match this one. Tap the button, and the voice will be asked for this story.');return;}
-   if(voiceTries>=90)voiceSetFailed('Thy voice is taking longer than is usual, and it is still being made. Tap the button in a little while, and it will ask again.');
-  })
-  .catch(()=>{if(voiceTries>=90)voiceSetFailed('Thy voice could not be asked for — the road did not answer. Tap the button to ask again.');});
- };
- poll();
- voiceTimer=setInterval(poll,10000);
-}
-voiceBtn.addEventListener('click',()=>{
- if(voiceState==='ready'&&voiceBlobUrl){voicePlayerEl.src=voiceBlobUrl;voicePlayerEl.hidden=false;voiceNoteEl.textContent='';voicePlayerEl.play();return;}
- if(voiceState==='failed'||voiceState==='idle')voiceAsk();
-});
-$('story').addEventListener('input',()=>{
- if(voiceEditTimer)clearTimeout(voiceEditTimer);
- voiceEditTimer=setTimeout(()=>{if(generated)voiceAsk();},2500);
-});
+/* THE LOCAL NARRATOR (fix E, 2026-12-22): beside the legacy road name
+   above — which keeps its own meaning for old files and is neither
+   dropped nor reinterpreted — the character also carries the narrator
+   of the seven local voices, picked by the same feel, with the speed
+   step the player marks the feel by. It is named in the downloaded
+   character file as "narrator", and it is announced to the shared
+   player when a story is made, so the backstory is read here in the
+   same voice that stands with the character on the Character Page.
+   Four feels stand but only three men's voices, so a man's older and
+   eldest share one voice and differ by speed alone. This table must
+   match shared/voices.mjs and the Character Page's NARRATORS. */
+const NARRATOR_FEELS={young:1.05,middle:1,older:0.95,eldest:0.9};
+const NARRATORS={female:{young:'heart',middle:'bryony',older:'maeve',eldest:'hadley'},male:{young:'miles',middle:'hugh',older:'edwin',eldest:'edwin'}};
+function localNarratorFor(sex,band){const s=sex==='male'?'male':'female';return NARRATORS[s][VOICE_FEELS[band]||'middle'];}
+function announceNarrator(){if(!generated)return;const sex=generated.sex||'female',band=generated.ageGroup||'30-39';const detail={voice:localNarratorFor(sex,band),speed:NARRATOR_FEELS[VOICE_FEELS[band]||'middle'],sex,ageGroup:band};window.hearthCharacterVoice=detail;try{document.dispatchEvent(new CustomEvent('hearth-narration-character',{detail}));}catch(e){}}
+// const voiceBtn=$('readMe'),voiceNoteEl=$('voiceNote'),voicePlayerEl=$('voicePlayer');
+// let voiceHash='',voiceState='idle',voiceBlobUrl='',voiceTimer=null,voiceTries=0,voiceEditTimer=null;
+// function voiceStopPoll(){if(voiceTimer){clearInterval(voiceTimer);voiceTimer=null;}}
+// function voiceSetMaking(){voiceState='making';voiceBtn.disabled=true;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent='Thy voice is being made — this button will light when the reading is ready.';}
+// function voiceSetReady(){voiceState='ready';voiceStopPoll();voiceBtn.disabled=false;voiceBtn.classList.add('voiceready');voiceNoteEl.textContent='Thy voice is ready — tap to hear thy story.';}
+// function voiceSetFailed(msg){voiceState='failed';voiceStopPoll();voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent=msg;}
+// function voiceReset(){voiceStopPoll();if(voiceEditTimer){clearTimeout(voiceEditTimer);voiceEditTimer=null;}voiceHash='';voiceState='idle';voiceTries=0;if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}voiceBtn.disabled=false;voiceBtn.classList.remove('voiceready');voiceNoteEl.textContent='';voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');}
+// function voiceAsk(){
+//  /* the reading is the backstory, and — when the quest box is
+//     checked — the accepted quest after it, in the page's order
+//     (the Admin's order, 2026-12-19): the story filed with the
+//     voice request is storyWithQuest's form, so the maker reads
+//     the quest's own words after the story, and a story with no
+//     quest taken up is filed exactly as it stands */
+//  const v=storyWithQuest($('story').value.trim());
+//  if(!v||!generated)return;
+//  sha256hex(v).then(hash=>{
+//   if(hash===voiceHash&&(voiceState==='making'||voiceState==='ready'))return;
+//   voiceHash=hash;voiceTries=0;
+//   if(voiceBlobUrl){URL.revokeObjectURL(voiceBlobUrl);voiceBlobUrl='';}
+//   voicePlayerEl.hidden=true;voicePlayerEl.removeAttribute('src');
+//   voiceSetMaking();
+//   const body={voicerequest:true,name:generated.characterName,arrival:generated.arrivalDate,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39'),story:v};
+//   fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+//   .then(r=>r.json().catch(()=>null))
+//   .then(j=>{
+//    if(voiceHash!==hash)return;
+//    if(!j||!j.ok){voiceSetFailed('Thy voice could not be asked for — the road did not take the ask. Tap the button to ask again.');return;}
+//    voicePoll();
+//   })
+//   .catch(()=>{if(voiceHash===hash)voiceSetFailed('Thy voice could not be asked for — the road did not answer. Tap the button to ask again.');});
+//  });
+// }
+// function voicePoll(){
+//  voiceStopPoll();
+//  const poll=()=>{
+//   if(voiceState!=='making'||!generated)return;
+//   voiceTries++;
+//   fetch(VOICE_ROAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:true,name:generated.characterName,arrival:generated.arrivalDate,hash:voiceHash,sex:generated.sex||'female',ageGroup:generated.ageGroup||'30-39',voiceName:voiceNameFor(generated.sex||'female',generated.ageGroup||'30-39')})})
+//   .then(r=>{
+//    const ct=r.headers.get('Content-Type')||'';
+//    if(r.ok&&ct.indexOf('audio')===0)return r.blob().then(b=>{if(voiceState!=='making')return;voiceBlobUrl=URL.createObjectURL(b);voiceSetReady();});
+//    if(r.status===409){voiceSetFailed('The voice at the Hearth reads a story that does not match this one. Tap the button, and the voice will be asked for this story.');return;}
+//    if(voiceTries>=90)voiceSetFailed('Thy voice is taking longer than is usual, and it is still being made. Tap the button in a little while, and it will ask again.');
+//   })
+//   .catch(()=>{if(voiceTries>=90)voiceSetFailed('Thy voice could not be asked for — the road did not answer. Tap the button to ask again.');});
+//  };
+//  poll();
+//  voiceTimer=setInterval(poll,10000);
+// }
+// voiceBtn.addEventListener('click',()=>{
+//  if(voiceState==='ready'&&voiceBlobUrl){voicePlayerEl.src=voiceBlobUrl;voicePlayerEl.hidden=false;voiceNoteEl.textContent='';voicePlayerEl.play();return;}
+//  if(voiceState==='failed'||voiceState==='idle')voiceAsk();
+// });
+// $('story').addEventListener('input',()=>{
+//  if(voiceEditTimer)clearTimeout(voiceEditTimer);
+//  voiceEditTimer=setTimeout(()=>{if(generated)voiceAsk();},2500);
+// });
 $('savePrintable').addEventListener('click',()=>{
  const v=currentStory();if(!v||!generated)return;
  const d=document.implementation.createHTMLDocument('Mogollon’s Hearth · '+generated.characterName);
@@ -1440,8 +1460,11 @@ $('savePrintable').addEventListener('click',()=>{
 $('saveJson').addEventListener('click',()=>{const v=currentStory();if(!v)return;
  const {characterName,sex,ageGroup,arrivalDate,season,formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings}=generated;
  const bundle=cardBundle();
- download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',voice:voiceNameFor(sex||'female',ageGroup||'30-39'),backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings:leanings||[]}},null,2)+'\n');
+ download('json','application/json',JSON.stringify({schema:'mogollons-hearth/backstory',version:1,characterName,sex:sex||'female',ageGroup:ageGroup||'30-39',voice:voiceNameFor(sex||'female',ageGroup||'30-39'),narrator:localNarratorFor(sex||'female',ageGroup||'30-39'),backstory:v,arrivalDate,season,...(selectedQuest()?{specialQuest:selectedQuest()}:{}),recommendedPotions:bundle.potions,characterCard:{style:'hearth-traveler-v1',widthIn:2.5,heightIn:3.5,front:bundle.front,back:bundle.back},answers:{formerLife,reasonForTravel,appearance,pastDetail,origin,destination,experience,scale,seen,leanings:leanings||[]}},null,2)+'\n');
 });
+document.addEventListener('hearth-narration-request', ev=>{if(ev.detail.id==='guest-story'&&generated&&!$('result').hidden){const v=$('story').value.trim();const fields=[['Character',generated.characterName],['Sex',generated.sex],['Age group',generated.ageGroup],['Former life',generated.formerLife],['Purpose',generated.reasonForTravel],['Appearance',generated.appearance],['Past',generated.pastDetail],['Origin',generated.origin],['Destination',generated.destination],['Experience',generated.experience],['Scale',generated.scale],['Sights',generated.seen],['Leanings',Array.isArray(generated.leanings)?generated.leanings.join(', '):generated.leanings]];const answers=fields.filter(([,value])=>value).map(([label,value])=>label+': '+value+'.').join(' ');if(v)ev.detail.provide({title:'Your backstory',text:[answers,$('scene').textContent,storyWithQuest(v)].filter(Boolean).join('\n\n')});}});
 </script>
+<script type="module" src="./hearth-adapter.mjs" data-hearth-family="before"></script>
+<script type="module" src="./shared/narration.mjs"></script>
 </body>
 </html>

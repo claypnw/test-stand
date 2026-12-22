@@ -162,8 +162,10 @@
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="./shared/narration.css">
 </head>
 <body>
+<div data-hearth-player></div>
   <a class="mh-help-tab" href="help.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 
   <a class="menu-back" href="https://claypnw.github.io/test-stand/journal-menu.html">&larr; Back</a>
@@ -678,22 +680,24 @@
    outside company, no new program, no sound files. Where the
    road does not stand on a screen, the taps do not stand, and
    the written sound stands alone, as the visit page handles it. */
-(function () {
-  var road = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
-  var btns = document.querySelectorAll(".hearbtn");
-  if (!road) return;
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].style.display = "inline-block";
-    btns[i].addEventListener("click", function () {
-      var say = this.getAttribute("data-say");
-      if (!say) return;
-      try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(say));
-      } catch (e) {}
-    });
-  }
-})();
+// (function () {
+//   var road = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+//   var btns = document.querySelectorAll(".hearbtn");
+//   if (!road) return;
+//   for (var i = 0; i < btns.length; i++) {
+//     btns[i].style.display = "inline-block";
+//     btns[i].addEventListener("click", function () {
+//       var say = this.getAttribute("data-say");
+//       if (!say) return;
+//       try {
+//         window.speechSynthesis.cancel();
+//         window.speechSynthesis.speak(new SpeechSynthesisUtterance(say));
+//       } catch (e) {}
+//     });
+//   }
+// })();
 </script>
+<script type="module" src="./hearth-adapter.mjs" data-hearth-family="testhelp"></script>
+<script type="module" src="./shared/narration.mjs"></script>
 </body>
 </html>
