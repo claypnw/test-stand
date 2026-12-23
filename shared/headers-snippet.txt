@@ -1,0 +1,16 @@
+# Cloudflare Pages static assets ONLY. Merge into existing build-output _headers.
+# Adjust /shared prefix for the actual deployment; do NOT overwrite app headers.
+# A Pages Function/Worker must set equivalent response headers itself (see README).
+/shared/reader-worker.mjs
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache
+/shared/vendor/ort-1.23.2-6eac26613cd7a0c3116bdaaeff600bc26cb4cef070972ab46949c03cca47f225/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+# Do not add unsafe-inline, unsafe-eval (except existing wasm-unsafe-eval above),
+# blob:, data:, wildcard script/connect origins, or weaken a document's CSP.
+# Existing parent-page policy must allow its own same-origin script/module,
+# worker and style paths. Verify actual GET response headers after deploying.
