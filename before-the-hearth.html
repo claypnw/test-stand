@@ -249,6 +249,17 @@ main section{padding:clamp(.6rem,1.6vw,.95rem)}
   @media(max-width:390px){.two>.fbox+.fbox{margin-top:.45rem}}
 </style>
 <link rel="stylesheet" href="./shared/narration.css">
+<style>
+/* NO WHOLE-PAGE LISTEN BAR ON THIS PAGE (Clay's order, 2026-12-22): the
+   bar the shared player builds at the top of the page ("Listen to this
+   page", with its whole-page button) is not needed here — the backstory
+   section below carries its own "Listen to this section" button, and
+   the player panel that button opens carries the narrator pick. The
+   shared player has no per-page switch for its top bar, so this page
+   takes the bar off with its own style, placed after the player's
+   stylesheet so it stands. Nothing else on the page changes. */
+.hn-toolbar{display:none}
+</style>
 </head>
 <body>
 <div data-hearth-player></div>
