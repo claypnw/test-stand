@@ -2079,8 +2079,8 @@
      character in the same voice all through the visit. */
   var NARRATOR_FEELS = { young:1.05, middle:1, older:0.95, eldest:0.9 };
   var NARRATORS = {
-    female: { young:"heart", middle:"bryony", older:"maeve", eldest:"hadley" },
-    male: { young:"miles", middle:"hugh", older:"edwin", eldest:"edwin" } };
+    female: { young:"bryony", middle:"bryony", older:"maeve", eldest:"maeve" },
+    male: { young:"hugh", middle:"hugh", older:"edwin", eldest:"edwin" } };
   function narratorFor(sex, band){
     var s = (sex === "male") ? "male" : "female";
     return NARRATORS[s][VOICE_FEELS[band] || "middle"];

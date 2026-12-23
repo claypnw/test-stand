@@ -1375,7 +1375,7 @@ function voiceNameFor(sex,band){const s=sex==='male'?'male':'female';return VOIC
    eldest share one voice and differ by speed alone. This table must
    match shared/voices.mjs and the Character Page's NARRATORS. */
 const NARRATOR_FEELS={young:1.05,middle:1,older:0.95,eldest:0.9};
-const NARRATORS={female:{young:'heart',middle:'bryony',older:'maeve',eldest:'hadley'},male:{young:'miles',middle:'hugh',older:'edwin',eldest:'edwin'}};
+const NARRATORS={female:{young:'bryony',middle:'bryony',older:'maeve',eldest:'maeve'},male:{young:'hugh',middle:'hugh',older:'edwin',eldest:'edwin'}};
 function localNarratorFor(sex,band){const s=sex==='male'?'male':'female';return NARRATORS[s][VOICE_FEELS[band]||'middle'];}
 function announceNarrator(){if(!generated)return;const sex=generated.sex||'female',band=generated.ageGroup||'30-39';const detail={voice:localNarratorFor(sex,band),speed:NARRATOR_FEELS[VOICE_FEELS[band]||'middle'],sex,ageGroup:band};window.hearthCharacterVoice=detail;try{document.dispatchEvent(new CustomEvent('hearth-narration-character',{detail}));}catch(e){}}
 // const voiceBtn=$('readMe'),voiceNoteEl=$('voiceNote'),voicePlayerEl=$('voicePlayer');
