@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Dashboard</title>
+<style>
+:root{
+  --ink:#2B1D10;
+  --gold:#C9A227;
+  --gold-bright:#E7C65A;
+  --gold-deep:#8A6D1F;
+  --iron:#3A3F44;
+  --wood-dark:#2E1F14;
+  --wood:#4A3220;
+  --wood-light:#6B4A2C;
+  --parchment:#F3E5C3;
+  --parchment-light:#FBF3DC;
+  --parchment-deep:#E4D0A2;
+  --red:#7E2F22;
+  --green:#47603C;
+  --amber:#8A5A00;
+}
+*{ box-sizing:border-box; }
+body{ margin:0; color:var(--ink);
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(1200px 500px at 50% -80px, rgba(231,198,90,.20), rgba(0,0,0,0) 60%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 90px),
+    repeating-linear-gradient(0deg, rgba(255,235,190,.05) 0 3px, rgba(0,0,0,0) 3px 7px),
+    linear-gradient(180deg, #241708 0%, #3A2615 34%, #2E1F14 70%, #1D1208 100%);
+  background-color:var(--wood-dark);
+  min-height:100vh;
+}
+.wrap{ max-width:1460px; margin:14px auto 22px; padding:22px 26px 30px;
+  background:
+    radial-gradient(900px 380px at 50% 0, rgba(255,250,230,.55), rgba(0,0,0,0) 55%),
+    repeating-linear-gradient(0deg, rgba(122,90,44,.045) 0 2px, rgba(0,0,0,0) 2px 5px),
+    linear-gradient(168deg, #F6EAC9 0%, var(--parchment) 45%, var(--parchment-deep) 100%);
+  border:3px solid var(--wood);
+  outline:1px solid var(--gold-deep);
+  outline-offset:-7px;
+  border-radius:6px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.65), inset 0 0 60px rgba(122,90,44,.18);
+}
+/* The brand starts right of the fixed Menu button (2026-12-13, the
+   no-button-covers-text sweep): the button's box ends near x=100, so
+   the bar's left padding holds the brand clear of it at every width. */
+.topbar{ display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(180deg, #4A4F55, var(--iron) 55%, #26292D);
+  border:1px solid #17191C; border-bottom:3px solid var(--gold);
+  border-radius:6px; padding:9px 14px 9px 112px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 8px rgba(0,0,0,.35);
+}
+.topbar .brand{ font-size:16.5px; font-weight:bold; letter-spacing:1.2px;
+  color:var(--gold-bright); text-shadow:0 1px 2px rgba(0,0,0,.8); }
+.headrow{ display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:16px; }
+h1{ font-family: Georgia, 'Times New Roman', Times, serif; margin:0; font-size:40px; font-weight:normal; letter-spacing:1.5px; color:#3A2410;
+  text-shadow: 0 1px 0 #FFF6DC, 0 -1px 1px rgba(60,35,10,.55), 0 3px 6px rgba(90,60,20,.25); }
+.date{ font-size:15.5px; margin-top:4px; color:#5A4020; font-style:italic; }
+.refresh{ text-align:right; }
+.refresh button{ font-family:inherit; font-size:14.5px; font-weight:700; letter-spacing:.4px;
+  background:#542d1b; color:#fff; border:2px solid #2f1a12; border-radius:9px;
+  padding:11px 18px; min-height:50px; cursor:pointer; }
+.refresh button:hover{ background:#6a3d24; }
+.refresh .note{ font-size:12.5px; margin-top:5px; color:#5A4020; }
+.tiles{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin:16px 0 4px; }
+.tile{ position:relative; overflow:hidden;
+  background:linear-gradient(165deg, #FFF9E8 0%, var(--parchment-light) 55%, #EFDFB4 100%);
+  border:1.5px solid var(--wood); border-radius:10px; padding:14px 16px 13px;
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.45), inset 0 1px 0 #FFFDF4, 0 4px 10px rgba(46,28,8,.35); }
+.tile::before{ content:""; position:absolute; top:0; left:0; right:0; height:5px;
+  background:linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--gold-deep)); }
+.tile .lab{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--red); font-weight:bold; }
+.tile .big{ font-size:26px; font-weight:bold; margin:6px 0 8px; color:#33200E;
+  text-shadow:0 1px 0 #FFF6DC; }
+.tile .small{ font-size:13px; margin-top:6px; color:#4A3520; }
+.bar{ display:flex; height:10px; background:#D8C08C; border:1px solid #A5854C; border-radius:5px; overflow:hidden;
+  box-shadow: inset 0 1px 3px rgba(70,45,10,.45); }
+.bar .fill{ background:linear-gradient(180deg, #74905F, var(--green) 60%, #3A5230); }
+.bar .rest{ background:linear-gradient(180deg, #D3B87F, #B99B5E); }
+h2.group{ font-family: Georgia, 'Times New Roman', Times, serif; font-size:21px; font-weight:normal; letter-spacing:2.5px; text-transform:uppercase;
+  color:#F3D98B; margin:26px 0 12px; padding:9px 14px 8px 42px; position:relative;
+  background:linear-gradient(180deg, #5A3D22 0%, var(--wood) 45%, #33220F 100%);
+  border:1.5px solid #241708; border-bottom:3px solid var(--gold);
+  border-radius:6px;
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
+  box-shadow: inset 0 1px 0 rgba(255,235,180,.30), 0 4px 10px rgba(46,28,8,.40); }
+h2.group::before{ content:""; position:absolute; left:15px; top:50%; width:11px; height:11px;
+  transform:translateY(-50%) rotate(45deg);
+  background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+  border:1px solid #5E4A12; box-shadow:0 0 6px rgba(231,198,90,.65); }
+.cards{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+.cards4{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+.card{ position:relative;
+  background:linear-gradient(168deg, #FFFBEF 0%, var(--parchment-light) 58%, #F0DFAF 100%);
+  border:1.5px solid var(--wood); border-radius:10px; padding:13px 15px 14px;
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.40), inset 0 1px 0 #FFFDF4, 0 4px 10px rgba(46,28,8,.32); }
+.card .row{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
+  border-bottom:1px solid rgba(138,109,31,.45); padding-bottom:6px; }
+.card h3{ font-family: Georgia, 'Times New Roman', Times, serif; margin:0; font-size:17.5px; color:var(--red); letter-spacing:.3px;
+  text-shadow:0 1px 0 #FFF6DC; }
+.card .st{ font-size:11.5px; white-space:nowrap; color:#2F4423; font-weight:bold;
+  letter-spacing:.6px; text-transform:uppercase;
+  background:linear-gradient(180deg, #DCE8C8, #B9CCA0);
+  border:1px solid #6E8452; border-radius:20px; padding:2px 9px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+.card .st.warn{ color:#6E4200;
+  background:linear-gradient(180deg, #F7E3AE, #EBCB7E);
+  border-color:#A5854C; }
+.card .det{ font-size:14px; margin-top:7px; line-height:1.45; color:#332412; }
+.card .links{ margin-top:9px; font-size:14.5px; }
+.card .links a{ color:#7E2F22; font-weight:bold; margin-right:14px;
+  text-decoration:none; border-bottom:1.5px solid var(--gold); }
+.card .links a:hover{ color:#A03A28; border-bottom-color:var(--red); }
+.cards4 .card h3{ font-size:16.5px; border-bottom:1px solid rgba(138,109,31,.45); padding-bottom:6px; }
+.cards4 .card h3 a{ text-decoration:none; border-bottom:1.5px solid var(--gold); }
+.decisions{ background:linear-gradient(168deg, #FFFBEF, var(--parchment-light) 60%, #F0DFAF);
+  border:1.5px solid var(--wood); border-radius:10px; padding:12px 16px;
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.40), 0 4px 10px rgba(46,28,8,.32); }
+.decisions ul{ margin:6px 0; padding-left:20px; font-size:14.5px; line-height:1.5; }
+.filament{ background:linear-gradient(168deg, #FFF6DC 0%, #F7EAC4 55%, #EDD9A4 100%);
+  border:1.5px solid var(--wood); border-radius:10px; padding:12px 18px;
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.45), inset 0 1px 0 #FFFDF4, 0 4px 10px rgba(46,28,8,.32); }
+.filament ul{ margin:4px 0; padding-left:18px; font-size:14px; line-height:1.55; column-count:3; column-gap:30px; }
+.filament li{ break-inside: avoid; margin-bottom:4px; }
+.filament a{ color:#7E2F22; }
+.note-line{ font-size:14px; font-style:italic; margin-top:12px; }
+/* The error drill-down (Clay's order, 2026-12-22): the night's
+   errors as summary lines in one wide block, each line opening
+   its detail in place, and the detail's own step opening the
+   full record — all on this page. The block dresses like the
+   decisions block beside it. */
+.errlist{ background:linear-gradient(168deg, #FFFBEF, var(--parchment-light) 60%, #F0DFAF);
+  border:1.5px solid var(--wood); border-radius:10px; padding:12px 16px;
+  box-shadow: inset 0 0 0 1px rgba(201,162,39,.40), 0 4px 10px rgba(46,28,8,.32); }
+.errhead{ font-size:14.5px; margin:2px 0 6px; color:#332412; }
+.erritem{ border-top:1px solid rgba(138,109,31,.45); padding:7px 0 3px; }
+.errsum{ display:block; width:100%; text-align:left; font-family:inherit; font-size:14.5px;
+  background:none; border:none; padding:2px 0; cursor:pointer; color:#332412; }
+.errsum:hover{ color:#7E2F22; }
+.errmark{ display:inline-block; width:16px; color:#7E2F22; font-weight:bold; }
+.errdet{ margin:6px 0 6px 16px; font-size:14px; line-height:1.5; color:#332412; }
+.errdet p{ margin:4px 0; }
+.errfullbtn{ font-family:inherit; font-size:13.5px; font-weight:bold; background:none; border:none;
+  border-bottom:1.5px solid var(--gold); color:#7E2F22; cursor:pointer; padding:0; margin:2px 0; }
+.errfullbtn:hover{ color:#A03A28; }
+.errfull{ margin:6px 0 4px 16px; padding:8px 12px; background:rgba(255,249,232,.65);
+  border:1px solid rgba(138,109,31,.45); border-radius:8px; font-size:13.5px; line-height:1.5; }
+.errfull p{ margin:4px 0; }
+footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12px;
+  font-size:13.5px; text-align:center; line-height:1.55; color:#5A4020; }
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, 1fr); } .filament ul { column-count:2; } }
+@media (max-width: 900px) { .tiles, .cards4 { grid-template-columns: repeat(2, 1fr); } .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .tiles, .cards, .cards4 { grid-template-columns: 1fr; } .filament ul { column-count:1; } h1 { font-size:31px; } .headrow { flex-direction:column; align-items:flex-start; } .refresh { text-align:left; } .wrap { margin:0; padding:16px 14px 24px; border-radius:0; } h2.group { font-size:18px; letter-spacing:1.6px; } }
+</style>
+<style>
+/* The Menu button (Clay, 2026-12-08): top left, the same dress as
+   the other pages' buttons; the return script before </body>
+   points it at the menu the reader came from. */
+.menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+  display: inline-block; padding: 8px 14px; color: #e8b64c;
+  background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+  border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 11pt; text-decoration: none; }
+@media print { .menu-back { display: none; } }
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+</style>
+<style>
+/* THE MOVER (Clay's order, 2026-12-19): the dashboard's cards move
+   and resize the way the boxes on the status page (What Muggy Is
+   Working On) do. Each card gets a slim strip at its top to drag
+   it by, and a handle on every edge and corner to resize it by;
+   the layout is saved in the reader's browser, so it stands on
+   the next open. A drag starts only on the strip or a handle —
+   never on the card's words — so a tap on a card's link works
+   exactly as it always has. The handles are slim and sit in the
+   card's own padding at its edges, clear of its words and links,
+   the way the status page's handles sit on its boxes' frames.
+   The board classes below take the card rows out of their grid
+   once the mover has measured them; until then the rows lay out
+   as they always have. */
+.mvboard{ position:relative; display:block; }
+.mvcard{ position:absolute; margin:0; }
+/* A section bar carries its own margins in its dress (26px
+   above, 12px below); as a moved card those margins would push
+   it away from the place the mover set, a little further on
+   every save. Out they come, the same as every other card. */
+h2.group.mvcard{ margin:0; }
+.mv-head{ position:absolute; top:5px; left:10px; right:10px; height:12px; z-index:6;
+  cursor:move; touch-action:none; user-select:none; border-radius:6px;
+  background-image:radial-gradient(circle at center, rgba(122,90,44,.55) 1.3px, rgba(0,0,0,0) 1.7px);
+  background-size:9px 9px; background-position:center; background-repeat:repeat-x; }
+.mv-edge-r{ position:absolute; top:0; right:0; width:8px; height:100%; cursor:ew-resize; touch-action:none; z-index:6; }
+.mv-edge-b{ position:absolute; left:0; bottom:0; width:100%; height:8px; cursor:ns-resize; touch-action:none; z-index:6; }
+.mv-edge-l{ position:absolute; top:0; left:0; width:8px; height:100%; cursor:ew-resize; touch-action:none; z-index:6; }
+.mv-edge-t{ position:absolute; left:0; top:0; width:100%; height:8px; cursor:ns-resize; touch-action:none; z-index:6; }
+.mv-grip{ position:absolute; right:0; bottom:0; width:18px; height:18px; cursor:nwse-resize; touch-action:none; z-index:7;
+  background:repeating-linear-gradient(135deg, transparent 0 4px, rgba(122,90,44,.55) 4px 6px); border-radius:0 0 8px 0; }
+.mv-corner-tl{ position:absolute; left:0; top:0; width:16px; height:16px; cursor:nwse-resize; touch-action:none; z-index:7; }
+.mv-corner-tr{ position:absolute; right:0; top:0; width:16px; height:16px; cursor:nesw-resize; touch-action:none; z-index:7; }
+.mv-corner-bl{ position:absolute; left:0; bottom:0; width:16px; height:16px; cursor:nesw-resize; touch-action:none; z-index:7; }
+#dash-reset-layout{ font-family:inherit; font-size:12.5px; font-weight:700;
+  background:#542d1b; color:#fff; border:2px solid #2f1a12; border-radius:9px;
+  padding:6px 12px; margin-top:6px; cursor:pointer; }
+#dash-reset-layout:hover{ background:#6a3d24; }
+@media print { .mv-head, .mv-grip, .mv-corner-tl, .mv-corner-tr, .mv-corner-bl,
+  .mv-edge-r, .mv-edge-b, .mv-edge-l, .mv-edge-t, #dash-reset-layout { display:none; } }
+</style>
+</head>
+<body>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<a class="mh-help-tab" href="help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<div class="wrap">
+<div class="topbar"><div class="brand">✦ Mogollon's Hearth</div></div>
+<div class="headrow">
+  <div><h1>Morning Dashboard</h1><div class="date" id="dash-date"></div></div>
+  <div class="refresh"><button onclick="location.reload()">↻ Refresh reports</button>
+  <div class="note">Latest reports · checked this morning</div><button type="button" id="dash-reset-layout">Put the cards back as they were</button><div class="note" id="dash-move-note">Drag a card by its top strip to move it. Drag a card's edge or corner to make it bigger or smaller. The layout saves by itself when you let go, and stands on the next open.</div></div>
+</div>
+<div id="dash-body"></div>
+<footer>This page is updated every morning. Anyone holding this page's address can open it and the reports behind it.</footer>
+</div>
+<script>
+/* The return road (Clay, 2026-12-08): every page remembers the
+   menu its reader came from and sends them back to that menu.
+   The menu that opened the visit named itself in the address
+   (?from=...); the page stores that name for the whole visit,
+   so the name survives pages whose links do not carry it. The
+   name is also carried onward on links to our own pages. No
+   stored name and no name in the address: the Menu button keeps
+   the Hearth (guest) address printed in the page, so a guest
+   can never be sent to the Admin menu. The applying step stands
+   as a named function because this page's cards land after its
+   data read — the reader below applies the road again when they
+   land, so their links carry the name the same way (2026-12-09). */
+var MENUS = {
+  "admin": "https://claypnw.github.io/menu/admin-menu.html",
+  "locals": "https://claypnw.github.io/menu/locals-menu.html",
+  "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+  "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+  "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+  "front": "https://claypnw.github.io/menu/"
+};
+var MENU_HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
+  "gilded-pages.pages.dev",
+  "my-daily-review.pages.dev", "report-on-muse-ai-communities.pages.dev",
+  "class-c-motorhome-search.pages.dev"];
+function menuFromName() {
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && MENUS[from]) {
+    try { sessionStorage.setItem("menuFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("menuFrom"); } catch (e) {}
+  }
+  return (from && MENUS[from]) ? from : null;
+}
+window.menuReturnApply = function () {
+  var from = menuFromName();
+  if (!from) return;
+  var back = document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+  var links = document.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) {
+    var a = links[j];
+    if (a.classList && (a.classList.contains("menu-back") ||
+        a.classList.contains("menu-back-foot"))) continue;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#") continue;
+    if (/\.pdf($|\?)/i.test(h)) continue;
+    if (/[?&]from=/.test(h)) continue;
+    var host = "";
+    var m = h.match(/^https?:\/\/([^\/]+)/i);
+    if (m) host = m[1];
+    if (host && MENU_HOSTS.indexOf(host) < 0) continue;
+    if (!/(\.html|\/)([?#]|$)/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
+      "from=" + encodeURIComponent(from));
+  }
+};
+window.menuReturnApply();
+</script>
+<script>
+/* The reader (Clay's order, 2026-12-09): this page is a standing
+   page. When it opens it reads the morning's data file and fills
+   itself from it — the header date and time first, then the
+   sections in the file's own order. The standing page reads
+   morning-data.json; a dated archive copy (morning-<date>.html)
+   reads its own dated data file, so an old morning keeps its own
+   content. A read that fails shows one plain line where the
+   morning's content would stand. */
+(function () {
+  var dated = (window.location.pathname.match(/morning-(\d{4}-\d{2}-\d{2})\.html/) || [])[1];
+  var dataFile = dated ? ("morning-data-" + dated + ".json") : "morning-data.json";
+  fetch(dataFile).then(function (r) {
+    if (!r.ok) throw new Error("the data read failed");
+    return r.json();
+  }).then(function (data) {
+    document.title = "Morning Dashboard — " + data.date;
+    document.getElementById("dash-date").textContent =
+      data.date + " — last update " + data.updated;
+    document.getElementById("dash-body").innerHTML = (data.body || []).join("\n");
+    if (window.menuReturnApply) window.menuReturnApply();
+    if (window.dashMoverApply) window.dashMoverApply();
+  }).catch(function () {
+    document.getElementById("dash-body").innerHTML =
+      '<p class="note-line" style="font-size:17px; font-style:normal;">The ledger can\'t be reached just now — a flash flood blocks the road ahead. Try again in a little while.</p>';
+  });
+})();
+</script>
+<script>
+/* The error drill-down (Clay's order, 2026-12-22): a tap on an
+   error's summary line opens its detail in place, on this same
+   page; a tap on "Open the full record" inside the detail opens
+   the deepest level the same way. The panels stand in the data
+   file already written — this only shows and hides them, and
+   turns the line's marker as it goes. */
+window.errToggle = function (btn) {
+  var panel = btn.nextElementSibling;
+  if (!panel) { return; }
+  var open = panel.style.display === "block";
+  panel.style.display = open ? "none" : "block";
+  var mark = btn.querySelector(".errmark");
+  if (mark) { mark.textContent = open ? "▸" : "▾"; }
+};
+</script>
+<script>
+/* The mover (Clay's order, 2026-12-19): after the reader above
+   fills the page, every card on the dashboard can be moved and
+   resized the way the status page's boxes can — dragged by the
+   strip at the card's top, resized from any edge or corner — and
+   the layout is saved in the reader's browser (localStorage), so
+   it stands on the next open. The wiring follows the status
+   page's own: a drag starts only on the strip or on an edge or
+   corner handle, never on the card's words or links, so a tap on
+   a link works exactly as it always has. Each row of cards (and
+   each wide block that stands alone) becomes a board: the cards
+   are measured where the page laid them, then set free inside
+   the board; a board grows taller when a card is moved or
+   resized past its foot, so no card is ever cut off. A card's
+   place is saved under the card's own name (its tile name, its
+   heading, or its bar title — see cardIdentity below), never
+   under its number in the page's order, and it stands on the
+   next open exactly as it was saved, its height too: the same
+   way the status page's boxes keep their saved places. (The
+   first form of this mover saved by number and forced a saved
+   height up to the morning's laid-out height; between opens a
+   changed card set shifted the numbers onto the wrong cards,
+   and a card made shorter stood tall again — the Admin's
+   report of 2026-12-19 that his resizes "did not keep." A
+   number-key entry from that form is still read once, as a
+   fallback, and is taken out when the card is next saved
+   under its name.) The brown section bars move and resize
+   with the cards. A saved place that runs past the board's
+   right edge is shifted left whole, its size kept, and set
+   clear of the cards already placed, so cards never pile on
+   top of each other. A dated archive page keeps its own
+   layout, apart from the standing page's. If the mover itself
+   fails, it takes its own changes back off and leaves the cards
+   standing as the page laid them. The reader calls
+   window.dashMoverApply when the cards land. */
+(function () {
+  var dated = (window.location.pathname.match(/morning-(\d{4}-\d{2}-\d{2})\.html/) || [])[1];
+  var LS_KEY = 'muggy-dashboard-layout-v1' + (dated ? '-' + dated : '');
+  var MIN_W = 200, MIN_H = 90;
+  var zTop = 10;
+  var layout = loadLayout();
+  function loadLayout() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      var l = raw ? JSON.parse(raw) : {};
+      // A saved place counts only when all four of its numbers
+      // stand as numbers; a spoiled entry is set aside, never
+      // let through to become a broken place on the page.
+      Object.keys(l).forEach(function (k) {
+        if (k === '__w') {
+          // The width the layout was saved at (a number, not a
+          // place): it stands only as a number.
+          if (!isFinite(l[k])) { delete l[k]; }
+          return;
+        }
+        var r = l[k];
+        if (!r || !isFinite(r.x) || !isFinite(r.y) || !isFinite(r.w) || !isFinite(r.h)) {
+          delete l[k];
+        }
+      });
+      return l;
+    } catch (e) { return {}; }
+  }
+  function saveLayout() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(layout)); return true; }
+    catch (e) {
+      // A save that fails is said on the page, never silent: the
+      // reader would otherwise believe the layout saved and find
+      // it gone on the next open.
+      var note = document.getElementById('dash-move-note');
+      if (note) { note.textContent = 'The card layout could not be saved in this browser, so it will not stand on the next open.'; }
+      return false;
+    }
+  }
+  function currentRect(el) {
+    return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+  }
+  function applyRect(el, r) {
+    el.style.left = r.x + 'px';
+    el.style.top = r.y + 'px';
+    el.style.width = r.w + 'px';
+    el.style.height = r.h + 'px';
+  }
+  function clampRect(r, board, minH) {
+    var bw = board.clientWidth;
+    r.w = Math.max(MIN_W, Math.min(r.w, bw));
+    r.h = Math.max(minH || MIN_H, r.h);
+    r.x = Math.max(0, Math.min(r.x, Math.max(0, bw - 80)));
+    r.y = Math.max(0, r.y);
+    return r;
+  }
+  // A place whose right edge runs past the board's right edge is
+  // brought back inside whole: a move shifts the card left with
+  // its size intact; a resize stops its right edge at the board's
+  // edge. A saved place therefore never stands outside the board
+  // it was saved on — the fault this guards was a card saved
+  // sticking out past the edge being thrown to the board's left
+  // and stacked under the others on the next open, its own place
+  // lost (the Admin's report, 2026-12-19).
+  // The clamp for a place being set on an open, as apart from a
+  // drag: no smallest-size floor. The floors belong to the
+  // reader's own drags; a place the page laid, or a place that
+  // was saved, stands at its own size — forcing a narrow card
+  // up to the floor on a narrow screen pushed it into its
+  // neighbour (found in this fix's own narrow-board test).
+  function applyClamp(r, board) {
+    var bw = board.clientWidth;
+    r.w = Math.min(r.w, bw);
+    r.x = Math.max(0, Math.min(r.x, Math.max(0, bw - 80)));
+    r.y = Math.max(0, r.y);
+    return r;
+  }
+  function fitInside(r, board, keepX) {
+    var bw = board.clientWidth;
+    if (r.x + r.w > bw) {
+      if (keepX) {
+        r.w = bw - r.x;
+        if (r.w < MIN_W) { r.w = Math.min(MIN_W, bw); r.x = Math.max(0, bw - r.w); }
+      } else {
+        r.x = Math.max(0, bw - r.w);
+        if (r.x + r.w > bw) { r.w = bw; r.x = 0; }
+      }
+    }
+    return r;
+  }
+  function growBoard(board) {
+    var need = 0;
+    for (var i = 0; i < board.children.length; i++) {
+      var c = board.children[i];
+      if (c.classList && c.classList.contains('mvcard')) {
+        need = Math.max(need, c.offsetTop + c.offsetHeight + 6);
+      }
+    }
+    if (need > board.clientHeight) board.style.height = need + 'px';
+  }
+  // A card's place is saved under the card's own name (see
+  // cardIdentity below). The number key of the first form of
+  // this mover ('card-<n>', the card's number in the page's
+  // order) is read once as a fallback and taken out when the
+  // card is next saved under its name, so a layout the reader
+  // already saved is not thrown away by the change of key.
+  function savePlace(id, legacyId, el, board) {
+    layout[id] = currentRect(el);
+    // The board's width rides along in the record: on a later
+    // open at a different width (a narrower screen), the places
+    // are set clear of each other; at the same width they stand
+    // exactly as saved, overlaps the reader chose included.
+    if (board) { layout.__w = board.clientWidth; }
+    if (legacyId && legacyId !== id && layout[legacyId]) { delete layout[legacyId]; }
+    saveLayout();
+  }
+  function wireDrag(handle, el, id, legacyId, board, minH) {
+    handle.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      if (handle.setPointerCapture) { try { handle.setPointerCapture(ev.pointerId); } catch (e) {} }
+      var startX = ev.clientX, startY = ev.clientY;
+      var r0 = currentRect(el);
+      function move(e2) {
+        var r = { x: r0.x + (e2.clientX - startX), y: r0.y + (e2.clientY - startY), w: r0.w, h: r0.h };
+        applyRect(el, fitInside(clampRect(r, board, minH), board, false));
+        growBoard(board);
+      }
+      function up() {
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        handle.removeEventListener('pointercancel', up);
+        savePlace(id, legacyId, el, board);
+      }
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+      handle.addEventListener('pointercancel', up);
+    });
+  }
+  function wireResize(handle, el, id, legacyId, board, mode, minH) {
+    handle.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (handle.setPointerCapture) { try { handle.setPointerCapture(ev.pointerId); } catch (e) {} }
+      var startX = ev.clientX, startY = ev.clientY;
+      var r0 = currentRect(el);
+      var right0 = r0.x + r0.w, bottom0 = r0.y + r0.h;
+      function move(e2) {
+        var dx = e2.clientX - startX, dy = e2.clientY - startY;
+        var r = { x: r0.x, y: r0.y, w: r0.w, h: r0.h };
+        if (mode.indexOf('r') >= 0) { r.w = r0.w + dx; }
+        if (mode.indexOf('l') >= 0) { r.x = r0.x + dx; r.w = r0.w - dx; }
+        if (mode.indexOf('b') >= 0) { r.h = r0.h + dy; }
+        if (mode.indexOf('t') >= 0) { r.y = r0.y + dy; r.h = r0.h - dy; }
+        // The smallest size stands (the same floor clampRect keeps;
+        // a section bar's floor is its own, lower one):
+        // a left or top drag stops at it with the far edge held.
+        if (r.w < MIN_W) { if (mode.indexOf('l') >= 0) { r.x = right0 - MIN_W; } r.w = MIN_W; }
+        if (r.h < minH) { if (mode.indexOf('t') >= 0) { r.y = bottom0 - minH; } r.h = minH; }
+        if (r.x < 0) { r.w = right0; r.x = 0; }
+        if (r.y < 0) { r.h = bottom0; r.y = 0; }
+        applyRect(el, fitInside(clampRect(r, board, minH), board, true));
+        growBoard(board);
+      }
+      function up() {
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        handle.removeEventListener('pointercancel', up);
+        savePlace(id, legacyId, el, board);
+      }
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+      handle.addEventListener('pointercancel', up);
+    });
+  }
+  var HANDLE_CLASSES = ['mv-edge-r', 'mv-edge-b', 'mv-edge-l', 'mv-edge-t',
+    'mv-grip', 'mv-corner-tl', 'mv-corner-tr', 'mv-corner-bl'];
+  function slug(s) {
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  // What a card is, in its own words on the page: a tile by the
+  // name over it, a card by its heading (the words before any
+  // "(updated ...)" tail, which changes every morning), a brown
+  // section bar by its title, and the two standing wide blocks
+  // by their own class names. A card's place is saved under this
+  // name — never under its number in the page's order. The first
+  // form of this mover saved by number, so when the morning's
+  // card set changed between opens, every saved place after the
+  // change landed on the wrong card (the Admin's report,
+  // 2026-12-19: his resizes "did not keep"). A name that stands
+  // twice on the page takes a number after it, by order among
+  // its own name only.
+  function cardIdentity(el) {
+    var lab = el.querySelector ? el.querySelector('.lab') : null;
+    if (lab) { return 'tile-' + slug(lab.textContent); }
+    if (el.tagName === 'H2') { return 'bar-' + slug(el.textContent.split('(')[0].split('—')[0]); }
+    var h3 = el.querySelector ? el.querySelector('h3') : null;
+    if (h3) {
+      var a = h3.querySelector('a');
+      var t = a ? a.textContent : h3.textContent;
+      return 'card-' + slug(t.split('(')[0]);
+    }
+    if (el.classList.contains('decisions')) { return 'block-decisions'; }
+    if (el.classList.contains('filament')) { return 'block-filament'; }
+    if (el.classList.contains('errlist')) { return 'block-errors'; }
+    return null;
+  }
+  function makeMovable(el, id, legacyId, board, minH) {
+    // The strip lies over the card's own top padding, the space
+    // every card already carries above its words: it takes no
+    // room from the card, so no word is pushed or clipped.
+    var head = document.createElement('div');
+    head.className = 'mv-head';
+    head.title = 'Drag to move this card';
+    el.insertBefore(head, el.firstChild);
+    var parts = [
+      ['mv-edge-r', 'r'], ['mv-edge-b', 'b'], ['mv-edge-l', 'l'], ['mv-edge-t', 't'],
+      ['mv-grip', 'br'], ['mv-corner-tl', 'tl'], ['mv-corner-tr', 'tr'], ['mv-corner-bl', 'bl']
+    ];
+    var handles = parts.map(function (p) {
+      var h = document.createElement('div');
+      h.className = p[0];
+      el.appendChild(h);
+      return [h, p[1]];
+    });
+    el.addEventListener('pointerdown', function () { el.style.zIndex = ++zTop; });
+    wireDrag(head, el, id, legacyId, board, minH);
+    // Every card resizes like a regular window: from any edge —
+    // left, right, top, bottom — and from any corner.
+    handles.forEach(function (hp) { wireResize(hp[0], el, id, legacyId, board, hp[1], minH); });
+    return head;
+  }
+  function unapply(host) {
+    // The mover's way back from its own failure: every strip,
+    // handle, class, and set place it added comes off, and the
+    // cards stand again as the page laid them.
+    host.querySelectorAll('.mv-head, .mv-edge-r, .mv-edge-b, .mv-edge-l, .mv-edge-t, .mv-grip, .mv-corner-tl, .mv-corner-tr, .mv-corner-bl')
+      .forEach(function (h) { h.remove(); });
+    host.querySelectorAll('.mvcard').forEach(function (c) {
+      c.classList.remove('mvcard');
+      c.style.left = ''; c.style.top = ''; c.style.width = ''; c.style.height = ''; c.style.zIndex = '';
+    });
+    host.querySelectorAll('.mvboard').forEach(function (b) {
+      b.classList.remove('mvboard');
+      b.style.height = '';
+    });
+  }
+  function applyAll() {
+    var host = document.getElementById('dash-body');
+    if (!host) { return; }
+    // The boards, in the page's own order: each row of cards, and
+    // each wide block that stands alone — and each brown section
+    // bar (an h2.group, the bar that runs all the way across) —
+    // wrapped in a board of its own so it can move the same way.
+    // The bars stood outside the mover in its first form and
+    // could not be moved at all (the Admin's report, 2026-12-19).
+    var found = host.querySelectorAll('.tiles, .cards, .cards4, .decisions, .filament, .errlist, h2.group');
+    var boards = [];
+    for (var i = 0; i < found.length; i++) {
+      var node = found[i];
+      if (node.classList.contains('decisions') || node.classList.contains('filament') || node.classList.contains('errlist') || node.tagName === 'H2') {
+        if (node.parentNode !== host) { continue; }
+        var wrap = document.createElement('div');
+        node.parentNode.insertBefore(wrap, node);
+        wrap.appendChild(node);
+        boards.push({ el: wrap, cards: [node] });
+      } else {
+        var cards = [];
+        for (var k = 0; k < node.children.length; k++) {
+          var ch = node.children[k];
+          if (ch.classList && (ch.classList.contains('tile') || ch.classList.contains('card'))) {
+            cards.push(ch);
+          }
+        }
+        boards.push({ el: node, cards: cards });
+      }
+    }
+    var n = 0;
+    var seenIds = {};
+    boards.forEach(function (b) {
+      var board = b.el;
+      // Measure every card where the page laid it, before the
+      // board's class changes the layout: each card's place is
+      // read against its board's own top left corner.
+      var brect = board.getBoundingClientRect();
+      var bw = board.clientWidth || brect.width;
+      var measured = b.cards.map(function (card) {
+        var cr = card.getBoundingClientRect();
+        var legacyId = 'card-' + n;
+        n++;
+        var id = cardIdentity(card) || legacyId;
+        if (seenIds[id]) { seenIds[id]++; id = id + '-' + seenIds[id]; }
+        else { seenIds[id] = 1; }
+        return {
+          card: card, id: id, legacyId: legacyId,
+          minH: card.tagName === 'H2' ? 28 : MIN_H,
+          rect: { x: cr.left - brect.left, y: cr.top - brect.top, w: cr.width, h: cr.height }
+        };
+      });
+      var bottom = brect.height;
+      var stackBottom = 0;
+      // A layout opened at a different board width than it was
+      // saved at (a narrower screen) gets the stacking guard
+      // from the first card, so no two cards land on each other;
+      // at the saved width, places stand exactly as saved.
+      var stacking = !!(layout.__w && Math.abs(layout.__w - bw) > 2);
+      var placed = [];
+      board.classList.add('mvboard');
+      measured.forEach(function (m) {
+        var saved = layout[m.id] || layout[m.legacyId];
+        var r;
+        if (saved) {
+          // The saved place stands exactly as it was saved —
+          // its height too. The first form of this mover forced
+          // a saved height up to the morning's laid-out height,
+          // so any card the reader had made shorter stood tall
+          // again on the next open: the resize never stuck (the
+          // Admin's report, 2026-12-19).
+          r = { x: saved.x, y: saved.y, w: saved.w, h: saved.h };
+        } else {
+          r = { x: m.rect.x, y: m.rect.y, w: m.rect.w, h: m.rect.h };
+        }
+        if (r.x + r.w > bw) {
+          // The place runs past this board's right edge (a
+          // layout saved on a wider screen, opened on a narrow
+          // one — or a card the reader left sticking out): the
+          // card is shifted left whole, its size kept, and the
+          // stacking guard below keeps it from landing on a
+          // card already placed. The first form threw such a
+          // card to the board's left under the others, and its
+          // own place was lost.
+          r = fitInside(r, board, false);
+          stacking = true;
+        }
+        r = applyClamp(r, board);
+        if (stacking) {
+          // Once stacking has begun on a narrow board, a later
+          // card whose own place lands on a card already placed
+          // goes under the placed cards too, so no two cards in
+          // the board cover each other.
+          for (var q = 0; q < placed.length; q++) {
+            var s = placed[q];
+            if (r.x < s.x + s.w && s.x < r.x + r.w && r.y < s.y + s.h && s.y < r.y + r.h) {
+              r.y = stackBottom;
+              break;
+            }
+          }
+        }
+        m.card.classList.add('mvcard');
+        applyRect(m.card, r);
+        placed.push(r);
+        bottom = Math.max(bottom, r.y + r.h + 6);
+        stackBottom = Math.max(stackBottom, r.y + r.h + 6);
+      });
+      board.style.height = bottom + 'px';
+      measured.forEach(function (m) { makeMovable(m.card, m.id, m.legacyId, board, m.minH); });
+    });
+  }
+  window.dashMoverApply = function () {
+    var host = document.getElementById('dash-body');
+    try {
+      applyAll();
+    } catch (e) {
+      // The mover never takes the morning's cards down with it:
+      // its own changes come off and the cards stand as laid.
+      try { if (host) { unapply(host); } } catch (e2) {}
+    }
+  };
+  // The way back (the button beside Refresh): the saved layout
+  // for this page comes out of the browser's store and the page
+  // opens again with the cards as the page lays them.
+  var resetBtn = document.getElementById('dash-reset-layout');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      location.reload();
+    });
+  }
+})();
+</script>
+</body>
+</html>
