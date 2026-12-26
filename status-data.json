@@ -293,10 +293,10 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1798203600000,
+  "reportAtMs": 1798290000000,
   "counts": {
    "mineToDo": 3,
-   "runningNow": 3,
+   "runningNow": 2,
    "waitingOnStep": 0,
    "waitingOnClay": 0,
    "cannotMove": 0
@@ -314,15 +314,15 @@
     "number": 2,
     "title": "One lined-up piece is missing as a titled piece in the Scroll",
     "lines": [
-     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 24 edition files in prior runs and in the December 25 edition file in this run, and does not stand in any of them as a titled piece (0 matches in each).",
-     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 25 editions stand as published or in build without it."
+     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 25 edition files in prior runs and in the December 26 edition file in this run, and does not stand in any of them as a titled piece (0 matches in each).",
+     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 26 editions stand as published or in build without it."
     ]
    },
    {
     "number": 3,
     "title": "Gilded Pages data build stopped — the count line disagrees with the entries",
     "lines": [
-     "build_gilded_data.py stopped on December 20 at 2:31 AM at its check-the-master step: the count line disagrees with the entries (error record ERR-20261220-023146-B9D4F0B3, standing OPEN in prior runs' checks, with no fix record found). Its December 21 and December 22 runs also stopped at the same check step, on entries standing out of display order. Its December 23 runs at 2:33 AM stopped again at the same check step, on the count line alone (error records ERR-20261223-023308-96BDEFAE and ERR-20261223-023311-7B79585D, both standing OPEN in prior runs' checks). No partial work was cleaned up on these stops.",
+     "build_gilded_data.py stopped on December 20 at 2:31 AM at its check-the-master step: the count line disagrees with the entries (error record ERR-20261220-023146-B9D4F0B3, standing OPEN in prior runs' checks, with no fix record found). Its December 21 and December 22 runs also stopped at the same check step, on entries standing out of display order. Its December 23 runs at 2:33 AM stopped again at the same check step, on the count line alone (error records ERR-20261223-023308-96BDEFAE and ERR-20261223-023311-7B79585D, both standing OPEN in prior runs' checks). No partial work was cleaned up on these stops. No newer Gilded Pages data build log stands on record in this run's check (the newest log is December 23).",
      "Solution: the master is corrected — its count line — to match the entries before the next data build; until then the next build stops at the same check."
     ]
    },
@@ -330,16 +330,24 @@
     "number": 4,
     "title": "Gilded Pages check failed — entries name no picture in the live data",
     "lines": [
-     "gilded_verify.py failed on December 20 at 7:16 AM and again at 7:18 AM: 7 entries name no picture in the live data — Cottonwood Dental Laboratory, Red Rock Family Services, Every Kids Dentist, Cottonwood Kids Dental, Genoa Pharmacy (Show Low), Accord Hospice (White Mountains), and Summit Healthcare Pain Clinic (error records ERR-20261220-071614-0A3599D8 and ERR-20261220-071806-DA2525EA, both standing OPEN in prior runs' checks, with no fix record found). The check failed again in the December 23 run on 7 more entries naming no picture — Southwestern Eye (Prescott), A Lynn Heitzman, Barbara Swain, Mariposa Counseling, Cindy Rollins, Reflections Recovery Center, and West Winds Counseling (December 23 log, VERDICT: FAIL).",
+     "gilded_verify.py failed on December 20 at 7:16 AM and again at 7:18 AM: 7 entries name no picture in the live data — Cottonwood Dental Laboratory, Red Rock Family Services, Every Kids Dentist, Cottonwood Kids Dental, Genoa Pharmacy (Show Low), Accord Hospice (White Mountains), and Summit Healthcare Pain Clinic (error records ERR-20261220-071614-0A3599D8 and ERR-20261220-071806-DA2525EA, both standing OPEN in prior runs' checks, with no fix record found). The check failed again in the December 23 run on 7 more entries naming no picture — Southwestern Eye (Prescott), A Lynn Heitzman, Barbara Swain, Mariposa Counseling, Cindy Rollins, Reflections Recovery Center, and West Winds Counseling (December 23 log, VERDICT: FAIL). No newer check log stands on record in this run's check.",
      "Solution: each entry that names no picture is given its picture name in the live data, and the check is run again; until then the check fails on the same entries."
     ]
    },
    {
     "number": 5,
-    "title": "The December 25 Morning Scroll chain stopped — the live base is stale",
+    "title": "The December 25 completion backup stands failed — seven sets did not come down whole",
     "lines": [
-     "The December 25 chain stopped in build_and_manifest at archive_update.py: the live search index the chain downloads ends at the December 23 edition, while the December 24 edition stands on the local record, so the base check stopped the build rather than drop December 24 (fault record: scroll-chain-fault-2026-12-25.md). Panel checks and publish staging never ran in that run, and no December 25 edition marker was written. The gap check also failed after 3 tries in that run — its print-render scan could not run and the gap record file it names does not stand. The December 24 fault from the last report is closed: that edition finished with VERDICT: PASS and stands published and verified live.",
-     "Solution: the December 24 edition is brought into the live base — search index, reader section, and archive list — by the publishing work, and the chain is run fresh; a chain rerun was running at this report time."
+     "The December 25 completion backup record (backup-record.md in the December 25 dated backup folder) reads VERDICT: FAIL: seven sets failed on cut-short or closed downloads — gilded-pages, mogollon-s-hearth-build-page, product-search, menu, test-stand, family-photos-records, and mogollons-stories. The December 25 Morning Scroll itself stands published and verified live, so the December 25 chain fault from the last report does not print here.",
+     "Solution: the changed-files backup road Clay ordered on December 25 is in place and proven, and it takes effect from the next run — the December 26 round's backup, running at this report time, is that next run; the failed December 25 sets stand as they are until a backup run covers them."
+    ]
+   },
+   {
+    "number": 6,
+    "title": "The Gilded Pages health care part was not published in the December 25 round — its staged file does not stand",
+    "lines": [
+     "In the December 25 daily publishing round, the Gilded Pages health care part (staged December 23) was not published: its named file gilded-data.json does not stand in staging, so that part stopped alone under the staging completeness check and its staging stands untouched (round record round-2026-12-25.md). The December 26 round is running at this report time and its record does not yet stand, so this part is not checked as published in this run.",
+     "Solution: the missing gilded-data.json is put into staging by the producing side, and the part publishes in the next round that carries it; until then the health care entries from that staging do not go up."
     ]
    }
   ],
@@ -349,18 +357,10 @@
   "waitingOnClayEmptyLine": "No item waits on Clay in this run.",
   "runningNowItems": [
    {
-    "number": 6,
-    "title": "The December 25 Morning Scroll chain rerun is running",
-    "lines": [
-     "Checked live in this run: a run_chain.sh run for the December 25 edition is running at this minute, in its archive step.",
-     "Solution: it ends when the December 25 edition stands built, or on its error line if the stale-base fault stops it again."
-    ]
-   },
-   {
     "number": 7,
-    "title": "The December 25 daily publishing round is running",
+    "title": "The December 26 daily publishing round is running",
     "lines": [
-     "Checked live in this run: publish_round.py for December 25 is running at this minute, with its completion backup program running beside it.",
+     "Checked live in this run: publish_round.py for December 26 is running at this minute, with its completion backup program (backup_after_round.py for December 26) running beside it. The December 26 Morning Scroll chain verify logs checked in this run read VERDICT: PASS.",
      "Solution: it ends when the round's publishes stand live and verified and its backup stands, or on its error line."
     ]
    },
@@ -383,7 +383,7 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: the two jobs that could prove gates 89, 113, and 114 now stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 25, 2026, 12:20 AM watch audit (watch-audit-2026-12-25-0020.md), with completion-count.txt re-read in this run reading 21."
+     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 26, 2026, 12:23 AM watch audit (watch-audit-2026-12-26-0023.md), with completion-count.txt re-read in this run reading 21."
     ]
    },
    {
@@ -433,7 +433,7 @@
   }
  ],
  "tanPress": "pmxzcng5h63eec8",
- "updated": "Thursday, December 25, 2026, 6:00 AM Arizona time",
+ "updated": "Saturday, December 26, 2026, 6:00 AM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
