@@ -293,7 +293,7 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1798290000000,
+  "reportAtMs": 1798376400000,
   "counts": {
    "mineToDo": 3,
    "runningNow": 2,
@@ -314,8 +314,8 @@
     "number": 2,
     "title": "One lined-up piece is missing as a titled piece in the Scroll",
     "lines": [
-     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 25 edition files in prior runs and in the December 26 edition file in this run, and does not stand in any of them as a titled piece (0 matches in each).",
-     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 26 editions stand as published or in build without it."
+     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 26 edition files in prior runs and in the December 27 edition file in this run, and does not stand in any of them as a titled piece (0 matches in the December 27 file).",
+     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 27 editions stand as published or in build without it."
     ]
    },
    {
@@ -336,17 +336,17 @@
    },
    {
     "number": 5,
-    "title": "The December 25 completion backup stands failed — seven sets did not come down whole",
+    "title": "The December 26 completion backup stands failed — ten sets did not come down whole",
     "lines": [
-     "The December 25 completion backup record (backup-record.md in the December 25 dated backup folder) reads VERDICT: FAIL: seven sets failed on cut-short or closed downloads — gilded-pages, mogollon-s-hearth-build-page, product-search, menu, test-stand, family-photos-records, and mogollons-stories. The December 25 Morning Scroll itself stands published and verified live, so the December 25 chain fault from the last report does not print here.",
-     "Solution: the changed-files backup road Clay ordered on December 25 is in place and proven, and it takes effect from the next run — the December 26 round's backup, running at this report time, is that next run; the failed December 25 sets stand as they are until a backup run covers them."
+     "The December 26 completion backup record (backup-record.md in the December 26 dated backup folder) reads VERDICT: FAIL: ten sets failed on cut-short or closed downloads — my-daily-review, class-c-motorhome-search, gilded-pages, mogollon-s-hearth-build-page, product-search, menu, test-stand, family-photos-records, working-system-records, and mogollons-stories. The two sets that did come down whole are morning-scroll and report-on-muse-ai-communities. The December 27 round's backup stands in its dated folder with no backup record yet in this run's check.",
+     "Solution: the backup is run again on the changed-files road in the next round; the failed December 26 sets stand as they are until a backup run covers them whole."
     ]
    },
    {
     "number": 6,
-    "title": "The Gilded Pages health care part was not published in the December 25 round — its staged file does not stand",
+    "title": "The Gilded Pages health care part was not published in the December 25 or December 26 rounds — its staged file does not stand",
     "lines": [
-     "In the December 25 daily publishing round, the Gilded Pages health care part (staged December 23) was not published: its named file gilded-data.json does not stand in staging, so that part stopped alone under the staging completeness check and its staging stands untouched (round record round-2026-12-25.md). The December 26 round is running at this report time and its record does not yet stand, so this part is not checked as published in this run.",
+     "In the December 25 and December 26 daily publishing rounds, the Gilded Pages health care part (staged December 23) was not published: its named file gilded-data.json does not stand in staging, so that part stopped alone under the staging completeness check and its staging stands untouched (round records round-2026-12-25.md and round-2026-12-26.md).",
      "Solution: the missing gilded-data.json is put into staging by the producing side, and the part publishes in the next round that carries it; until then the health care entries from that staging do not go up."
     ]
    }
@@ -358,9 +358,9 @@
   "runningNowItems": [
    {
     "number": 7,
-    "title": "The December 26 daily publishing round is running",
+    "title": "The December 27 daily publishing round is running",
     "lines": [
-     "Checked live in this run: publish_round.py for December 26 is running at this minute, with its completion backup program (backup_after_round.py for December 26) running beside it. The December 26 Morning Scroll chain verify logs checked in this run read VERDICT: PASS.",
+     "Checked live in this run at the report time: publish_round.py for December 27 was running, with its completion backup program (backup_after_round.py for December 27) running beside it.",
      "Solution: it ends when the round's publishes stand live and verified and its backup stands, or on its error line."
     ]
    },
@@ -383,7 +383,7 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 26, 2026, 12:23 AM watch audit (watch-audit-2026-12-26-0023.md), with completion-count.txt re-read in this run reading 21."
+     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 27, 2026, 12:19 AM watch audit (watch-audit-2026-12-27-0019.md), with completion-count.txt re-read in this run reading 21."
     ]
    },
    {
@@ -433,7 +433,7 @@
   }
  ],
  "tanPress": "pmxzcng5h63eec8",
- "updated": "Saturday, December 26, 2026, 6:00 AM Arizona time",
+ "updated": "Sunday, December 27, 2026, 6:00 AM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
