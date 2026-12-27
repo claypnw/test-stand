@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" type="image/png" sizes="32x32" href="../goblet-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../goblet-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../goblet-icon-512.png">
+<link rel="apple-touch-icon" href="../goblet-icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prop item — Mogollon's Hearth</title>
+<style>
+  :root {
+    --bg: #e7e1d4; --paper: #f3eee3; --paper-2: #ddd4c3;
+    --ink: #211e19; --muted: #5d584f; --line: #8f8068;
+    --line-soft: rgba(80, 68, 51, .22);
+    --wood: #542d1b; --wood-deep: #2f1a12; --ember: #b54f24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #171008; color: var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 17px; line-height: 1.55; padding: 24px 16px 70px;
+  }
+  /* The sheet: the Scroll's own parchment (the Admin's word,
+     2026-12-16), on the dark ground the body carries. */
+  .wrap {
+    max-width: none; width: 100%; margin: 0 auto; padding: 28px 30px 32px;
+    background: #e8c98c url("../scroll-parchment.jpg") 0 0 / 100% auto repeat-y;
+  }
+  .back { margin: 0 0 18px; font-size: .95rem; }
+  .back a { color: var(--wood); }
+  h1 { font-family: Georgia, serif; margin: 0 0 4px; font-size: 1.9rem; }
+  h1 .prop-num { font-size: .55em; font-weight: 400; color: var(--muted); white-space: nowrap; }
+  .section-tag {
+    display: inline-block; background: var(--wood-deep); color: #f7edde;
+    font-size: .8rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 14px;
+  }
+  .photos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+  .photos img {
+    max-width: 100%; height: auto; max-height: 420px;
+    border: 1px solid var(--line-soft); background: var(--paper);
+    box-shadow: 0 10px 26px rgba(40,29,18,.16);
+  }
+  .field { margin: 0 0 14px; }
+  .field .k {
+    font-family: Georgia, serif; font-weight: 700; color: var(--wood);
+    font-size: .95rem; margin-bottom: 2px;
+  }
+  .card {
+    background: var(--paper); border: 1px solid var(--line-soft);
+    border-radius: 10px; padding: 20px; box-shadow: 0 12px 30px rgba(40,29,18,.14);
+  }
+  .btn {
+    display: inline-block; cursor: pointer; font: inherit; font-weight: 700;
+    background: #542d1b; color: #fff; border: 2px solid #2f1a12; padding: 11px 18px;
+    min-height: 50px; border-radius: 9px;
+    margin-top: 18px; font-size: 1.05rem;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn.ghost { background: #542d1b; color: #fff; border: 2px solid #2f1a12; }
+  label { display: block; font-weight: 700; font-family: Georgia, serif; color: var(--wood); margin: 16px 0 6px; }
+  input[type=text], textarea {
+    width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line);
+    border-radius: 8px; background: #fffdf8; color: var(--ink);
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  .photolist { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .photoitem { position: relative; }
+  .photoitem img { width: 120px; height: 120px; object-fit: contain; background: var(--paper-2); border: 1px solid var(--line-soft); display: block; }
+  .photoitem button {
+    position: absolute; top: 4px; right: 4px; border: none; cursor: pointer;
+    background: #a33; color: #fff; border-radius: 50%; width: 30px; height: 30px; font-size: 16px; line-height: 1;
+  }
+  .photoitem.new img { outline: 3px solid var(--ember); }
+  #status { margin-top: 16px; padding: 14px; border-radius: 8px; display: none; }
+  #status.ok { display: block; background: #e2efe0; border: 1px solid #7a9c76; }
+  #status.err { display: block; background: #f7e3e3; border: 1px solid #b56a6a; }
+  .hint { color: var(--muted); font-size: .92rem; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .hidden { display: none !important; }
+</style>
+<style>
+/* The Menu button (Clay, 2026-12-08): top left, the same dress
+   as the other pages' buttons; print drops it. The body top
+   padding gives the button its room, as on the Trails page. */
+body { padding-top: 66px; }
+.menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+  display: inline-block; padding: 8px 14px; color: #e8b64c;
+  background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+  border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 11pt; text-decoration: none; }
+@media print { .menu-back { display: none; } }
+</style>
+<style>
+  /* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+</style>
+<link rel="stylesheet" href="../shared/narration.css">
+</head>
+<body>
+  <a class="mh-help-tab" href="../help-buildpage.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<div data-hearth-player></div>
+<div class="wrap">
+  <p class="back"><a href="inventory.html">&larr; All props</a> &nbsp;&middot;&nbsp; <a href="../index.html#props">Hearth build page</a></p>
+
+  <div id="loading"><p>Loading the item&hellip;</p></div>
+
+  <div id="view" class="hidden">
+    <span class="section-tag" id="v-section"></span>
+    <h1><span id="v-item"></span> <span class="prop-num">(<span id="v-num"></span>)</span></h1>
+    <div class="photos" id="v-photos"></div>
+    <div class="card">
+      <div class="field"><div class="k">Where / how used</div><div id="v-use"></div></div>
+      <div class="field"><div class="k">Notes</div><div id="v-notes"></div></div>
+    </div>
+    <button class="btn" id="editbtn">Edit this item</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div id="edit" class="hidden">
+    <h1>Edit item <span id="e-num"></span></h1>
+    <p class="hint">Change what you need, then tap Save. This page holds no key and saves nothing itself — it sends your changes to Dude, and Dude puts them into the master inventory.</p>
+    <div class="card">
+      <label for="f-item">Item</label>
+      <input type="text" id="f-item" />
+      <label for="f-use">Where / how used</label>
+      <textarea id="f-use"></textarea>
+      <label for="f-notes">Notes</label>
+      <textarea id="f-notes"></textarea>
+      <label>Photos</label>
+      <p class="hint" style="margin:0 0 6px">Tap &times; to remove a photo. Add new ones below.</p>
+      <div class="photolist" id="e-photos"></div>
+      <label for="f-newphoto" style="margin-top:14px">Add a photo</label>
+      <input type="file" id="f-newphoto" accept="image/*" />
+      <input type="text" id="f-website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    </div>
+    <button class="btn" id="savebtn">Save changes</button>
+    <button class="btn ghost" id="cancelbtn">Cancel</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* The save road (Clay's order, 2026-12-27): this page holds no
+     GitHub key and writes nothing itself. A save sends the change
+     ask through the journal program (mogollons-journal-send) into
+     the private claypnw/mogollons-stories keeping — a note in the
+     messages folder, and a new photo as a file on the same
+     program's uploads road — and Dude makes the change in the
+     master inventory from there, with his own key. The note's From
+     names the Admin because this page is his own editor; a send
+     from this page asks, it never writes. */
+  var SEND_ROAD = 'https://mogollons-journal-send.claypnw.workers.dev/';
+  var ADMIN_FROM = 'claypnw@gmail.com';
+  var params = new URLSearchParams(location.search);
+  var num = parseInt(params.get('n'), 10);
+  var item = null, allLines = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function show(id) { $(id).classList.remove('hidden'); }
+  function hide(id) { $(id).classList.add('hidden'); }
+  function status(msg, ok) {
+    var s = $('status');
+    s.className = ok ? 'ok' : 'err';
+    s.style.display = '';
+    s.textContent = msg;
+  }
+
+  function parseMD(text) {
+    var items = [], section = '', lines = text.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var h = lines[i].match(/^##\s+(.*)/);
+      if (h) { section = h[1].trim(); continue; }
+      var t = lines[i].trim();
+      if (!/^\|/.test(t)) continue;
+      var cells = t.split('|').slice(1, -1).map(function (c) { return c.trim(); });
+      if (cells.length < 5) continue;
+      if (/^:?-{2,}:?$/.test(cells[0])) continue;
+      if (!/^\d+$/.test(cells[0])) continue;
+      var photos = [], re = /!\[.*?\]\((.*?)\)/g, m;
+      while ((m = re.exec(cells[1]))) photos.push(m[1]);
+      items.push({ n: parseInt(cells[0], 10), photos: photos, item: cells[2],
+                   use: cells[3], notes: cells[4], section: section, lineIndex: i });
+    }
+    return { items: items, lines: lines };
+  }
+
+  function renderView() {
+    $('v-num').textContent = item.n;
+    $('v-item').textContent = item.item;
+    $('v-section').textContent = item.section || 'Props';
+    $('v-use').textContent = item.use || '—';
+    $('v-notes').textContent = item.notes || '—';
+    $('v-photos').innerHTML = item.photos.map(function (p) {
+      return '<img src="' + esc(p) + '" alt="Item ' + item.n + ' photo">';
+    }).join('') || '<p class="hint">No photo yet — tap Edit to add one.</p>';
+    document.title = 'Item ' + item.n + ' — ' + item.item;
+  }
+
+  var editPhotos = [];   // {path} kept, or {file, name, dataUrl} new
+  var newFiles = [];
+
+  function renderEditPhotos() {
+    $('e-photos').innerHTML = '';
+    editPhotos.forEach(function (p, i) {
+      var d = document.createElement('div');
+      d.className = 'photoitem' + (p.dataUrl ? ' new' : '');
+      var img = document.createElement('img');
+      img.src = p.dataUrl || p.path;
+      img.alt = 'photo ' + (i + 1);
+      var b = document.createElement('button');
+      b.textContent = '×';
+      b.setAttribute('aria-label', 'Remove photo');
+      b.onclick = function () { editPhotos.splice(i, 1); renderEditPhotos(); };
+      d.appendChild(img); d.appendChild(b);
+      $('e-photos').appendChild(d);
+    });
+  }
+
+  function openEdit() {
+    hide('view'); show('edit');
+    $('e-num').textContent = item.n;
+    $('f-item').value = item.item;
+    $('f-use').value = item.use;
+    $('f-notes').value = item.notes;
+    editPhotos = item.photos.map(function (p) { return { path: p }; });
+    newFiles = [];
+    $('f-newphoto').value = '';
+    renderEditPhotos();
+    $('status').className = ''; $('status').style.display = 'none';
+  }
+
+  $('f-newphoto').addEventListener('change', function (e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      editPhotos.push({ file: f, name: f.name, dataUrl: rd.result });
+      renderEditPhotos();
+    };
+    rd.readAsDataURL(f);
+    e.target.value = '';
+  });
+
+  function sendToDude(body) {
+    return fetch(SEND_ROAD, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok && !!j.ok, status: r.status, json: j }; });
+    });
+  }
+
+  function cleanText(s) {
+    return String(s == null ? '' : s).replace(/\|/g, '¦').replace(/\r?\n/g, ' ').trim();
+  }
+  function safeName(name, taken) {
+    var base = name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '') || 'photo.jpg';
+    if (!/\.(jpe?g|png|webp|gif)$/.test(base)) base += '.jpg';
+    var cand = 'prop-' + item.n + '-' + base, k = 2;
+    while (taken.indexOf(cand) !== -1) {
+      cand = 'prop-' + item.n + '-' + base.replace(/(\.[a-z]+)$/, '-' + (k++) + '$1');
+    }
+    return cand;
+  }
+
+  function doSave() {
+    status('Sending your changes to Dude…', true);
+    $('savebtn').disabled = true;
+
+    var taken = editPhotos.filter(function (p) { return p.path; })
+      .map(function (p) { return p.path.split('/').pop(); });
+    var uploads = [];
+    editPhotos.forEach(function (p) {
+      if (p.dataUrl) {
+        var fname = safeName(p.name, taken.concat(uploads.map(function (u) { return u.fname; })));
+        uploads.push({ fname: fname, dataUrl: p.dataUrl });
+        p.path = '../props/' + fname;
+        delete p.dataUrl; delete p.file; delete p.name;
+      }
+    });
+
+    var kept = editPhotos.map(function (p) { return p.path; });
+    var removed = item.photos.filter(function (p) { return kept.indexOf(p) === -1; });
+
+    var words = 'PROP EDIT REQUEST — from the prop item page.\n' +
+      'Item ' + item.n + ': ' + item.item + '\n' +
+      'New item name: ' + cleanText($('f-item').value) + '\n' +
+      'New where / how used: ' + cleanText($('f-use').value) + '\n' +
+      'New notes: ' + cleanText($('f-notes').value) + '\n' +
+      'Photos standing after this change:\n' +
+      (kept.length ? kept.map(function (p) { return '  ' + p; }).join('\n') : '  (none)') + '\n' +
+      'Photos to take out:\n' +
+      (removed.length ? removed.map(function (p) { return '  ' + p; }).join('\n') : '  (none)') + '\n' +
+      'New photos sent with this ask:\n' +
+      (uploads.length ? uploads.map(function (u) { return '  uploads/prop-photo-' + item.n + '-' + u.fname + '.json — to stand as ../props/' + u.fname; }).join('\n') : '  (none)');
+
+    if (words.length > 4000) {
+      status('Not sent: the change ask runs too long for the send road. Shorten the notes and try again — nothing was sent.', false);
+      $('savebtn').disabled = false;
+      return;
+    }
+
+    /* New photos ride first, each as its own file on the journal
+       program's uploads road; the ask itself goes last, so an ask
+       never lands naming a photo that did not arrive. */
+    var chain = Promise.resolve();
+    uploads.forEach(function (u) {
+      chain = chain.then(function () {
+        return sendToDude({
+          path: 'uploads/prop-photo-' + item.n + '-' + u.fname + '.json',
+          text: JSON.stringify({
+            kind: 'prop-edit-photo',
+            item: item.n,
+            filename: u.fname,
+            dataUrl: u.dataUrl
+          })
+        });
+      }).then(function (r) {
+        if (!r.ok) throw new Error('A photo could not be sent (HTTP ' + r.status + (r.json && r.json.error ? ': ' + r.json.error : '') + ').');
+      });
+    });
+
+    chain.then(function () {
+        return sendToDude({
+          note: true,
+          from: ADMIN_FROM,
+          words: words,
+          trap: $('f-website').value || ''
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error('The ask could not be sent (HTTP ' + r.status + (r.json && r.json.error ? ': ' + r.json.error : '') + ').');
+        hide('edit'); show('view');
+        status('Sent to Dude. He will make the change in the master inventory — this page shows the item as it stands until he does.', true);
+      })
+      .catch(function (err) {
+        status('Not sent: ' + err.message + ' Nothing was changed — try again, or tell Dude in the chat.', false);
+      })
+      .then(function () { $('savebtn').disabled = false; });
+  }
+
+  $('editbtn').addEventListener('click', openEdit);
+  $('cancelbtn').addEventListener('click', function () { hide('edit'); show('view'); });
+  $('savebtn').addEventListener('click', doSave);
+
+  // boot
+  fetch('hearth-prop-inventory.md', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    })
+    .then(function (text) {
+      var parsed = parseMD(text);
+      allLines = parsed.lines;
+      if (!num) throw new Error('no item number');
+      parsed.items.forEach(function (it) { if (it.n === num) item = it; });
+      if (!item) throw new Error('not found');
+      hide('loading'); show('view');
+      renderView();
+    })
+    .catch(function () {
+      $('loading').innerHTML = '<p>Could not find that item. <a href="inventory.html">Back to all props</a>.</p>';
+    });
+})();
+</script>
+<script>
+/* The return road (Clay, 2026-12-08): every page remembers the
+   menu its reader came from and sends them back to that menu.
+   The menu that opened the visit named itself in the address
+   (?from=...); the page stores that name for the whole visit,
+   so the name survives pages whose links do not carry it. The
+   name is also carried onward on links to our own pages. No
+   stored name and no name in the address: the Menu button keeps
+   the Hearth (guest) address printed in the page, so a guest
+   can never be sent to the Admin menu. */
+(function () {
+  var MENUS = {
+    "admin": "https://claypnw.github.io/menu/admin-menu.html",
+    "locals": "https://claypnw.github.io/menu/locals-menu.html",
+    "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+    "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+    "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+    "front": "https://claypnw.github.io/menu/"
+  };
+  var HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
+    "gilded-pages.pages.dev",
+    "my-daily-review.pages.dev", "report-on-muse-ai-communities.pages.dev",
+    "class-c-motorhome-search.pages.dev"];
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && MENUS[from]) {
+    try { sessionStorage.setItem("menuFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("menuFrom"); } catch (e) {}
+  }
+  if (!from || !MENUS[from]) return;
+  var back = document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+  var links = document.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) {
+    var a = links[j];
+    if (a.classList && (a.classList.contains("menu-back") ||
+        a.classList.contains("menu-back-foot"))) continue;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#") continue;
+    if (/\.pdf($|\?)/i.test(h)) continue;
+    if (/[?&]from=/.test(h)) continue;
+    var host = "";
+    var m = h.match(/^https?:\/\/([^\/]+)/i);
+    if (m) host = m[1];
+    if (host && HOSTS.indexOf(host) < 0) continue;
+    if (!/(\.html|\/)([?#]|$)/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
+      "from=" + encodeURIComponent(from));
+  }
+})();
+</script>
+<script type="module" src="../hearth-adapter.mjs" data-hearth-family="prop"></script>
+<script type="module" src="../shared/narration.mjs"></script>
+</body>
+</html>
