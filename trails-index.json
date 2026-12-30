@@ -1,6 +1,6 @@
 {
  "source": "trails-data.json",
- "count": 178,
+ "count": 180,
  "codes": {
   "A01": "Event Center / Gila County Trail",
   "A02": "Payson Event Center",
@@ -119,6 +119,8 @@
   "F21": "The Elks Building — Globe",
   "F22": "Queen B Vinyl Café — the Puschiva statue",
   "F23": "The 1910 Gila County Jail — the Bridge of Sighs",
+  "F24": "Pickle Barrel Trading Post — the warehouse of Sleeping Beauty turquoise",
+  "F25": "Cobre Valley Center for the Arts — the old courthouse full of art",
   "G01": "Cathedral Rock Trail — Sedona",
   "G02": "Devil's Bridge Trail — Sedona",
   "G03": "Arizona Trail Passage 31 — Marshall Lake to Fisher Point",
