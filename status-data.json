@@ -293,10 +293,10 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1798592400000,
+  "reportAtMs": 1798635600000,
   "counts": {
    "mineToDo": 3,
-   "runningNow": 1,
+   "runningNow": 3,
    "waitingOnStep": 0,
    "waitingOnClay": 0,
    "cannotMove": 0
@@ -314,8 +314,8 @@
     "number": 2,
     "title": "One lined-up piece is missing as a titled piece in the Scroll",
     "lines": [
-     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 28 edition files in prior runs and in the December 29 edition file in this run, and does not stand in any of them as a titled piece (0 matches in the December 29 file).",
-     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 29 editions stand as published without it."
+     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 29 edition files in prior runs and in the December 30 edition file in this run, and does not stand in any of them as a titled piece (0 matches in the December 30 file).",
+     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 30 editions stand as published without it."
     ]
    },
    {
@@ -328,18 +328,18 @@
    },
    {
     "number": 4,
-    "title": "The Gilded Pages health care part was not published in the December 25 through December 29 rounds — its staged file does not stand",
+    "title": "The Gilded Pages health care part was not published in the December 25 through December 29 rounds — its staged file did not stand",
     "lines": [
-     "In the December 25, 26, 27, 28, and 29 daily publishing rounds, the Gilded Pages health care part was not published: its named file gilded-data.json does not stand in staging, so that part stopped alone under the staging completeness check and its staging stands untouched (round records round-2026-12-25.md through round-2026-12-29.md). The December 29 round record adds: no copy matching the December 23 manifest's size and checksum stands in the workspace, and the live data branch already carries a newer gilded-data.json, so putting the December 23 file out would send the data backwards.",
-     "Solution: the producing side stages a fresh copy built from the current master (880 entries, reconciled December 27, 2026) with a new manifest, replacing the December 23 manifest; the health care rollout stands restarted for the December 30, 2026, 2:30 AM run, and the part publishes in the next round that carries the fresh staging."
+     "In the December 25, 26, 27, 28, and 29 daily publishing rounds, the Gilded Pages health care part was not published: its named file gilded-data.json did not stand in staging, so that part stopped alone under the staging completeness check and its staging stood untouched (round records round-2026-12-25.md through round-2026-12-29.md).",
+     "Solution: a fresh copy now stands in staging — gilded-data.json, staged December 30, 2026, at 3:32 AM Arizona time, built from the current master (880 entries, reconciled December 27, 2026) — and the part publishes in the December 30 round, which stands running at this report time."
     ]
    },
    {
     "number": 5,
-    "title": "18 Scroll recordings past 45 days are not confirmed removed from the site",
+    "title": "Scroll recordings past 45 days are not confirmed removed from the site",
     "lines": [
-     "The December 29 finish verify log (verify-2026-12-29-20261229-211551.log, VERDICT: PASS, mirror PASS for 164 files) carries 18 lines reading ROLLOFF NOT CONFIRMED: recordings from October 26 through November 13, 2026, past the 45-day keeping line, still stand on the site — the delete did not land for them. Their mirror copies are kept, so the next publish names them again.",
-     "Solution: each named recording is named again in the next publish, and a removal leaves the mirror only when the live site confirms it; until a verify log confirms the removals, they stand here as not confirmed."
+     "The December 29 finish verify log (verify-2026-12-29-20261229-211551.log, VERDICT: PASS, mirror PASS for 164 files) carries 18 lines reading ROLLOFF NOT CONFIRMED: recordings from October 26 through November 13, 2026, past the 45-day keeping line, still stand on the site — the delete did not land for them. The December 30 chain lists 19 roll-off moves (October 26 through November 14, 2026) in its publish, and its finish verify stands running at this report time, so no removal stands confirmed yet.",
+     "Solution: each named recording is named again in the December 30 publish, and a removal leaves the mirror only when the live site confirms it; until a verify log confirms the removals, they stand here as not confirmed."
     ]
    }
   ],
@@ -350,16 +350,32 @@
   "runningNowItems": [
    {
     "number": 6,
-    "title": "The evening hourly status report run is running",
+    "title": "The daily publishing round is running",
     "lines": [
-     "Checked live in this run: this report run is running at this minute, and no other work program stands running in this run's check.",
+     "Checked live in this run: the daily publishing round program (publish_round.py) stands running at this minute — it started at 5:26 AM Arizona time — and the December 30 Gilded Pages staging stands in its staging folder.",
+     "Solution: it ends when its round record stands written; the Gilded Pages health care part publishes in this round."
+    ]
+   },
+   {
+    "number": 7,
+    "title": "The Morning Scroll chain finish verify for December 30 is running",
+    "lines": [
+     "Checked live in this run: the Scroll chain's finish step stands running at this minute — verify.py for the December 30, 2026 edition, with its mirror check — since 5:33 AM Arizona time.",
+     "Solution: it ends when its verify log stands written with its verdict; the roll-off removals are confirmed or named not confirmed in that log."
+    ]
+   },
+   {
+    "number": 8,
+    "title": "The morning hourly status report run is running",
+    "lines": [
+     "Checked live in this run: this report run is running at this minute.",
      "Solution: it ends when this report stands in these boxes and reads back."
     ]
    }
   ],
   "mineToDoItems": [
    {
-    "number": 7,
+    "number": 9,
     "title": "Build the 149 gates",
     "lines": [
      "This work comes first when nothing else is running. The counts stand in four groups:",
@@ -367,18 +383,18 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 29, 2026, 2:21 PM watch audit (watch-audit-2026-12-29-1421.md), with completion-count.txt re-read in this run reading 21."
+     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 30, 2026, 2:31 AM watch audit (watch-audit-2026-12-30-0231.md), with completion-count.txt re-read in this run reading 21."
     ]
    },
    {
-    "number": 8,
+    "number": 10,
     "title": "SQL refresher — parked for a later talk",
     "lines": [
      "Clay used to program in SQL. When he asks, Muggy shows him how a page like this one could be recreated with a SQL command, as a refresher. Not started; waits for Clay to raise it."
     ]
    },
    {
-    "number": 9,
+    "number": 11,
     "title": "If-then-else with the journals, routes, and home devices — parked for a later talk",
     "lines": [
      "When a set event happens, a set action starts — music or a soundtrack playing is the example. For a different discussion, not tonight. Not started; waits for Clay to raise it."
@@ -417,7 +433,7 @@
   }
  ],
  "tanPress": "pmy9ja2ig8k515p",
- "updated": "Tuesday, December 29, 2026, 7:46 PM Arizona time",
+ "updated": "Wednesday, December 30, 2026, 6:00 AM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
