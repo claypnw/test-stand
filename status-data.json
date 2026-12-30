@@ -293,10 +293,10 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1798635600000,
+  "reportAtMs": 1798657200000,
   "counts": {
    "mineToDo": 3,
-   "runningNow": 3,
+   "runningNow": 1,
    "waitingOnStep": 0,
    "waitingOnClay": 0,
    "cannotMove": 0
@@ -322,24 +322,24 @@
     "number": 3,
     "title": "Gilded Pages check failed — entries name no picture in the live data",
     "lines": [
-     "gilded_verify.py failed on December 20 at 7:16 AM and again at 7:18 AM: 7 entries name no picture in the live data — Cottonwood Dental Laboratory, Red Rock Family Services, Every Kids Dentist, Cottonwood Kids Dental, Genoa Pharmacy (Show Low), Accord Hospice (White Mountains), and Summit Healthcare Pain Clinic (error records ERR-20261220-071614-0A3599D8 and ERR-20261220-071806-DA2525EA, both standing OPEN in prior runs' checks, with no fix record found). The check failed again in the December 23 run on 7 more entries naming no picture — Southwestern Eye (Prescott), A Lynn Heitzman, Barbara Swain, Mariposa Counseling, Cindy Rollins, Reflections Recovery Center, and West Winds Counseling (December 23 log, VERDICT: FAIL). No newer check log stands on record in this run's check.",
+     "gilded_verify.py failed on December 20 at 7:16 AM and again at 7:18 AM: 7 entries name no picture in the live data — Cottonwood Dental Laboratory, Red Rock Family Services, Every Kids Dentist, Cottonwood Kids Dental, Genoa Pharmacy (Show Low), Accord Hospice (White Mountains), and Summit Healthcare Pain Clinic (error records ERR-20261220-071614-0A3599D8 and ERR-20261220-071806-DA2525EA, both standing OPEN in prior runs' checks, with no fix record found). The check failed again in the December 23 run on 7 more entries naming no picture — Southwestern Eye (Prescott), A Lynn Heitzman, Barbara Swain, Mariposa Counseling, Cindy Rollins, Reflections Recovery Center, and West Winds Counseling (December 23 log, VERDICT: FAIL). No newer check log stands on record in this run's check, and the December 30 round did not run the Gilded Pages verify — no slugs file stood for December 30.",
      "Solution: each entry that names no picture is given its picture name in the live data, and the check is run again; until then the check fails on the same entries."
     ]
    },
    {
     "number": 4,
-    "title": "The Gilded Pages health care part was not published in the December 25 through December 29 rounds — its staged file did not stand",
+    "title": "The Gilded Pages health care part was not published in the December 25 through December 30 rounds",
     "lines": [
-     "In the December 25, 26, 27, 28, and 29 daily publishing rounds, the Gilded Pages health care part was not published: its named file gilded-data.json did not stand in staging, so that part stopped alone under the staging completeness check and its staging stood untouched (round records round-2026-12-25.md through round-2026-12-29.md).",
-     "Solution: a fresh copy now stands in staging — gilded-data.json, staged December 30, 2026, at 3:32 AM Arizona time, built from the current master (880 entries, reconciled December 27, 2026) — and the part publishes in the December 30 round, which stands running at this report time."
+     "In the December 25, 26, 27, 28, and 29 daily publishing rounds, the Gilded Pages health care part was not published: its named file gilded-data.json did not stand in staging, so that part stopped alone under the staging completeness check and its staging stood untouched (round records round-2026-12-25.md through round-2026-12-29.md). On December 30 the health care rollout stopped at its gate (item 116 STOP): the December 23 batch was never verified live — its verify log ends VERDICT: FAIL, with its 7 Prescott and Prescott Valley entries not in the live data — so no new batch started, nothing was staged, and no slugs file stood for the December 30 round's verify.",
+     "Solution: the December 23 batch entries are put in the live data and verified live; then the gate passes and the next health care batch can start and publish in its round."
     ]
    },
    {
     "number": 5,
     "title": "Scroll recordings past 45 days are not confirmed removed from the site",
     "lines": [
-     "The December 29 finish verify log (verify-2026-12-29-20261229-211551.log, VERDICT: PASS, mirror PASS for 164 files) carries 18 lines reading ROLLOFF NOT CONFIRMED: recordings from October 26 through November 13, 2026, past the 45-day keeping line, still stand on the site — the delete did not land for them. The December 30 chain lists 19 roll-off moves (October 26 through November 14, 2026) in its publish, and its finish verify stands running at this report time, so no removal stands confirmed yet.",
-     "Solution: each named recording is named again in the December 30 publish, and a removal leaves the mirror only when the live site confirms it; until a verify log confirms the removals, they stand here as not confirmed."
+     "The December 30 finish verify log (verify-2026-12-30-20261230-135328.log, VERDICT: PASS, MIRROR: PASS for 144 files) carries 19 lines reading ROLLOFF NOT CONFIRMED: recordings from October 26 through November 14, 2026, past the 45-day keeping line, still stand on the site — the delete did not land for them.",
+     "Solution: each named recording is named again in the next publish, and a removal leaves the mirror only when the live site confirms it; until a verify log confirms the removals, they stand here as not confirmed."
     ]
    }
   ],
@@ -350,32 +350,16 @@
   "runningNowItems": [
    {
     "number": 6,
-    "title": "The daily publishing round is running",
+    "title": "The noon hourly status report run is running",
     "lines": [
-     "Checked live in this run: the daily publishing round program (publish_round.py) stands running at this minute — it started at 5:26 AM Arizona time — and the December 30 Gilded Pages staging stands in its staging folder.",
-     "Solution: it ends when its round record stands written; the Gilded Pages health care part publishes in this round."
-    ]
-   },
-   {
-    "number": 7,
-    "title": "The Morning Scroll chain finish verify for December 30 is running",
-    "lines": [
-     "Checked live in this run: the Scroll chain's finish step stands running at this minute — verify.py for the December 30, 2026 edition, with its mirror check — since 5:33 AM Arizona time.",
-     "Solution: it ends when its verify log stands written with its verdict; the roll-off removals are confirmed or named not confirmed in that log."
-    ]
-   },
-   {
-    "number": 8,
-    "title": "The morning hourly status report run is running",
-    "lines": [
-     "Checked live in this run: this report run is running at this minute.",
+     "Checked live in this run: this report run is running at this minute, and no other work program stands running at this minute — the daily publishing round and the Scroll chain finish verify, both running at the 6:00 AM report, have ended, with their records written (round record round-2026-12-30.md and verify log verify-2026-12-30-20261230-135328.log, VERDICT: PASS).",
      "Solution: it ends when this report stands in these boxes and reads back."
     ]
    }
   ],
   "mineToDoItems": [
    {
-    "number": 9,
+    "number": 7,
     "title": "Build the 149 gates",
     "lines": [
      "This work comes first when nothing else is running. The counts stand in four groups:",
@@ -387,14 +371,14 @@
     ]
    },
    {
-    "number": 10,
+    "number": 8,
     "title": "SQL refresher — parked for a later talk",
     "lines": [
      "Clay used to program in SQL. When he asks, Muggy shows him how a page like this one could be recreated with a SQL command, as a refresher. Not started; waits for Clay to raise it."
     ]
    },
    {
-    "number": 11,
+    "number": 9,
     "title": "If-then-else with the journals, routes, and home devices — parked for a later talk",
     "lines": [
      "When a set event happens, a set action starts — music or a soundtrack playing is the example. For a different discussion, not tonight. Not started; waits for Clay to raise it."
@@ -433,7 +417,7 @@
   }
  ],
  "tanPress": "pmyae6y30bwqesd",
- "updated": "Wednesday, December 30, 2026, 10:11 AM Arizona time",
+ "updated": "Wednesday, December 30, 2026, 12:00 PM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
