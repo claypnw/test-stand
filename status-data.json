@@ -293,7 +293,7 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1798657200000,
+  "reportAtMs": 1798678800000,
   "counts": {
    "mineToDo": 3,
    "runningNow": 1,
@@ -350,7 +350,7 @@
   "runningNowItems": [
    {
     "number": 6,
-    "title": "The noon hourly status report run is running",
+    "title": "The 6:00 PM hourly status report run is running",
     "lines": [
      "Checked live in this run: this report run is running at this minute, and no other work program stands running at this minute — the daily publishing round and the Scroll chain finish verify, both running at the 6:00 AM report, have ended, with their records written (round record round-2026-12-30.md and verify log verify-2026-12-30-20261230-135328.log, VERDICT: PASS).",
      "Solution: it ends when this report stands in these boxes and reads back."
@@ -367,7 +367,7 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 30, 2026, 2:31 AM watch audit (watch-audit-2026-12-30-0231.md), with completion-count.txt re-read in this run reading 21."
+     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 30, 2026, 12:00 PM watch audit (watch-audit-2026-12-30-1200.md), with completion-count.txt re-read in this run reading 21."
     ]
    },
    {
@@ -417,7 +417,7 @@
   }
  ],
  "tanPress": "pmyae6y30bwqesd",
- "updated": "Wednesday, December 30, 2026, 12:00 PM Arizona time",
+ "updated": "Wednesday, December 30, 2026, 6:00 PM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
