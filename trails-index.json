@@ -1,6 +1,6 @@
 {
  "source": "trails-data.json",
- "count": 180,
+ "count": 182,
  "codes": {
   "A01": "Event Center / Gila County Trail",
   "A02": "Payson Event Center",
@@ -96,6 +96,7 @@
   "E20": "Verde Valley Ancestral Garden",
   "E21": "Arizona Copper Art Museum",
   "E22": "Bison Town at Bison Ranch — the bucking broncos and the bison herd",
+  "E23": "Verde Valley Archaeology Center — the museum of the valley’s first peoples",
   "F01": "Show Low Lake Trail — Show Low",
   "F02": "Timber Mesa Trail — Show Low",
   "F03": "Montezuma Well — Rimrock",
@@ -121,6 +122,7 @@
   "F23": "The 1910 Gila County Jail — the Bridge of Sighs",
   "F24": "Pickle Barrel Trading Post — the warehouse of Sleeping Beauty turquoise",
   "F25": "Cobre Valley Center for the Arts — the old courthouse full of art",
+  "F26": "Gila County Historical Museum — the mine rescue station full of county history",
   "G01": "Cathedral Rock Trail — Sedona",
   "G02": "Devil's Bridge Trail — Sedona",
   "G03": "Arizona Trail Passage 31 — Marshall Lake to Fisher Point",
