@@ -293,7 +293,7 @@
   }
  ],
  "hourlyReport": {
-  "reportAtMs": 1798678800000,
+  "reportAtMs": 1798722000000,
   "counts": {
    "mineToDo": 3,
    "runningNow": 1,
@@ -314,15 +314,15 @@
     "number": 2,
     "title": "One lined-up piece is missing as a titled piece in the Scroll",
     "lines": [
-     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 29 edition files in prior runs and in the December 30 edition file in this run, and does not stand in any of them as a titled piece (0 matches in the December 30 file).",
-     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 30 editions stand as published without it."
+     "The piece \"Christmas Week Ahead: Carolers Monday, Bridge Open Christmas Eve, Closed Christmas Day\" was lined up for the December 18 edition and did not stand in it as a titled piece. It was checked in the December 19 through December 30 edition files in prior runs and in the December 31 edition file in this run, and does not stand in any of them as a titled piece (0 matches in the December 31 file).",
+     "Solution: the piece stays on the story list for a coming edition; the December 19 through December 31 editions stand as published without it."
     ]
    },
    {
     "number": 3,
     "title": "Gilded Pages check failed — entries name no picture in the live data",
     "lines": [
-     "gilded_verify.py failed on December 20 at 7:16 AM and again at 7:18 AM: 7 entries name no picture in the live data — Cottonwood Dental Laboratory, Red Rock Family Services, Every Kids Dentist, Cottonwood Kids Dental, Genoa Pharmacy (Show Low), Accord Hospice (White Mountains), and Summit Healthcare Pain Clinic (error records ERR-20261220-071614-0A3599D8 and ERR-20261220-071806-DA2525EA, both standing OPEN in prior runs' checks, with no fix record found). The check failed again in the December 23 run on 7 more entries naming no picture — Southwestern Eye (Prescott), A Lynn Heitzman, Barbara Swain, Mariposa Counseling, Cindy Rollins, Reflections Recovery Center, and West Winds Counseling (December 23 log, VERDICT: FAIL). No newer check log stands on record in this run's check, and the December 30 round did not run the Gilded Pages verify — no slugs file stood for December 30.",
+     "gilded_verify.py failed on December 20 at 7:16 AM and again at 7:18 AM: 7 entries name no picture in the live data — Cottonwood Dental Laboratory, Red Rock Family Services, Every Kids Dentist, Cottonwood Kids Dental, Genoa Pharmacy (Show Low), Accord Hospice (White Mountains), and Summit Healthcare Pain Clinic (error records ERR-20261220-071614-0A3599D8 and ERR-20261220-071806-DA2525EA, both standing OPEN in prior runs' checks, with no fix record found). The check failed again in the December 23 run on 7 more entries naming no picture — Southwestern Eye (Prescott), A Lynn Heitzman, Barbara Swain, Mariposa Counseling, Cindy Rollins, Reflections Recovery Center, and West Winds Counseling (December 23 log, VERDICT: FAIL). The December 31 round's Gilded Pages verify passed, but only for the December 31 batch's 7 slugs; no verify record naming these older entries as fixed stands on record in this run's check.",
      "Solution: each entry that names no picture is given its picture name in the live data, and the check is run again; until then the check fails on the same entries."
     ]
    },
@@ -330,15 +330,15 @@
     "number": 4,
     "title": "The Gilded Pages health care part was not published in the December 25 through December 30 rounds",
     "lines": [
-     "In the December 25, 26, 27, 28, and 29 daily publishing rounds, the Gilded Pages health care part was not published: its named file gilded-data.json did not stand in staging, so that part stopped alone under the staging completeness check and its staging stood untouched (round records round-2026-12-25.md through round-2026-12-29.md). On December 30 the health care rollout stopped at its gate (item 116 STOP): the December 23 batch was never verified live — its verify log ends VERDICT: FAIL, with its 7 Prescott and Prescott Valley entries not in the live data — so no new batch started, nothing was staged, and no slugs file stood for the December 30 round's verify.",
-     "Solution: the December 23 batch entries are put in the live data and verified live; then the gate passes and the next health care batch can start and publish in its round."
+     "In the December 25, 26, 27, 28, and 29 daily publishing rounds, the Gilded Pages health care part was not published: its named file gilded-data.json did not stand in staging, so that part stopped alone under the staging completeness check and its staging stood untouched (round records round-2026-12-25.md through round-2026-12-29.md). On December 30 the health care rollout stopped at its gate (item 116 STOP): the December 23 batch was never verified live — its verify log ends VERDICT: FAIL, with its 7 Prescott and Prescott Valley entries not in the live data — so no new batch started. On December 31 the health care part was published in its round and its verify passed for the December 31 batch's 7 slugs (round record round-2026-12-31.md, VERDICT: PASS); no verify record for the December 23 batch itself stands on record in this run's check.",
+     "Solution: the December 23 batch entries are put in the live data and verified live under their own verify; then this item closes."
     ]
    },
    {
     "number": 5,
     "title": "Scroll recordings past 45 days are not confirmed removed from the site",
     "lines": [
-     "The December 30 finish verify log (verify-2026-12-30-20261230-135328.log, VERDICT: PASS, MIRROR: PASS for 144 files) carries 19 lines reading ROLLOFF NOT CONFIRMED: recordings from October 26 through November 14, 2026, past the 45-day keeping line, still stand on the site — the delete did not land for them.",
+     "The December 31 finish verify log (verify-2026-12-31-20261231-123346.log, VERDICT: PASS, MIRROR: PASS for 147 files) carries 20 lines reading ROLLOFF NOT CONFIRMED: recordings from October 26 through November 15, 2026, past the 45-day keeping line, still stand on the site — the delete did not land for them.",
      "Solution: each named recording is named again in the next publish, and a removal leaves the mirror only when the live site confirms it; until a verify log confirms the removals, they stand here as not confirmed."
     ]
    }
@@ -350,9 +350,9 @@
   "runningNowItems": [
    {
     "number": 6,
-    "title": "The 6:00 PM hourly status report run is running",
+    "title": "The 6:00 AM hourly status report run is running",
     "lines": [
-     "Checked live in this run: this report run is running at this minute, and no other work program stands running at this minute — the daily publishing round and the Scroll chain finish verify, both running at the 6:00 AM report, have ended, with their records written (round record round-2026-12-30.md and verify log verify-2026-12-30-20261230-135328.log, VERDICT: PASS).",
+     "Checked live in this run: this report run is running at this minute, and no other work program stands running at this minute — the daily publishing round and the Scroll chain finish verify, both running at earlier reports, have ended, with their records written (round record round-2026-12-31.md, VERDICT: PASS, and verify log verify-2026-12-31-20261231-123346.log, VERDICT: PASS).",
      "Solution: it ends when this report stands in these boxes and reads back."
     ]
    }
@@ -367,7 +367,7 @@
      "(b) Wired, proof still owed — 3: the check is written into a production job's steps, and that job has not run with it yet, so there is no live proof yet. These are gates 89, 113, and 114.",
      "(c) Re-homed — 41: the rule is already kept by the tool that does the work itself, so no separate check was built. Nothing is owed on these.",
      "(d) Nothing to do — 84: the rule guards work done by hand in chat. No production program does that work, and a check can only be called by a program, so there is nothing to build and nothing pending.",
-     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 30, 2026, 12:00 PM watch audit (watch-audit-2026-12-30-1200.md), with completion-count.txt re-read in this run reading 21."
+     "Next step: the two jobs that could prove gates 89, 113, and 114 stand paused at Clay's word of December 22, 2026 — the maker finds watch and the Hearth prop inventory check-in — so no proof point fires while they stay paused; the gates stay wired, proof still owed, until a resumed run proves them. Counts are from the December 31, 2026, 12:44 AM watch audit (watch-audit-2026-12-31-0044.md), with completion-count.txt re-read in this run reading 21."
     ]
    },
    {
@@ -417,7 +417,7 @@
   }
  ],
  "tanPress": "pmyb1a1ekjwsy1",
- "updated": "Wednesday, December 30, 2026, 8:58 PM Arizona time",
+ "updated": "Thursday, December 31, 2026, 6:00 AM Arizona time",
  "waiting": [
   {
    "title": "Your test of the updated Hearth pages",
