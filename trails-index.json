@@ -1,6 +1,6 @@
 {
  "source": "trails-data.json",
- "count": 182,
+ "count": 183,
  "codes": {
   "A01": "Event Center / Gila County Trail",
   "A02": "Payson Event Center",
@@ -123,6 +123,7 @@
   "F24": "Pickle Barrel Trading Post — the warehouse of Sleeping Beauty turquoise",
   "F25": "Cobre Valley Center for the Arts — the old courthouse full of art",
   "F26": "Gila County Historical Museum — the mine rescue station full of county history",
+  "F27": "Rockin’ River Ranch State Park — Arizona’s newest state park, on the Verde River",
   "G01": "Cathedral Rock Trail — Sedona",
   "G02": "Devil's Bridge Trail — Sedona",
   "G03": "Arizona Trail Passage 31 — Marshall Lake to Fisher Point",
