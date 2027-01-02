@@ -1,6 +1,6 @@
 {
  "source": "trails-data.json",
- "count": 183,
+ "count": 185,
  "codes": {
   "A01": "Event Center / Gila County Trail",
   "A02": "Payson Event Center",
@@ -124,6 +124,8 @@
   "F25": "Cobre Valley Center for the Arts — the old courthouse full of art",
   "F26": "Gila County Historical Museum — the mine rescue station full of county history",
   "F27": "Rockin’ River Ranch State Park — Arizona’s newest state park, on the Verde River",
+  "F28": "Stairizona Trail — Globe’s painted staircases",
+  "F29": "Clemenceau Heritage Museum — the schoolhouse with a whole valley in model trains",
   "G01": "Cathedral Rock Trail — Sedona",
   "G02": "Devil's Bridge Trail — Sedona",
   "G03": "Arizona Trail Passage 31 — Marshall Lake to Fisher Point",
